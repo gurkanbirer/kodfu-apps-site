@@ -204,7 +204,12 @@ lands on `https://fareback.co.uk/#delete`.
 behaviour. For fareback.co.uk the box files are `/etc/nginx/fareback/cf-origin.{pem,key}` + `cf-origin-pull-ca.pem` and the
 Mac copy is `~/.config/fareback/origin/`.
 
-### Switch-over, in order (run only after the coordinator says the zone exists)
+### Switch-over, in order (done 29/11/2026)
+
+Done 29/11/2026 (commit `7801165`): all steps below ran as written. The Cloudflare edge certificate took about two
+minutes to validate after `dns` (HTTPS handshakes fail until then). Search Console: `sc-domain:fareback.co.uk` verified
+by DNS TXT, sitemap submitted (read OK), Change of Address from `https://fareback.kodfu.com/` started 29/11/2026.
+Still open for the coordinator / app agent: Play Console URLs and the app's in-app links (old URLs keep working via 301).
 
 ```bash
 cd ~/Code/kodfu-apps-site && git pull --rebase
