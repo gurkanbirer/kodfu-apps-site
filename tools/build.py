@@ -74,7 +74,7 @@ UTM_POSITION_IN_CAMPAIGN = True
 # This one setting moves the canonical links, og:url, JSON-LD, sitemap, robots.txt and the Play referrer's
 # utm_source; deploy/deploy.sh reads it too (vhosts and checks). Switch-over steps: docs/deployment.md,
 # "FareBack: switch to fareback.co.uk". FAREBACK_HOST=fareback.co.uk in the environment overrides it for a test build.
-FAREBACK_HOST = os.environ.get("FAREBACK_HOST", "fareback.kodfu.com")
+FAREBACK_HOST = os.environ.get("FAREBACK_HOST", "fareback.co.uk")
 
 E = html.escape
 

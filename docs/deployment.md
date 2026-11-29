@@ -12,7 +12,7 @@ domain, the other four apps get `kodfu.com` subdomains, and these sites replace 
 | Bluebell | https://bluebell.kodfu.com | GoDaddy `A bluebell` → 65.108.102.251, TTL 600 | box `*.kodfu.com` wildcard (Let's Encrypt, certbot + GoDaddy DNS-01, renews itself) |
 | HiVis | https://hivis.kodfu.com | GoDaddy `A hivis` → 65.108.102.251 | same wildcard |
 | Tickover | https://tickover.kodfu.com | GoDaddy `A tickover` → 65.108.102.251 | same wildcard |
-| FareBack | https://fareback.kodfu.com (until the switch to https://fareback.co.uk, see below) | GoDaddy `A fareback` → 65.108.102.251 | same wildcard |
+| FareBack | https://fareback.co.uk (www → apex 301; fareback.kodfu.com → 301 to the same path, since 29/11/2026) | Cloudflare zone `be4ffacf61aa0ec5cab6a0852817648a` (Registrar, bought 29/11/2026, NS `mariah`/`phil.ns.cloudflare.com`): proxied `A` apex + `www` → 65.108.102.251. Old name: GoDaddy `A fareback` → 65.108.102.251 (keep: it serves the 301) | Cloudflare edge; origin: Cloudflare Origin CA cert (apex + `*.fareback.co.uk`, RSA, to 25/11/2041) in `/etc/nginx/fareback/` + Authenticated Origin Pulls. fareback.kodfu.com: the `*.kodfu.com` wildcard |
 
 | Piece | Where |
 | --- | --- |
