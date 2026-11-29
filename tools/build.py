@@ -288,7 +288,7 @@ SITES = {
 </section>'''),
     "fareback": dict(
         host=FAREBACK_HOST, name="FareBack", tagline="Train delay claims and rail passenger rights",
-        pkg="com.kodfu.fareback", category="TravelApplication", promote=True, today="2026-11-28",
+        pkg="com.kodfu.fareback", category="TravelApplication", promote=True, today="2026-11-29",
         light="--bg:#F5F6F3;--fg:#10212B;--muted:#4A5A63;--line:#DCE1DD;--card:#FFFFFF;--accent:#0A6B57;--on-accent:#FFFFFF;--chip:#E2F1EC;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#121412;--fg:#E9EFEB;--muted:#A9B3AE;--line:#2E3833;--card:#1B211E;--accent:#4CD9A0;--on-accent:#0A2E22;--chip:#12392B;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#0A6B57;--band2:#085747;--on-band:#FFFFFF;--band-muted:#D5EFE6;--band-chip:rgba(0,0,0,.18);--band-hl:#FFD66B;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#0A6B57",
@@ -296,7 +296,7 @@ SITES = {
         nav=[("home", "Home", ""), ("delay-repay", "Delay Repay", "delay-repay/"), ("operators", "Train companies", "train-companies/"),
              ("commuters", "Commuters", "commuters/"), ("rejected", "Claim rejected?", "rejected-claim/"), ("faq", "FAQ", "faq/"),
              ("support", "Support", "support/")],
-        pitch="Train late? FareBack checks your saved journeys against National Rail data, tells you what you can claim and gets your Delay Repay claim ready. Free to use.",
+        pitch="Train late? FareBack checks your exact train with live National Rail data, tells you what you can claim, gets your Delay Repay claim ready and helps you challenge a refusal. Free to use.",
         sticky_sub="Free · checks your trains",
         appcta_sub="Free to use · Pro £1.99 a month or £12.99 a year, 7-day free trial on annual",
         pro_line="FareBack Pro is £1.99 a month or £12.99 a year, with a 7-day free trial on the annual plan.",
@@ -315,9 +315,9 @@ SITES = {
         disclaimer='FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any train company, National Rail, Network Rail, Rail Delivery Group, Great British Railways, the Rail Ombudsman or the Department for Transport. &#8220;Delay Repay&#8221; is the name of the train companies&#8217; compensation scheme and is used here only to describe that scheme. This site is general information, not legal advice.',
         cta='''<section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Let FareBack watch your trains</h2></div>
-<p>Save a journey and FareBack checks how late the train really arrived, using National Rail data, after it is due. If you can claim, you see the delay, the train company&#8217;s rule and an estimate, and your Claim Pack is ready: every detail with a copy button and a link to the right claim form. You submit the claim yourself, and every penny goes to you.</p>
+<p>Add a journey or your whole commute and FareBack checks your exact train with live National Rail data once it is due. If you can claim, you see the delay, the train company&#8217;s rule, an estimate and the evidence behind it, and your Claim Pack is ready: every detail with a copy button and a link to the right claim form. If the claim is rejected, underpaid or ignored, FareBack writes your challenge letter and tracks the dates to the Rail Ombudsman. You submit everything yourself, and every penny goes to you.</p>
 <!--shots-->
-<p><strong>Free:</strong> up to 30 journeys a month checked, Claim Packs, reminders before the 28-day window closes, a claim tracker and a Delay Repay calculator for single, return and season tickets.<br><strong>FareBack Pro, £1.99 a month or £12.99 a year</strong> (7-day free trial on annual): your commute checked every travel day, season ticket maths done for you, a 28-day look-back with a Claim Pack for every delay you can still claim, unlimited journeys and claim history export. Prices include VAT.</p>
+<p><strong>Free:</strong> 30 journeys a month, Claim Packs, delay evidence with a PDF, a dated record of every claim, challenge letters with reminders, and an offline Delay Repay calculator with claim links for every train company.<br><strong>FareBack Pro, £1.99 a month or £12.99 a year</strong> (7-day free trial on annual): your commute checked every travel day, the full 28-day look-back, season ticket maths, journeys with changes, split tickets and missed connections, a monthly reliability report, unlimited journeys and claim history export. Prices include VAT.</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small"><!--ios--> For train journeys in Great Britain. FareBack never takes a cut.</p>
 </section>'''),
@@ -914,6 +914,11 @@ def expand(app, cfg, path, body, meta):
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
     if app == "fareback":
         body = body.replace("<!--operator-list-->", fb_operator_links())
+        body = body.replace("<!--route-list-->", fb_route_list())
+        body = body.replace("{{routes}}", str(len(fb_routes()["routes"])))
+        # a Play button right under the lead on every content page that has none of its own near the top
+        if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/"):
+            body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
     body = body.replace("<!--ios-->", IOS_LINE)
     body = fill_counts(body, cfg.get("bundle"))
@@ -955,6 +960,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
                     "publisher": {"@type": "Organization", "name": "Kodfu Bilisim", "email": EMAIL}})
         lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": cfg["name"], "url": url, "inLanguage": "en-GB"})
+        if app == "fareback":   # owner request 29/11/2026: Organization on the FareBack home page (no ratings)
+            lds.append({"@context": "https://schema.org", "@type": "Organization", "name": "Kodfu Bilisim", "url": url,
+                        "email": EMAIL, "logo": url + "favicon.svg",
+                        "brand": {"@type": "Brand", "name": cfg["name"]}, "sameAs": [play(cfg["pkg"])]})
     faqs = faq_items(body)
     if faqs:
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs})
@@ -1370,6 +1379,7 @@ pos: inline-operator
 <tbody>{rows}</tbody></table></div>
 {bands_note}
 {fb_example(o)}
+{fb_calc_table(o)}
 <p class="muted small">More on the bands and how they compare: <a href="~/delay-repay/">Delay Repay explained</a>.</p>
 
 {auto_html}
@@ -1403,10 +1413,11 @@ pos: inline-operator
 
 <h2 id="fareback">How FareBack helps with {short} claims</h2>
 <ul>
-<li>Save a journey and FareBack checks how late the {short} train really arrived, using National Rail data, after it is due.</li>
+<li>Add a journey and FareBack checks your exact {short} train with live National Rail data once it is due.</li>
 <li>It applies {short}&#8217;s threshold and bands and shows an estimate, such as &#8220;about £6.20&#8221;. {short} makes the final decision.</li>
 <li>Your Claim Pack has every detail the form asks for, with copy buttons, your ticket photo and a link to {short}&#8217;s claim page. You submit it yourself in about a minute.</li>
-<li>A reminder comes before the claim window closes, and the claim tracker follows it to paid.</li>
+<li>Each result shows its evidence: the data source, when it was checked, the train&#8217;s identity and planned against actual times, and you can save a Delay evidence PDF.</li>
+<li>Every claim gets a dated record. If {short} rejects, underpays or ignores it, FareBack writes your challenge letter citing the National Rail Conditions of Travel and reminds you when a reply is due and when you can go to the Rail Ombudsman.</li>
 </ul>
 <p><a class="btn play" href="~play:inline-fareback">Get it on Google Play</a></p>
 
@@ -1420,19 +1431,224 @@ pos: inline-operator
 <p class="muted small">{name} sets its own rules and makes the final decision on every claim. This page is general information, not legal advice.</p>
 </section>
 
+{fb_route_links_for(o)}
 <h2 id="more">Other train companies</h2>
 <ul class="links"><li><a href="~/train-companies/{prev['slug']}/">{E(prev['name'])}<span>{E(fb_scheme(prev)[1])}</span></a></li>
 <li><a href="~/train-companies/{nxt['slug']}/">{E(nxt['name'])}<span>{E(fb_scheme(nxt)[1])}</span></a></li>
 <li><a href="~/train-companies/">All {len(fb_ops()['operators'])} train companies<span>Thresholds, deadlines and claim links</span></a></li></ul>
 <!--cta-->"""
-    title_short = o["short"] if len(o["name"]) > 22 else o["name"]
-    meta = {"title": f"{title_short} Delay Repay: How to Claim (2026) | FareBack",
+    meta = {"title": fb_operator_title(o),
             "description": (f"How to claim Delay Repay from {o['name']}: {scheme_txt}, amounts, the {window_short} deadline, "
                             f"automatic claims, season tickets and what to do if a claim is rejected.")[:158],
             "nav": "operators", "updated": fb_ops()["checked"],
             "pitch": f"Train late on {o['short']}? FareBack checks your journey against National Rail data and gets your {o['short']} claim ready. Free to use.",
             "sticky": "Free · checks your trains"}
     return body, meta
+
+
+
+FB_TITLES = {   # keyword research 29/11/2026 (docs/seo-strategy.md, FareBack section)
+    "TP": "TPE Delay Repay 2026: New Portal, Payit and How to Claim",
+    "GR": "LNER Delay Repay: 30-Minute Rules and How to Claim",
+    "XC": "CrossCountry Delay Repay: 30-Minute Rules and Amounts",
+    "SR": "ScotRail Delay Repay: 30-Minute Rules and How to Claim",
+    "CC": "c2c Delay Repay: Automatic Claims, eVouchers and Amounts",
+    "SW": "SWR Delay Repay: How to Claim South Western Compensation",
+    "LM": "West Midlands Railway and LNR Delay Repay: How to Claim",
+    "GC": "Grand Central Compensation: 60-Minute Rules and How to Claim",
+    "HX": "Heathrow Express Delay Compensation: How to Claim",
+    "ME": "Merseyrail Delay Compensation: How to Claim",
+}
+
+
+def fb_operator_title(o):
+    if o["code"] in FB_TITLES:
+        return FB_TITLES[o["code"]]
+    for name in (o["name"], o["short"]):
+        t = f"{name} Delay Repay 2026: Amounts and How to Claim"
+        if len(t) <= 60:
+            return t
+    return f"{o['short']} Delay Repay: Amounts and How to Claim"
+
+
+def fb_pct(p):
+    return float(p.rstrip("%").split("%")[0]) / 100 if p[0].isdigit() else None
+
+
+def fb_calc_table(o):
+    """'What a delay is worth' lookup table from the company's own bands (static: the CSP forbids scripts)."""
+    if o["scheme"] == "own" and o["code"] != "GC":
+        return ""
+    single = 25.00
+    d = o.get("season_divisor")
+    rows = []
+    for band, s_pct, r_pct in o["bands"]:
+        sp = fb_pct(s_pct)
+        if sp is None:
+            return ""
+        season = ""
+        if d and o["scheme"] != "own":
+            per = 4640 / d
+            mult = sp
+            season = f"<td>{fb_money(per * mult)}</td>"
+        rows.append(f"<tr><td>{E(band)}</td><td>{fb_money(single * sp)}</td>{season}</tr>")
+    head_season = "<th>Annual season £4,640, per journey</th>" if d and o["scheme"] != "own" else ""
+    note = (" The season column uses one journey&#8217;s value (£4,640 ÷ " + str(d) + f" = {fb_money(4640 / d)}); for 120 minutes or more "
+            f"some companies pay two journeys, see season tickets below.") if head_season else ""
+    return (f'<h3 id="calculator">{E(o["short"])} Delay Repay calculator table</h3>\n'
+            f'<p>What a delay is worth on a £25.00 single{" and an annual season" if head_season else ""}. Scale it to your fare: '
+            f'a £50 single pays twice these amounts.{note}</p>\n'
+            f'<div class="table-wrap"><table><thead><tr><th>Arrival delay</th><th>£25.00 single</th>{head_season}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+_FB_ROUTES = None
+
+
+def fb_routes():
+    global _FB_ROUTES
+    if _FB_ROUTES is None:
+        _FB_ROUTES = json.load(open(os.path.join(ROOT, "src", "fareback", "routes.json"), encoding="utf-8"))
+    return _FB_ROUTES
+
+
+def fb_route_name(rt):
+    return f"{rt['a']} to {rt['b']}"
+
+
+def fb_route_links_for(o):
+    rts = [rt for rt in fb_routes()["routes"] if o["slug"] in rt["ops"]]
+    if not rts:
+        return ""
+    items = "".join(f'<li><a href="~/routes/{rt["slug"]}/">{E(fb_route_name(rt))} Delay Repay'
+                    f'<span>{E(rt["terminals"])}</span></a></li>' for rt in rts)
+    return f'<h2 id="commutes">Popular {E(o["short"])} commutes</h2>\n<ul class="links">{items}</ul>'
+
+
+def fb_route_list():
+    items = []
+    for rt in fb_routes()["routes"]:
+        names = ", ".join(fb_op(s)["short"] for s in rt["ops"])
+        items.append(f'<li><a href="~/routes/{rt["slug"]}/">{E(fb_route_name(rt))}<span>{E(names)}</span></a></li>')
+    return '<ul class="links">' + "".join(items) + "</ul>"
+
+
+def fb_op(slug):
+    return {o["slug"]: o for o in fb_ops()["operators"]}[slug]
+
+
+def fb_route_page(cfg, rt, others):
+    ops = [fb_op(s) for s in rt["ops"]]
+    a, b = E(rt["a"]), E(rt["b"])
+    names = [o["short"] for o in ops]
+    who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    schemes = {o["scheme"] for o in ops}
+    pays = ("pays Delay Repay from 15 minutes late (DR15)" if len(ops) == 1 else
+            ("both" if len(ops) == 2 else "all") + " pay Delay Repay from 15 minutes late (DR15)") \
+        if schemes == {"DR15"} else "pay Delay Repay"
+    op_items = []
+    for o in ops:
+        auto = f" {E(o['auto'][0])} for some tickets." if o.get("auto") else " No automatic claims: you claim each delay."
+        op_items.append(f'<li><strong><a href="~/train-companies/{o["slug"]}/">{E(o["name"])}</a></strong>: {E(fb_scheme(o)[1])}; '
+                        f'claim {E(o["window"].split(",")[0].split(" (")[0])}.{auto} '
+                        f'<a href="{E(o["claim_url"])}" rel="noopener">{E(o["short"])} claim form</a>.</li>')
+    notes = "".join(f"<p>{E(n)}</p>" for n in rt["notes"])
+    other = "".join(f'<li><a href="~/routes/{x["slug"]}/">{E(fb_route_name(x))}<span>{E(", ".join(fb_op(s)["short"] for s in x["ops"]))}</span></a></li>'
+                    for x in others)
+    srcs = "".join(f'<li><a href="{E(o["info_url"])}" rel="noopener">Delay Repay</a> <span class="muted">({E(o["name"])}, read 28/11/2026)</span></li>' for o in ops)
+    b_title = "London" if rt["b"].startswith("London") else rt["b"]
+    body = f"""<p class="crumb"><a href="~/routes/">Commuter routes</a> › {a} to {b}</p>
+<h1>{a} to {b} Delay Repay: what a late train pays and how to claim</h1>
+<p class="lead">Direct trains from {a} to {b} are run by {E(who)}, which {pays}. Here is who to claim from, what a delay is worth on a single or a season ticket, and how FareBack checks your commute every travel day.</p>
+<p><a class="btn" href="~play:inline-top">Check my {a} commute in FareBack</a></p>
+
+<div class="card">
+<h2 id="who">Who runs {a} to {b}</h2>
+<ul>{"".join(op_items)}</ul>
+<p><strong>Stations:</strong> {E(rt['terminals'])}.</p>
+{notes}
+<p class="muted small">Operators from the National Rail journey planner (timetable for 02/12/2026), checked {ddmmyyyy(fb_routes()['checked'])}; claim rules checked on each company&#8217;s own pages. The departure board and your ticket show which company ran your train.</p>
+</div>
+
+<h2 id="how-much">What a late {a} to {b} train pays</h2>
+<p>The delay is measured at the station where your journey ends, against the timetable in force that day, for the train you planned to catch.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Arrival delay</th><th>Single</th><th>Return, one way late</th></tr></thead>
+<tbody>
+<tr><td>15 to 29 minutes</td><td>25%</td><td>12.5%</td></tr>
+<tr><td>30 to 59 minutes</td><td>50%</td><td>25%</td></tr>
+<tr><td>60 to 119 minutes</td><td>100%</td><td>50%</td></tr>
+<tr><td>120 minutes or more</td><td>100%</td><td>100%</td></tr>
+</tbody></table></div>
+<p><strong>Example.</strong> A £20.00 single that reaches {b} 22 minutes late pays £5.00; 41 minutes late pays £10.00; an hour late pays the full £20.00.</p>
+
+<h2 id="season">On a season ticket</h2>
+<p>Commuters on this route mostly travel on seasons. Each journey is valued at the season price divided by a set number (464 for an annual season, 40 for a monthly, 10 for a weekly, 16 for a Flexi Season on most of these companies), then the same percentages apply. Without quoting a fare, this is what each delay is worth:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Arrival delay</th><th>Per £1,000 of an annual season</th><th>Per £100 of a monthly season</th></tr></thead>
+<tbody>
+<tr><td>15 to 29 minutes</td><td>£0.54</td><td>£0.63</td></tr>
+<tr><td>30 to 59 minutes</td><td>£1.08</td><td>£1.25</td></tr>
+<tr><td>60 to 119 minutes</td><td>£2.16</td><td>£2.50</td></tr>
+</tbody></table></div>
+<p><strong>Example.</strong> If your annual season costs £4,000, a 20-minute delay is worth 4 × £0.54, about £2.16, and a 35-minute delay about £4.31. Delayed twice a week, that is around 90 claims a year. For 120 minutes or more, companies pay one or two journeys&#8217; value, up to one day&#8217;s travel: see each company&#8217;s guide. More in <a href="~/season-tickets/">season ticket Delay Repay</a>.</p>
+
+<!--appcta
+title: Your {a} commute, checked every travel day
+text: Save your {a} to {b} trains once. FareBack Pro checks them every travel day against National Rail data, does the season ticket maths with {E(who)}&#8217;s rules and looks back 28 days for delays you can still claim. A single 20-minute delay on a £10 journey pays £2.50, more than a month of Pro.
+pos: inline-commuter
+-->
+
+<h2 id="claim">How to claim for a delayed {a} to {b} train</h2>
+<ol>
+<li><strong>Find the company</strong> that ran the train you planned to catch (above, or on the departure board).</li>
+<li><strong>Note the planned train and your real arrival time</strong> at your destination.</li>
+<li><strong>Open that company&#8217;s claim form</strong> (links above) with your ticket or smartcard number ready.</li>
+<li><strong>Claim within the deadline</strong>, usually 28 days, and keep the claim reference.</li>
+</ol>
+<p>Claim from the train company, not the website or app that sold the ticket. If your journey used more than one company, any of them must pass the claim to the one responsible (National Rail Conditions of Travel 32.1). Claim once, not from each company. Refused or underpaid? See <a href="~/rejected-claim/">how to challenge it</a>.</p>
+
+<h2 id="faq">{a} to {b} Delay Repay questions</h2>
+<h3 class="faq-q">Who do I claim Delay Repay from for {a} to {b}?</h3>
+<div class="faq-a"><p>From the company that ran the train you planned to catch: {E(who)} on this route. Each has its own claim form, linked on this page.</p></div>
+<h3 class="faq-q">How late does my {a} to {b} train need to be?</h3>
+<div class="faq-a"><p>{"15 minutes at your destination: every company running direct trains on this route is DR15." if schemes == {"DR15"} else "It depends on the company: see each company's guide."}</p></div>
+<h3 class="faq-q">Can I claim on my season ticket?</h3>
+<div class="faq-a"><p>Yes, for each delayed journey. On an annual season each 15 to 29-minute delay is worth about £0.54 for every £1,000 the season cost.</p></div>
+
+<p><a class="btn play" href="~play:inline-fareback">Get it on Google Play</a></p>
+
+<section class="card" aria-labelledby="sources-h">
+<h2 id="sources-h">Where these facts come from</h2>
+<ul class="plain">
+<li><a href="https://www.nationalrail.co.uk/journey-planner/" rel="noopener">Journey planner</a> <span class="muted">(National Rail, timetable for 02/12/2026, read 29/11/2026)</span></li>
+{srcs}
+<li><a href="https://www.nationalrail.co.uk/NRCoT" rel="noopener">National Rail Conditions of Travel</a> <span class="muted">(edition from 30/07/2026)</span></li>
+</ul>
+<p class="muted small">Each train company sets its own rules and makes the final decision. General information, not legal advice. FareBack is not affiliated with any train company.</p>
+</section>
+
+<h2 id="more">Other commuter routes</h2>
+<ul class="links">{other}<li><a href="~/routes/">All commuter routes<span>{len(fb_routes()['routes'])} routes on the often-late lines</span></a></li></ul>
+<!--cta-->"""
+    meta = {"title": f"{rt['a']} to {b_title} Delay Repay: How to Claim (2026)",
+            "description": (f"{rt['a']} to {rt['b']} Delay Repay: {who} pay from 15 minutes late. Who to claim from, what a delay is worth "
+                            f"on a season ticket and how to claim.")[:158],
+            "nav": "commuters", "updated": fb_routes()["checked"],
+            "pitch": f"Commute from {rt['a']}? FareBack checks your trains against National Rail data every travel day and gets each claim ready. Free to use.",
+            "sticky": "Free · checks your trains"}
+    return body, meta
+
+
+def fareback_routes(cfg, out):
+    rts = fb_routes()["routes"]
+    crumbs = [("Commuter routes", f"https://{cfg['host']}/routes/")]
+    for i, rt in enumerate(rts):
+        others = [rts[(i + k) % len(rts)] for k in (1, 2, 3)]
+        body, meta = fb_route_page(cfg, rt, others)
+        path = f"routes/{rt['slug']}/"
+        write(out, path, page("fareback", cfg, path, meta, body, crumbs))
+    return len(rts)
 
 
 def fb_operator_links():
@@ -1518,7 +1734,7 @@ def build(app):
     if app == "hivis":
         extra = hivis_practice(cfg, out)
     if app == "fareback":
-        extra = fareback_operators(cfg, out)
+        extra = fareback_operators(cfg, out) + fareback_routes(cfg, out)
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     open(os.path.join(out, "favicon.svg"), "w").write(favicon(app, cfg) + "\n")
@@ -1540,7 +1756,7 @@ def build(app):
     for name in os.listdir(ROOT):
         if name.startswith("google") and name.endswith(".html"):
             shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
-    print(f"{app}: {len(pages)} pages -> https://{cfg['host']}/" + (f" ({extra} {'train company pages' if app == 'fareback' else 'practice questions'})" if extra else ""))
+    print(f"{app}: {len(pages)} pages -> https://{cfg['host']}/" + (f" ({extra} {'train company and route pages' if app == 'fareback' else 'practice questions'})" if extra else ""))
 
 
 if __name__ == "__main__":

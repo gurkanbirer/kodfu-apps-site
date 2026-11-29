@@ -111,7 +111,42 @@ Play referrer campaigns: the page slug (`train-companies-southern--sticky` etc.)
 are `inline-top`, `inline-commuter` / `inline-operator`, `inline-fareback`, `inline-<topic>`, `footer`, `sticky`, `hero`.
 
 Educated guesses (28/11/2026, FareBack site session):
-- Until the switch, Search Console uses the existing URL-prefix property `https://fareback.kodfu.com/`; the new sitemap
-  (41 URLs) is served there. After the switch, the Domain property `sc-domain:fareback.co.uk` and Change of Address.
+- Search Console since 29/11/2026: Domain property `sc-domain:fareback.co.uk` (DNS TXT in the Cloudflare zone; keep it),
+  sitemap `https://fareback.co.uk/sitemap.xml` submitted, Change of Address from `https://fareback.kodfu.com/` started
+  29/11/2026 (keep the old property and its verification file for at least 180 days).
 - The daily routine keeps FareBack at "Occasional" weight until GSC shows impressions on the train company pages; the
   first FareBack work then is CTR on those pages.
+
+### Keyword targets (research 29/11/2026)
+
+Owner 29/11/2026: "domaini al, SEO ve ASO'ya yüklen, dönüşüm odaklı site yap". Method: web searches for each query
+(no paid tool, no volumes; the search engine was not google.co.uk, so recheck the top 5 on UK Google when GSC data
+arrives). Notes: scratch research of 29/11/2026 summarised here.
+
+SERP picture: Which?, GOV.UK, MoneySavingExpert, Citizens Advice and Trainline hold the head terms ("delay repay",
+"train delay compensation (uk)"); each operator's own claim page is #1 for "<operator> delay repay", with uk.trip.com's
+templated operator pages at #2 to #4. Forums own the problem queries. No route page exists for any route query.
+
+| Page | Primary target | Secondary | Why |
+| --- | --- | --- | --- |
+| `/` | delay repay app | train delay claim app, train late compensation | Commercial intent; competitors are a few small apps (Railiable iOS, Delay Repay Wizard) and operator auto schemes. |
+| `/delay-repay/` | delay repay calculator | how much delay repay, how is delay repay calculated, delay repay rules 2026 | Only single-operator calculators rank; a static calculator table is allowed by the CSP. Head term "delay repay" is secondary (Which?/GOV.UK). |
+| `/train-companies/<op>/` (26) | <operator> delay repay | how to claim delay repay <operator>, <operator> delay repay calculator / season ticket / rejected | Aim for #2 to #4 behind the operator; the per-operator calculator table and 2026 details (TPE portal and Payit since 18/10/2026, LNER/CrossCountry/ScotRail 30 minutes, c2c eVouchers) beat trip.com. Fastest: CrossCountry, c2c, Avanti, TPE. |
+| `/routes/<a>-to-<b>/` (18) | <a> to <b> delay repay | <a> delay repay, <a> season ticket delay repay | No dedicated page ranks for any route; low volume each but near-zero competition and the most commuter-intent traffic, which is who Pro is for. |
+| `/season-tickets/` | season ticket delay repay | flexi season delay repay | Only operator FAQs rank. |
+| `/rejected-claim/` | delay repay rejected | delay repay appeal | Forums own it; strong buyer intent for the free challenge flow. |
+| `/rail-ombudsman/` | rail ombudsman delay repay | when can I go to the rail ombudsman | Head term "rail ombudsman" is navigational; the Delay Repay long tail is winnable. |
+| `/split-tickets/` | split ticket delay repay | delay repay split tickets which operator | 100% forums: best content gap. |
+| `/missed-connections/` | missed connection delay repay | missed train connection compensation uk | EU pages dominate the unqualified query. |
+| `/cancelled-trains/` | train cancelled refund or delay repay | | Hard (Trainline, Citizens Advice); kept for completeness and internal links. |
+| `/strikes/` | train strike season ticket refund | strike delay repay | Stale 2022 content ranks; refresh when a strike is announced. |
+
+Routes built (operators from the National Rail journey planner, timetable 02/12/2026): Brighton, Reading, Woking,
+Guildford, Basingstoke, Sevenoaks, Tonbridge, Bedford, Luton, St Albans, Cambridge, Milton Keynes, Birmingham and
+Manchester to London; Leeds to Manchester; Manchester to Liverpool; Oxford and Bristol to London. Data:
+`src/fareback/routes.json`. Season amounts are given per £1,000 of an annual and per £100 of a monthly season, because
+published season fares could not be sourced for every route; never type a fare without a source.
+
+Next runs (FareBack): add routes when GSC shows queries for them; per-operator long tail ("<operator> delay repay
+rejected", "<operator> delay repay season ticket") as sections on the operator pages first, separate pages only if GSC
+shows demand; ASO copy matches these terms (coordinator / app agent).

@@ -1,0 +1,214 @@
+{
+ "checked": "2026-11-29",
+ "note": "Direct operators per route from the National Rail journey planner (timetable for 02/12/2026, 08:00 and 13:00 departures), read 29/11/2026. Rare early, late or weekend operators may be missing. tools/build.py renders /routes/ from this file.",
+ "source": "https://www.nationalrail.co.uk/journey-planner/",
+ "routes": [
+  {
+   "slug": "brighton-to-london",
+   "a": "Brighton",
+   "b": "London",
+   "ops": [
+    "thameslink",
+    "gatwick-express"
+   ],
+   "terminals": "Thameslink to London Bridge, Blackfriars, Farringdon and St Pancras; Gatwick Express to Victoria",
+   "notes": [
+    "In the timetable we checked, the direct trains were Thameslink and Gatwick Express. If your ticket or the departure board says Southern, the rules are the same: Southern, Thameslink and Gatwick Express are all run by GTR, with the same Delay Repay scheme, Auto Delay Repay for Key Smartcards and postal address.",
+    "Through trains to Gatwick Airport: the delay is still measured at the station where your journey ends."
+   ]
+  },
+  {
+   "slug": "reading-to-london",
+   "a": "Reading",
+   "b": "London Paddington",
+   "ops": [
+    "great-western-railway"
+   ],
+   "terminals": "GWR to London Paddington",
+   "notes": [
+    "The Elizabeth line also runs from Reading to Paddington and across London, but it is run for Transport for London and uses TfL's own service delay refund rules, not Delay Repay (see TfL's service delay refund page). FareBack does not check Elizabeth line journeys.",
+    "South Western Railway also runs from Reading to London Waterloo, on a slower route."
+   ]
+  },
+  {
+   "slug": "woking-to-london",
+   "a": "Woking",
+   "b": "London Waterloo",
+   "ops": [
+    "south-western-railway"
+   ],
+   "terminals": "South Western Railway to London Waterloo",
+   "notes": []
+  },
+  {
+   "slug": "guildford-to-london",
+   "a": "Guildford",
+   "b": "London Waterloo",
+   "ops": [
+    "south-western-railway"
+   ],
+   "terminals": "South Western Railway to London Waterloo",
+   "notes": []
+  },
+  {
+   "slug": "basingstoke-to-london",
+   "a": "Basingstoke",
+   "b": "London Waterloo",
+   "ops": [
+    "south-western-railway"
+   ],
+   "terminals": "South Western Railway to London Waterloo",
+   "notes": []
+  },
+  {
+   "slug": "sevenoaks-to-london",
+   "a": "Sevenoaks",
+   "b": "London",
+   "ops": [
+    "southeastern",
+    "thameslink"
+   ],
+   "terminals": "Southeastern to Charing Cross and Cannon Street (via London Bridge and Waterloo East); Thameslink to Blackfriars",
+   "notes": [
+    "Two companies run from Sevenoaks, so check which one ran your train before you claim: Southeastern and Thameslink have different claim forms and automatic schemes."
+   ]
+  },
+  {
+   "slug": "tonbridge-to-london",
+   "a": "Tonbridge",
+   "b": "London",
+   "ops": [
+    "southeastern"
+   ],
+   "terminals": "Southeastern to Charing Cross and Cannon Street",
+   "notes": []
+  },
+  {
+   "slug": "bedford-to-london",
+   "a": "Bedford",
+   "b": "London St Pancras",
+   "ops": [
+    "thameslink",
+    "east-midlands-railway"
+   ],
+   "terminals": "Thameslink to St Pancras and through London; East Midlands Railway to St Pancras",
+   "notes": [
+    "Thameslink and East Midlands Railway both run Bedford to St Pancras. Claim from the one whose train you planned to catch."
+   ]
+  },
+  {
+   "slug": "luton-to-london",
+   "a": "Luton",
+   "b": "London St Pancras",
+   "ops": [
+    "thameslink",
+    "east-midlands-railway"
+   ],
+   "terminals": "Thameslink to St Pancras and through London; East Midlands Railway to St Pancras (also from Luton Airport Parkway)",
+   "notes": []
+  },
+  {
+   "slug": "st-albans-to-london",
+   "a": "St Albans",
+   "b": "London St Pancras",
+   "ops": [
+    "thameslink"
+   ],
+   "terminals": "Thameslink from St Albans City to St Pancras and through London",
+   "notes": [
+    "The St Albans Abbey branch runs to Watford Junction, not London."
+   ]
+  },
+  {
+   "slug": "cambridge-to-london",
+   "a": "Cambridge",
+   "b": "London",
+   "ops": [
+    "greater-anglia",
+    "great-northern",
+    "thameslink"
+   ],
+   "terminals": "Greater Anglia to Liverpool Street; Great Northern to King's Cross; Thameslink to St Pancras and through London",
+   "notes": [
+    "Three companies run Cambridge to London, each with its own claim form. The London terminal usually tells you which: Liverpool Street is Greater Anglia, King's Cross is Great Northern, St Pancras is Thameslink."
+   ]
+  },
+  {
+   "slug": "milton-keynes-to-london",
+   "a": "Milton Keynes",
+   "b": "London Euston",
+   "ops": [
+    "avanti-west-coast",
+    "west-midlands-railway"
+   ],
+   "terminals": "Avanti West Coast and London Northwestern Railway to Euston",
+   "notes": []
+  },
+  {
+   "slug": "birmingham-to-london",
+   "a": "Birmingham",
+   "b": "London",
+   "ops": [
+    "avanti-west-coast",
+    "west-midlands-railway",
+    "chiltern-railways"
+   ],
+   "terminals": "Avanti West Coast and London Northwestern Railway from New Street to Euston; Chiltern Railways from Moor Street and Snow Hill to Marylebone",
+   "notes": []
+  },
+  {
+   "slug": "manchester-to-london",
+   "a": "Manchester",
+   "b": "London Euston",
+   "ops": [
+    "avanti-west-coast"
+   ],
+   "terminals": "Avanti West Coast from Piccadilly to Euston",
+   "notes": []
+  },
+  {
+   "slug": "leeds-to-manchester",
+   "a": "Leeds",
+   "b": "Manchester",
+   "ops": [
+    "transpennine-express",
+    "northern"
+   ],
+   "terminals": "TransPennine Express to Manchester Piccadilly, Victoria and the Airport; Northern to Manchester Victoria",
+   "notes": []
+  },
+  {
+   "slug": "manchester-to-liverpool",
+   "a": "Manchester",
+   "b": "Liverpool",
+   "ops": [
+    "transpennine-express",
+    "northern",
+    "east-midlands-railway"
+   ],
+   "terminals": "TransPennine Express, Northern and East Midlands Railway to Liverpool Lime Street (from Piccadilly; TPE and Northern also from Victoria)",
+   "notes": []
+  },
+  {
+   "slug": "oxford-to-london",
+   "a": "Oxford",
+   "b": "London",
+   "ops": [
+    "great-western-railway",
+    "chiltern-railways"
+   ],
+   "terminals": "GWR to Paddington; Chiltern Railways to Marylebone",
+   "notes": []
+  },
+  {
+   "slug": "bristol-to-london",
+   "a": "Bristol",
+   "b": "London Paddington",
+   "ops": [
+    "great-western-railway"
+   ],
+   "terminals": "GWR from Bristol Temple Meads to Paddington",
+   "notes": []
+  }
+ ]
+}
