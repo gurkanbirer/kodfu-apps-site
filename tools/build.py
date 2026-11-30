@@ -1014,6 +1014,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 {ld}
 </head>
 <body{body_class}>
+<!--email_off-->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site band"><div class="wrap">
 <a class="brand" href="{home}">{mark_html(app, cfg)}<span><strong>{E(cfg['name'])}</strong><small>{E(cfg['tagline'])}</small></span></a>
@@ -1028,7 +1029,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <p><a href="{home}">{'Home' if cfg['nav'][0][1] == 'Home' else 'Support'}</a> · {relink(cfg.get('footer_links', ''), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim{footer_date}</p>
 </div></footer>
-{sticky}</body>
+{sticky}<!--/email_off-->
+</body>
 </html>
 """
 

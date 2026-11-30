@@ -50,6 +50,10 @@ BreadcrumbList.
 The conversion placeholders (`~play:<position>`, `<!--appcta-->`, `<!--after-questions:…-->`,
 `<!--shots:…-->`, `<!--hero-->`, `{{count:…}}`) are listed at the top of `tools/build.py`.
 
+Every page body is wrapped in `<!--email_off-->…<!--/email_off-->` (30/11/2026): Cloudflare's Email
+Obfuscation on sparkwiseapp.co.uk otherwise rewrote `mailto:` links to `/cdn-cgi/l/email-protection`
+(404 in Search Console) and injected its `email-decode.min.js`, breaking the no-scripts rule. Keep it.
+
 ## Conversion system and Play install referrer (27/11/2026)
 
 Owner decision 27/11/2026 (`~/Code/exam-apps/AGENTS.md`): the only goal is Google Play installs and Pro
