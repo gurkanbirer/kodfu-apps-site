@@ -75,6 +75,10 @@ UTM_POSITION_IN_CAMPAIGN = True
 # utm_source; deploy/deploy.sh reads it too (vhosts and checks). Switch-over steps: docs/deployment.md,
 # "FareBack: switch to fareback.co.uk". FAREBACK_HOST=fareback.co.uk in the environment overrides it for a test build.
 FAREBACK_HOST = os.environ.get("FAREBACK_HOST", "fareback.co.uk")
+# FareBack app copy gate: describe only what the Google Play production version does. Fragments wrap copy for a
+# release in <!--v12-->…<!--/v12--> (shown only when FAREBACK_PLAY_VERSION >= 1.2) and the copy it replaces in
+# <!--v11-->…<!--/v11--> (shown only before). Set this after checking Play production (docs/deployment.md).
+FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.1")
 
 E = html.escape
 
@@ -913,6 +917,7 @@ def expand(app, cfg, path, body, meta):
     body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?-->", sample, body)
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
     if app == "fareback":
+        body = fb_version_gate(body)
         body = body.replace("<!--operator-list-->", fb_operator_links())
         body = body.replace("<!--route-list-->", fb_route_list())
         body = body.replace("{{routes}}", str(len(fb_routes()["routes"])))
@@ -1419,6 +1424,10 @@ pos: inline-operator
 
 <h2 id="rejected">Why {short} claims get rejected</h2>
 <ul>{rej}</ul>
+<p><strong>What to answer, by reason:</strong> <a href="~/rejected-claim/train-on-time/">&#8220;the train was on time&#8221;</a> · <a href="~/rejected-claim/no-proof-of-ticket/">no proof of ticket</a> · <a href="~/rejected-claim/out-of-time/">out of time</a> · <a href="~/rejected-claim/underpaid/">underpaid</a> · <a href="~/rejected-claim/#why">every other reason</a>. Not sent yet? <a href="~/check-before-you-claim/">Check your claim before you send it</a>.</p>
+<!--v12-->
+<p><a class="btn play" href="~play:inline-rejected">Answer {short}&#8217;s reason in FareBack</a></p>
+<!--/v12-->
 <p>If you think the decision is wrong, ask {short} to review it with your evidence (<a href="{E(o['complaints_url'])}" rel="noopener">{complaints_label}</a>). Then follow <a href="~/rejected-claim/">our step-by-step challenge guide</a> (with a letter you can copy) and, if needed, the <a href="~/rail-ombudsman/">Rail Ombudsman</a>.</p>
 
 {notes_html}
@@ -1802,6 +1811,13 @@ def fareback_routes(cfg, out):
     return len(rts)
 
 
+def fb_version_gate(body):
+    live12 = tuple(int(x) for x in FAREBACK_PLAY_VERSION.split(".")[:2]) >= (1, 2)
+    keep, drop = ("v12", "v11") if live12 else ("v11", "v12")
+    body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
+    return body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+
+
 def fb_operator_links():
     items = []
     for o in fb_ops()["operators"]:
@@ -1879,6 +1895,9 @@ def build(app):
             write_redirect(out, cfg, path, meta["redirect"])
             continue
         crumbs = [("Free practice", f"https://{cfg['host']}/practice/")] if path.startswith("practice/") and path != "practice/" else None
+        if meta.get("parent"):   # meta `parent: Label|path/` adds a breadcrumb level (FareBack reason pages)
+            label, _, ppath = meta["parent"].partition("|")
+            crumbs = [(label.strip(), f"https://{cfg['host']}/{ppath.strip()}")]
         write(out, path, page(app, cfg, path, meta, body, crumbs))
     extra = None
     if app == "sparkwise":

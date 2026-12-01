@@ -157,3 +157,23 @@ every page has a share card (`og:image` = the Play feature graphic, `src/farebac
 Next runs (FareBack): add routes when GSC shows queries for them; per-operator long tail ("<operator> delay repay
 rejected", "<operator> delay repay season ticket") as sections on the operator pages first, separate pages only if GSC
 shows demand; ASO copy matches these terms (coordinator / app agent).
+
+### Rejection pages (01/12/2026)
+
+Claim Coach (app 1.2.0, owner 01/12/2026) answers the reason a train company gives; the site meets the same searches.
+Searches on 01/12/2026 for "delay repay rejected / refused" with "train was on time", "no proof of ticket / ticket not
+valid", "after 28 days" and "underpaid / wrong amount" returned railforums.co.uk and MoneySavingExpert forum threads,
+uk.trip.com and Which?: no page answers one reason in depth, so these are beatable long-tail targets.
+ORR: 1.9 million claims closed in January to March 2026, 80.4% approved (one in five not), 99.3% within 20 working days.
+
+| Page | Target | Secondary |
+| --- | --- | --- |
+| `/rejected-claim/` | delay repay rejected | delay repay appeal, delay repay refused reasons |
+| `/rejected-claim/train-on-time/` | delay repay rejected train on time | delay repay no qualifying delay |
+| `/rejected-claim/no-proof-of-ticket/` | delay repay no proof of ticket | delay repay ticket not valid, booking confirmation not accepted |
+| `/rejected-claim/out-of-time/` | delay repay after 28 days | delay repay claim out of time, late claim |
+| `/rejected-claim/underpaid/` | delay repay underpaid | delay repay wrong amount, season ticket delay repay amount |
+| `/check-before-you-claim/` | delay repay checklist | why delay repay rejected, how to avoid delay repay rejection |
+
+Every train company page links to these from "Why <company> claims get rejected". The app's reason picker is
+described only behind the 1.2.0 gate (`docs/fareback-pending-features.md`).
