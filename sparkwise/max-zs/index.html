@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Max Zs Values Table (18th Edition, A4): Calculation and the 0.8 Rule | Sparkwise</title>
+<meta name="description" content="Maximum Zs for Type B and C MCBs, 6 to 63 A, worked out from Zs = U0 × Cmin ÷ Ia, with the 80% figures for measured readings, a worked example and what to do if Zs is too high.">
+<link rel="canonical" href="https://sparkwiseapp.co.uk/max-zs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sparkwise">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://sparkwiseapp.co.uk/max-zs/">
+<meta property="og:title" content="Max Zs Values Table (18th Edition, A4): Calculation and the 0.8 Rule | Sparkwise">
+<meta property="og:description" content="Maximum Zs for Type B and C MCBs, 6 to 63 A, worked out from Zs = U0 × Cmin ÷ Ia, with the 80% figures for measured readings, a worked example and what to do if Zs is too high.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=49a979bf">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the max Zs for a B32?", "acceptedAnswer": {"@type": "Answer", "text": "230 × 0.95 ÷ (5 × 32) = 1.37 Ω. For a room-temperature reading the 80% rule gives about 1.09 Ω. A 32 A Type C is half: 0.68 Ω. Check against Table 41.3 in your own copy of BS 7671."}}, {"@type": "Question", "name": "Why are 18th Edition max Zs values lower than older tables?", "acceptedAnswer": {"@type": "Answer", "text": "Because of C min , the 0.95 voltage factor added by Amendment 3 in 2015 and kept in the 18th Edition: every maximum is 5% lower, so a 32 A Type B went from 1.44 Ω to 1.37 Ω. Do not use pre-2015 tables."}}, {"@type": "Question", "name": "Is the 80% rule a requirement?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is a rule of thumb in an informative appendix. The requirement is that Z s at operating temperature does not exceed the maximum; the 0.8 factor is a quick, cautious check of a cold reading."}}, {"@type": "Question", "name": "Do I need to know max Zs for the 18th Edition exam?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Questions ask you to read a maximum from the Chapter 41 tables, add Z e and R 1 +R 2 , or use the formula, and they appear in the 2391 exams too. The exam is open book, so practise finding the right table fast. More in our 18th Edition exam questions ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sparkwise", "item": "https://sparkwiseapp.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Max Zs values: table, calculation and the 0.8 rule", "item": "https://sparkwiseapp.co.uk/max-zs/"}]}</script>
+</head>
+<body>
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site band"><div class="wrap">
+<a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><defs><linearGradient id="swbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2233"/><stop offset="1" stop-color="#0F1522"/></linearGradient><radialGradient id="swglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#1D4ED8" stop-opacity="0.55"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#swbg)"/><circle cx="512" cy="512" r="430" fill="url(#swglow)"/><g transform="translate(512 512) scale(34) translate(-13 -12)"><path d="M13 2.2 L5 13 h6 l-1 8.8 7 -10.8 h-6 z" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.4 18.2 l2 2 4 -5" fill="none" stroke="#FFC21A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span><strong>Sparkwise</strong><small>UK electrician exam practice</small></span></a>
+<nav class="main" aria-label="Sparkwise pages"><ul><li><a href="../">Home</a></li><li><a href="../18th-edition-exam/">18th Edition</a></li><li><a href="../ecs-hse-assessment/">ECS HS&amp;E</a></li><li><a href="../exams/">All 12 exams</a></li><li><a href="../practice/">Practice</a></li><li><a href="../amendment-4/">Amendment 4</a></li><li><a href="../faq/">FAQ</a></li></ul></nav>
+<div class="pitch"><p>Check any reading with the free maximum Z<sub>s</sub> calculator in Sparkwise, then practise 32 cable and fault calculations with worked solutions.</p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--hero%26utm_content%3Dhero">Get it on Google Play</a></div>
+</div></header>
+<main id="main" class="wrap">
+<p class="notice"><strong>Not a government app.</strong> Sparkwise is an independent study app made by Kodfu Bilisim. It is not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. It does not contain the real exam questions and never reproduces BS 7671 text.</p>
+<h1>Max Zs values: table, calculation and the 0.8 rule</h1>
+<p class="lead">The maximum earth fault loop impedance (Z<sub>s</sub>) for a circuit-breaker is the highest loop impedance that still lets enough fault current flow to trip it instantly. Work it out as Z<sub>s</sub> = U<sub>0</sub> × C<sub>min</sub> ÷ I<sub>a</sub>: for a 32 A Type B breaker that is 230 × 0.95 ÷ 160 = 1.37&nbsp;&Omega;, and about 1.09&nbsp;&Omega; for a reading taken on a cold circuit (the 80% rule). The full table for Type B and C breakers, 6 to 63 A, is below.</p>
+
+<p class="actions"><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--top-calc%26utm_content%3Dtop-calc">Free max Z<sub>s</sub> calculator: Sparkwise on Google Play</a> <a class="btn ghost" href="#table">See the max Z<sub>s</sub> table</a></p>
+<p class="facts">Free in the app: the maximum Z<sub>s</sub> calculator for Type B, C and D breakers, 109 18th Edition questions and one full mock. Pro, £12.99 once: all 538 18th Edition questions, including 32 calculations with worked solutions, every mock, plus the ECS health and safety test. No subscription. Android now; iPhone version not yet available.</p>
+<p class="muted">This page is our own explanation, not the text of BS 7671. The values below are worked out from the published formula; check them against the tables in Chapter 41 of your own copy of BS 7671:2018+A4:2026 before relying on them.</p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#what">What Z<sub>s</sub> is</a></li>
+<li><a href="#formula">How the maximum is worked out</a></li>
+<li><a href="#table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</a></li>
+<li><a href="#rule">The 0.8 (80%) rule and why it exists</a></li>
+<li><a href="#example">Worked example</a></li>
+<li><a href="#high">What to do if Z<sub>s</sub> is too high</a></li>
+<li><a href="#try">Try five Z<sub>s</sub> questions</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+
+<h2 id="what">What Z<sub>s</sub> is</h2>
+<p>When a line conductor touches earthed metalwork, fault current flows out along the line conductor, back through the circuit protective conductor (CPC) and the supply's earth path to the transformer. The impedance of that loop is Z<sub>s</sub>, in two parts you can measure separately:</p>
+<p><strong>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>)</strong></p>
+<p>Z<sub>e</sub> is the part outside the installation, measured at the origin (typical values for each supply are in our <a href="../earthing-systems/">earthing systems guide</a>). R<sub>1</sub>+R<sub>2</sub> is the circuit's line conductor plus its CPC, measured during dead testing. The lower Z<sub>s</sub>, the higher the fault current and the faster the device opens.</p>
+
+<h2 id="formula">How the maximum is worked out</h2>
+<p>For automatic disconnection in a TN system, BS 7671 requires Z<sub>s</sub> × I<sub>a</sub> ≤ U<sub>0</sub> × C<sub>min</sub>, which rearranges to:</p>
+<p><strong>Z<sub>s(max)</sub> = U<sub>0</sub> × C<sub>min</sub> ÷ I<sub>a</sub></strong></p>
+<ul>
+<li><strong>U<sub>0</sub></strong> is the nominal line voltage to Earth: 230 V for UK single-phase supplies.</li>
+<li><strong>C<sub>min</sub></strong> is the minimum voltage factor, 0.95 for supplies under the Electricity Safety, Quality and Continuity Regulations. It allows for the supply running below its declared voltage (the ESQCR permit up to 6% below). The IET explains it came in with Amendment 3 in 2015 and cut every tabulated maximum by 5%.</li>
+<li><strong>I<sub>a</sub></strong> is the current that makes the device operate within the required disconnection time. For a circuit-breaker it is the top of its instantaneous (magnetic) trip band: 5 × I<sub>n</sub> for Type B, 10 × I<sub>n</sub> for Type C and 20 × I<sub>n</sub> for Type D.</li>
+</ul>
+<p>Breakers to BS EN 60898 trip in under 0.1 s in that band, inside both the 0.4 s Table 41.1 sets for most TN final circuits at 230 V and the 5 s allowed for distribution circuits. So a circuit-breaker has one maximum for both times, while fuses have separate 0.4 s and 5 s values. Check which time applies to your circuit in Regulation 411.3.2 of your copy.</p>
+
+<h2 id="table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</h2>
+<p>Our own figures, from U<sub>0</sub> 230 V and C<sub>min</sub> 0.95 (so the top line is always 218.5 V), rounded to two decimal places. The 80% column is worked from the unrounded maximum.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rating I<sub>n</sub></th><th>Type B I<sub>a</sub> (5 × I<sub>n</sub>)</th><th>Type B max Z<sub>s</sub></th><th>Type B at 80%</th><th>Type C I<sub>a</sub> (10 × I<sub>n</sub>)</th><th>Type C max Z<sub>s</sub></th><th>Type C at 80%</th></tr></thead>
+<tbody>
+<tr><td>6 A</td><td>30 A</td><td>7.28&nbsp;&Omega;</td><td>5.83&nbsp;&Omega;</td><td>60 A</td><td>3.64&nbsp;&Omega;</td><td>2.91&nbsp;&Omega;</td></tr>
+<tr><td>10 A</td><td>50 A</td><td>4.37&nbsp;&Omega;</td><td>3.50&nbsp;&Omega;</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td></tr>
+<tr><td>16 A</td><td>80 A</td><td>2.73&nbsp;&Omega;</td><td>2.19&nbsp;&Omega;</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td></tr>
+<tr><td>20 A</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td></tr>
+<tr><td>32 A</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td><td>320 A</td><td>0.68&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td></tr>
+<tr><td>40 A</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td><td>400 A</td><td>0.55&nbsp;&Omega;</td><td>0.44&nbsp;&Omega;</td></tr>
+<tr><td>50 A</td><td>250 A</td><td>0.87&nbsp;&Omega;</td><td>0.70&nbsp;&Omega;</td><td>500 A</td><td>0.44&nbsp;&Omega;</td><td>0.35&nbsp;&Omega;</td></tr>
+<tr><td>63 A</td><td>315 A</td><td>0.69&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td><td>630 A</td><td>0.35&nbsp;&Omega;</td><td>0.28&nbsp;&Omega;</td></tr>
+</tbody>
+</table>
+</div>
+<p>Patterns worth knowing: a Type C has half the maximum of the same-rated Type B, and a Type D half again (32 A Type D: 0.34&nbsp;&Omega;); doubling the rating also halves it. The same figures apply to the overcurrent part of an RCBO of the same type and rating. Rounding first, 1.37 × 0.8 gives 1.10&nbsp;&Omega; instead of 1.09&nbsp;&Omega;; either works as a rule of thumb.</p>
+
+<img class="shot" src="../assets/screens/06-max-zs.webp" width="480" height="853" alt="Max Zs in one tap: The Sparkwise maximum Zs calculator for Type B, C and D circuit-breakers with the 80% rule" loading="lazy" decoding="async">
+
+<h2 id="rule">The 0.8 (80%) rule and why it exists</h2>
+<p>The maximum values assume the conductors are at their maximum operating temperature: a fault can happen on a loaded, warm circuit. Your test reading is taken cold, when the copper's resistance is lower. Copper's resistance rises by roughly 0.4% per °C, so going from about 20 °C to the 70 °C limit of a thermoplastic (PVC) cable adds around 20%. A reading that only just passes cold could fail warm.</p>
+<p>The rule of thumb in informative Appendix 3 of BS 7671 allows for this: a measured Z<sub>s</sub> should not exceed 0.8 times the tabulated maximum. The IET describes the 0.8 as allowing for conductor resistance rising with temperature due to load current. It errs on the safe side, as it is applied to the whole reading, including Z<sub>e</sub>, which does not warm with your circuit.</p>
+
+<aside class="appcta" aria-label="Sparkwise app"><img src="../favicon.svg" width="44" height="44" alt=""><div><p><strong>Check any reading in seconds</strong></p><p>The free maximum Z<sub>s</sub> calculator in Sparkwise covers Type B, C and D breakers from 6 to 63 A and shows I<sub>a</sub>, the maximum and the 80% figure with the working. Then practise 32 cable and fault calculations, each with a worked solution.</p><p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--inline-calc%26utm_content%3Dinline-calc">Get it on Google Play</a></p><p class="sub">Free to try · Pro £12.99 one-off, both exams · no subscription · Android now; iPhone version not yet available.</p></div></aside>
+
+<h2 id="example">Worked example</h2>
+<p>A ring final circuit on a TN-C-S supply is protected by a 32 A Type B circuit-breaker. You measured Z<sub>e</sub> at the origin as 0.35&nbsp;&Omega; and R<sub>1</sub>+R<sub>2</sub> for the ring as 0.52&nbsp;&Omega;. Does it comply?</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>1. Find Z<sub>s</sub></td><td>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>) = 0.35 + 0.52 = 0.87&nbsp;&Omega;</td></tr>
+<tr><td>2. Find I<sub>a</sub></td><td>Type B: 5 × 32 = 160 A</td></tr>
+<tr><td>3. Maximum Z<sub>s</sub></td><td>230 × 0.95 ÷ 160 = 1.37&nbsp;&Omega;</td></tr>
+<tr><td>4. Apply the 80% rule</td><td>0.8 × 1.366 = 1.09&nbsp;&Omega;</td></tr>
+<tr><td>5. Compare</td><td>0.87&nbsp;&Omega; ≤ 1.09&nbsp;&Omega;: complies, with room to spare</td></tr>
+<tr><td>6. Fault current (check)</td><td>230 ÷ 0.87 ≈ 264 A, above the 160 A instantaneous trip</td></tr>
+</tbody>
+</table>
+</div>
+<p>Swap in a 32 A Type C to stop nuisance tripping and the maximum halves to 0.68&nbsp;&Omega; (0.55&nbsp;&Omega; at 80%): the same 0.87&nbsp;&Omega; no longer complies. Changing a breaker's type means checking Z<sub>s</sub> again.</p>
+
+<h2 id="high">What to do if Z<sub>s</sub> is too high</h2>
+<ol>
+<li><strong>Check the reading.</strong> Null your leads, retest and compare with Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>). A value that does not add up often means a loose terminal or poor connection.</li>
+<li><strong>Find which part is high.</strong> A high Z<sub>e</sub> is a supply or earthing matter for the distributor. A high R<sub>1</sub>+R<sub>2</sub> needs a larger CPC or cable, or a shorter route.</li>
+<li><strong>Change the device if the load allows.</strong> A lower rating, or a Type B in place of a Type C, raises the maximum, but check the load or you will get nuisance tripping.</li>
+<li><strong>Use an RCD for fault protection.</strong> BS 7671 lets an RCD or RCBO provide fault protection in a TN system where Z<sub>s</sub> is too high for the overcurrent device; the check then uses the RCD's rated residual operating current (limits in Chapter 41 of your copy), as in TT systems. It does not clear a line-to-neutral fault or excuse a bad connection. See our <a href="../rcd-protection/">RCD protection guide</a>.</li>
+</ol>
+<p>On a certificate or report, record the measured value and, if your limit is not from the Chapter 41 tables, where it came from. Our <a href="../inspection-testing-exam-2391/">2391 inspection and testing guide</a> covers the test sequence.</p>
+
+<h2 id="try">Try five Z<sub>s</sub> questions</h2>
+<p>Five calculation questions from the app, each with the working.</p>
+<ol class="qs">
+<li class="q" id="q1"><p class="hint">Question 1 · Choose one answer</p><h3>Ze is 0.35 Ω and the measured R1 + R2 of a circuit is 0.62 Ω. What is Zs?</h3><ol class="opts" type="A"><li>0.27 Ω</li><li>0.62 Ω</li><li>0.97 Ω</li><li>1.37 Ω</li></ol><details><summary>Show the answer</summary><p class="ans"><strong>Answer</strong> C: 0.97 Ω</p><p>Zs = Ze + (R1 + R2) = 0.35 + 0.62 = 0.97 Ω.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Zs = Ze + (R1 + R2)</p><ol><li><strong>Add:</strong> 0.35 + 0.62 = 0.97 Ω</li></ol><p>Common mistake: Subtracting gives 0.27 Ω; loop impedances in series add.</p></div><p class="src">Source: Reg 411.4.4 · Zs = Ze + (R1 + R2)</p></details></li>
+<li class="q" id="q2"><p class="hint">Question 2 · Choose one answer</p><h3>A radial circuit on a TN-C-S supply (U0 230 V) is protected by a 20 A Type B circuit-breaker. Using Cmin 0.95, what is the highest Zs that still meets the 0.4 s limit?</h3><ol class="opts" type="A"><li>1.09 Ω</li><li>2.19 Ω</li><li>2.30 Ω</li><li>4.37 Ω</li></ol><details><summary>Show the answer</summary><p class="ans"><strong>Answer</strong> B: 2.19 Ω</p><p>Ia = 5 × 20 = 100 A. Zs = 218.5 ÷ 100 = 2.19 Ω. Without Cmin it would be 2.30 Ω.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Zs ≤ (U0 × Cmin) ÷ Ia</p><ol><li><strong>Find Ia:</strong> Type B: 5 × 20 = 100 A</li><li><strong>Apply Cmin:</strong> 230 × 0.95 = 218.5 V</li><li><strong>Divide:</strong> 218.5 ÷ 100 = 2.185, round to 2.19 Ω</li></ol><p>Common mistake: Leaving out Cmin gives 2.30 Ω.</p></div><p class="src">Source: Reg 411.4.4 · Table 41.3</p></details></li>
+<li class="q" id="q3"><p class="hint">Question 3 · Choose one answer</p><h3>To stop nuisance tripping, a 20 A Type B device is swapped for a 20 A Type C. What does the maximum Zs become (U0 230 V, Cmin 0.95)?</h3><ol class="opts" type="A"><li>0.55 Ω</li><li>1.09 Ω</li><li>2.19 Ω</li><li>1.15 Ω</li></ol><details><summary>Show the answer</summary><p class="ans"><strong>Answer</strong> B: 1.09 Ω</p><p>Ia doubles to 10 × 20 = 200 A, so Zs = 218.5 ÷ 200 = 1.09 Ω, half the Type B value. The circuit must be re-checked.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Zs ≤ (U0 × Cmin) ÷ Ia</p><ol><li><strong>Find Ia for Type C:</strong> 10 × 20 = 200 A</li><li><strong>Divide:</strong> 218.5 ÷ 200 = 1.09 Ω</li><li><strong>Re-check the circuit:</strong> The limit halves, so the measured Zs must be compared again</li></ol><p>Common mistake: Keeping the Type B value of 2.19 Ω can leave the circuit unable to disconnect in time.</p></div><p class="src">Source: Reg 411.4.4 · Table 41.3</p></details></li>
+<li class="q" id="q4"><p class="hint">Question 4 · Choose one answer</p><h3>A 40 A Type B circuit-breaker has a maximum Zs of 1.09 Ω. Applying the common 80% rule of thumb for a reading taken at room temperature, what is the highest acceptable measured Zs?</h3><ol class="opts" type="A"><li>0.68 Ω</li><li>0.87 Ω</li><li>1.09 Ω</li><li>1.37 Ω</li></ol><details><summary>Show the answer</summary><p class="ans"><strong>Answer</strong> B: 0.87 Ω</p><p>0.8 × 1.09 = 0.87 Ω. The 80% figure is a rule of thumb from informative Appendix 3 and GN3, not a BS 7671 requirement; it allows for conductor resistance rising when the circuit runs hot.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Measured Zs ≤ 0.8 × Zs(max)</p><ol><li><strong>Find the design limit:</strong> Ia = 5 × 40 = 200 A; 218.5 ÷ 200 = 1.09 Ω</li><li><strong>Apply the rule of thumb:</strong> 0.8 × 1.09 = 0.874 Ω</li><li><strong>Round:</strong> 0.87 Ω</li></ol><p>Common mistake: Accepting a measured 1.09 Ω leaves no margin for conductor heating.</p></div><p class="src">Source: Table 41.3 · Appendix 3 (80% rule of thumb)</p></details></li>
+<li class="q" id="q5"><p class="hint">Question 5 · Choose one answer</p><h3>A 10 A Type B lighting circuit has a measured Zs of 3.2 Ω. Compared with the calculated maximum (U0 230 V, Cmin 0.95), does it comply?</h3><ol class="opts" type="A"><li>Yes, the maximum is 4.37 Ω</li><li>No, the maximum is 2.19 Ω</li><li>No, the maximum is 1.37 Ω</li><li>Yes, lighting circuits have no limit</li></ol><details><summary>Show the answer</summary><p class="ans"><strong>Answer</strong> A: Yes, the maximum is 4.37 Ω</p><p>Ia = 5 × 10 = 50 A, so the maximum is 218.5 ÷ 50 = 4.37 Ω. 3.2 Ω is comfortably below it, even allowing for conductor temperature rise.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Zs ≤ (U0 × Cmin) ÷ Ia</p><ol><li><strong>Find Ia:</strong> 5 × 10 = 50 A</li><li><strong>Find the limit:</strong> 218.5 ÷ 50 = 4.37 Ω</li><li><strong>Compare:</strong> 3.2 Ω is below 4.37 Ω (and below 0.8 × 4.37 = 3.50 Ω)</li></ol><p>Common mistake: Using a 20 A or 32 A limit by mistake would wrongly fail the circuit.</p></div><p class="src">Source: Reg 411.4.4 · Table 41.3</p></details></li>
+</ol>
+<section class="card aq" aria-labelledby="aq-h">
+<h2 id="aq-h">You&#8217;ve seen 5 of 538 questions for the 18th Edition</h2>
+<p>The Sparkwise app has all 538 across 16 topics, each with an explanation and where to look, and 46 calculations have a step-by-step worked solution. It also has timed mock exams.</p>
+<p><strong>109 of them are free</strong> in the app. Sparkwise Pro is £12.99 one-off and unlocks every question, every mock exam and every worked solution for both exams. No subscription.</p>
+<p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--after-questions%26utm_content%3Dafter-questions">Get it on Google Play</a></p>
+<p class="muted ios">Android now; iPhone version not yet available.</p>
+</section>
+
+<div class="callout">
+<p><strong>More calculation practice.</strong> Try the free <a href="../practice/18th-edition/design-calcs/">cable and fault calculations</a> questions in your browser, then <a href="../practice/18th-edition/devices-earthing/">protective devices, earthing and bonding</a> and <a href="../practice/18th-edition/shock-protection/">protection against electric shock</a>. In the app, every calculation has a worked solution.</p>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-b32">What is the max Zs for a B32?</h3>
+<div class="faq-a"><p>230 × 0.95 ÷ (5 × 32) = 1.37&nbsp;&Omega;. For a room-temperature reading the 80% rule gives about 1.09&nbsp;&Omega;. A 32 A Type C is half: 0.68&nbsp;&Omega;. Check against Table 41.3 in your own copy of BS 7671.</p></div>
+
+<h3 class="faq-q" id="faq-cmin">Why are 18th Edition max Zs values lower than older tables?</h3>
+<div class="faq-a"><p>Because of C<sub>min</sub>, the 0.95 voltage factor added by Amendment 3 in 2015 and kept in the 18th Edition: every maximum is 5% lower, so a 32 A Type B went from 1.44&nbsp;&Omega; to 1.37&nbsp;&Omega;. Do not use pre-2015 tables.</p></div>
+
+<h3 class="faq-q" id="faq-80">Is the 80% rule a requirement?</h3>
+<div class="faq-a"><p>No, it is a rule of thumb in an informative appendix. The requirement is that Z<sub>s</sub> at operating temperature does not exceed the maximum; the 0.8 factor is a quick, cautious check of a cold reading.</p></div>
+
+<h3 class="faq-q" id="faq-exam">Do I need to know max Zs for the 18th Edition exam?</h3>
+<div class="faq-a"><p>Yes. Questions ask you to read a maximum from the Chapter 41 tables, add Z<sub>e</sub> and R<sub>1</sub>+R<sub>2</sub>, or use the formula, and they appear in the 2391 exams too. The exam is open book, so practise finding the right table fast. More in our <a href="../18th-edition-exam-questions/">18th Edition exam questions</a>.</p></div>
+
+<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="../favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise both exams in the Sparkwise app</h2></div>
+<p>927 original questions across every Part of BS 7671:2018+A4:2026 and every ECS HS&amp;E syllabus area, timed mock exams in the real format, worked solutions for calculations and explanations that show where to look in the book.</p>
+<ul class="plain">
+<li>18th Edition: 538 questions, 60-question mock exams in 2 hours, a maximum Z<sub>s</sub> calculator and a guide to Amendment 4</li>
+<li>ECS HS&amp;E: 389 questions and 50-question mock tests in 30 minutes</li>
+<li>Works offline. No ads, no account, no data collected.</li>
+</ul>
+<ul class="shots" aria-label="Sparkwise app screens"><li><img class="shot" src="../assets/screens/06-max-zs.webp" width="480" height="853" alt="Max Zs in one tap: The Sparkwise maximum Zs calculator for Type B, C and D circuit-breakers with the 80% rule" loading="lazy" decoding="async"></li><li><img class="shot" src="../assets/screens/05-worked.webp" width="480" height="853" alt="Every calculation, worked: A Sparkwise worked solution: the maximum Zs for a 20 A Type B circuit-breaker, step by step, with the common mistake" loading="lazy" decoding="async"></li><li><img class="shot" src="../assets/screens/04-question.webp" width="480" height="853" alt="Know where to look: An answered question in Sparkwise with the explanation and the regulation and table to look up" loading="lazy" decoding="async"></li></ul>
+<p><strong>Free:</strong> two full topics in each exam, three questions in every other topic, one full mock exam for each exam, the maximum Z<sub>s</sub> calculator and checklists.<br><strong>Sparkwise Pro, £12.99 one-off:</strong> every question, every mock exam and every worked solution, for both exams. No subscription.</p>
+<p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--footer%26utm_content%3Dfooter">Get it on Google Play</a></p>
+<p class="muted small">Also in Sparkwise, each sold on its own: <a href="../pat-testing-exam-2377/">PAT 2377</a>, <a href="../ev-charging-exam-2921/">EV 2921-34</a>, <a href="../inspection-testing-exam-2391/">2391</a>, <a href="../ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a>, <a href="../am2-knowledge-test/">AM2 knowledge test</a>, <a href="../ewa-entry-test/">EWA entry test</a> and <a href="../solar-pv-battery-exam-2922-2923/">solar PV and battery storage</a>, or <a href="../exams/">all 12 exams for £24.99</a>.</p>
+<p class="muted small">Android now; iPhone version not yet available. Sparkwise helps you prepare; it cannot promise a pass.</p>
+</section>
+
+<section class="card" aria-labelledby="sources-h">
+<h2 id="sources-h">Official sources</h2>
+<p class="muted">Check these public pages before you book, apply or claim.</p>
+<ul class="plain">
+<li><a href="https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/" rel="noopener">BS 7671 18th Edition wiring regulations</a> <span class="muted">(IET)</span></li>
+<li><a href="https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/2382-requirements-for-electrical-installations" rel="noopener">Requirements for Electrical Installations (2382)</a> <span class="muted">(City &amp; Guilds)</span></li>
+<li><a href="https://www.ecscard.org.uk/hse-assessment" rel="noopener">Health, Safety &amp; Environmental Assessment</a> <span class="muted">(ECS, run by the JIB)</span></li>
+<li><a href="https://www.hse.gov.uk/electricity/" rel="noopener">Electrical safety at work</a> <span class="muted">(Health and Safety Executive (HSE))</span></li>
+<li><a href="https://www.legislation.gov.uk/uksi/1989/635/contents" rel="noopener">The Electricity at Work Regulations 1989</a> <span class="muted">(legislation.gov.uk)</span></li>
+</ul>
+<p class="muted small">Exam details can change. Check with the awarding body or your exam centre before you book, and always check real installations against your own copy of BS 7671.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Sparkwise is an independent study app made by Kodfu Bilisim. Not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. Practice questions are original; always check real installations against your own copy of BS 7671.</p>
+<p><a href="../">Home</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms of use</a> · <a href="mailto:gurkancaner@kodfu.com">gurkancaner@kodfu.com</a></p>
+<p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim · Last updated 01/12/2026</p>
+</div></footer>
+<div class="sticky" role="complementary" aria-label="Get Sparkwise"><div class="wrap"><img src="../favicon.svg" width="36" height="36" alt=""><span class="s-txt"><strong>Sparkwise</strong><small>Free to try · Pro £12.99 once</small></span><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--sticky%26utm_content%3Dsticky">Get it on Google Play</a></div></div>
+<!--/email_off-->
+</body>
+</html>

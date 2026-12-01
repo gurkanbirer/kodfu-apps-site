@@ -1,0 +1,154 @@
+<!--meta
+title: Safe Isolation Procedure: Steps, Prove Dead Tests & GS38 (AM2) | Sparkwise
+description: The safe isolation procedure step by step: lock off, prove dead (3 tests single-phase, 10 on TP&N), GS38 test leads, AM2 mistakes and a worked example. Free questions.
+updated: 2026-12-01
+nav: -
+pack: am2
+pitch: Practise safe isolation in Sparkwise: {{count:am2/safe-isolation}} AM2 safe isolation questions, plus ECS ESU and ECS HS&amp;E sets, each with the reason behind the answer.
+-->
+<h1>Safe isolation procedure: the steps, prove dead and GS38</h1>
+<p class="lead">Safe isolation means cutting a circuit off from every source of supply, locking it off so nobody can switch it back on, and proving it dead with a tested voltage indicator before you touch anything. Prove the indicator on a proving unit, test every combination of conductors at the point of work (3 tests on single-phase, 10 on three-phase and neutral), then prove the indicator again. Below: the steps in order, which conductors to test, the GS38 rules for test leads, the mistakes that fail the AM2, and a worked example.</p>
+<p class="actions"><a class="btn play" href="~play:top-topic">Practise safe isolation questions: get Sparkwise on Google Play</a> <a class="btn ghost" href="#sample">Try 8 free questions</a></p>
+<p class="facts">Free in the app: {{free:am2}} AM2 questions and one full 45-question mock. AM2 knowledge unlock: {{price:am2}} once for all {{count:am2}} questions, {{count:am2/safe-isolation}} of them on safe isolation. No subscription. <!--ios--></p>
+<p class="muted">This page is our own explanation, not the text of GS38, the Electricity at Work Regulations 1989 or any training provider&#8217;s procedure. Follow your employer&#8217;s or assessment centre&#8217;s written procedure, and check the detail against your own copy of GS38, which HSE publishes free.</p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#law">Why: the law behind safe isolation</a></li>
+<li><a href="#steps">The safe isolation procedure, step by step</a></li>
+<li><a href="#tests">Prove dead: which conductors to test</a></li>
+<li><a href="#gs38">GS38 test equipment</a></li>
+<li><a href="#lock">Lock-off kit and caution notices</a></li>
+<li><a href="#am2">Mistakes that fail the AM2</a></li>
+<li><a href="#example">Worked example: a three-phase fan</a></li>
+<li><a href="#sample">8 free safe isolation questions</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+
+<h2 id="law">Why: the law behind safe isolation</h2>
+<p>Three regulations in the <a href="https://www.legislation.gov.uk/uksi/1989/635/contents" rel="noopener">Electricity at Work Regulations 1989</a> set the frame. Regulation 12: there must be a way to cut off the supply and to isolate equipment securely from every source. Regulation 13: equipment made dead for work must be kept from becoming live again during the work. Regulation 14: live work only when it is unreasonable to work dead, reasonable to work live and suitable precautions are taken. For installation work that almost always means working dead.</p>
+
+<h2 id="steps">The safe isolation procedure, step by step</h2>
+<p>Training providers number the steps differently. This sequence follows NET&#8217;s AM2 guidance and HSE&#8217;s <a href="https://www.hse.gov.uk/pubns/books/gs38.htm" rel="noopener">GS38</a>:</p>
+<ol>
+<li><strong>Plan and get permission.</strong> Check the risk assessment, then tell the person in control (the customer, the site manager) what will go off and for how long. Ask who relies on the supply: alarms, IT, medical equipment.</li>
+<li><strong>Identify the correct point of isolation.</strong> Trace the circuit rather than trusting a board chart. Use a device suitable for isolation, never a functional switch, dimmer or stop button.</li>
+<li><strong>Check your kit.</strong> A two-pole voltage indicator built to BS EN 61243-3, a proving unit, and a lock-off kit with your own padlock. Reject damaged leads or cracked cases.</li>
+<li><strong>Isolate.</strong> Switch off or withdraw the device for that circuit only.</li>
+<li><strong>Secure the isolation.</strong> Fit a locking device and your padlock, keep the only key on you, and fit a caution notice at the point of isolation.</li>
+<li><strong>Prove the voltage indicator</strong> on the proving unit (or a known live source of similar voltage).</li>
+<li><strong>Test for dead at the point of work</strong>, on the outgoing side of the isolator, between every combination of conductors (see the table below).</li>
+<li><strong>Prove the voltage indicator again</strong> on the proving unit. If it fails now, your dead result means nothing: replace the indicator and test again.</li>
+<li><strong>Start work.</strong> If you leave the job, the isolation stays locked. When you finish, check the work is safe to energise, tell people, then remove your own lock and restore the supply.</li>
+</ol>
+
+<h2 id="tests">Prove dead: which conductors to test</h2>
+<p>A dead test checks every pair of conductors that could be live to another, including neutral to earth: a borrowed or shared neutral can carry voltage from another circuit.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Supply</th><th>Tests</th><th>How many</th></tr></thead>
+<tbody>
+<tr><td>Single-phase (L, N, E)</td><td>L&#8211;N, L&#8211;E, N&#8211;E</td><td>3</td></tr>
+<tr><td>Three-phase and neutral (L1, L2, L3, N, E)</td><td>L1&#8211;L2, L1&#8211;L3, L2&#8211;L3; L1&#8211;N, L2&#8211;N, L3&#8211;N; L1&#8211;E, L2&#8211;E, L3&#8211;E; N&#8211;E</td><td>10</td></tr>
+<tr><td>Three-phase, no neutral (L1, L2, L3, E)</td><td>L1&#8211;L2, L1&#8211;L3, L2&#8211;L3; L1&#8211;E, L2&#8211;E, L3&#8211;E</td><td>6</td></tr>
+</tbody>
+</table>
+</div>
+<p>On lighting circuits, test switch lines and strappers as well, since a two-way switch can be fed from somewhere you did not expect. Solar PV, batteries and generators are separate sources: isolating the main switch does not isolate them.</p>
+
+<h2 id="gs38">GS38 test equipment</h2>
+<p>HSE Guidance Note GS38 (fourth edition, 2015) covers test probes, leads, lamps and voltage detectors for systems up to 1000 V a.c. The points examiners ask about most:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Item</th><th>What GS38 recommends</th></tr></thead>
+<tbody>
+<tr><td>Probe tips</td><td>No more than 4 mm of exposed metal; where practicable 2 mm or less, or spring-loaded retractable screened probes</td></tr>
+<tr><td>Probes and clips</td><td>Finger barriers, or a shape that keeps fingers off the conductor under test</td></tr>
+<tr><td>Leads</td><td>Well insulated, sheathed, flexible, long enough but not unwieldy, and coloured so one can be told from the other</td></tr>
+<tr><td>Protection</td><td>High-breaking-capacity fuses (usually no more than 500 mA) or current limiting; two-pole detectors built to BS EN 61243-3 have it inside</td></tr>
+<tr><td>Rating</td><td>Marked with a measurement category (CAT II, III or IV) suitable for where you test</td></tr>
+<tr><td>Proving</td><td>Prove the device before and after use, preferably on a proving unit</td></tr>
+</tbody>
+</table>
+</div>
+<p>GS38 also says non-contact &#8220;voltage sticks&#8221; may only show that something is live, never prove it dead, and that a proprietary test lamp or two-pole voltage detector should be used rather than a multimeter, because a wrongly set meter has caused accidents.</p>
+
+<!--appcta
+title: {{count:am2/safe-isolation}} safe isolation questions in Sparkwise
+text: Sequence, test combinations, GS38, locking off and the awkward cases: borrowed neutrals, solar PV, boards with no locking facility. Each answer says why, and one full AM2 mock is free.
+pos: inline-steps
+-->
+
+<h2 id="lock">Lock-off kit and caution notices</h2>
+<ul>
+<li><strong>Locking devices</strong> to fit circuit-breakers, switch-fuses and isolators. A kit carries several types because devices differ.</li>
+<li><strong>A padlock with a unique key</strong>, kept on you. If two people work on the circuit, each fits a lock, using a multi-lock hasp.</li>
+<li><strong>A caution notice</strong> at the point of isolation saying the circuit is isolated, not to switch it on, and who to contact. A notice warns; only the lock prevents.</li>
+<li><strong>Fuses</strong> with no locking facility: remove the fuse, keep it with you and fit a lockable insert or blank where one exists.</li>
+</ul>
+<p>Insulating tape over a circuit-breaker, or a fuse left on top of the board, is not secure isolation.</p>
+
+<h2 id="am2">Mistakes that fail the AM2</h2>
+<p>Safe isolation is assessed twice in the AM2 practical: Section A1 (isolating a distribution board, with a risk assessment) and Section C (single-phase equipment, three-phase equipment and a distribution board). The assessor watches every step. NET&#8217;s <a href="https://www.netservices.org.uk/pre-assessment-manual/" rel="noopener">pre-assessment guidance</a> lists the common errors:</p>
+<ul>
+<li>Not testing every combination, or testing on the wrong side of the switch.</li>
+<li>Not proving the test equipment before and after.</li>
+<li>No warning notice.</li>
+<li>Switching off circuits other than the one being worked on.</li>
+<li>Not checking whether something is isolated or only switched off.</li>
+</ul>
+<p>The same guidance tells you to keep the padlock key somewhere secure: a key left in the lock lets anyone switch the circuit back on.</p>
+<p>If you fail a section you re-sit it: NET&#8217;s <a href="https://www.netservices.org.uk/am2/" rel="noopener">AM2 page</a> gives the current re-sit fees.</p>
+
+<h2 id="example">Worked example: a three-phase fan</h2>
+<p>You need to replace a three-phase extract fan in a workshop. It is fed from a TP&amp;N board through a three-pole circuit-breaker and a local three-pole isolator; the motor has L1, L2, L3 and a protective conductor, no neutral.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>What you do</th></tr></thead>
+<tbody>
+<tr><td>Permission</td><td>Tell the workshop manager the fan will be off for an hour.</td></tr>
+<tr><td>Identify</td><td>Trace the cable from the fan to circuit 4 on the board. The local isolator is the nearest point, but isolate at the board so the cable to the isolator is dead too.</td></tr>
+<tr><td>Isolate and secure</td><td>Switch off circuit 4 only, fit a locking device and your padlock, pocket the key, fit a caution notice.</td></tr>
+<tr><td>Prove</td><td>Voltage indicator on the proving unit: it lights.</td></tr>
+<tr><td>Test at the fan</td><td>L1&#8211;L2, L1&#8211;L3, L2&#8211;L3, L1&#8211;E, L2&#8211;E, L3&#8211;E: <strong>6 tests</strong>, all dead.</td></tr>
+<tr><td>Re-prove</td><td>Indicator on the proving unit again: it lights, so the dead result stands.</td></tr>
+<tr><td>Check</td><td>A separate control supply to the fan&#8217;s starter would be a second source: isolate and prove it too.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Had the fan been fed with a neutral, the count would be 10.</p>
+
+<h2 id="sample">8 free safe isolation questions</h2>
+<p class="muted">Eight original questions from the Sparkwise AM2 safe isolation topic, with the answer and the reason. They are not NET&#8217;s questions.</p>
+<!--sample:am2 n=8 ids=sw-am2-iso-0005,sw-am2-iso-0009,sw-am2-iso-0010,sw-am2-iso-0018,sw-am2-iso-0020,sw-am2-iso-0021,sw-am2-iso-0023,sw-am2-iso-0025-->
+<!--after-sample:am2-->
+
+<div class="callout">
+<p><strong>Not on the AM2 route?</strong> Safe isolation is also tested in the <a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a> ({{count:ecs-esu/safe-isolation}} questions in Sparkwise, {{price:ecs-esu}} once) and in the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment</a>, part of Sparkwise Pro ({{price:pro}} once with the 18th Edition). Try the free <a href="~/practice/ecs-hse/electrotechnical/">ECS HS&amp;E electrotechnical questions</a> in your browser, or read the <a href="~/am2-knowledge-test/">AM2 knowledge test guide</a>.</p>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-tests">How many tests prove a circuit dead?</h3>
+<div class="faq-a"><p>Three on a single-phase circuit (line&#8211;neutral, line&#8211;earth, neutral&#8211;earth), ten on three-phase and neutral, and six on three-phase with no neutral. Prove the voltage indicator before and after.</p></div>
+<h3 class="faq-q" id="faq-volt-stick">Can I prove dead with a volt stick or multimeter?</h3>
+<div class="faq-a"><p>No. GS38 says non-contact detectors only show that something is live. Use a two-pole voltage indicator or proprietary test lamp rather than a multimeter, which can be set to the wrong range.</p></div>
+<h3 class="faq-q" id="faq-proving">Do I need a proving unit?</h3>
+<div class="faq-a"><p>GS38 says to prove the indicator before and after use, preferably on a proving unit, or otherwise on a known live source of similar voltage with precautions. A proving unit lets you do it anywhere without reaching live parts.</p></div>
+<h3 class="faq-q" id="faq-gs38">What is GS38?</h3>
+<div class="faq-a"><p>HSE Guidance Note GS38, &#8220;Electrical test equipment for use on low voltage electrical systems&#8221;, now in its fourth edition (2015). It is guidance, not law, but it shows how to meet the Electricity at Work Regulations when testing. It is free on the HSE website.</p></div>
+<h3 class="faq-q" id="faq-am2">Is safe isolation in the AM2 knowledge test?</h3>
+<div class="faq-a"><p>It is assessed in the practical (Sections A1 and C), and Section E, the knowledge test, covers health and safety. Sparkwise covers the knowledge side only: it does not replace practising the task with your own kit.</p></div>
+
+<!--cta-->
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.hse.gov.uk/pubns/books/gs38.htm" rel="noopener">GS38: Electrical test equipment for use on low voltage electrical systems</a> (HSE, fourth edition, 2015)</li>
+<li><a href="https://www.legislation.gov.uk/uksi/1989/635/contents" rel="noopener">The Electricity at Work Regulations 1989</a>, regulations 12, 13 and 14 (legislation.gov.uk)</li>
+<li><a href="https://www.hse.gov.uk/pubns/books/hsg85.htm" rel="noopener">Electricity at work: safe working practices, HSG85</a> (HSE)</li>
+<li><a href="https://www.netservices.org.uk/am2/" rel="noopener">AM2</a> and <a href="https://www.netservices.org.uk/pre-assessment-manual/" rel="noopener">AM2 pre-assessment manual</a> (NET)</li>
+<li>Electrical Safety First, Best Practice Guide 2: safe isolation procedures for low voltage installations</li>
+</ul>
+<p class="muted small">Sparkwise is not linked to HSE, NET or Electrical Safety First.</p>

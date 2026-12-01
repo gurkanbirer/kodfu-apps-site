@@ -1,0 +1,145 @@
+<!--meta
+title: Cable Sizing and Voltage Drop Calculation (18th Edition, Ib ≤ In ≤ Iz) | Sparkwise
+description: Cable sizing for the 18th Edition step by step: Ib ≤ In ≤ Iz, correction factors Ca Cg Ci, the mV/A/m voltage drop formula, the 3% and 5% limits and a worked 32 A example.
+updated: 2026-12-01
+nav: -
+pitch: {{count:bs7671/design-calcs}} cable and fault calculation questions in Sparkwise, each with a worked solution: formula, steps and the usual mistake.
+shots: 05-worked,06-max-zs,04-question
+-->
+<h1>Cable sizing and voltage drop calculations (18th Edition)</h1>
+<p class="lead">Sizing a cable to BS 7671 comes down to one chain and one sum. The chain is I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>: design current, then device rating, then the cable's capacity where it is installed. The sum is voltage drop: (mV/A/m × I<sub>b</sub> × L) ÷ 1000, checked against 3% for lighting and 5% for other circuits on a public supply. Below is the full sequence, the correction factors, and a worked 32 A example.</p>
+
+<p class="actions"><a class="btn play" href="~play:top-calc">Practise {{count:bs7671/design-calcs}} worked calculations: Sparkwise on Google Play</a> <a class="btn ghost" href="#try">Try 6 free calculation questions</a></p>
+<p class="facts">Free in the app: {{free:bs7671}} 18th Edition questions and one full 60-question mock. Pro, £12.99 once: all {{count:bs7671}} questions, including {{count:bs7671/design-calcs}} cable and fault calculations with worked solutions, every mock, plus the ECS health and safety test. No subscription. <!--ios--></p>
+
+<p class="muted">This page is our own explanation, not the text of BS 7671. Formulae are summarised in our words; look up every table value in Appendix 4 of your own copy of BS 7671:2018+A4:2026.</p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#chain">The design sequence: I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub></a></li>
+<li><a href="#factors">Correction factors C<sub>a</sub>, C<sub>g</sub>, C<sub>i</sub>, C<sub>c</sub></a></li>
+<li><a href="#vd">Voltage drop: formula and the 3% and 5% limits</a></li>
+<li><a href="#example">Worked example: a 32 A EV charger circuit</a></li>
+<li><a href="#steps">The steps in one table</a></li>
+<li><a href="#mistakes">Mistakes that cost exam marks</a></li>
+<li><a href="#try">6 free calculation questions</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+
+<h2 id="chain">The design sequence: I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub></h2>
+<p>Chapter 43 of BS 7671 (Regulation 433.1.1) sets the conditions for overload protection, and Appendix 4 turns them into a sizing procedure. Learn what each symbol means and the rest follows:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Symbol</th><th>What it is</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>I<sub>b</sub></td><td>Design current: what the circuit carries in normal service</td><td>The load: power ÷ voltage (for example 3,000 W ÷ 230 V = 13.0 A)</td></tr>
+<tr><td>I<sub>n</sub></td><td>Rated current (or setting) of the protective device</td><td>The next standard device size at or above I<sub>b</sub></td></tr>
+<tr><td>I<sub>t</sub></td><td>Tabulated current-carrying capacity of the cable</td><td>The Appendix 4 table for that cable type and reference installation method</td></tr>
+<tr><td>I<sub>z</sub></td><td>Current-carrying capacity in the actual installation conditions</td><td>I<sub>t</sub> × the correction factors that apply</td></tr>
+<tr><td>I<sub>2</sub></td><td>Current that makes the device operate within its conventional time</td><td>The device standard; must not exceed 1.45 × I<sub>z</sub></td></tr>
+</tbody>
+</table>
+</div>
+<p>So the device must be at least as big as the load (I<sub>n</sub> ≥ I<sub>b</sub>, or it trips in normal use) and no bigger than the cable can carry where it is installed (I<sub>n</sub> ≤ I<sub>z</sub>, or the cable overheats before the device acts). For circuit-breakers to BS EN 60898 and RCBOs to BS EN 61009, meeting the first two conditions is generally taken to satisfy the I<sub>2</sub> condition too. Rewireable BS 3036 fuses are the exception, which is why they get their own factor below.</p>
+
+<h2 id="factors">Correction factors and the I<sub>t</sub> formula</h2>
+<p>Appendix 4 tabulates capacities for one circuit on its own, in a 30 °C ambient, installed by a stated reference method. Where real conditions are worse, you correct for them. Because you are working backwards from the device to a table value, you <strong>divide</strong>:</p>
+<p><strong>I<sub>t</sub> ≥ I<sub>n</sub> ÷ (C<sub>a</sub> × C<sub>g</sub> × C<sub>i</sub> × C<sub>c</sub>)</strong></p>
+<ul>
+<li><strong>C<sub>a</sub>, ambient temperature.</strong> 1 at 30 °C; below 1 when hotter (a loft in summer, a plant room). Values are in Appendix 4 by insulation type.</li>
+<li><strong>C<sub>g</sub>, grouping.</strong> Cables bunched or run together heat each other. The factor depends on how many circuits and how they are arranged.</li>
+<li><strong>C<sub>i</sub>, thermal insulation.</strong> A cable totally surrounded by insulation for more than 0.5 m is commonly taken at half its clipped-direct rating (C<sub>i</sub> 0.5); shorter lengths have their own factors in Chapter 52. Check both in your copy.</li>
+<li><strong>C<sub>c</sub>, device or installation condition.</strong> 0.725 where a BS 3036 semi-enclosed fuse gives overload protection; there is also a factor for cables buried in the ground.</li>
+</ul>
+<p>Only use the factors that actually apply to the run, and size for the worst section a cable passes through. A factor of 1 simply drops out.</p>
+
+<h2 id="vd">Voltage drop: formula and the 3% and 5% limits</h2>
+<p>A cable that is cool enough can still be too long. For a single-phase circuit the basic Appendix 4 method is:</p>
+<p><strong>VD (volts) = (mV/A/m × I<sub>b</sub> × L) ÷ 1000</strong></p>
+<p>where mV/A/m is the tabulated voltage drop for that cable size and type, I<sub>b</sub> is in amps, L is the route length in metres, and ÷ 1000 turns millivolts into volts. The single-phase value already covers both the line and neutral conductors, so you do not double the length. Three-phase circuits use the three-phase column and are compared with 400 V.</p>
+<p>Our summary of the limits: Regulation 525.202 is met where the drop from the origin of the installation to the equipment does not exceed the values in section 6.4 of Appendix 4. For an installation supplied from a public low voltage network those are <strong>3% for lighting (6.9 V at 230 V)</strong> and <strong>5% for other uses (11.5 V)</strong>. Private supplies have higher values. Because the limit runs from the origin, a final circuit fed from a sub-main has to share it with the sub-main's own drop.</p>
+<p>The tabulated mV/A/m figures assume the conductor is at its maximum operating temperature, so the basic method is on the safe side. Appendix 4 also gives a more detailed method that corrects for actual temperature and power factor; exam calculations almost always use the basic one.</p>
+
+<h2 id="example">Worked example: a 32 A EV charger circuit</h2>
+<p>A 7 kW home charge point at 230 V, wired in 70 °C thermoplastic twin and earth clipped direct for most of a 25 m run. Part of the route is a loft that can reach about 35 °C, and for a few metres it is bunched with one other circuit. The numbers below are our own; every table value is an <em>example value, check your own copy</em> of Appendix 4.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>1. Design current</td><td>I<sub>b</sub> = 7,000 ÷ 230 = 30.4 A</td></tr>
+<tr><td>2. Device</td><td>I<sub>n</sub> = 32 A (the next standard size, so I<sub>n</sub> ≥ I<sub>b</sub>)</td></tr>
+<tr><td>3. Factors</td><td>C<sub>a</sub> 0.94 (35 °C), C<sub>g</sub> 0.80 (two circuits bunched): example values</td></tr>
+<tr><td>4. Minimum I<sub>t</sub></td><td>32 ÷ (0.94 × 0.80) = 32 ÷ 0.752 = 42.6 A</td></tr>
+<tr><td>5. Choose a cable</td><td>6 mm², clipped direct: I<sub>t</sub> 47 A (example value). 47 ≥ 42.6, so it passes</td></tr>
+<tr><td>6. Check I<sub>z</sub></td><td>47 × 0.752 = 35.3 A, and 30.4 ≤ 32 ≤ 35.3, so I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> holds</td></tr>
+<tr><td>7. Voltage drop</td><td>mV/A/m 7.3 (example value): 7.3 × 30.4 × 25 ÷ 1000 = 5.55 V</td></tr>
+<tr><td>8. Compare</td><td>5.55 ÷ 230 = 2.4%, under the 5% (11.5 V) for other uses</td></tr>
+<tr><td>9. Longest run</td><td>11.5 × 1000 ÷ (7.3 × 30.4) ≈ 51 m, if nothing upstream uses part of the 5%</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two checks remain before the design is complete. Fault protection: the earth fault loop impedance must let the device disconnect in time, so compare the expected Z<sub>s</sub> with the limit for a 32 A device in our <a href="~/max-zs/">maximum Z<sub>s</sub> guide</a>. And the protective conductor must survive the fault (the adiabatic check). An EV circuit also has its own Section 722 requirements on RCDs and the use of a PME earth, which our <a href="~/ev-charging-exam-2921/">EV charging exam page</a> touches on.</p>
+
+<!--appcta
+title: Every cable calculation, worked step by step
+text: Sparkwise has {{count:bs7671/design-calcs}} cable and fault calculation questions: design current, rating factors, voltage drop, maximum Z<sub>s</sub>, adiabatic and ring readings. Each worked solution shows the formula, every step and the usual mistake.
+pos: inline-calc
+-->
+
+<h2 id="steps">The steps in one table</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Do this</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Work out I<sub>b</sub> from the load</td><td>Power ÷ voltage (three-phase: ÷ (√3 × 400))</td></tr>
+<tr><td>2</td><td>Choose the device type and I<sub>n</sub></td><td>I<sub>n</sub> ≥ I<sub>b</sub></td></tr>
+<tr><td>3</td><td>Identify the installation method and conditions</td><td>Ambient, grouping, insulation, BS 3036 fuse, buried</td></tr>
+<tr><td>4</td><td>Calculate the minimum I<sub>t</sub></td><td>I<sub>n</sub> ÷ (C<sub>a</sub> × C<sub>g</sub> × C<sub>i</sub> × C<sub>c</sub>)</td></tr>
+<tr><td>5</td><td>Pick the smallest cable whose tabulated I<sub>t</sub> is enough</td><td>Right table, right reference method column</td></tr>
+<tr><td>6</td><td>Check voltage drop</td><td>(mV/A/m × I<sub>b</sub> × L) ÷ 1000 within 3% or 5% from the origin</td></tr>
+<tr><td>7</td><td>Check fault protection</td><td>Z<sub>s</sub> within the maximum for the device</td></tr>
+<tr><td>8</td><td>Check the protective conductor</td><td>Adiabatic: S = √(I²t) ÷ k</td></tr>
+</tbody>
+</table>
+</div>
+<p>If voltage drop fails at step 6, go up a cable size and recheck; the bigger cable will pass steps 4 and 5 automatically.</p>
+
+<h2 id="mistakes">Mistakes that cost exam marks</h2>
+<ul>
+<li><strong>Multiplying by the factors.</strong> 32 × 0.752 gives 24.1 A and an undersized cable. Divide when finding I<sub>t</sub>; multiply only when turning I<sub>t</sub> into I<sub>z</sub>.</li>
+<li><strong>Forgetting ÷ 1000.</strong> An answer of 5,548 V or 55 V means the millivolts were never converted.</li>
+<li><strong>Using the wrong limit.</strong> Lighting is 3% (6.9 V), everything else 5% (11.5 V), both of 230 V single-phase.</li>
+<li><strong>Reading the wrong column.</strong> The installation method decides the column; the conductor temperature rating decides the table.</li>
+</ul>
+<p>Calculations are a small share of the 2382-26 paper, but they are marks you can bank with practice. Our <a href="~/18th-edition-exam/#calculations">18th Edition exam guide</a> lists the other formulae to know.</p>
+
+<h2 id="try">6 free calculation questions</h2>
+<p>From the cable and fault calculations topic in the app, with the worked solution for each. Have a calculator handy. More on the free <a href="~/practice/18th-edition/design-calcs/">cable and fault calculations practice page</a>.</p>
+<!--sample:bs7671 n=6 ids=sw-bs7671-calc-0024,sw-bs7671-calc-0011,sw-bs7671-calc-0012,sw-bs7671-calc-0001,sw-bs7671-calc-0003,sw-bs7671-calc-0005-->
+<!--after-sample:bs7671-->
+
+<h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-formula">What is the voltage drop formula in the 18th Edition?</h3>
+<div class="faq-a"><p>For the basic method: voltage drop in volts = (mV/A/m × I<sub>b</sub> × length in metres) ÷ 1000, using the tabulated mV/A/m for the cable from Appendix 4. Compare the result with 3% of the supply voltage for lighting or 5% for other uses on a public supply.</p></div>
+
+<h3 class="faq-q" id="faq-limits">Are the 3% and 5% voltage drop limits mandatory?</h3>
+<div class="faq-a"><p>They are the values that BS 7671 treats as meeting its voltage drop requirement for a public low voltage supply, measured from the origin of the installation. A larger drop can be acceptable in some cases, such as motor starting, if the equipment still works safely; check Section 525 and Appendix 4 in your copy.</p></div>
+
+<h3 class="faq-q" id="faq-ib-in">Do I use I<sub>b</sub> or I<sub>n</sub> in the voltage drop calculation?</h3>
+<div class="faq-a"><p>The design current I<sub>b</sub>, because voltage drop is about the current the circuit actually carries. Some exam questions give only one current; use the one they give and read the wording carefully.</p></div>
+
+<h3 class="faq-q" id="faq-divide">Why do you divide by the correction factors?</h3>
+<div class="faq-a"><p>Because you start from the device rating and need the table value that will still be big enough after the conditions reduce it. I<sub>z</sub> = I<sub>t</sub> × factors, so rearranged, I<sub>t</sub> must be at least I<sub>n</sub> ÷ factors.</p></div>
+
+<h3 class="faq-q" id="faq-exam">Are cable sizing calculations in the 2382-26 exam?</h3>
+<div class="faq-a"><p>Expect a handful of short calculation questions in the 60, and voltage drop and rating factors are common types. The exam is open book, so the skill is picking the right table quickly. Sparkwise's {{count:bs7671/design-calcs}} calculation questions each show the worked method.</p></div>
+
+<div class="callout">
+<p><strong>Next:</strong> check fault protection with the <a href="~/max-zs/">maximum Z<sub>s</sub> guide</a>, practise the <a href="~/practice/18th-edition/design-calcs/">cable and fault calculations</a> topic, or read the <a href="~/18th-edition-exam/">18th Edition exam guide</a>.</p>
+</div>
+
+<!--cta-->
+
+<!--sources-->

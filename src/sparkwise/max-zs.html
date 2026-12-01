@@ -1,0 +1,126 @@
+<!--meta
+title: Max Zs Values Table (18th Edition, A4): Calculation and the 0.8 Rule | Sparkwise
+description: Maximum Zs for Type B and C MCBs, 6 to 63 A, worked out from Zs = U0 × Cmin ÷ Ia, with the 80% figures for measured readings, a worked example and what to do if Zs is too high.
+updated: 2026-12-01
+nav: -
+pitch: Check any reading with the free maximum Z<sub>s</sub> calculator in Sparkwise, then practise {{count:bs7671/design-calcs}} cable and fault calculations with worked solutions.
+shots: 06-max-zs,05-worked,04-question
+-->
+<h1>Max Zs values: table, calculation and the 0.8 rule</h1>
+<p class="lead">The maximum earth fault loop impedance (Z<sub>s</sub>) for a circuit-breaker is the highest loop impedance that still lets enough fault current flow to trip it instantly. Work it out as Z<sub>s</sub> = U<sub>0</sub> × C<sub>min</sub> ÷ I<sub>a</sub>: for a 32 A Type B breaker that is 230 × 0.95 ÷ 160 = 1.37&nbsp;&Omega;, and about 1.09&nbsp;&Omega; for a reading taken on a cold circuit (the 80% rule). The full table for Type B and C breakers, 6 to 63 A, is below.</p>
+
+<p class="actions"><a class="btn play" href="~play:top-calc">Free max Z<sub>s</sub> calculator: Sparkwise on Google Play</a> <a class="btn ghost" href="#table">See the max Z<sub>s</sub> table</a></p>
+<p class="facts">Free in the app: the maximum Z<sub>s</sub> calculator for Type B, C and D breakers, {{free:bs7671}} 18th Edition questions and one full mock. Pro, {{price:pro}} once: all {{count:bs7671}} 18th Edition questions, including {{count:bs7671/design-calcs}} calculations with worked solutions, every mock, plus the ECS health and safety test. No subscription. <!--ios--></p>
+<p class="muted">This page is our own explanation, not the text of BS 7671. The values below are worked out from the published formula; check them against the tables in Chapter 41 of your own copy of BS 7671:2018+A4:2026 before relying on them.</p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#what">What Z<sub>s</sub> is</a></li>
+<li><a href="#formula">How the maximum is worked out</a></li>
+<li><a href="#table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</a></li>
+<li><a href="#rule">The 0.8 (80%) rule and why it exists</a></li>
+<li><a href="#example">Worked example</a></li>
+<li><a href="#high">What to do if Z<sub>s</sub> is too high</a></li>
+<li><a href="#try">Try five Z<sub>s</sub> questions</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+
+<h2 id="what">What Z<sub>s</sub> is</h2>
+<p>When a line conductor touches earthed metalwork, fault current flows out along the line conductor, back through the circuit protective conductor (CPC) and the supply's earth path to the transformer. The impedance of that loop is Z<sub>s</sub>, in two parts you can measure separately:</p>
+<p><strong>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>)</strong></p>
+<p>Z<sub>e</sub> is the part outside the installation, measured at the origin (typical values for each supply are in our <a href="~/earthing-systems/">earthing systems guide</a>). R<sub>1</sub>+R<sub>2</sub> is the circuit's line conductor plus its CPC, measured during dead testing. The lower Z<sub>s</sub>, the higher the fault current and the faster the device opens.</p>
+
+<h2 id="formula">How the maximum is worked out</h2>
+<p>For automatic disconnection in a TN system, BS 7671 requires Z<sub>s</sub> × I<sub>a</sub> ≤ U<sub>0</sub> × C<sub>min</sub>, which rearranges to:</p>
+<p><strong>Z<sub>s(max)</sub> = U<sub>0</sub> × C<sub>min</sub> ÷ I<sub>a</sub></strong></p>
+<ul>
+<li><strong>U<sub>0</sub></strong> is the nominal line voltage to Earth: 230 V for UK single-phase supplies.</li>
+<li><strong>C<sub>min</sub></strong> is the minimum voltage factor, 0.95 for supplies under the Electricity Safety, Quality and Continuity Regulations. It allows for the supply running below its declared voltage (the ESQCR permit up to 6% below). The IET explains it came in with Amendment 3 in 2015 and cut every tabulated maximum by 5%.</li>
+<li><strong>I<sub>a</sub></strong> is the current that makes the device operate within the required disconnection time. For a circuit-breaker it is the top of its instantaneous (magnetic) trip band: 5 × I<sub>n</sub> for Type B, 10 × I<sub>n</sub> for Type C and 20 × I<sub>n</sub> for Type D.</li>
+</ul>
+<p>Breakers to BS EN 60898 trip in under 0.1 s in that band, inside both the 0.4 s Table 41.1 sets for most TN final circuits at 230 V and the 5 s allowed for distribution circuits. So a circuit-breaker has one maximum for both times, while fuses have separate 0.4 s and 5 s values. Check which time applies to your circuit in Regulation 411.3.2 of your copy.</p>
+
+<h2 id="table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</h2>
+<p>Our own figures, from U<sub>0</sub> 230 V and C<sub>min</sub> 0.95 (so the top line is always 218.5 V), rounded to two decimal places. The 80% column is worked from the unrounded maximum.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rating I<sub>n</sub></th><th>Type B I<sub>a</sub> (5 × I<sub>n</sub>)</th><th>Type B max Z<sub>s</sub></th><th>Type B at 80%</th><th>Type C I<sub>a</sub> (10 × I<sub>n</sub>)</th><th>Type C max Z<sub>s</sub></th><th>Type C at 80%</th></tr></thead>
+<tbody>
+<tr><td>6 A</td><td>30 A</td><td>7.28&nbsp;&Omega;</td><td>5.83&nbsp;&Omega;</td><td>60 A</td><td>3.64&nbsp;&Omega;</td><td>2.91&nbsp;&Omega;</td></tr>
+<tr><td>10 A</td><td>50 A</td><td>4.37&nbsp;&Omega;</td><td>3.50&nbsp;&Omega;</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td></tr>
+<tr><td>16 A</td><td>80 A</td><td>2.73&nbsp;&Omega;</td><td>2.19&nbsp;&Omega;</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td></tr>
+<tr><td>20 A</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td></tr>
+<tr><td>32 A</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td><td>320 A</td><td>0.68&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td></tr>
+<tr><td>40 A</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td><td>400 A</td><td>0.55&nbsp;&Omega;</td><td>0.44&nbsp;&Omega;</td></tr>
+<tr><td>50 A</td><td>250 A</td><td>0.87&nbsp;&Omega;</td><td>0.70&nbsp;&Omega;</td><td>500 A</td><td>0.44&nbsp;&Omega;</td><td>0.35&nbsp;&Omega;</td></tr>
+<tr><td>63 A</td><td>315 A</td><td>0.69&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td><td>630 A</td><td>0.35&nbsp;&Omega;</td><td>0.28&nbsp;&Omega;</td></tr>
+</tbody>
+</table>
+</div>
+<p>Patterns worth knowing: a Type C has half the maximum of the same-rated Type B, and a Type D half again (32 A Type D: 0.34&nbsp;&Omega;); doubling the rating also halves it. The same figures apply to the overcurrent part of an RCBO of the same type and rating. Rounding first, 1.37 × 0.8 gives 1.10&nbsp;&Omega; instead of 1.09&nbsp;&Omega;; either works as a rule of thumb.</p>
+
+<!--shot:06-max-zs-->
+
+<h2 id="rule">The 0.8 (80%) rule and why it exists</h2>
+<p>The maximum values assume the conductors are at their maximum operating temperature: a fault can happen on a loaded, warm circuit. Your test reading is taken cold, when the copper's resistance is lower. Copper's resistance rises by roughly 0.4% per °C, so going from about 20 °C to the 70 °C limit of a thermoplastic (PVC) cable adds around 20%. A reading that only just passes cold could fail warm.</p>
+<p>The rule of thumb in informative Appendix 3 of BS 7671 allows for this: a measured Z<sub>s</sub> should not exceed 0.8 times the tabulated maximum. The IET describes the 0.8 as allowing for conductor resistance rising with temperature due to load current. It errs on the safe side, as it is applied to the whole reading, including Z<sub>e</sub>, which does not warm with your circuit.</p>
+
+<!--appcta
+title: Check any reading in seconds
+text: The free maximum Z<sub>s</sub> calculator in Sparkwise covers Type B, C and D breakers from 6 to 63 A and shows I<sub>a</sub>, the maximum and the 80% figure with the working. Then practise {{count:bs7671/design-calcs}} cable and fault calculations, each with a worked solution.
+pos: inline-calc
+-->
+
+<h2 id="example">Worked example</h2>
+<p>A ring final circuit on a TN-C-S supply is protected by a 32 A Type B circuit-breaker. You measured Z<sub>e</sub> at the origin as 0.35&nbsp;&Omega; and R<sub>1</sub>+R<sub>2</sub> for the ring as 0.52&nbsp;&Omega;. Does it comply?</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>1. Find Z<sub>s</sub></td><td>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>) = 0.35 + 0.52 = 0.87&nbsp;&Omega;</td></tr>
+<tr><td>2. Find I<sub>a</sub></td><td>Type B: 5 × 32 = 160 A</td></tr>
+<tr><td>3. Maximum Z<sub>s</sub></td><td>230 × 0.95 ÷ 160 = 1.37&nbsp;&Omega;</td></tr>
+<tr><td>4. Apply the 80% rule</td><td>0.8 × 1.366 = 1.09&nbsp;&Omega;</td></tr>
+<tr><td>5. Compare</td><td>0.87&nbsp;&Omega; ≤ 1.09&nbsp;&Omega;: complies, with room to spare</td></tr>
+<tr><td>6. Fault current (check)</td><td>230 ÷ 0.87 ≈ 264 A, above the 160 A instantaneous trip</td></tr>
+</tbody>
+</table>
+</div>
+<p>Swap in a 32 A Type C to stop nuisance tripping and the maximum halves to 0.68&nbsp;&Omega; (0.55&nbsp;&Omega; at 80%): the same 0.87&nbsp;&Omega; no longer complies. Changing a breaker's type means checking Z<sub>s</sub> again.</p>
+
+<h2 id="high">What to do if Z<sub>s</sub> is too high</h2>
+<ol>
+<li><strong>Check the reading.</strong> Null your leads, retest and compare with Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>). A value that does not add up often means a loose terminal or poor connection.</li>
+<li><strong>Find which part is high.</strong> A high Z<sub>e</sub> is a supply or earthing matter for the distributor. A high R<sub>1</sub>+R<sub>2</sub> needs a larger CPC or cable, or a shorter route.</li>
+<li><strong>Change the device if the load allows.</strong> A lower rating, or a Type B in place of a Type C, raises the maximum, but check the load or you will get nuisance tripping.</li>
+<li><strong>Use an RCD for fault protection.</strong> BS 7671 lets an RCD or RCBO provide fault protection in a TN system where Z<sub>s</sub> is too high for the overcurrent device; the check then uses the RCD's rated residual operating current (limits in Chapter 41 of your copy), as in TT systems. It does not clear a line-to-neutral fault or excuse a bad connection. See our <a href="~/rcd-protection/">RCD protection guide</a>.</li>
+</ol>
+<p>On a certificate or report, record the measured value and, if your limit is not from the Chapter 41 tables, where it came from. Our <a href="~/inspection-testing-exam-2391/">2391 inspection and testing guide</a> covers the test sequence.</p>
+
+<h2 id="try">Try five Z<sub>s</sub> questions</h2>
+<p>Five calculation questions from the app, each with the working.</p>
+<!--sample:bs7671 n=5 ids=sw-bs7671-calc-0018,sw-bs7671-calc-0007,sw-bs7671-calc-0008,sw-bs7671-calc-0028,sw-bs7671-calc-0010-->
+<!--after-sample:bs7671-->
+
+<div class="callout">
+<p><strong>More calculation practice.</strong> Try the free <a href="~/practice/18th-edition/design-calcs/">cable and fault calculations</a> questions in your browser, then <a href="~/practice/18th-edition/devices-earthing/">protective devices, earthing and bonding</a> and <a href="~/practice/18th-edition/shock-protection/">protection against electric shock</a>. In the app, every calculation has a worked solution.</p>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-b32">What is the max Zs for a B32?</h3>
+<div class="faq-a"><p>230 × 0.95 ÷ (5 × 32) = 1.37&nbsp;&Omega;. For a room-temperature reading the 80% rule gives about 1.09&nbsp;&Omega;. A 32 A Type C is half: 0.68&nbsp;&Omega;. Check against Table 41.3 in your own copy of BS 7671.</p></div>
+
+<h3 class="faq-q" id="faq-cmin">Why are 18th Edition max Zs values lower than older tables?</h3>
+<div class="faq-a"><p>Because of C<sub>min</sub>, the 0.95 voltage factor added by Amendment 3 in 2015 and kept in the 18th Edition: every maximum is 5% lower, so a 32 A Type B went from 1.44&nbsp;&Omega; to 1.37&nbsp;&Omega;. Do not use pre-2015 tables.</p></div>
+
+<h3 class="faq-q" id="faq-80">Is the 80% rule a requirement?</h3>
+<div class="faq-a"><p>No, it is a rule of thumb in an informative appendix. The requirement is that Z<sub>s</sub> at operating temperature does not exceed the maximum; the 0.8 factor is a quick, cautious check of a cold reading.</p></div>
+
+<h3 class="faq-q" id="faq-exam">Do I need to know max Zs for the 18th Edition exam?</h3>
+<div class="faq-a"><p>Yes. Questions ask you to read a maximum from the Chapter 41 tables, add Z<sub>e</sub> and R<sub>1</sub>+R<sub>2</sub>, or use the formula, and they appear in the 2391 exams too. The exam is open book, so practise finding the right table fast. More in our <a href="~/18th-edition-exam-questions/">18th Edition exam questions</a>.</p></div>
+
+<!--cta-->
+
+<!--sources-->

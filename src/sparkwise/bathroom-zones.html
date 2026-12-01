@@ -1,0 +1,118 @@
+<!--meta
+title: Bathroom Zones Explained: Zones 0, 1, 2, IP Ratings, Sockets (701) | Sparkwise
+description: Bathroom zones under BS 7671 Section 701 in plain English: zone 0, 1 and 2 sizes, IPX4 and IPX7, the 2.5 m socket rule, 30 mA RCDs, bonding and a worked example.
+updated: 2026-12-01
+nav: -
+pitch: Practise bathroom zones in Sparkwise: {{count:bs7671/special-wet-heat}} questions on bathrooms, pools, saunas and heating, each with an explanation and where to look in BS 7671.
+shots: 04-question,05-worked,03-mock
+-->
+<h1>Bathroom zones explained: zones 0, 1 and 2, IP ratings and sockets</h1>
+<p class="lead">Section 701 of BS 7671 splits a room with a bath or shower into zone 0 (inside the bath or shower tray), zone 1 (above it, normally up to 2.25 m from the floor) and zone 2 (a further 0.6 m out). Zone 0 equipment needs at least IPX7, zones 1 and 2 at least IPX4, every circuit of the room needs 30 mA RCD protection, and an ordinary socket-outlet must be at least 2.5 m horizontally from the edge of zone 1. Below: what may go where, bonding, and a worked "can I fit this here?" example.</p>
+
+<p class="actions"><a class="btn play" href="~play:top-topic">Practise bathroom zones: Sparkwise on Google Play</a> <a class="btn ghost" href="#sample">Try 4 free zone questions</a></p>
+<p class="facts">Free in the app: {{free:bs7671}} 18th Edition questions and one full 60-question mock. Pro, £12.99 once: all {{count:bs7671}} questions, including {{count:bs7671/special-wet-heat}} on bathrooms, pools, saunas and heating, every mock, plus the ECS health and safety test. No subscription. <!--ios--></p>
+<p class="muted">This page is our own explanation, not the text of BS 7671. It is our summary of Section 701, not the full set of requirements: check the exact wording, figures and exceptions in your own copy of BS 7671:2018+A4:2026.</p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#zones">The zones and their sizes</a></li>
+<li><a href="#table">What may go in each zone</a></li>
+<li><a href="#sockets">Socket-outlets: the 2.5 m rule</a></li>
+<li><a href="#rcd">30 mA RCDs for every circuit</a></li>
+<li><a href="#bonding">Supplementary bonding: when you can leave it out</a></li>
+<li><a href="#example">Worked example: can I fit this here?</a></li>
+<li><a href="#sample">4 free bathroom zone questions</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+
+<h2 id="zones">The zones and their sizes</h2>
+<p>The zones are measured from the bath or shower itself, not from the walls of the room. The figures and plan drawings are in Section 701 of BS 7671 (Figures 701.1 and 701.2 show the common layouts, including fixed partitions). In our own words:</p>
+<ul>
+<li><strong>Zone 0</strong> is the inside of the bath tub or shower tray. For a walk-in or wet-room shower without a tray, it is a layer 0.10 m high with the same footprint as zone 1.</li>
+<li><strong>Zone 1</strong> is the space directly above the bath or shower tray, up to 2.25 m above the floor, or up to the highest fixed shower head or water outlet if that is higher. The space under a bath counts as zone 1 if you can get into it without a tool. For a shower without a tray, zone 1 reaches 1.2 m horizontally from the centre of the fixed water outlet on the wall or ceiling.</li>
+<li><strong>Zone 2</strong> is a band 0.6 m wide around zone 1, to the same height. A shower without a tray has no zone 2: its larger zone 1 takes its place.</li>
+<li><strong>Outside the zones</strong> is the rest of the room, including the space above 2.25 m (or above the highest shower head) and the space under a bath that can only be opened with a tool. The general rules of BS 7671 apply there, plus the Section 701 rules that cover the whole room, such as RCDs and the socket distance.</li>
+</ul>
+
+<h2 id="table">What may go in each zone</h2>
+<p>Our summary, not the regulation text. "Suitable" means the manufacturer's instructions allow that product in that zone.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Zone</th><th>Minimum IP rating</th><th>What may go there</th><th>Switches and sockets</th></tr></thead>
+<tbody>
+<tr><td><strong>0</strong></td><td>IPX7 (temporary immersion)</td><td>Only fixed, permanently connected equipment made for zone 0, supplied by SELV at no more than 12 V AC or 30 V ripple-free DC, with the safety source outside zones 0, 1 and 2</td><td>None</td></tr>
+<tr><td><strong>1</strong></td><td>IPX4 (splashing from any direction)</td><td>Fixed, permanently connected equipment suitable for zone 1: electric showers, shower pumps, whirlpool units, extractor fans, towel rails, water heaters, luminaires; SELV or PELV equipment up to 25 V AC or 60 V DC with the source outside the zones</td><td>Only switches of SELV circuits up to 12 V AC or 30 V DC, source outside the zones</td></tr>
+<tr><td><strong>2</strong></td><td>IPX4</td><td>Other equipment rated at least IPX4</td><td>SELV switches and socket-outlets (source outside the zones), and shaver supply units to BS EN 61558-2-5 where direct spray is unlikely</td></tr>
+<tr><td><strong>Outside</strong></td><td>General rules</td><td>Anything allowed by the general rules, on a 30 mA RCD protected circuit</td><td>Normal switches and accessories; socket-outlets only 2.5 m or more from zone 1</td></tr>
+</tbody>
+</table>
+</div>
+<p>Where water jets are likely to be used for cleaning, for example in some communal showers, Section 701 asks for a higher rating (IPX5) in zones 1 and 2. Cord-operated switches, whose insulating pull cord hangs into the zones, are a common way to put a switch within reach; the IET's own FAQ notes they may be used in zones 1 and 2.</p>
+
+<h2 id="sockets">Socket-outlets: the 2.5 m rule</h2>
+<p>A 230 V socket-outlet in a room with a bath or shower must be at least 2.5 m horizontally from the boundary of zone 1. The exceptions are SELV socket-outlets and shaver supply units to BS EN 61558-2-5. This figure changed over time: the 17th Edition and BS 7671:2018 as first published said 3 m, and Amendment 2 (2022) reduced it to 2.5 m. The published summaries of Amendment 4:2026 we checked list no change to Section 701, but confirm the figure in your own copy, because older guides, forum posts and question banks still quote 3 m.</p>
+
+<h2 id="rcd">30 mA RCDs for every circuit</h2>
+<p>Section 701 requires additional protection by a 30 mA RCD for every low voltage circuit that serves the room, and for any circuit that passes through zone 1 or zone 2 even if it serves somewhere else. Lights, the extractor fan, the shower, the towel rail and the shaver socket circuit are all included, not just the sockets. Our <a href="~/rcd-protection/">RCD protection guide</a> covers the general 30 mA rules, RCD types and test times.</p>
+<p>Part 7 numbering helps here: 701.411.3.3 adds to the general regulation 411.3.3 on additional protection, and 701.415.2 to 415.2 on supplementary bonding. In the exam, if a question names a special location, look in Part 7 first.</p>
+
+<h2 id="bonding">Supplementary bonding: when you can leave it out</h2>
+<p>Local supplementary bonding in the bathroom may be omitted only if the building has main protective bonding and all three of these are true for the location:</p>
+<ol>
+<li>All final circuits meet the requirements for automatic disconnection (Regulation 411.3.2).</li>
+<li>All final circuits have 30 mA RCD additional protection.</li>
+<li>All extraneous-conductive-parts of the location, such as metal pipes entering the room, are effectively connected to the main protective bonding.</li>
+</ol>
+<p>If any one is missing, which is common when only part of an older installation is being altered, supplementary bonding is still needed.</p>
+
+<!--appcta
+title: Bathroom zones, pools and saunas in Sparkwise
+text: {{count:bs7671/special-wet-heat}} questions on Part 7 wet and hot locations: zone sizes, IP ratings, socket distances, RCDs and bonding, each with an explanation and the regulation to look up. {{free:bs7671}} of the {{count:bs7671}} 18th Edition questions are free; Pro unlocks the rest for £12.99 once.
+pos: inline-bathroom-zones
+-->
+
+<h2 id="example">Worked example: can I fit this here?</h2>
+<p>A bathroom with a bath and a fixed shower head over it at 2.0 m. The ceiling is 2.4 m high. The customer wants five things. Zone 1 is the space above the bath up to 2.25 m (the shower head is lower than that), and zone 2 runs 0.6 m out from the edge of the bath.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Item and position</th><th>Zone</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>13 A double socket 2.0 m from the edge of the bath</td><td>Outside the zones, but within 2.5 m of zone 1</td><td>No. Move it to 2.5 m or more, or fit a shaver supply unit instead</td></tr>
+<tr><td>Heated towel rail 0.4 m from the bath</td><td>Zone 2</td><td>Yes, if rated at least IPX4 and suitable for the zone</td></tr>
+<tr><td>Switched fused connection unit for that towel rail, next to it</td><td>Zone 2</td><td>No: accessories with switches are not allowed in zone 2 unless SELV. Put it outside the zones, more than 0.6 m from the bath</td></tr>
+<tr><td>230 V downlight in the ceiling above the bath</td><td>Outside the zones (2.4 m is above 2.25 m)</td><td>Yes. No zone IP rating applies, though many fitters choose IPX4 for steam. Had the shower head been at 2.4 m, the downlight would sit in zone 1 and need IPX4</td></tr>
+<tr><td>Plate light switch inside the door, 2.8 m from the bath</td><td>Outside the zones</td><td>Yes, or a cord-operated switch nearer the bath</td></tr>
+</tbody>
+</table>
+</div>
+<p>Then the room-wide checks: every circuit serving the bathroom on a 30 mA RCD, and either the three conditions for leaving out supplementary bonding met, or bonding installed.</p>
+
+<!--shot:05-worked-->
+
+<h2 id="sample">4 free bathroom zone questions</h2>
+<p>From the bathrooms, pools and saunas topic that ships in the Sparkwise app. Have your copy of BS 7671 open.</p>
+<!--sample:bs7671 n=4 ids=sw-bs7671-swh-0011,sw-bs7671-swh-0007,sw-bs7671-swh-0014,sw-bs7671-swh-0013-->
+<!--after-sample:bs7671-->
+
+<div class="callout">
+<p><strong>Practise Part 7.</strong> Try the free <a href="~/practice/18th-edition/special-wet-heat/">bathrooms, pools, saunas and heating practice questions</a> in your browser, then the <a href="~/practice/18th-edition/shock-protection/">protection against electric shock</a> topic. For the exam itself, read our <a href="~/18th-edition-exam/">18th Edition exam guide</a>.</p>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-socket">Can you have a socket in a bathroom?</h3>
+<div class="faq-a"><p>Yes, if it is at least 2.5 m horizontally from the boundary of zone 1 and on a 30 mA RCD protected circuit. Older guides say 3 m: that was the figure before Amendment 2 (2022). A shaver supply unit to BS EN 61558-2-5, or a SELV socket-outlet, may go closer.</p></div>
+
+<h3 class="faq-q" id="faq-ip">What IP rating do bathroom lights need?</h3>
+<div class="faq-a"><p>In zones 1 and 2, at least IPX4, or IPX5 where water jets are used for cleaning. In zone 0, IPX7 and SELV at no more than 12 V AC. Outside the zones no zone rating applies, but the circuit still needs 30 mA RCD protection.</p></div>
+
+<h3 class="faq-q" id="faq-bonding">Do I still need supplementary bonding in a bathroom?</h3>
+<div class="faq-a"><p>Not if all final circuits of the room meet the disconnection requirements, all have 30 mA RCD protection, and all extraneous-conductive-parts are effectively connected to the main protective bonding. If any of the three is not met, supplementary bonding is required.</p></div>
+
+<h3 class="faq-q" id="faq-shower-room">Does Section 701 apply to a shower room without a bath?</h3>
+<div class="faq-a"><p>Yes. It covers rooms containing a fixed bath or shower. For a shower without a tray, zone 0 is 0.10 m high, zone 1 extends 1.2 m from the fixed water outlet, and there is no zone 2.</p></div>
+
+<!--cta-->
+
+<!--sources-->

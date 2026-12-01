@@ -1,0 +1,132 @@
+<!--meta
+title: SPD Requirements Explained: When Surge Protection Is Required (443, 534) | Sparkwise
+description: When BS 7671 requires an SPD (Regulation 443.4.1 after A2), Types 1, 2 and 3, the 0.5 m lead rule, Up, what A4:2026 did and did not change, and a consumer unit worked example.
+updated: 2026-12-01
+nav: -
+pitch: Practise surge protection in Sparkwise: {{count:bs7671/disturbances-isolation}} questions on overvoltages, isolation and switching, each with an explanation and where to look in BS 7671.
+shots: 04-question,05-worked,03-mock
+-->
+<h1>Surge protection (SPDs): when BS 7671 requires them</h1>
+<p class="lead">Under Regulation 443.4.1, surge protection must be provided where a transient overvoltage could cause serious injury or loss of life, or significant financial or data loss. In every other case, a house included, it must still be provided unless the owner declares it is not needed and accepts the risk. The old risk-level calculation has gone. Section 534 then sets the type, the voltage protection level and short connecting leads. Below: a decision table, what Amendment 4 did and did not change, and a consumer unit worked example.</p>
+
+<p class="actions"><a class="btn play" href="~play:top-topic">Practise surge protection: Sparkwise on Google Play</a> <a class="btn ghost" href="#sample">Try 5 free SPD questions</a></p>
+<p class="facts">Free in the app: {{free:bs7671}} 18th Edition questions and one full 60-question mock. Pro, £12.99 once: all {{count:bs7671}} questions, including {{count:bs7671/disturbances-isolation}} on overvoltages, isolation and switching, every mock, plus the ECS health and safety test. No subscription. <!--ios--></p>
+<p class="muted">This page is our own explanation, not the text of BS 7671. Check the exact wording, notes and exceptions in your own copy of BS 7671:2018+A4:2026.</p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#what">What an SPD does</a></li>
+<li><a href="#when">When Section 443 requires surge protection</a></li>
+<li><a href="#decide">Decision table</a></li>
+<li><a href="#types">Types 1, 2 and 3: where they go</a></li>
+<li><a href="#install">Section 534: selection and installation</a></li>
+<li><a href="#a4">What Amendment 4 changed</a></li>
+<li><a href="#example">Worked example: a consumer unit change</a></li>
+<li><a href="#sample">5 free SPD questions</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+
+<h2 id="what">What an SPD does</h2>
+<p>A transient overvoltage is a very short voltage spike, lasting microseconds. It comes from two places: lightning, usually striking near the building or an overhead line rather than the building itself, and switching inside or near the installation, for example motors, transformers and some lighting. The IET notes that heat pumps, EV chargers and speed-controlled appliances make switching transients more likely in homes than they used to be.</p>
+<p>An SPD is connected between the live conductors and earth. In normal use it does nothing. When a spike arrives it diverts the surge current to earth and clamps the voltage to a lower level, its voltage protection level, U<sub>p</sub>. Chapter 44 groups equipment by the impulse voltage it can withstand: for a 230/400 V system, from 6 kV for equipment at the origin such as the meter (category IV) down to 1.5 kV for sensitive electronics (category I). The job of the SPD is to keep spikes below what the equipment can take. See Table 443.2 in your copy.</p>
+
+<h2 id="when">When Section 443 requires surge protection</h2>
+<p>Since Amendment 2 (2022), Regulation 443.4.1 works like this, in our words:</p>
+<ul>
+<li><strong>Required</strong> where the consequence of an overvoltage could be serious injury to, or loss of, human life. IET guidance gives hospitals, care homes and home dialysis equipment as examples.</li>
+<li><strong>Required</strong> where it could cause significant financial or data loss.</li>
+<li><strong>In all other cases</strong>, still required, unless the owner of the installation declares it is not needed because any loss or damage is tolerable, and accepts the risk of damage to equipment and any consequential loss. The IET recommends that the owner signs a record of that declaration and that it is attached to the certificate.</li>
+</ul>
+<p>Two older ideas still turn up in revision notes. The original 2018 text listed four consequences (life, public services and cultural heritage, commercial or industrial activity, a large number of co-located people) and offered a calculated risk level (CRL) assessment for everything else. Amendment 2 replaced that with the rule above. IET Wiring Matters also reports that a further indent, failure of a safety service, was deleted by the May 2023 corrigendum. If your notes mention CRL, they predate A2.</p>
+<p>Separately, where a building has an external lightning protection system, SPDs are needed and the lightning standard BS EN 62305 comes into play. BS 7671 is not retrospective: an existing installation does not need SPDs just because the rules changed, though any new work must meet the current edition.</p>
+
+<h2 id="decide">Decision table</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situation</th><th>Surge protection?</th><th>Usual SPD</th></tr></thead>
+<tbody>
+<tr><td>Building with an external lightning protection system</td><td>Yes</td><td>Type 1 (or combined Type 1+2) as close as possible to the origin</td></tr>
+<tr><td>Overvoltage could cause serious injury or loss of life (care home, home dialysis)</td><td>Yes, 443.4.1</td><td>Type 2 at the origin, Type 3 for critical equipment where needed</td></tr>
+<tr><td>Could cause significant financial or data loss (an office server, a shop's tills and stock)</td><td>Yes, 443.4.1</td><td>Type 2 at the origin and sub-boards, coordinated</td></tr>
+<tr><td>Ordinary house or flat, new work or consumer unit change</td><td>Yes, unless the owner declares it not needed</td><td>Type 2 (or combined 1+2) in the consumer unit</td></tr>
+<tr><td>Existing installation, no work being done</td><td>No requirement to add one; an owner may still choose to</td><td>Retrofit in or next to the consumer unit</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Our summary for revision, not a design method. Where the consequences are in doubt, the designer decides with the owner.</p>
+
+<h2 id="types">Types 1, 2 and 3: where they go</h2>
+<ul>
+<li><strong>Type 1</strong> handles partial lightning current. It goes at the origin, typically where there is a lightning protection system or a risk of direct strikes on overhead lines feeding the building.</li>
+<li><strong>Type 2</strong> is the workhorse: at the origin where no Type 1 is needed, and at sub-distribution boards. Combined Type 1+2 devices are common in consumer units.</li>
+<li><strong>Type 3</strong> goes close to sensitive equipment and is only ever a supplement to a Type 2 upstream, never on its own.</li>
+</ul>
+<p>Where more than one SPD is used they must be coordinated, and devices from different manufacturers should be confirmed as compatible.</p>
+
+<!--appcta
+title: Surge protection, question by question
+text: Sparkwise has {{count:bs7671/disturbances-isolation}} questions on voltage disturbances, overvoltage categories, isolation and switching, and {{count:bs7671/devices-earthing}} on protective devices, earthing and bonding, including SPD types, lead lengths and conductor sizes. Each answer points to the regulation to check in your book.
+pos: inline-spd
+-->
+
+<h2 id="install">Section 534: selection and installation</h2>
+<ul>
+<li><strong>Voltage protection level, U<sub>p</sub>.</strong> It must be lower than the impulse withstand of the equipment being protected. For a 230/400 V installation that normally means no higher than the 2.5 kV category II figure; lower is better. Check Regulation 534.4.4.2.</li>
+<li><strong>Short connecting leads.</strong> The total length of the conductors from the line conductor to the SPD and from the SPD to the main earthing terminal or protective conductor should preferably not exceed 0.5 m and must never exceed 1 m (Regulation 534.4.8). During a surge every centimetre of lead adds voltage on top of U<sub>p</sub>, so a long tail can undo a good device.</li>
+<li><strong>Conductor size.</strong> At the origin, the conductor from the SPD to the protective conductor must be at least 6 mm² copper for a Type 2 and 16 mm² for a Type 1 (Regulation 534.4.10).</li>
+<li><strong>Overcurrent protection.</strong> Protect the SPD and its leads with the device the SPD manufacturer specifies.</li>
+</ul>
+
+<h2 id="a4">What Amendment 4 changed</h2>
+<p>As far as we can find, very little for SPDs. The public summaries of A4:2026 we checked, including the IET Wiring Matters overview of the A4 changes, list no change to the Regulation 443.4.1 decision or to the main Section 534 rules above. What you will notice is in the A4 model forms: the schedule of inspection asks you to confirm the SPD's indication that it is functional (651.4), the circuit details record the SPD type for each board (tick both boxes for a combined device, and note a Type 3 in the remarks), and the guidance for recipients asks them to check SPD status indicators. Read our <a href="~/amendment-4/">Amendment 4 summary</a> for the rest. If your copy shows a change we have missed, the book wins.</p>
+
+<h2 id="example">Worked example: a consumer unit change</h2>
+<p>A three-bedroom semi on a TN-C-S (PME) underground supply, no lightning protection system. The owner works from home with a laptop and a home router. You are replacing the consumer unit.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>1. Lightning protection system or overhead line at risk?</td><td>No, so Type 1 is not driven by that</td></tr>
+<tr><td>2. Risk to life (443.4.1)?</td><td>No life-critical equipment such as home dialysis</td></tr>
+<tr><td>3. Significant financial or data loss?</td><td>Discuss with the owner; a laptop with backups is unlikely to count</td></tr>
+<tr><td>4. All other cases</td><td>SPD required unless the owner declares it not needed. The owner agrees to fit one</td></tr>
+<tr><td>5. Choose</td><td>Type 2 (or combined 1+2) SPD made for or confirmed compatible with the new board, U<sub>p</sub> no higher than 2.5 kV</td></tr>
+<tr><td>6. Install</td><td>At least 6 mm² copper to the earth bar, total lead length aimed at 0.5 m or less, overcurrent protection as the manufacturer specifies</td></tr>
+<tr><td>7. Certify</td><td>Electrical Installation Certificate (not an EICR); record the SPD type and confirm its indicator shows it is working</td></tr>
+</tbody>
+</table>
+</div>
+<p>Had the owner refused, you would leave it out, get their declaration signed and attach it to the certificate. In the exam, step 4 is the one most often tested.</p>
+
+<!--shot:05-worked-->
+
+<h2 id="sample">5 free SPD questions</h2>
+<p>From the questions that ship in the Sparkwise app. Have your copy of BS 7671 open.</p>
+<!--sample:bs7671 n=5 ids=sw-bs7671-dis-0010,sw-bs7671-dev-0010,sw-bs7671-dev-0012,sw-bs7671-dev-0013,sw-bs7671-dis-0005-->
+<!--after-sample:bs7671-->
+
+<div class="callout">
+<p><strong>Practise Chapter 44 and Section 534.</strong> Try the free <a href="~/practice/18th-edition/disturbances-isolation/">voltage disturbances, isolation and switching practice questions</a> in your browser, then <a href="~/practice/18th-edition/devices-earthing/">protective devices, earthing and bonding</a>. For the exam itself, read our <a href="~/18th-edition-exam/">18th Edition exam guide</a>.</p>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-domestic">Is an SPD a legal requirement in a house?</h3>
+<div class="faq-a"><p>BS 7671 is not law in itself, but it is the standard work is judged against. For new work in a house, including a consumer unit change, it requires surge protection unless the owner declares it is not needed and accepts the risk. It does not require SPDs to be added to an existing installation when no work is being done.</p></div>
+
+<h3 class="faq-q" id="faq-crl">Can I still use a CRL risk assessment?</h3>
+<div class="faq-a"><p>No. The calculated risk level method was in the original 2018 text and was removed by Amendment 2 (2022). Today the choice in ordinary cases is fit an SPD, or record the owner's declaration that it is not needed.</p></div>
+
+<h3 class="faq-q" id="faq-type">Type 1 or Type 2 in a consumer unit?</h3>
+<div class="faq-a"><p>Without a lightning protection system or overhead lines at risk of direct strikes, a Type 2 is the usual choice. Many consumer units take a combined Type 1+2 device, which covers both. A Type 3 is added only near sensitive equipment and only with a Type 2 upstream.</p></div>
+
+<h3 class="faq-q" id="faq-a4">Did Amendment 4 change the SPD rules?</h3>
+<div class="faq-a"><p>We found no change to when surge protection is required or to the main Section 534 rules. The A4 model forms record the SPD type, ask the inspector to confirm the SPD shows it is working and ask recipients to check its status indicator. Check the list of changes in your own copy.</p></div>
+
+<h3 class="faq-q" id="faq-exam">Where are SPDs in BS 7671 for the 18th Edition exam?</h3>
+<div class="faq-a"><p>When protection is needed: Section 443 in Chapter 44, with the impulse categories in Table 443.2. How to select and install: Section 534 in Chapter 53. Tab both, as questions often hinge on knowing which of the two to open.</p></div>
+
+<!--cta-->
+
+<!--sources-->
