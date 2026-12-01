@@ -288,7 +288,7 @@ SITES = {
 </section>'''),
     "fareback": dict(
         host=FAREBACK_HOST, name="FareBack", tagline="Train delay claims and rail passenger rights",
-        pkg="com.kodfu.fareback", category="TravelApplication", promote=True, today="2026-11-29",
+        pkg="com.kodfu.fareback", category="TravelApplication", promote=True, today="2026-11-29", og_image="assets/og.png",
         light="--bg:#F5F6F3;--fg:#10212B;--muted:#4A5A63;--line:#DCE1DD;--card:#FFFFFF;--accent:#0A6B57;--on-accent:#FFFFFF;--chip:#E2F1EC;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#121412;--fg:#E9EFEB;--muted:#A9B3AE;--line:#2E3833;--card:#1B211E;--accent:#4CD9A0;--on-accent:#0A2E22;--chip:#12392B;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#0A6B57;--band2:#085747;--on-band:#FFFFFF;--band-muted:#D5EFE6;--band-chip:rgba(0,0,0,.18);--band-hl:#FFD66B;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#0A6B57",
@@ -951,6 +951,15 @@ def page(app, cfg, path, meta, body, crumbs=None):
     body = re.sub(r'\s+style="[^"]*"', "", body)   # CSP: style-src 'self' (no inline styles)
     title = fill_counts(meta["title"], cfg.get("bundle"))
     desc = fill_counts(meta.get("description", ""), cfg.get("bundle"))
+    if app == "fareback":   # the same counts the body gets (the /routes/ description showed a raw {{routes}})
+        for k, v in (("{{routes}}", len(fb_routes()["routes"])), ("{{operators}}", len(fb_ops()["operators"]))):
+            title, desc = title.replace(k, str(v)), desc.replace(k, str(v))
+        LASTMOD[url] = meta.get("updated", cfg.get("today", TODAY))
+    og_img = ""
+    if cfg.get("og_image"):   # share card: the Play feature graphic (1024x500)
+        og_img = (f'<meta property="og:image" content="https://{host}/{cfg["og_image"]}">\n'
+                  f'<meta property="og:image:width" content="1024">\n<meta property="og:image:height" content="500">\n'
+                  f'<meta property="og:image:alt" content="{E(cfg["name"])}: {E(cfg["tagline"])}">\n')
     updated = meta.get("updated", TODAY)
     lds = []
     if path == "":
@@ -1008,7 +1017,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta name="twitter:card" content="summary">
+{og_img}<meta name="twitter:card" content="{'summary_large_image' if og_img else 'summary'}">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
 {ld}
@@ -1320,8 +1329,9 @@ def fb_operator_page(cfg, o, prev, nxt):
                 f"Claim {E(o['window'])}. Here is how much you get, how to claim and what to do if {short} says no.")
     auto = o.get("auto")
     auto_html = (f"<h2 id=\"automatic\">Does {short} pay automatically?</h2>\n<p><strong>{E(auto[0])}.</strong> {E(auto[1])}</p>\n"
-                 f"<p>Anything it does not cover, you claim yourself.</p>") if auto else (
-        f"<h2 id=\"automatic\">Does {short} pay automatically?</h2>\n<p>No. {name} has no automatic or one-click scheme on the pages we read, so you claim every delayed journey yourself.</p>")
+                 f"<p>Anything it does not cover, you claim yourself. <a href=\"~/automatic-delay-repay/\">How every train company&#8217;s automatic scheme compares</a>.</p>") if auto else (
+        f"<h2 id=\"automatic\">Does {short} pay automatically?</h2>\n<p>No. {name} has no automatic or one-click scheme on the pages we read, so you claim every delayed journey yourself. "
+        f"<a href=\"~/automatic-delay-repay/\">Which train companies do pay automatically</a>.</p>")
     claim2 = ""
     if o.get("claim_url2"):
         claim2 = f' (for London Northwestern Railway, use its <a href="{E(o["claim_url2"][1])}" rel="noopener">own claim form</a>)'
@@ -1440,8 +1450,7 @@ pos: inline-operator
 <li><a href="~/train-companies/">All {len(fb_ops()['operators'])} train companies<span>Thresholds, deadlines and claim links</span></a></li></ul>
 <!--cta-->"""
     meta = {"title": fb_operator_title(o),
-            "description": (f"How to claim Delay Repay from {o['name']}: {scheme_txt}, amounts, the {window_short} deadline, "
-                            f"automatic claims, season tickets and what to do if a claim is rejected.")[:158],
+            "description": fb_operator_desc(o),
             "nav": "operators", "updated": fb_ops()["checked"],
             "pitch": f"Train late on {o['short']}? FareBack checks your journey against National Rail data and gets your {o['short']} claim ready. Free to use.",
             "sticky": "Free · checks your trains"}
@@ -1471,6 +1480,34 @@ def fb_operator_title(o):
         if len(t) <= 60:
             return t
     return f"{o['short']} Delay Repay: Amounts and How to Claim"
+
+
+def fb_fit(cands, n=158):
+    """First candidate that fits a meta description (no cut words); else the last one trimmed at a word."""
+    for c in cands:
+        if len(c) <= n:
+            return c
+    return cands[-1][:n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "."
+
+
+def fb_join(names):
+    """'A and B'; 'A, B and C'; with an Oxford comma when a name has its own 'and' (WMR and LNR)."""
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2 and any(" and " in n for n in names):
+        return " plus ".join(names)
+    return ", ".join(names[:-1]) + (", and " if any(" and " in n for n in names) else " and ") + names[-1]
+
+
+def fb_operator_desc(o):
+    """A unique, complete meta description per company (CTR: the threshold, deadline and auto scheme in the snippet)."""
+    pay = (f"its own scheme for delays of {o['start']}" if o["scheme"] == "own" else f"paid from {o['scheme'][2:]} minutes late")
+    claim = "claim within 28 days" if o["window"].startswith(("within 28 days", "up to 28 days")) else "claim as soon as you can"
+    auto = f"{o['auto'][0]} for some tickets" if o.get("auto") else "no automatic claims"
+    tails = [f"Amounts, season tickets and what to do if {o['short']} rejects a claim.",
+             "Amounts, season tickets and rejected claims.", "Amounts and season tickets."]
+    cands = [f"{nm} Delay Repay: {pay}, {claim}, {auto}. {t}" for nm in dict.fromkeys((o["name"], o["short"])) for t in tails]
+    return fb_fit(cands + [f"{o['short']} Delay Repay: {pay}, {claim}. {tails[2]}"])
 
 
 def fb_pct(p):
@@ -1543,11 +1580,12 @@ def fb_route_page(cfg, rt, others):
     ops = [fb_op(s) for s in rt["ops"]]
     a, b = E(rt["a"]), E(rt["b"])
     names = [o["short"] for o in ops]
-    who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    who = fb_join(names)
     schemes = {o["scheme"] for o in ops}
     pays = ("pays Delay Repay from 15 minutes late (DR15)" if len(ops) == 1 else
             ("both" if len(ops) == 2 else "all") + " pay Delay Repay from 15 minutes late (DR15)") \
         if schemes == {"DR15"} else "pay Delay Repay"
+    pay_short = "pay from 15 minutes late" if schemes == {"DR15"} else "pay Delay Repay"
     op_items = []
     for o in ops:
         auto = f" {E(o['auto'][0])} for some tickets." if o.get("auto") else " No automatic claims: you claim each delay."
@@ -1634,10 +1672,121 @@ pos: inline-commuter
 <ul class="links">{other}<li><a href="~/routes/">All commuter routes<span>{len(fb_routes()['routes'])} routes on the often-late lines</span></a></li></ul>
 <!--cta-->"""
     meta = {"title": f"{rt['a']} to {b_title} Delay Repay: How to Claim (2026)",
-            "description": (f"{rt['a']} to {rt['b']} Delay Repay: {who} pay from 15 minutes late. Who to claim from, what a delay is worth "
-                            f"on a season ticket and how to claim.")[:158],
+            "description": fb_fit([
+                f"{rt['a']} to {rt['b']} Delay Repay: {who} {pay_short}. Who to claim from, what a delay is worth on a season ticket and how to claim.",
+                f"{rt['a']} to {rt['b']} Delay Repay: {who} {pay_short}. Who to claim from and what a delay is worth on a season ticket.",
+                f"{rt['a']} to {rt['b']} Delay Repay: {who} {pay_short}. Who to claim from and what a season ticket delay pays.",
+                f"{rt['a']} to {rt['b']} Delay Repay: who to claim from ({who}) and what a season ticket delay pays."]),
             "nav": "commuters", "updated": fb_routes()["checked"],
             "pitch": f"Commute from {rt['a']}? FareBack checks your trains against National Rail data every travel day and gets each claim ready. Free to use.",
+            "sticky": "Free · checks your trains"}
+    return body, meta
+
+
+def fb_auto_page():
+    """/automatic-delay-repay/: every company's automatic or one-click scheme side by side, from operators.json
+    (search intent "automatic delay repay", "which train companies pay delay repay automatically"; added 01/12/2026)."""
+    ops = fb_ops()["operators"]
+    checked = ddmmyyyy(fb_ops()["checked"])
+    with_auto = [o for o in ops if o.get("auto")]
+    without = [o for o in ops if not o.get("auto")]
+    groups = []   # companies sharing one scheme (the four GTR companies) get one section
+    for o in with_auto:
+        for g in groups:
+            if g[0] == tuple(o["auto"]):
+                g[1].append(o)
+                break
+        else:
+            groups.append((tuple(o["auto"]), [o]))
+    rows = "".join(
+        f'<tr><td><a href="~/train-companies/{o["slug"]}/#automatic">{E(o["name"])}</a></td>'
+        f'<td>{E(o["auto"][0]) if o.get("auto") else "None: claim yourself"}</td><td>{E(fb_scheme(o)[1])}</td></tr>' for o in ops)
+    sections = []
+    for (aname, atext), gops in groups:
+        names = fb_join([o["short"] for o in gops])
+        links = " · ".join(f'<a href="~/train-companies/{o["slug"]}/">{E(o["short"])} Delay Repay guide</a> · '
+                           f'<a href="{E(o["info_url"])}" rel="noopener">{E(o["short"])}&#8217;s own page</a>' for o in gops)
+        sections.append(f'<h3 id="auto-{gops[0]["slug"]}">{E(names)}: {E(aname)}</h3>\n<p>{E(atext)}</p>\n<p class="muted small">{links}</p>')
+    none_names = fb_join([f'<a href="~/train-companies/{o["slug"]}/">{E(o["short"])}</a>' for o in without])
+    srcs = "".join(f'<li><a href="{E(o["info_url"])}" rel="noopener">Delay Repay</a> <span class="muted">({E(o["name"])})</span></li>' for o in ops)
+    n, total = len(with_auto), len(ops)
+    body = f"""<p class="crumb"><a href="~/delay-repay/">Delay Repay</a> › Automatic claims</p>
+<h1>Automatic Delay Repay: which train companies claim for you</h1>
+<p class="lead">{n} of the {total} train companies in Great Britain now offer an automatic, automated or one-click Delay Repay scheme. Each one covers only some tickets, usually Advance tickets bought on the company&#8217;s own website or app, or a smartcard you tap in and out with, and most still need you to confirm the claim from an email. Everything else, you claim by hand within the deadline.</p>
+<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>
+<p class="muted">Checked {checked} on each train company&#8217;s own pages (sources below). Schemes change: the company&#8217;s page shows the current rules, and the company makes the final decision.</p>
+
+<h2 id="table">Every train company at a glance</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Train company</th><th>Automatic scheme</th><th>Delay Repay</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+
+<h2 id="not-covered">What automatic claims usually leave out</h2>
+<ul>
+<li><strong>Tickets from other retailers.</strong> Almost every scheme above is tied to tickets bought on the train company&#8217;s own website or app, or held on its own smartcard. Bought elsewhere? Expect to claim by hand, from the company whose train was late.</li>
+<li><strong>Most season tickets.</strong> Seasons are covered only by some companies, and usually only on their smartcard: on the pages we read, South Western Railway (Touch), GWR (seasons bought on GWR.com on a GWR smartcard), Southeastern and the four GTR companies (Key), and c2c (its Smartcard). LNER&#8217;s scheme leaves seasons out, and Southeastern says paper seasons are not covered.</li>
+<li><strong>Walk-up and flexible tickets.</strong> LNER covers only Advance eTickets bought direct; West Midlands Railway and London Northwestern Railway only Advance Singles bought through their account.</li>
+<li><strong>Contactless and Oyster.</strong> c2c&#8217;s automatic scheme does not work for them.</li>
+<li><strong>Cancelled trains.</strong> Northern&#8217;s automated scheme does not apply when the train is cancelled.</li>
+<li><strong>Journeys on more than one ticket.</strong> The GTR scheme only works when the whole journey is on one Key ticket. Split tickets need a claim by hand: see <a href="~/split-tickets/">Delay Repay on split tickets</a>.</li>
+<li><strong>Journeys before you opted in.</strong> Avanti West Coast and Lumo need you to opt in no later than the day of travel; it does not work backwards.</li>
+</ul>
+<p>{len(without)} companies have no automatic scheme on the pages we read, so you claim every delayed journey yourself: {none_names}.</p>
+
+<!--appcta
+title: The journeys automatic claims miss, checked for you
+text: Save a journey or your whole commute, on any ticket and any train company in Great Britain. FareBack checks your exact train with live National Rail data once it is due, tells you when the company may pay automatically so you do not claim twice, and gets your Claim Pack ready when it will not.
+pos: inline-auto
+-->
+
+<h2 id="schemes">How each automatic scheme works</h2>
+{chr(10).join(sections)}
+
+<h2 id="no-email">No automatic email? What to do</h2>
+<ol>
+<li><strong>Wait the time the company gives</strong>, usually 24 to 48 hours (South Western Railway says up to 3 days, TPE 2 to 3 days). Check your spam folder.</li>
+<li><strong>Do not claim twice.</strong> On Southern, Thameslink, Great Northern and Gatwick Express a claim you make by hand cancels the automatic one, so check your email first.</li>
+<li><strong>Then claim by hand</strong> on the company&#8217;s claim form. The 28-day deadline counts from the delayed journey, not from when you noticed the email did not come.</li>
+<li><strong>Keep evidence</strong>: the train you planned to catch, when you arrived and your ticket. If the claim is refused, follow <a href="~/rejected-claim/">how to challenge a rejected claim</a>.</li>
+</ol>
+
+<h2 id="fareback">How FareBack fits alongside automatic claims</h2>
+<ul>
+<li>FareBack checks the trains you save, whatever ticket you hold and wherever you bought it, with live National Rail data once each train is due.</li>
+<li>It applies your train company&#8217;s threshold and bands for all {total} companies, shows an estimate and tells you when the company may pay automatically.</li>
+<li>When you need to claim by hand, your Claim Pack has every detail the form asks for, with copy buttons and a link to the right claim form. You submit it yourself in about a minute, and every penny goes to you.</li>
+<li>The claims list shows the days left before each deadline. FareBack Pro checks your commute every travel day and looks back 28 days for delays you can still claim.</li>
+</ul>
+<p><a class="btn play" href="~play:inline-fareback">Get it on Google Play</a></p>
+
+<h2 id="faq">Automatic Delay Repay questions</h2>
+<h3 class="faq-q">Is Delay Repay automatic?</h3>
+<div class="faq-a"><p>Only sometimes. {n} of {total} train companies offer an automatic or one-click scheme, each for some tickets only, and most send you an email to confirm the claim. For any other ticket you claim yourself, usually within 28 days.</p></div>
+<h3 class="faq-q">Which train companies pay Delay Repay automatically?</h3>
+<div class="faq-a"><p>On the pages we read on {checked}: {E(fb_join([o["short"] for o in with_auto]))}. The table above names each scheme and links to the company&#8217;s own rules.</p></div>
+<h3 class="faq-q">Does automatic Delay Repay work with season tickets?</h3>
+<div class="faq-a"><p>Only with some companies, and usually only on their smartcard: on the pages we read, South Western Railway, GWR, Southeastern, Southern, Thameslink, Great Northern, Gatwick Express and c2c. Paper seasons usually need a claim by hand for each delayed journey. See <a href="~/season-tickets/">season ticket Delay Repay</a> for what each journey is worth.</p></div>
+<h3 class="faq-q">Does it work with tickets from Trainline or another website?</h3>
+<div class="faq-a"><p>Almost every scheme we read covers only tickets bought on the train company&#8217;s own website or app, or held on its smartcard. With a ticket from another retailer, claim by hand from the train company whose train was late, not from the website that sold it.</p></div>
+<h3 class="faq-q">I was opted in but got no email. Can I still claim?</h3>
+<div class="faq-a"><p>Yes. Wait the time the company gives (usually 24 to 48 hours), then claim by hand within the deadline. On the GTR companies a manual claim cancels the automatic one, so make sure no email came first.</p></div>
+
+<section class="card" aria-labelledby="sources-h">
+<h2 id="sources-h">Where these facts come from</h2>
+<p class="muted">Each train company&#8217;s own Delay Repay page, read on {checked}:</p>
+<ul class="plain">{srcs}</ul>
+<p class="muted small">Each train company sets its own rules and makes the final decision on every claim. General information, not legal advice. FareBack is not affiliated with any train company.</p>
+</section>
+
+<h2 id="more">More on Delay Repay</h2>
+<ul class="links"><li><a href="~/delay-repay/">Delay Repay explained<span>Bands, amounts and the calculator tables</span></a></li>
+<li><a href="~/train-companies/">All {total} train companies<span>Thresholds, deadlines and claim links</span></a></li>
+<li><a href="~/season-tickets/">Season ticket Delay Repay<span>What each delayed journey is worth</span></a></li></ul>
+<!--cta-->"""
+    meta = {"title": "Automatic Delay Repay: Which Train Companies Pay It (2026)",
+            "description": f"{n} of {total} train companies offer automatic or one-click Delay Repay, but only for some tickets. What each covers and when you still claim by hand.",
+            "nav": "delay-repay", "updated": "2026-12-01",
+            "pitch": "Automatic Delay Repay misses most tickets. FareBack checks the trains you save against National Rail data and gets each claim ready. Free to use.",
             "sticky": "Free · checks your trains"}
     return body, meta
 
@@ -1701,6 +1850,7 @@ def write_redirect(out, cfg, path, target):
 
 
 CSS_VERSION = "1"
+LASTMOD = {}   # FareBack: url -> the page's own "updated" date for the sitemap
 
 
 def build(app):
@@ -1737,9 +1887,14 @@ def build(app):
         extra = hivis_practice(cfg, out)
     if app == "fareback":
         extra = fareback_operators(cfg, out) + fareback_routes(cfg, out)
+        body, meta = fb_auto_page()
+        write(out, "automatic-delay-repay/", page(app, cfg, "automatic-delay-repay/", meta, body,
+                                                  [("Delay Repay", f"https://{cfg['host']}/delay-repay/")]))
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     open(os.path.join(out, "favicon.svg"), "w").write(favicon(app, cfg) + "\n")
+    if cfg.get("og_image"):   # src/<app>/og.png (the Play feature graphic) -> the share card
+        shutil.copy(os.path.join(src, "og.png"), os.path.join(out, cfg["og_image"]))
     # 404 page: root-absolute links (served by nginx for any depth on the app's own host)
     nf = page(app, cfg, "404.html", {"title": f"Page not found | {cfg['name']}", "description": "", "nav": "-"},
               '<h1>Page not found</h1><p class="lead">That page does not exist or has moved.</p><p><a class="btn" href="~/">Go to the home page</a></p>')
@@ -1749,7 +1904,8 @@ def build(app):
     nf = nf.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     open(os.path.join(out, "404.html"), "w").write(nf)
     pages = [p for p, _ in WRITTEN[start:]]
-    urls = "\n".join(f"  <url><loc>https://{cfg['host']}/{p}</loc><lastmod>{cfg.get('today', TODAY)}</lastmod></url>" for p in sorted(pages, key=lambda p: (p.count('/'), p)))
+    base = f"https://{cfg['host']}/"
+    urls = "\n".join(f"  <url><loc>{base}{p}</loc><lastmod>{LASTMOD.get(base + p, cfg.get('today', TODAY))}</lastmod></url>" for p in sorted(pages, key=lambda p: (p.count('/'), p)))
     open(os.path.join(out, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     open(os.path.join(out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: https://{cfg['host']}/sitemap.xml\n")

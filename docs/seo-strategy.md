@@ -134,6 +134,7 @@ templated operator pages at #2 to #4. Forums own the problem queries. No route p
 | `/train-companies/<op>/` (26) | <operator> delay repay | how to claim delay repay <operator>, <operator> delay repay calculator / season ticket / rejected | Aim for #2 to #4 behind the operator; the per-operator calculator table and 2026 details (TPE portal and Payit since 18/10/2026, LNER/CrossCountry/ScotRail 30 minutes, c2c eVouchers) beat trip.com. Fastest: CrossCountry, c2c, Avanti, TPE. |
 | `/routes/<a>-to-<b>/` (18) | <a> to <b> delay repay | <a> delay repay, <a> season ticket delay repay | No dedicated page ranks for any route; low volume each but near-zero competition and the most commuter-intent traffic, which is who Pro is for. |
 | `/season-tickets/` | season ticket delay repay | flexi season delay repay | Only operator FAQs rank. |
+| `/automatic-delay-repay/` (01/12/2026) | automatic delay repay | which train companies pay delay repay automatically, auto delay repay season ticket, one click delay repay | Generated from `operators.json` (`auto`): one table of all 26 companies, what the schemes leave out, "no email? what to do". Conversion angle: the automatic schemes cover only some tickets, FareBack checks the rest. |
 | `/rejected-claim/` | delay repay rejected | delay repay appeal | Forums own it; strong buyer intent for the free challenge flow. |
 | `/rail-ombudsman/` | rail ombudsman delay repay | when can I go to the rail ombudsman | Head term "rail ombudsman" is navigational; the Delay Repay long tail is winnable. |
 | `/split-tickets/` | split ticket delay repay | delay repay split tickets which operator | 100% forums: best content gap. |
@@ -146,6 +147,12 @@ Guildford, Basingstoke, Sevenoaks, Tonbridge, Bedford, Luton, St Albans, Cambrid
 Manchester to London; Leeds to Manchester; Manchester to Liverpool; Oxford and Bristol to London. Data:
 `src/fareback/routes.json`. Season amounts are given per £1,000 of an annual and per £100 of a monthly season, because
 published season fares could not be sourced for every route; never type a fare without a source.
+
+Strengthening pass 01/12/2026 (owner: "FareBack uygulamasıyla ilgili SEO sayfasını da güçlendirelim"): meta descriptions of the 26
+train company pages are now unique and complete (threshold, deadline, automatic scheme; `fb_operator_desc`), route
+descriptions no longer cut mid-word (`fb_fit`), the `/routes/` description shows the number instead of a raw `{{routes}}`,
+every page has a share card (`og:image` = the Play feature graphic, `src/fareback/og.png`) and the FareBack sitemap
+`lastmod` is each page's own `updated` date. New page `/automatic-delay-repay/` (table above).
 
 Next runs (FareBack): add routes when GSC shows queries for them; per-operator long tail ("<operator> delay repay
 rejected", "<operator> delay repay season ticket") as sections on the operator pages first, separate pages only if GSC
