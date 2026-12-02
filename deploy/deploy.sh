@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publish the Kodfu app sites to kodfu-box. Runbook: docs/deployment.md.
-#   deploy/deploy.sh [app ...]        new release of each app folder from the committed HEAD (default: all five)
+#   deploy/deploy.sh [app ...]        new release of each app folder from the committed HEAD (default: all)
 #   deploy/deploy.sh nginx [app ...]  install/refresh the vhosts (default all; `nginx fareback` touches only FareBack's),
 #                                     nginx -t && reload, restores on failure. Once FAREBACK_HOST is fareback.co.uk this
 #                                     installs fareback.co.uk and turns fareback.kodfu.com into a 301 to it
@@ -11,13 +11,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 TARGET="${TARGET:-kodfu-box}"
 BASE=/srv/kodfu-apps-site
-APPS=(sparkwise bluebell hivis tickover fareback)
+APPS=(sparkwise bluebell hivis tickover fareback burnerwise)
 # FareBack's host comes from the one setting in tools/build.py (FAREBACK_HOST; the environment overrides it).
 FAREBACK_HOST="${FAREBACK_HOST:-$(sed -n 's/^FAREBACK_HOST = os.environ.get("FAREBACK_HOST", "\(.*\)")$/\1/p' tools/build.py)}"
 [ -n "$FAREBACK_HOST" ] || { echo "FAREBACK_HOST not found in tools/build.py"; exit 2; }
 host() { case "$1" in sparkwise) echo sparkwiseapp.co.uk ;; fareback) echo "$FAREBACK_HOST" ;; *) echo "$1.kodfu.com" ;; esac; }
 # vhost name -> source file. After the switch to fareback.co.uk, fareback.kodfu.com becomes a 301 to the new domain.
-vhosts() {   # vhosts [app ...] (default: all five)
+vhosts() {   # vhosts [app ...] (default: all)
   local apps=("$@"); [ ${#apps[@]} -gt 0 ] || apps=("${APPS[@]}")
   for a in "${apps[@]}"; do h="$(host "$a")"; echo "$h deploy/nginx/$h.conf"
     if [ "$a" = fareback ] && [ "$FAREBACK_HOST" != fareback.kodfu.com ]; then echo "fareback.kodfu.com deploy/nginx/fareback.kodfu.com.redirect.conf"; fi
@@ -39,7 +39,7 @@ release() {
 
 case "${1:-all}" in
   all) for a in "${APPS[@]}"; do release "$a"; done ;;
-  sparkwise|bluebell|hivis|tickover|fareback) for a in "$@"; do release "$a"; done ;;
+  sparkwise|bluebell|hivis|tickover|fareback|burnerwise) for a in "$@"; do release "$a"; done ;;
   nginx)
     shift; VH="$(vhosts "$@")"; NAMES="$(echo "$VH" | awk '{print $1}' | tr '\n' ' ')"
     while read -r h f; do

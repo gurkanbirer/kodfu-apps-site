@@ -12,6 +12,7 @@ domain, the other four apps get `kodfu.com` subdomains, and these sites replace 
 | Bluebell | https://bluebell.kodfu.com | GoDaddy `A bluebell` → 65.108.102.251, TTL 600 | box `*.kodfu.com` wildcard (Let's Encrypt, certbot + GoDaddy DNS-01, renews itself) |
 | HiVis | https://hivis.kodfu.com | GoDaddy `A hivis` → 65.108.102.251 | same wildcard |
 | Tickover | https://tickover.kodfu.com | GoDaddy `A tickover` → 65.108.102.251 | same wildcard |
+| Burnerwise | https://burnerwise.kodfu.com (since 02/12/2026; Android only, not yet on Play: `promote=False`, `on_play=False`) | GoDaddy `A burnerwise` → 65.108.102.251 | same wildcard |
 | FareBack | https://fareback.co.uk (www → apex 301; fareback.kodfu.com → 301 to the same path, since 29/11/2026) | Cloudflare zone `be4ffacf61aa0ec5cab6a0852817648a` (Registrar, bought 29/11/2026, NS `mariah`/`phil.ns.cloudflare.com`): proxied `A` apex + `www` → 65.108.102.251. Old name: GoDaddy `A fareback` → 65.108.102.251 (keep: it serves the 301) | Cloudflare edge; origin: Cloudflare Origin CA cert (apex + `*.fareback.co.uk`, RSA, to 25/11/2041) in `/etc/nginx/fareback/` + Authenticated Origin Pulls. fareback.kodfu.com: the `*.kodfu.com` wildcard |
 
 | Piece | Where |
@@ -19,7 +20,7 @@ domain, the other four apps get `kodfu.com` subdomains, and these sites replace 
 | Source | `src/<app>/` page fragments (+ `*.questions.json`, `mark.svg`) and `tools/build.py` (layout, CSS, nav, footer, practice pages, sitemap, robots, 404, JSON-LD). Practice questions for Sparkwise and HiVis come from the shipped bundles `~/Code/exam-apps/app/assets/content/{sparkwise,hivis}.json`; ids marked `verify: true` in `~/Code/exam-apps/content/` are dropped again by the build. |
 | Output | `<app>/` folders (generated, committed). Never edit them by hand: `python3 tools/build.py` deletes and rewrites every `index.html` in them. |
 | Server | `kodfu-box` (Hetzner 65.108.102.251, SSH alias, port 2244, root). Files in `/srv/kodfu-apps-site/<app>/releases/<utc>-<sha>`, `/srv/kodfu-apps-site/<app>/current` → latest; last 5 releases kept. Nothing is built on the server. |
-| nginx | `/etc/nginx/sites-available/{sparkwiseapp.co.uk,bluebell.kodfu.com,hivis.kodfu.com,tickover.kodfu.com,fareback.kodfu.com}` (+ `sites-enabled` links) ← `deploy/nginx/*.conf`. Static files only, `error_page 404 /404.html`, `access_log off` (the sites promise no tracking), error logs `/var/log/nginx/kodfu-apps-<app>.error.log`. Security headers incl. a CSP with no scripts (`default-src 'none'; style-src 'self'`): the pages must stay script-free (JSON-LD data blocks are fine). Shared nginx (~30 sites): only `nginx -t && nginx -s reload`, never restart, never touch another vhost. |
+| nginx | `/etc/nginx/sites-available/{sparkwiseapp.co.uk,bluebell.kodfu.com,hivis.kodfu.com,tickover.kodfu.com,fareback.kodfu.com,burnerwise.kodfu.com}` (+ `sites-enabled` links) ← `deploy/nginx/*.conf`. Static files only, `error_page 404 /404.html`, `access_log off` (the sites promise no tracking), error logs `/var/log/nginx/kodfu-apps-<app>.error.log`. Security headers incl. a CSP with no scripts (`default-src 'none'; style-src 'self'`): the pages must stay script-free (JSON-LD data blocks are fine). Shared nginx (~30 sites): only `nginx -t && nginx -s reload`, never restart, never touch another vhost. |
 | Origin cert (Sparkwise) | `/etc/nginx/sparkwiseapp/cf-origin.{pem,key}` + `cf-origin-pull-ca.pem` (root 0600, dir 0700). Mac copy `~/.config/sparkwiseapp/origin/` (0600). Made by `deploy/cloudflare.py origin-cert`. |
 | Cloudflare settings | SSL Full (Strict), Always Use HTTPS, min TLS 1.2, Authenticated Origin Pulls (`tls_client_auth` on), Network Error Logging off, dynamic redirect `www` → apex 301 (path + query kept). All by `deploy/cloudflare.py`; token `~/.cf-registrar-token`, account `dcb9230736f5416b025beb759bd5eebb`. |
 | GoDaddy | API key on the box (`/root/.secrets/godaddy.ini`); `deploy/godaddy-a.sh` runs there. The `*.kodfu.com` wildcard points at another server (159.69.203.206, answers 200 for any name), so **never delete these A records**; to retire a host, replace its A with a TXT (see cambridgecitytaxi in `~/Code/cambridge-city-taxi/docs/deployment.md`). |
@@ -126,6 +127,7 @@ Search Console UI (owner's Google account). Submit each `https://<host>/sitemap.
 - 04/11/2026: support, privacy and terms pages on GitHub Pages (`gurkanbirer.github.io/kodfu-apps-site`).
 - 26/11/2026: Pages switched off, then back on the same day as a temporary host.
 - 27/11/2026: the five sites go live on kodfu-box (this runbook); Pages kept, with canonical links to the new hosts.
+- 02/12/2026: Burnerwise (CCN1 gas revision, Android only) added at burnerwise.kodfu.com: home, privacy and terms only, no Play link until the listing is live (then set `promote` and `on_play` to True in `tools/build.py` and add the buttons).
 
 ## Google Search Console (27/11/2026)
 

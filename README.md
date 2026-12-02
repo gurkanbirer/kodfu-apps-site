@@ -8,6 +8,7 @@ Websites for the Kodfu UK apps (owner decision 26/11/2026):
 | Bluebell | https://bluebell.kodfu.com |
 | HiVis | https://hivis.kodfu.com |
 | Tickover | https://tickover.kodfu.com |
+| Burnerwise | https://burnerwise.kodfu.com |
 | FareBack | https://fareback.co.uk (www and fareback.kodfu.com 301 here since 29/11/2026) |
 
 Each has `/` (about the app), `/privacy/`, `/terms/` and content pages (guides, free practice). FareBack is a full

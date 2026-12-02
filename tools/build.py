@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the five Kodfu app sites from src/ into <app>/ (served as is). No dependencies
+"""Build the Kodfu app sites from src/ into <app>/ (served as is). No dependencies
 (Pillow only if a screenshot in src/<app>/screens/ is missing and has to be made again).
 
-    python3 tools/build.py            # writes sparkwise/ bluebell/ hivis/ tickover/ fareback/
+    python3 tools/build.py            # writes sparkwise/ bluebell/ hivis/ tickover/ fareback/ burnerwise/
 
 Goal (owner decision 27/11/2026): conversion. Every page sends visitors to the Google Play
 listing: the app's own look, a Play button above the fold, app screenshots, CTAs after the
@@ -142,6 +142,13 @@ SOURCES = {
         ("Make a SORN", "GOV.UK", "https://www.gov.uk/make-a-sorn"),
         ("Get an MOT reminder", "GOV.UK", "https://www.gov.uk/mot-reminder"),
         ("MOT in Northern Ireland", "nidirect", "https://www.nidirect.gov.uk/articles/mot-scheme"),
+    ],
+    "burnerwise": [
+        ("The Gas Safety (Installation and Use) Regulations 1998", "legislation.gov.uk", "https://www.legislation.gov.uk/uksi/1998/2451/contents"),
+        ("Safety in the installation and use of gas systems and appliances (L56)", "Health and Safety Executive (HSE)", "https://www.hse.gov.uk/pubns/books/l56.htm"),
+        ("Domestic gas safety", "Health and Safety Executive (HSE)", "https://www.hse.gov.uk/gas/domestic/"),
+        ("Combustion appliances and fuel storage systems: Approved Document J", "GOV.UK", "https://www.gov.uk/government/publications/combustion-appliances-and-fuel-storage-systems-approved-document-j"),
+        ("Assessment standards", "IGEM", "https://www.igem.org.uk/technical/standard-setting-body/assessment.html"),
     ],
     "fareback": [
         ("Compensation and refunds", "National Rail", "https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/"),
@@ -289,6 +296,30 @@ SITES = {
 <p><strong>Tickover Pro:</strong> £7.99 a year with a 7-day free trial, or £24.99 once for lifetime. Prices include VAT.</p>
 <p><a class="btn" href="~play:footer" rel="noopener">Get Tickover on Google Play</a></p>
 <p class="muted small">For Android phones, in the United Kingdom.</p>
+</section>'''),
+    # Burnerwise (02/12/2026): pages go live before the app is on Google Play, so promote=False and no Play link anywhere.
+    # Once the Play listing is live: set promote=True and on_play=True (JSON-LD downloadUrl) (header pitch + sticky bar use pitch/sticky_sub below) and put
+    # PLAY_BTN.format(pos="footer") in place of the "Coming soon" line in `cta`. Android only: no App Store wording.
+    "burnerwise": dict(
+        host="burnerwise.kodfu.com", name="Burnerwise", tagline="CCN1 gas safety revision",
+        pkg="com.kodfu.burnerwise", category="EducationalApplication", promote=False, on_play=False, today="2026-12-02",
+        light="--bg:#FFFFFF;--fg:#14171C;--muted:#4A5260;--line:#E3E6EB;--card:#F6F7F9;--accent:#0F766E;--on-accent:#FFFFFF;--chip:#F0FDFA;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
+        dark="--bg:#111316;--fg:#ECEEF2;--muted:#B4BAC4;--line:#2A2F36;--card:#1A1D22;--accent:#2DD4BF;--on-accent:#042F2E;--chip:#134E4A;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
+        band="--band:#0F766E;--band2:#134E4A;--on-band:#FFFFFF;--band-muted:#CCFBF1;--band-chip:rgba(0,0,0,.18);--band-hl:#5EEAD4;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#0F766E",
+        band_edge="0",
+        nav=[("home", "Home", ""), ("privacy", "Privacy", "privacy/"), ("terms", "Terms", "terms/")],
+        pitch="Revise for the theory side of the CCN1 gas safety assessment on your phone: over 400 original questions in 11 topics, timed mock tests and study notes.",
+        sticky_sub="Free to try · CCN1 lifetime £9.99 once",
+        appcta_sub="Free to try · CCN1 lifetime £9.99 one-off · no subscription",
+        pro_line="CCN1 lifetime is £9.99 one-off: every question and every mock test. No subscription.",
+        notice='<strong>Independent study aid.</strong> Burnerwise is made by Kodfu Bilisim. It is not affiliated with, endorsed by or connected to Gas Safe Register, the Health and Safety Executive (HSE), IGEM, any certification body, awarding body or government body, and it does not contain real assessment questions.',
+        disclaimer='Burnerwise is an independent study aid made by Kodfu Bilisim. It is not affiliated with, endorsed by or connected to Gas Safe Register, the Health and Safety Executive (HSE), IGEM, any certification body, awarding body or government body. It cannot promise a pass, and it is not a substitute for training, the current regulations, standards and manufacturer&#8217;s instructions, or for assessment at an approved centre.',
+        cta='''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Revise for CCN1 with Burnerwise</h2></div>
+<p>Over 400 original practice questions in 11 topics, each with an explanation that names its source, timed mock tests, study notes and a &#8220;Find it fast&#8221; look-up drill. It works offline, with no ads and no account.</p>
+<p><strong>Free to download,</strong> with free questions in every topic and a free mock test.<br><strong>CCN1 lifetime, £9.99 one-off:</strong> every question and every mock test. No subscription.</p>
+<p><strong>Coming soon to Google Play.</strong></p>
+<p class="muted small">For Android phones. Burnerwise helps you revise; it cannot promise a pass.</p>
 </section>'''),
     "fareback": dict(
         host=FAREBACK_HOST, name="FareBack", tagline="Train delay claims and rail passenger rights",
@@ -615,10 +646,13 @@ def sources_card(app, pack=None):
             "sparkwise": "Exam details can change. Check with the awarding body or your exam centre before you book, and always check real installations against your own copy of BS 7671.",
             "hivis": "Test details can change. Check with CITB before you book.",
             "tickover": "Check your vehicle&#8217;s own record on GOV.UK. Tickover only shows the dates you enter.",
-            "fareback": "Each train company sets its own claim rules and makes the final decision."}[app]
-    head = "Where these facts come from" if app == "fareback" else "Official sources"
+            "fareback": "Each train company sets its own claim rules and makes the final decision.",
+            "burnerwise": "Regulations, standards and guidance change. Always work to the current versions and the manufacturer&#8217;s instructions."}[app]
+    # pages added after 28/11/2026 never use the word "official" (owner copy rule); older sites keep their heading
+    head = {"fareback": "Where these facts come from", "burnerwise": "Where the questions come from"}.get(app, "Official sources")
+    lead = {"burnerwise": "Burnerwise&#8217;s questions are written from these free public sources."}.get(app, "Check these public pages before you book, apply or claim.")
     return (f'<section class="card" aria-labelledby="sources-h">\n<h2 id="sources-h">{head}</h2>\n'
-            f'<p class="muted">Check these public pages before you book, apply or claim.</p>\n<ul class="plain">\n{items}\n</ul>\n'
+            f'<p class="muted">{lead}</p>\n<ul class="plain">\n{items}\n</ul>\n'
             f'<p class="muted small">{note}</p>\n</section>')
 
 
@@ -970,7 +1004,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     if path == "":
         lds.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": cfg["name"],
                     "description": desc, "operatingSystem": "Android", "applicationCategory": cfg["category"],
-                    "url": url, "downloadUrl": play(cfg["pkg"]), "inLanguage": "en-GB",
+                    "url": url, **({"downloadUrl": play(cfg["pkg"])} if cfg.get("on_play", True) else {}), "inLanguage": "en-GB",
                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
                     "publisher": {"@type": "Organization", "name": "Kodfu Bilisim", "email": EMAIL}})
         lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": cfg["name"], "url": url, "inLanguage": "en-GB"})
