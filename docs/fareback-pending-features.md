@@ -15,7 +15,7 @@ listing names the feature.
   `/rail-ombudsman/`, `/split-tickets/`, `/missed-connections/`, `/season-tickets/`, `/cancelled-trains/`, `/strikes/`,
   `/commuters/`, `/faq/`, `/support/`.
 
-## 1.2.0 (Claim Coach without AI): prepared 01/12/2026, behind the build gate
+## 1.2.0 (Claim Coach without AI): live on the site since 02/12/2026
 
 Reason-based replies to a rejected or underpaid claim, "Before you send" and the ticket reader are written into the
 fragments inside `<!--v12-->…<!--/v12-->` (the 1.1.0 wording they replace sits in `<!--v11-->…<!--/v11-->`). They go
@@ -68,8 +68,9 @@ sends nothing.</li>
 
 ## Log
 
-- 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only (see the deploy commit for the
-  result).
+- 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only every 15 minutes.
+- 02/12/2026 00:06 UTC: Play production shows 1.2.0 (versionCode 3638875, status completed; Play Developer API, read
+  only). `FAREBACK_PLAY_VERSION` set to "1.2" and deployed the same night; privacy policy Last updated 02/12/2026.
 
 ## Other
 

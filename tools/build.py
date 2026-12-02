@@ -78,7 +78,7 @@ FAREBACK_HOST = os.environ.get("FAREBACK_HOST", "fareback.co.uk")
 # FareBack app copy gate: describe only what the Google Play production version does. Fragments wrap copy for a
 # release in <!--v12-->…<!--/v12--> (shown only when FAREBACK_PLAY_VERSION >= 1.2) and the copy it replaces in
 # <!--v11-->…<!--/v11--> (shown only before). Set this after checking Play production (docs/deployment.md).
-FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.1")
+FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.2")
 
 E = html.escape
 
