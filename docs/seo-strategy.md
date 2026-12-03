@@ -271,6 +271,23 @@ Lipton (2024) that older pages miss.
 | `/flights/examples/` | flight delay compensation examples | short haul / long haul amounts |
 | `/flights/airlines/<airline>/` (12) | <airline> delay compensation | how to claim from <airline>, <airline> uk261 |
 
+London guides (03/12/2026; fact source `~/Code/fareback/docs/tfl-bus-refund-facts.md` Part A at `3622738`; rows per figure in
+`docs/fareback-london-pages-sources.md`; app copy behind `FAREBACK_LONDON_LIVE`). TfL brand rules: no roundel, no line
+colours, no "official", "TfL" kept out of page titles. `/london-travel/refund-or-delay-repay/` is the page closest to the
+commuters the app serves today: it keeps the train pitch and closing card and links the 12 London train company pages.
+
+| Page | Primary target | Secondary |
+| --- | --- | --- |
+| `/london-travel/` | tube delay refund / tfl delay refund | london delay refund, tfl refund 15 minutes, tfl refund 28 days |
+| `/london-travel/tube-delay-refund/` | tube delay refund | underground delay refund 15 minutes, how to claim tube refund |
+| `/london-travel/dlr-delay-refund/` | dlr delay refund | dlr delay compensation |
+| `/london-travel/overground-delay-refund/` | london overground delay refund | overground delay repay, overground refund 30 minutes |
+| `/london-travel/elizabeth-line-delay-refund/` | elizabeth line delay refund | elizabeth line delay repay, elizabeth line compensation |
+| `/london-travel/maximum-fare-refund/` | maximum fare refund | forgot to touch out refund, card clash refund, incomplete journey refund |
+| `/london-travel/refund-or-delay-repay/` | thameslink / southern / southeastern delay repay or tfl | delay repay contactless, delay repay oyster |
+| `/london-travel/claim-refused/` | tfl delay refund rejected | london travelwatch appeal, elizabeth line complaint ombudsman |
+| `/london-travel/examples/` | tube delay refund examples | |
+
 Next runs: add an airline page whenever the fact sheet confirms its row (`src/fareback/airlines.json`); watch GSC for
 which flight queries arrive before writing more.
 

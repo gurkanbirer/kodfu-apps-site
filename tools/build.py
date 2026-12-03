@@ -104,6 +104,11 @@ FAREBACK_COACH_LIVE = os.environ.get("FAREBACK_COACH_LIVE", "1") == "1"   # on s
 # and the chrome of flight pages (pitch, sticky bar, closing card) follows FB_FLIGHT_CHROME below. Turn on only when a
 # FareBack release with flights is live on Google Play production (docs/fareback-pending-features.md).
 FAREBACK_FLIGHTS_LIVE = os.environ.get("FAREBACK_FLIGHTS_LIVE", "0") == "1"   # off: no FareBack release with flights on Play yet
+# TfL refunds in the app (same owner decision). The London guides under /london-travel/ are free pages and live regardless;
+# copy that presents the APP's TfL feature sits in <!--london-->…<!--/london--> (shown only when True) and the wording it
+# replaces in <!--nolondon-->…<!--/nolondon-->; the chrome of London pages follows FB_LONDON_CHROME. Turn on only when a
+# FareBack release with TfL refunds is live on Google Play production (docs/fareback-pending-features.md).
+FAREBACK_LONDON_LIVE = os.environ.get("FAREBACK_LONDON_LIVE", "0") == "1"   # off: no FareBack release with TfL refunds on Play yet
 
 E = html.escape
 
@@ -1024,9 +1029,10 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("<!--rights-sections-->", fb_rights_sections())
         body = body.replace("<!--airline-list-->", fb_airline_list())
         body = body.replace("<!--flight-amounts-->", FB_AMOUNTS)
+        body = body.replace("<!--london-operators-->", fb_london_ops())
         body = body.replace("{{airlines}}", str(len(fb_airlines()["airlines"])))
         # a Play button right under the lead on every content page that has none of its own near the top
-        if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and not fb_wider(path):
+        if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and (not fb_wider(path) or meta.get("chrome") == "train"):
             body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
     body = body.replace("<!--ios-->", cfg.get("ios_line", IOS_LINE))
@@ -1051,7 +1057,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     promote = cfg.get("promote")
     live = cfg.get("on_play", True)   # False: the app is not on Google Play yet (Burnerwise before launch)
     if app == "fareback" and fb_wider(path):   # flights (and later TfL, parking): their own pitch, notice and closing card
-        cfg = dict(cfg, **FB_FLIGHT_CHROME[FAREBACK_FLIGHTS_LIVE])
+        cfg = dict(cfg, **fb_wider_chrome(path, meta))
     if meta.get("pack"):
         cfg = pack_cfg(cfg, meta["pack"])
         crumbs = crumbs or [("All exams", f"https://{host}/exams/")]
@@ -2045,6 +2051,9 @@ def fb_version_gate(body):
     body = body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
     keep, drop = ("flights", "noflights") if FAREBACK_FLIGHTS_LIVE else ("noflights", "flights")
     body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
+    body = body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+    keep, drop = ("london", "nolondon") if FAREBACK_LONDON_LIVE else ("nolondon", "london")
+    body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
     return body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
 
 
@@ -2254,11 +2263,23 @@ def fareback_operators(cfg, out):
 # Facts: ~/Code/fareback/docs/flight-rights-facts.md, CONFIRMED rows only; which row backs each figure on the pages:
 # docs/fareback-flight-pages-sources.md.
 
-FB_WIDER = ("flights/", "flights", "more-rights/")
+FB_WIDER = ("flights/", "flights", "more-rights/", "london-travel/")
 
 
 def fb_wider(path):
     return path.startswith(FB_WIDER)
+
+
+def fb_wider_chrome(path, meta):
+    """Pitch, sticky bar, notice, footer and closing card for a wider-rights page. London pages use FB_LONDON_CHROME;
+    meta `chrome: train` (the TfL refund or Delay Repay page) keeps the train pitch, bar and closing card, since the
+    app's train claims are what that reader needs, with the London notice and footer."""
+    if path.startswith("london-travel/"):
+        ch = FB_LONDON_CHROME[FAREBACK_LONDON_LIVE]
+        if meta.get("chrome") == "train":
+            ch = {k: ch[k] for k in ("notice", "disclaimer")}
+        return ch
+    return FB_FLIGHT_CHROME[FAREBACK_FLIGHTS_LIVE]
 
 
 # One entry per section of /more-rights/. Owner 03/12/2026: bus and coach refunds stay out; London travel (TfL refunds)
@@ -2271,7 +2292,10 @@ RIGHTS_SECTIONS = [
          text="UK261 compensation: who is covered, the £220 / £350 / £520 bands, the time limits, a letter to send the airline yourself, and what to do if it says no. Free guides.",
          links=[("flights/", "Flight delay compensation"), ("flights/claim-letter/", "Claim letter"), ("flights/airlines/", "Airlines"),
                 ("flights/claim-rejected/", "Claim rejected?")]),
-    dict(key="tfl", title="London travel (TfL refunds)", path="london-travel/", live=False, text="", links=[]),
+    dict(key="tfl", title="London travel: delay and fare refunds", path="london-travel/", live=True,
+         text="Tube and DLR 15 minutes or more late, London Overground and Elizabeth line 30 minutes or more: the single fare back if the cause was within TfL\u2019s control, claimed within 28 days. Plus maximum fare refunds, and when it is Delay Repay instead. Free guides.",
+         links=[("london-travel/", "London delay refunds"), ("london-travel/tube-delay-refund/", "Tube"),
+                ("london-travel/maximum-fare-refund/", "Maximum fare and card clash"), ("london-travel/refund-or-delay-repay/", "Refund or Delay Repay?")]),
     dict(key="parking", title="Parking tickets", path="parking-tickets/", live=False, text="", links=[]),
 ]
 
@@ -2311,6 +2335,49 @@ FB_FLIGHT_CHROME = {
 <p class="muted small"><!--ios--> General information, not legal advice; the airline decides whether to pay.</p>
 </section>'''),
 }
+
+FB_LONDON_NOTICE = '<strong>Independent guide.</strong> FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by Transport for London (TfL), London TravelWatch, the Rail Ombudsman or any train company. FareBack is not a law firm and this is not legal advice. You make every claim yourself; TfL decides whether to pay.'
+FB_LONDON_DISCLAIMER = 'FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by Transport for London, London TravelWatch, the Rail Ombudsman, National Rail or any train company. Service names are used only to say which services a refund covers. FareBack is not a law firm and this site is general information, not legal advice.'
+FB_LONDON_CHROME = {
+    False: dict(   # today: FareBack on Google Play does train claims only (Delay Repay), not TfL refunds
+        pitch="These London refund guides are free to read. FareBack itself is an Android app for train delay claims: if your commute uses Thameslink, Southern, Southeastern, SWR, c2c or another train company, it checks your trains and gets each Delay Repay claim ready.",
+        sticky_sub="Free app for train delay claims",
+        notice=FB_LONDON_NOTICE, disclaimer=FB_LONDON_DISCLAIMER,
+        cta='''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Commute on a train company&#8217;s trains?</h2></div>
+<p>The guides on this page are free. The FareBack app is for train delays: add your commute and it checks your exact train on Thameslink, Southern, Southeastern, South Western Railway, c2c, Greater Anglia or any other train company with live National Rail data, tells you what Delay Repay pays and gets your claim ready. It does not claim TfL refunds. You submit every claim yourself, and every penny goes to you.</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> Free to use; FareBack Pro is optional.</p>
+</section>'''),
+    True: dict(   # after a FareBack release with TfL refunds is live on Google Play production
+        pitch="Tube, DLR, Overground or Elizabeth line late? FareBack tells you whether TfL&#8217;s delay refund applies, when you can claim and the 28-day limit, and reminds you. You claim from your own TfL account.",
+        sticky_sub="Free · train and London claims",
+        notice=FB_LONDON_NOTICE, disclaimer=FB_LONDON_DISCLAIMER,
+        cta='''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Every late journey, worked out</h2></div>
+<p>Type in a London journey and FareBack says whether TfL&#8217;s delay refund or a train company&#8217;s Delay Repay applies, from when you can claim and by when, and reminds you before the 28 days run out. It never signs in to your TfL account: you claim yourself, and every penny goes to you.</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> General information, not legal advice; TfL decides whether to pay.</p>
+</section>'''),
+}
+
+# Train companies with trains inside London (operators.json, read on their own pages 28/11/2026), for the
+# "TfL refund or Delay Repay" page.
+FB_LONDON_OPS = ["c2c", "chiltern-railways", "gatwick-express", "great-northern", "great-western-railway", "greater-anglia",
+                 "heathrow-express", "southeastern", "southern", "south-western-railway", "thameslink", "west-midlands-railway"]
+
+
+def fb_london_ops():
+    rows = []
+    for slug in FB_LONDON_OPS:
+        o = fb_op(slug)
+        _, txt = fb_scheme(o)
+        ev = " ".join(str(x) for x in (o.get("evidence") or []))
+        payg = "Its claim page accepts your TfL journey history or statement" if re.search(r"(Oyster|contactless)[^,\]]*TfL|TfL (statement|journey)", ev) else "See its page for the proof it accepts"
+        rows.append(f'<tr><td><a href="~/train-companies/{o["slug"]}/">{E(o["name"])}</a></td><td>{E(txt[0].upper() + txt[1:])}</td><td>{payg}</td></tr>')
+    return ('<div class="table-wrap"><table><thead><tr><th>Train company</th><th>Delay Repay</th><th>Oyster or contactless proof</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
+
 
 # ADR bodies (fact sheet 7.4 to 7.12, 10.A to 10.F; read 03/12/2026)
 FB_ADR = {

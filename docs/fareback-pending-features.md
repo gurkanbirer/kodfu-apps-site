@@ -83,6 +83,26 @@ plainly that the app does train claims only. The copy that presents the app's fl
   questions yet).
 - Facts behind every figure: `docs/fareback-flight-pages-sources.md`.
 
+## TfL refunds in the app (London, owner decision 03/12/2026): written, off
+
+The **free London guides** under `/london-travel/` are live since 03/12/2026 and say the app does not claim TfL refunds.
+The copy that presents the app's TfL feature is written and **off**:
+
+- Switch: `FAREBACK_LONDON_LIVE` in `tools/build.py` (the line ends `"FAREBACK_LONDON_LIVE", "0") == "1"`; build with
+  `FAREBACK_LONDON_LIVE=1` to preview).
+- Fragments: `<!--london-->…<!--/london-->` (app boxes, positions `inline-london`, `inline-tube`, `inline-dlr`,
+  `inline-overground`, `inline-elizabeth`, `inline-maxfare`, `inline-refused`) and `<!--nolondon-->…<!--/nolondon-->`
+  (the "does not claim TfL refunds" lines). Chrome of London pages: `FB_LONDON_CHROME[FAREBACK_LONDON_LIVE]`;
+  `/london-travel/refund-or-delay-repay/` (meta `chrome: train`) keeps the train pitch, sticky bar and closing card in
+  both states, because train company Delay Repay is what the app does today.
+- **Condition to flip it:** a FareBack release whose TfL refund feature is live on **Google Play production** (Play
+  Developer API, read only: `GET tracks/production` shows that version at 100% or completed) **and** the Play listing
+  names it. Re-read the "on" copy against that release first (it must never sign in to the user's TfL account: TfL's
+  open data terms forbid scraping the Oyster site; reminders at 48 hours and before 28 days / 8 weeks only if the app
+  really sends them; free vs Pro), then build, link check, commit, deploy, push.
+- Not gated, will need a line when it goes live: home `#more-rights` paragraph, `feature_list` JSON-LD, `/faq/`, `/support/`.
+- Facts behind every figure: `docs/fareback-london-pages-sources.md`.
+
 ## Log
 
 - 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only every 15 minutes.
@@ -90,6 +110,7 @@ plainly that the app does train claims only. The copy that presents the app's fl
   `/health` and the manifest). `FAREBACK_COACH_LIVE` turned on and deployed the same morning.
 - 02/12/2026 00:06 UTC: Play production shows 1.2.0 (versionCode 3638875, status completed; Play Developer API, read
   only). `FAREBACK_PLAY_VERSION` set to "1.2" and deployed the same night; privacy policy Last updated 02/12/2026.
+- 03/12/2026: London guides live (`/london-travel/`, 9 pages); `FAREBACK_LONDON_LIVE` written and off (no FareBack release with TfL refunds on Play).
 - 03/12/2026: flight guides live (`/flights/`, 12 guide pages, 12 airline pages, `/more-rights/`); `FAREBACK_FLIGHTS_LIVE` written and off (no FareBack release with flights on Play).
 
 ## Other
