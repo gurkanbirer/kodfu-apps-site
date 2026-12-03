@@ -1279,7 +1279,7 @@ text: Practise every Part of BS 7671 with explanations that point to the regulat
 pos: inline-18th
 -->
 <h2 id="ecs-hse">ECS HS&amp;E practice</h2>
-<p>The ECS Health, Safety and Environmental assessment is the test most electrotechnical workers pass to get or renew an ECS card. It has {ecs['mock']['questionCount']} multiple-choice questions in {ecs['mock']['minutes']} minutes and is closed book. The CITB HS&amp;E test used for CSCS cards does not count for ECS. Read the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a>.</p>
+<p>The ECS Health, Safety and Environmental assessment is the test most electrotechnical workers pass to get or renew an ECS card. It has {ecs['mock']['questionCount']} multiple-choice questions in {ecs['mock']['minutes']} minutes and is closed book. The CITB HS&amp;E test used for CSCS cards does not count for ECS. Read the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a> or go to the <a href="~/ecs-hse-mock-test/">ECS mock test</a>.</p>
 {topic_links('practice/ecs-hse/', ecs, files, PER)}
 <h2 id="more-exams">Free questions for the other exams in Sparkwise</h2>
 <p>Each page has 8 to 10 free questions with answers and explanations, the real exam format and what it covers.</p>
