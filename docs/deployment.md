@@ -17,7 +17,7 @@ domain, the other four apps get `kodfu.com` subdomains, and these sites replace 
 
 | Piece | Where |
 | --- | --- |
-| Source | `src/<app>/` page fragments (+ `*.questions.json`, `mark.svg`) and `tools/build.py` (layout, CSS, nav, footer, practice pages, sitemap, robots, 404, JSON-LD). Practice questions for Sparkwise, HiVis and Burnerwise come from the shipped bundles `~/Code/exam-apps/app/assets/content/{sparkwise,hivis,burnerwise}.json`; ids marked `verify: true` in `~/Code/exam-apps/content/` are dropped again by the build. |
+| Source | `src/<app>/` page fragments (+ `*.questions.json`, `mark.svg`) and `tools/build.py` (layout, CSS, nav, footer, practice pages, sitemap, robots, 404, JSON-LD). Practice questions for Sparkwise, HiVis and Burnerwise come from the shipped bundles `~/Code/sparkwise/app/assets/content/sparkwise.json` and `~/Code/exam-apps/app/assets/content/{hivis,burnerwise}.json`; ids marked `verify: true` in those repos' `content/` are dropped again by the build. |
 | Output | `<app>/` folders (generated, committed). Never edit them by hand: `python3 tools/build.py` deletes and rewrites every `index.html` in them. |
 | Server | `kodfu-box` (Hetzner 65.108.102.251, SSH alias, port 2244, root). Files in `/srv/kodfu-apps-site/<app>/releases/<utc>-<sha>`, `/srv/kodfu-apps-site/<app>/current` → latest; last 5 releases kept. Nothing is built on the server. |
 | nginx | `/etc/nginx/sites-available/{sparkwiseapp.co.uk,bluebell.kodfu.com,hivis.kodfu.com,tickover.kodfu.com,fareback.kodfu.com,burnerwise.kodfu.com}` (+ `sites-enabled` links) ← `deploy/nginx/*.conf`. Static files only, `error_page 404 /404.html`, `access_log off` (the sites promise no tracking), error logs `/var/log/nginx/kodfu-apps-<app>.error.log`. Security headers incl. a CSP with no scripts (`default-src 'none'; style-src 'self'`): the pages must stay script-free (JSON-LD data blocks are fine). Shared nginx (~30 sites): only `nginx -t && nginx -s reload`, never restart, never touch another vhost. |
@@ -61,7 +61,7 @@ Owner decision 27/11/2026 (`~/Code/exam-apps/AGENTS.md`): the only goal is Googl
 purchases. Every page has the app's colours and mark in the header, a one-line pitch and a Play button
 above the fold (on phones a sticky bottom bar, CSS only, hidden from 760px up), CTAs inside and after
 the content, and app screenshots (`src/<app>/screens/*.webp`, 480×853, made from
-`~/Code/exam-apps/store/<app>/screenshots/android/`). Question counts in CTAs come from the shipped
+`~/Code/sparkwise/store/sparkwise/screenshots/android/`, `~/Code/exam-apps/store/<app>/screenshots/android/`). Question counts in CTAs come from the shipped
 bundles at build time (`{{count:…}}` tokens), never typed by hand. No App Store links while the iOS
 release is on hold; pages say "Android now; iPhone version not yet available."
 
@@ -141,7 +141,7 @@ it, or those properties lose verification. Every host's `sitemap.xml` is submitt
 ## Sparkwise exam pages (1.2.0, 28/11/2026)
 
 Sparkwise 1.2.0 sells each new exam on its own inside the one app (owner decision 27/11/2026 in
-`~/Code/exam-apps/AGENTS.md`; product ids and prices in `~/Code/exam-apps/config/sparkwise.json` `PRODUCTS`):
+`~/Code/exam-apps/AGENTS.md`; product ids and prices in `~/Code/sparkwise/config/sparkwise.json` `PRODUCTS`):
 PAT 2377 £7.99, EV 2921-34 £7.99, 2391-52 + 2391-50 + 2391-51 £9.99, ECS ESU £7.99, AM2 knowledge £9.99,
 EWA entry test £7.99, solar PV 2922 + battery 2923 £7.99; Pro £12.99 still covers 18th Edition + ECS HS&E;
 All exams £24.99. `PACKS` in `tools/build.py` holds each pack's page, price, sources and screenshots, and a

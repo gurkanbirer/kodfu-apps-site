@@ -21,7 +21,7 @@ priorities below; the run log is `docs/seo-log.md`.
 
 Search Console (account `info.kodfu@gmail.com`): `sc-domain:sparkwiseapp.co.uk` and URL-prefix
 properties for the four `*.kodfu.com` hosts. Keyword research and competitor notes from the store
-side: `~/Code/exam-apps/store/<brand>/aso.md` (Sparkwise, Bluebell, HiVis), `~/Code/fareback/store/aso.md`.
+side: `~/Code/sparkwise/store/sparkwise/aso.md` (Sparkwise, own repo since 03/12/2026; its prices and decisions are in `~/Code/sparkwise/AGENTS.md`), `~/Code/exam-apps/store/<brand>/aso.md` (Bluebell, HiVis), `~/Code/fareback/store/aso.md`.
 
 ## Measuring conversion (no trackers on the sites)
 
@@ -47,7 +47,7 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
    tips", "how to pass the 18th Edition" (never promise a pass), "2382-26 vs 2382-22"; for Bluebell and
    HiVis the equivalent "mock test / practice questions / app" searches. These pages lead with the
    practice offer. Since 1.2.0 each new Sparkwise exam has its own page aimed at its searches
-   (`~/Code/exam-apps/docs/electrician-exams-research-2026-11-27.md` §3): "PAT testing exam questions",
+   (`~/Code/sparkwise/docs/electrician-exams-research-2026-11-27.md` §3): "PAT testing exam questions",
    "2377 practice test", "2921-34 / EV charging exam", "2391 exam questions / revision", "ecs electrical
    safety unit questions / mock test", "am2 knowledge test / am2s / am2e mock exam", "ewa entry test
    questions (and answers pdf)", "solar pv / battery storage course exam 2922 2923". Once they have GSC
@@ -66,8 +66,8 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
 
 - Never imply official status; no logos; never copy BS 7671, the Life in the UK handbook, CITB/ECS/City &
   Guilds question banks or official text. Questions shown on the sites come only from the apps' shipped
-  bundles (`~/Code/exam-apps/app/assets/content/<brand>.json`); ids marked `verify: true` in
-  `~/Code/exam-apps/content/` are never published (the build drops them). Write any new questions in
+  bundles (`~/Code/sparkwise/app/assets/content/sparkwise.json`, `~/Code/exam-apps/app/assets/content/<brand>.json`); ids marked `verify: true` in
+  those repos' `content/` are never published (the build drops them). Write any new questions in
   the app repo's content workflow, not on the site.
 - Every factual claim (regulation numbers, exam format, fees, pass marks, Delay Repay rules) must come
   from a primary or clearly authoritative public source, linked or recorded in the commit message.

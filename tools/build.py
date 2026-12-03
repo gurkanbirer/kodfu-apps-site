@@ -15,11 +15,11 @@ Sources (edit these, never the generated <app>/ files):
                              the header), shots (comma list of screenshots for the CTA strip)
   src/<app>/<page>.questions.json   questions rendered where the fragment has <!--questions-->
   src/<app>/mark.svg         brand mark (else a letter tile); also the favicon
-  src/<app>/screens/*.webp   optimised app screenshots (made from ~/Code/exam-apps/store/<app>/
+  src/<app>/screens/*.webp   optimised app screenshots (made from <app repo>/store/<app>/
                              screenshots/android/*.png if missing), copied to <app>/assets/screens/
-  ../exam-apps/app/assets/content/<brand>.json   shipped question bundles: practice pages and
+  <app repo>/app/assets/content/<brand>.json   shipped question bundles: practice pages and
                              every question count on the sites; questions marked `verify: true`
-                             in ../exam-apps/content/ are excluded again here as a second guard.
+                             in <app repo>/content/ are excluded again here as a second guard.
 
 Fragment placeholders (all optional):
   ~/path/                    link inside the site (href or src), made relative here
@@ -68,6 +68,15 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAM_APPS = os.environ.get("EXAM_APPS", os.path.expanduser("~/Code/exam-apps"))
+# Sparkwise has its own repo since 03/12/2026 (owner decision, ~/Code/sparkwise/AGENTS.md).
+SPARKWISE = os.environ.get("SPARKWISE", os.path.expanduser("~/Code/sparkwise"))
+
+
+def app_repo(brand):
+    """The repo that holds a brand's bundle, content and store screenshots."""
+    return SPARKWISE if brand == "sparkwise" else EXAM_APPS
+
+
 EMAIL = "gurkancaner@kodfu.com"
 TODAY = "2026-11-27"
 IOS_LINE = "Android now; iPhone version not yet available."
@@ -388,8 +397,8 @@ SITES = {
 }
 
 # Sparkwise 1.2.0 (Google Play, 28/11/2026): every new exam is sold on its own inside the one app
-# (owner decision 27/11/2026, ~/Code/exam-apps/AGENTS.md; product ids and prices in
-# ~/Code/exam-apps/config/sparkwise.json PRODUCTS). `sparkwise_pro_lifetime` (£12.99) keeps covering
+# (owner decision 27/11/2026, ~/Code/sparkwise/AGENTS.md; product ids and prices in
+# ~/Code/sparkwise/config/sparkwise.json PRODUCTS). `sparkwise_pro_lifetime` (£12.99) keeps covering
 # 18th Edition + ECS HS&E; "All exams" (£24.99) covers every exam, present and future.
 # A fragment with `pack: <key>` in its meta gets the pack's sticky bar, app boxes, after-questions
 # line, closing card (<!--cta-->) and sources card (<!--sources-->). {{price:<key>|pro|all}} prints a price.
@@ -719,7 +728,7 @@ def ddmmyyyy(iso):
 
 def unverified_ids(brand):
     ids = set()
-    for f in glob.glob(os.path.join(EXAM_APPS, "content", brand, "**", "*.json"), recursive=True):
+    for f in glob.glob(os.path.join(app_repo(brand), "content", brand, "**", "*.json"), recursive=True):
         try:
             d = json.load(open(f))
         except Exception:
@@ -736,7 +745,7 @@ _BUNDLES = {}
 
 def load_bundle(brand):
     if brand not in _BUNDLES:
-        d = json.load(open(os.path.join(EXAM_APPS, "app", "assets", "content", f"{brand}.json")))
+        d = json.load(open(os.path.join(app_repo(brand), "app", "assets", "content", f"{brand}.json")))
         bad = unverified_ids(brand)
         files = d["files"]
         for f in files.values():
@@ -920,7 +929,7 @@ def ensure_screens(app, cfg, out):
         f = os.path.join(src, f"{n}.webp")
         if not os.path.exists(f):
             from PIL import Image   # only needed when a new screenshot is added
-            png = os.path.join(EXAM_APPS, "store", app, "screenshots", "android", f"{n}.png")
+            png = os.path.join(app_repo(app), "store", app, "screenshots", "android", f"{n}.png")
             os.makedirs(src, exist_ok=True)
             Image.open(png).convert("RGB").resize((SHOT_W, SHOT_H), Image.LANCZOS).save(f, "WEBP", quality=78, method=6)
         shutil.copy(f, os.path.join(dst, f"{n}.webp"))
