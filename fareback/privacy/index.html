@@ -33,16 +33,19 @@
 <main id="main" class="wrap">
 <p class="notice"><strong>Independent app.</strong> FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any train company, National Rail, Network Rail, Rail Delivery Group, Great British Railways or the Department for Transport. You submit every claim yourself; the train company decides whether to pay.</p>
 <h1>FareBack privacy policy</h1>
-<p class="muted">Last updated: 2 December 2026</p>
+<p class="muted">Last updated: 3 December 2026</p>
 
 <div class="card">
 <h2>In short</h2>
 <ul>
-<li>There is no account. We never have your name, email address, postal address or a password on our server.</li>
+<li>There is no account. We never store your name, email address, postal address or a password on our server.</li>
 <li>The details you enter for claim forms, your booking references, smartcard numbers and ticket photos stay on your
 phone.</li>
 <li>Your journeys are checked on our server under a random ID, and deleted within 35 or 60 days of the travel
 date.</li>
+<li>If you choose to use the rejection reader, the train company&#8217;s reply is sent, with your personal details
+replaced on your phone first, to be read by an AI model run by Verda in Germany. Nothing is stored; see
+<a href="#rejection-reader">Rejection reader</a>.</li>
 <li>No analytics, no crash reporting service, no advertising and no tracking.</li>
 <li>You can export your data, and <strong>Delete all my data</strong> in the app removes it from our server straight
 away.</li>
@@ -104,6 +107,42 @@ version of your IP address, using a value that changes every day. We never store
 ticket prices.</li>
 </ul>
 
+<h2 id="rejection-reader">Rejection reader (optional)</h2>
+<p>If a train company rejects or underpays your claim, you can ask FareBack to read its reply and draft an answer. This
+section applies only when you choose to use the rejection reader, in versions of the app where it is switched on. It is
+optional: the reason picker does the same job by hand, entirely on your phone, and sends nothing.</p>
+<ul>
+<li><strong>When anything is sent:</strong> only when you tap the button to send and check, each time. Before that,
+FareBack shows you exactly what will be sent, with the details it replaced highlighted, and you can edit it.</li>
+<li><strong>What is sent:</strong> the text of the train company&#8217;s reply, after FareBack has replaced on your phone
+the personal details it finds (such as your name, email address, phone number, postal address, booking and claim
+references, smartcard and card numbers) with placeholders; the facts of the journey and the claim (station names, times,
+train company, ticket type and price, claim dates and amounts); and the delay evidence for the journey. Please check the
+preview: FareBack can only replace the details it recognises.</li>
+<li><strong>Pictures and tickets never leave your phone:</strong> if you use a screenshot or photo of the reply, the text
+is read on your phone and only that text, with your details replaced, is sent. Ticket photos are never sent.</li>
+<li><strong>Who receives it:</strong> our server (hosted by Hetzner in the European Economic Area), which sends it to
+<strong>Verda</strong> (Verda Cloud Oy, Helsinki, Finland) to be read by an AI model (DeepSeek V4.1 Flash, an open model
+that Verda runs on its own infrastructure). Verda acts as our processor under its
+<a href="https://verda.com/terms-and-conditions#schedule-2-data-processing-terms" rel="noopener">Data Processing Terms</a>.
+Verda says that its inference runs in Germany, that it does not send request data to the model developer or any other
+third party, and that it engages no sub-processors for inference.</li>
+<li><strong>What Verda keeps:</strong> Verda says that prompts and outputs are not stored and are not used to train AI
+models; request context is held briefly in memory and removed within 2 hours; and it keeps operational metadata only
+(such as timestamps, source IP address, response time and token counts) for troubleshooting, security and billing,
+currently for 60 days for inference logs and 90 days in its central log database. Its terms also allow it to retain
+input or output where required by law or by enforcement authorities. Source:
+<a href="https://trust.verda.com/faq#ai-inference-and-models" rel="noopener">Verda Trust Center, AI inference and
+models</a> and <a href="https://verda.com/terms-and-conditions#schedule-5-ai-terms-of-service" rel="noopener">Verda&#8217;s AI
+Terms of Service</a> (read 03/12/2026). The source IP address Verda sees is our server&#8217;s, not yours.</li>
+<li><strong>What we keep:</strong> nothing of the text. Our server does not store the train company&#8217;s reply, the
+answer drafted for it or the list of replaced details. It keeps only a count of how many checks and drafted replies you
+used each month, under your random ID, to apply the free limit, and anonymous totals by day, train company, reason,
+verdict and outcome with no ID and no text. Our server logs record the reason category, verdict, timing and the amount
+of text processed, never the text. The result is kept on your phone with the claim.</li>
+<li><strong>Your choice, every time:</strong> you can always pick the reason yourself instead, and nothing is sent.</li>
+</ul>
+
 <h2>What we do not do</h2>
 <p>FareBack currently uses no analytics, no crash reporting service, no advertising and no tracking. We do not sell your
 data and we do not use it for marketing. If we ever add analytics or crash reporting, it will be optional and switched
@@ -115,6 +154,7 @@ off unless you turn it on, and we will update this policy before it starts.</p>
 <thead><tr><th scope="col">What we do</th><th scope="col">Lawful basis</th></tr></thead>
 <tbody>
 <tr><td>Checking your journeys, estimating amounts, sending alerts and providing FareBack Pro features you use</td><td>Contract: we need it to provide the service you asked for (Article 6(1)(b))</td></tr>
+<tr><td>Reading a train company&#8217;s reply with the optional rejection reader</td><td>Contract: you ask for it each time, and you see and confirm what is sent before it goes (Article 6(1)(b))</td></tr>
 <tr><td>Keeping the service secure and preventing abuse, including rate limits and server logs</td><td>Legitimate interests: keeping FareBack safe and available for everyone (Article 6(1)(f))</td></tr>
 <tr><td>Any analytics or crash reporting, if added in future</td><td>Consent: only if you switch it on, and you can switch it off at any time (Article 6(1)(a))</td></tr>
 </tbody>
@@ -124,6 +164,8 @@ off unless you turn it on, and we will update this policy before it starts.</p>
 <p>We share data only with the following, and only as described here:</p>
 <ul>
 <li><strong>Hetzner Online GmbH</strong> hosts our server, in a data centre in the European Economic Area.</li>
+<li><strong>Verda Cloud Oy</strong> (Finland) runs the AI model for the optional rejection reader, in Germany, only
+when you choose to use it; see <a href="#rejection-reader">Rejection reader</a>.</li>
 <li><strong>Google Firebase Cloud Messaging</strong> delivers push notifications, only when server alerts are switched
 on. It receives your push token and the text of the notification.</li>
 <li><strong>Apple and Google</strong> run the app stores and handle payments for FareBack Pro. We never see your card
@@ -138,6 +180,7 @@ random ID.</p>
 <p>Our server is in the European Economic Area, which is covered by UK adequacy regulations. Where Google or Apple
 process data outside the UK, they do so under their UK transfer safeguards: the UK International Data Transfer Agreement
 (IDTA), the UK Addendum to the EU standard contractual clauses, or the UK-US data bridge.</p>
+<p>The optional rejection reader&#8217;s model runs at Verda in Germany, also in the European Economic Area.</p>
 
 <h2 id="retention">How long we keep data</h2>
 <table>
@@ -149,6 +192,8 @@ process data outside the UK, they do so under their UK transfer safeguards: the 
 <tr><td>Push notification tokens</td><td>Deleted if not refreshed for 90 days</td></tr>
 <tr><td>Rate-limit counters</td><td>Expire within a day</td></tr>
 <tr><td>Server logs</td><td>Up to 14 days</td></tr>
+<tr><td>Rejection reader: the train company&#8217;s reply and the drafted answer</td><td>Not stored on our server; Verda holds request context in memory for up to 2 hours</td></tr>
+<tr><td>Rejection reader: monthly counts under your random ID</td><td>Deleted with your other data (when you delete your data, or 13 months after we last saw your install)</td></tr>
 <tr><td>Everything linked to an install we have not seen for 13 months</td><td>Deleted, with all its data</td></tr>
 <tr><td>Data on your phone</td><td>Until you delete it</td></tr>
 </tbody>

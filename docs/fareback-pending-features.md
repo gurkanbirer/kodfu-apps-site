@@ -25,46 +25,40 @@ live with one setting: `FAREBACK_PLAY_VERSION = "1.2"` in `tools/build.py`, afte
 on-phone list, Last updated 01/12/2026), `/rejected-claim/` and its four reason pages, `/check-before-you-claim/`, every
 train company page (button under "Why claims get rejected"). Status: see the log at the end of this file.
 
-## Waiting: AI rejection reader (Claim Coach C1), switched off
+## AI rejection reader (Claim Coach C1): privacy live 03/12/2026, site copy behind a switch
 
-Built in the app but off (`coach: "off"`) until the owner's API key exists and the quality check passes
-(`~/Code/fareback/docs/architecture/claim-coach.md` §7). **Do not mention it or AI anywhere on the site until the
-coordinator says it is live.** On that day:
+Owner decision 03/12/2026 (`~/Code/fareback/AGENTS.md`): the model is DeepSeek V4.1 Flash (`deepseek-4-1-flash-1017`),
+hosted and run by Verda (Verda Cloud Oy, Finland) on `inference.verda.com`; nothing goes to Anthropic or to DeepSeek the
+company. The Anthropic-based draft that stood here (01/12/2026) is withdrawn.
 
-1. **Privacy policy** (`src/fareback/privacy.html`): add this section after "Data stored on our server", add Anthropic to
-   the list of service providers, and move "Last updated" to that day.
+**Privacy policy: live since 03/12/2026** (`/privacy/#rejection-reader`, worded "when you choose to use the rejection
+reader", true before and after the switch). What it states about Verda, and where each point comes from (read
+03/12/2026):
+- Entity: "Verda (Verda Cloud Oy)" is the Supplier (Terms and Conditions, preamble); Verda Cloud Oy (Finland) is the
+  primary controller of its own customer data (Privacy Policy, last updated 30/10/2026); Helsinki office address in the
+  site's structured data. Business ID: not found on Verda's pages, so not stated.
+- Processor: Schedule 2 Data Processing Terms ("The Supplier shall act as a Processor on behalf of the Customer"); AI
+  Terms (Schedule 5) cl. 4.7; Trust Center FAQ "Do I need to sign a separate DPA?": no, the Data Processing Terms are
+  part of the Terms and Conditions (https://verda.com/terms-and-conditions#schedule-2-data-processing-terms).
+- Training: Schedule 5 cl. 4.5 "The Supplier does not use Input, Output or Customer Models to train any AI Model";
+  Trust Center FAQ says the same.
+- Retention: Trust Center FAQ "Prompts and outputs are not stored … Request context is held briefly in an in-memory cache
+  and evicted within 2 hours … operational metadata … 60 days for inference logs and 90 days for the central log
+  database"; Schedule 5 cl. 4.3 allows retention "where required by applicable law or enforcement authorities".
+- Location: Trust Center FAQ "Verda inference is provided from Germany (Europe)." The model page itself
+  (verda.com/models/deepseek-v4-1-flash) names no location.
+- Third parties: Trust Center FAQ: no request data is sent to the model developer or any other third party; no
+  sub-processors for inference.
+Sources: https://verda.com/terms-and-conditions (last updated 30/10/2026), https://verda.com/privacy-policy,
+https://trust.verda.com/faq#ai-inference-and-models. Re-read them if Verda changes its terms; the policy quotes them.
 
-```html
-<h2 id="claim-coach">Rejection reader (optional)</h2>
-<p>If a train company rejects or underpays your claim, you can ask FareBack to read its reply. This is optional and
-happens only when you tap <strong>Send and check</strong>, each time.</p>
-<ul>
-<li><strong>What is sent:</strong> the text of the train company&#8217;s reply, after FareBack has replaced the personal
-details it finds on your phone (your name, email address, phone number, address, booking and claim references,
-smartcard and card numbers) with placeholders, plus the facts of the journey and the claim (stations, times, train
-company, ticket type and price, claim dates and amounts) and the delay evidence. Before you send, FareBack shows you
-exactly what will be sent, with the replaced details highlighted, and you can edit it.</li>
-<li><strong>Pictures never leave your phone:</strong> if you use a screenshot or photo of the reply, the text is read on
-your phone and only the text, with your details replaced, is sent.</li>
-<li><strong>Who receives it:</strong> our server, which sends it to <strong>Anthropic</strong> (Anthropic, PBC), the
-provider of the Claude AI model, acting as our processor, to name the reason given and draft a reply. Anthropic handles
-it under its commercial API terms and standard data retention; it is not used to train its models.</li>
-<li><strong>What we keep:</strong> nothing of the text. Our server does not store the train company&#8217;s reply, the
-reply FareBack writes or the placeholder list; it keeps only counts (how many checks you used this month, to apply the
-free limit) and anonymous totals by train company and reason. The result is kept on your phone with the claim.</li>
-<li><strong>Your choice:</strong> you can always pick the reason yourself instead; that works entirely on your phone and
-sends nothing.</li>
-</ul>
-```
-
-   Check every clause against the app and server on that day (architecture §3.6 and §3.2, the consent screen wording)
-   and against Anthropic's current commercial terms before publishing; drop any clause that is not true then.
-2. Data safety (Play Console, coordinator): name the shared data type (messages / other user-generated content,
-   processed ephemerally) to match.
-3. Site copy (home, `/rejected-claim/`, its reason pages, `/faq/`, `/support/`): "Paste their reply or a screenshot:
-   FareBack swaps out your personal details on your phone, checks their reason against the train data, says honestly
-   if it looks right and drafts a reply. You edit and send it." Assessment free (3 a month), first written reply free,
-   then Pro (architecture §1). Only with the coordinator's go-ahead.
+**Site copy: written, off.** `FAREBACK_COACH_LIVE` in `tools/build.py` (default `False`). Fragments wrap the copy in
+`<!--coach-->…<!--/coach-->` (shown only when on) and the wording it replaces in `<!--nocoach-->…<!--/nocoach-->`.
+Turn on when the coordinator says the coach is live on prod (`COACH_PROD=on`, app 1.2.2 on Play): set it to `True`,
+build, link check, commit, deploy, push. Pages: home, `/rejected-claim/` and its four reason pages, `/commuters/`,
+`/faq/`, `/support/`. Money (architecture §1): reading the reply is free (3 a month), the first drafted reply is free,
+then Pro; the copy says only "free to try" and "Pro" where it names a price rule.
+Also still for the coordinator: Play Data safety for the shared text (processed ephemerally).
 
 ## Log
 
