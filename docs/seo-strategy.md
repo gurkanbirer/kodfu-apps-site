@@ -16,6 +16,7 @@ priorities below; the run log is `docs/seo-log.md`.
 | `https://bluebell.kodfu.com/` | Bluebell `com.kodfu.bluebell` (Life in the UK Test) | Play installs → Pro (£6.99). Very crowded market: win high-intent long-tail searches. | Second |
 | `https://hivis.kodfu.com/` | HiVis `com.kodfu.hivis` (CITB HS&E test for the CSCS card) | Play installs → Pro (£5.99). Test-level and topic practice searches. | Third |
 | `https://fareback.co.uk/` (fareback.kodfu.com 301s here since 29/11/2026) | FareBack `com.kodfu.fareback` (Delay Repay claims; live rail data since 27/11/2026) | Play installs → Pro (£1.99 a month / £12.99 a year). Full rail passenger-rights site since 28/11/2026: one page per train company and per right. | Occasional (see FareBack section) |
+| `https://burnerwise.kodfu.com/` | Burnerwise `com.kodfu.burnerwise` (ACS gas CCN1 theory; Android only; in Google Play review since 02/12/2026) | Play installs → CCN1 lifetime (£9.99 once). Conversion site since 03/12/2026: see the Burnerwise section. | Fourth, after HiVis; **launch gate first** |
 | `https://tickover.kodfu.com/` | Tickover: **unpublished 27/11/2026**, to be re-released by another company | None. Keep the pages up, do not invest. | — |
 
 Search Console (account `info.kodfu@gmail.com`): `sc-domain:sparkwiseapp.co.uk` and URL-prefix
@@ -84,6 +85,62 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
 - GitHub Pages switch-off: after Google has approved the 27/11/2026 Play privacy-URL changes and the
   1.1.0 / FareBack 1.0.1 updates have been out about a week (≈ from 05/12/2026), the coordinator turns
   Pages off. The routine only reports when that point looks reached.
+
+## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
+
+Site of the ACS gas app (CCN1 theory, Android only; `~/Code/exam-apps/docs/spec/07-gas-acs.md`). Built like
+sparkwiseapp.co.uk: a home page with the offer and plans, `/ccn1-exam/` (guide), `/acs-reassessment/`, the two
+high-intent pages `/ccn1-mock-exam/` and `/ccn1-questions-and-answers/`, `/gas-safety-regulations-1998/` (a GSIUR
+regulation finder), `/faq/`, and `/practice/` with one page per topic generated from the shipped pack
+(`burnerwise_practice()`: 10 questions, the first 4 study notes in full and the other headings as a "more in the app"
+line; the two free topics print every note).
+
+**Launch gate (first job of every run until done).** The app has been in Google Play's production review since
+02/12/2026 and the site is live before the listing. `SITES["burnerwise"]["on_play"]` is `False`: every `~play:` button
+renders as a "Coming soon to Google Play" label, the header button goes to `/practice/`, there is no sticky bar and no
+JSON-LD `downloadUrl`. As soon as
+`curl -s -o /dev/null -w '%{http_code}' 'https://play.google.com/store/apps/details?id=com.kodfu.burnerwise&hl=en_GB&gl=GB'`
+answers 200: set `on_play=True` in `tools/build.py`, `python3 tools/build.py burnerwise`, check a page for Play links
+with `utm_source%3Dburnerwise.kodfu.com`, `python3 tools/linkcheck.py burnerwise`, commit, `deploy/deploy.sh burnerwise`,
+`deploy/deploy.sh check`, push, log it, then delete this paragraph and the "in review" note in the table above. Never
+flip it earlier: a button to a 404 listing is worse than no button.
+
+Rules on top of the hard rules below:
+- "Gas Safe" is a registered mark: descriptive sentences only (registration, the Register itself), never in a title, H1,
+  button or claim. No logos. Never "official" or "approved".
+- Paywalled documents are never quoted and give no figures: BS 6891, BS 5440, BS 6172, BS 5871, BS 6400, BS 7967,
+  IGEM/UP/1B, IGEM/G/5, IGEM/G/11. Facts come from the shipped pack (every question has a `source`) or from the free
+  sources of spec §9.1, opened on the day and linked.
+- The real theory format (number of questions, time, pass mark) is not published: each certification body sets its own
+  papers against the IGEM criteria (CCN1 Issue 20.1). Never state one. The 40-question, 60-minute, 32-to-pass mock is
+  always "the app's own practice format". "Open book" only as attributed to a named centre's page (Leicester College,
+  read 03/12/2026: six open-book papers and one closed-book paper).
+- Android only: no iPhone or App Store wording. Theory only: the practical assessment is not covered. Never promise a pass.
+- Offer: free = two full topics, the first 3 questions and first note of every other topic, one full mock; CCN1 lifetime
+  £9.99 once = every question, every mock and Find it fast. "Pay once, no subscription" leads.
+
+Keyword targets (web searches 03/12/2026, no volumes; recheck on UK Google when GSC has data). SERP picture: templated quiz
+sites with invented formats ("45 questions, 90 minutes, 80%"), iOS apps and spam PDFs; no page says where an answer comes
+from or that the format is not published. Play-side research: `~/Code/exam-apps/store/burnerwise/aso.md`.
+
+| Page | Primary target | Secondary |
+| --- | --- | --- |
+| `/` | CCN1 revision app | ACS gas revision app, gas engineer exam app |
+| `/ccn1-mock-exam/` | CCN1 mock exam | CCN1 practice test, ACS gas mock test |
+| `/ccn1-questions-and-answers/` | CCN1 questions and answers | ACS gas exam questions, gas safe exam questions, "... pdf" |
+| `/practice/` and the 11 topic pages | free CCN1 practice questions | "<topic> questions": gas ventilation, tightness testing and purging, unsafe situations, chimney and flue, landlord gas safety check (`BW_TITLES` in `tools/build.py`) |
+| `/ccn1-exam/` | CCN1 exam, CCN1 assessment | what is CCN1, CCN1 assessment criteria, is CCN1 open book |
+| `/acs-reassessment/` | ACS gas reassessment | ACS renewal, how long does ACS last, ACS expired |
+| `/gas-safety-regulations-1998/` | gas safety installation and use regulations 1998 summary | GSIUR regulation 26(9), 34, 36, 37 |
+
+Play referrer positions on Burnerwise pages: `hero`, `sticky`, `footer`, `after-questions`, `free-pro`, `home-screens`,
+`top-topic`, `top-practice`, `top-mock`, `top-questions`, `top-guide`, `top-faq`, `inline-guide`, `inline-mock`,
+`inline-topic`, `inline-practice`.
+
+Next runs (Burnerwise), after the launch gate: request indexing for the new URLs, 3 per run, high intent first
+(`/ccn1-mock-exam/`, `/ccn1-questions-and-answers/`, `/practice/`); then one page per run only where free sources carry
+it: ventilation sizing from Approved Document J Diagram 32, flue outlet positions from Diagram 34, the landlord's gas
+safety record (regulation 36), CO alarms in rented homes. Each ends in the matching topic practice and the Play CTA.
 
 ## FareBack (owner decision 28/11/2026)
 

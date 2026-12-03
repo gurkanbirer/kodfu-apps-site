@@ -44,6 +44,11 @@ Fragment placeholders (all optional):
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
 FAQ items `<h3 class="faq-q">…</h3><div class="faq-a">…</div>` become FAQPage JSON-LD.
 
+Burnerwise (conversion site since 03/12/2026): /practice/ and one page per CCN1 topic come from the shipped bundle
+(burnerwise_practice()). SITES["burnerwise"]["on_play"] is the one switch for the Play launch: False turns every
+`~play:` button into a "Coming soon to Google Play" label (no sticky bar); True makes them live. A site's `css_extra`
+adds CSS for that site only. Rules and keyword targets: docs/seo-strategy.md, "Burnerwise".
+
 FareBack (owner decision 28/11/2026, a full rail passenger-rights site): FAREBACK_HOST below is the one setting for its
 host (canonical, sitemap, robots, utm_source; deploy/deploy.sh reads it too). src/fareback/operators.json (facts read on
 each train company's own pages) renders /train-companies/<slug>/ via fareback_operators(); fragments may use
@@ -161,6 +166,8 @@ SOURCES = {
 }
 
 PLAY_BTN = '<a class="btn play" href="~play:{pos}">Get it on Google Play</a>'
+# Shown in place of every Play button while a site's `on_play` is False (the listing is not public yet).
+SOON = '<span class="btn soon">Coming soon to Google Play</span>'
 
 SITES = {
     "sparkwise": dict(
@@ -297,29 +304,51 @@ SITES = {
 <p><a class="btn" href="~play:footer" rel="noopener">Get Tickover on Google Play</a></p>
 <p class="muted small">For Android phones, in the United Kingdom.</p>
 </section>'''),
-    # Burnerwise (02/12/2026): pages go live before the app is on Google Play, so promote=False and no Play link anywhere.
-    # Once the Play listing is live: set promote=True and on_play=True (JSON-LD downloadUrl) (header pitch + sticky bar use pitch/sticky_sub below) and put
-    # PLAY_BTN.format(pos="footer") in place of the "Coming soon" line in `cta`. Android only: no App Store wording.
+    # Burnerwise (conversion site since 03/12/2026). ONE switch for the Play launch: `on_play`.
+    # on_play=False (the app is still in Google Play's review): no link to a listing that does not exist yet. Every
+    # `~play:` button becomes a "Coming soon to Google Play" label (expand()), the header pitch offers the free
+    # questions instead, there is no sticky bar and no JSON-LD downloadUrl.
+    # on_play=True (the public Play page answers 200): buttons, header button and sticky bar go live with their
+    # install referrers. Flip it, build, deploy: docs/seo-strategy.md, "Burnerwise". Android only: no App Store wording.
     "burnerwise": dict(
         host="burnerwise.kodfu.com", name="Burnerwise", tagline="CCN1 gas safety revision",
-        pkg="com.kodfu.burnerwise", category="EducationalApplication", promote=False, on_play=False, today="2026-12-02",
+        pkg="com.kodfu.burnerwise", category="EducationalApplication", bundle="burnerwise", promote=True, on_play=False,
+        today="2026-12-03", og_image="assets/og.png", ios_line="For Android phones.", paid_name="CCN1 lifetime",
+        mocks_line="timed 40-question mock tests of 1 hour in the app&#8217;s own practice format",
+        css_extra=(".btn.soon{background:var(--chip);color:var(--fg);border:1.5px dashed var(--accent);cursor:default}\n"
+                   ".band .btn.soon{background:var(--band-chip);color:var(--on-band);border-color:var(--band-hl)}\n"
+                   ".more-notes{margin-top:16px}\n"),
         light="--bg:#FFFFFF;--fg:#14171C;--muted:#4A5260;--line:#E3E6EB;--card:#F6F7F9;--accent:#0F766E;--on-accent:#FFFFFF;--chip:#F0FDFA;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#111316;--fg:#ECEEF2;--muted:#B4BAC4;--line:#2A2F36;--card:#1A1D22;--accent:#2DD4BF;--on-accent:#042F2E;--chip:#134E4A;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#0F766E;--band2:#134E4A;--on-band:#FFFFFF;--band-muted:#CCFBF1;--band-chip:rgba(0,0,0,.18);--band-hl:#5EEAD4;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#0F766E",
         band_edge="0",
-        nav=[("home", "Home", ""), ("privacy", "Privacy", "privacy/"), ("terms", "Terms", "terms/")],
-        pitch="Revise for the theory side of the CCN1 gas safety assessment on your phone: over 400 original questions in 11 topics, timed mock tests and study notes.",
-        sticky_sub="Free to try · CCN1 lifetime £9.99 once",
+        nav=[("home", "Home", ""), ("exam", "CCN1 guide", "ccn1-exam/"), ("practice", "Free practice", "practice/"),
+             ("mock", "Mock exam", "ccn1-mock-exam/"), ("reassess", "Re-assessment", "acs-reassessment/"),
+             ("regs", "Gas regulations", "gas-safety-regulations-1998/"), ("faq", "FAQ", "faq/")],
+        pitch="Revise for the theory side of CCN1 on your phone: {{count:ccn1}} original questions in {{topics:ccn1}} topics, every answer with its source, and timed mock tests.",
+        sticky_sub="Free to try · £9.99 once, no subscription",
         appcta_sub="Free to try · CCN1 lifetime £9.99 one-off · no subscription",
-        pro_line="CCN1 lifetime is £9.99 one-off: every question and every mock test. No subscription.",
+        pro_line="CCN1 lifetime is £9.99 one-off: every question, every mock test and the Find it fast drills. No subscription.",
+        screens={
+            "01-home": ("Revise for your ACS: CCN1", "Burnerwise home screen with a readiness score, the days left to the test and today's practice"),
+            "02-results": ("Pay once. No subscription.", "A Burnerwise practice mock result: 35 of 40 with the score by area (sample data)"),
+            "03-topics": ("11 topics, every one sourced", "The Burnerwise topic list for CCN1 with progress in each topic"),
+            "04-question": ("Know where the rule is", "An answered Burnerwise question with the explanation and its source, GSIUR 1998 regulation 3(3)"),
+            "05-mock": ("Timed 40-question mocks", "A Burnerwise practice mock: question 23 of 40 with the timer and the open book label"),
+            "06-find-it-fast": ("Find it fast drills", "A Burnerwise Find it fast drill asking which regulation covers a duty, answered with the explanation"),
+            "07-notes": ("Notes for every topic", "A Burnerwise study note on ventilation and air supply"),
+            "08-progress": ("Track what needs work", "The Burnerwise progress screen with readiness, a trend and accuracy by topic (sample data)"),
+        },
+        shots=["05-mock", "04-question", "06-find-it-fast"],
         notice='<strong>Independent study aid.</strong> Burnerwise is made by Kodfu Bilisim. It is not affiliated with, endorsed by or connected to Gas Safe Register, the Health and Safety Executive (HSE), IGEM, any certification body, awarding body or government body, and it does not contain real assessment questions.',
         disclaimer='Burnerwise is an independent study aid made by Kodfu Bilisim. It is not affiliated with, endorsed by or connected to Gas Safe Register, the Health and Safety Executive (HSE), IGEM, any certification body, awarding body or government body. It cannot promise a pass, and it is not a substitute for training, the current regulations, standards and manufacturer&#8217;s instructions, or for assessment at an approved centre.',
         cta='''<section class="card cta" aria-labelledby="cta-h">
-<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Revise for CCN1 with Burnerwise</h2></div>
-<p>Over 400 original practice questions in 11 topics, each with an explanation that names its source, timed mock tests, study notes and a &#8220;Find it fast&#8221; look-up drill. It works offline, with no ads and no account.</p>
-<p><strong>Free to download,</strong> with free questions in every topic and a free mock test.<br><strong>CCN1 lifetime, £9.99 one-off:</strong> every question and every mock test. No subscription.</p>
-<p><strong>Coming soon to Google Play.</strong></p>
-<p class="muted small">For Android phones. Burnerwise helps you revise; it cannot promise a pass.</p>
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Revise for CCN1 in the Burnerwise app</h2></div>
+<p>{{count:ccn1}} original practice questions in {{topics:ccn1}} topics, each with an explanation that names the regulation or paragraph it comes from, timed 40-question mock tests, study notes and the &#8220;Find it fast&#8221; look-up drill. It works offline, with no ads and no account.</p>
+<!--shots-->
+<p><strong>Free:</strong> two full topics (gas escapes and emergency actions, combustion and carbon monoxide), three questions in every other topic and one full mock test: {{free:ccn1}} questions in all.<br><strong>CCN1 lifetime, £9.99 one-off:</strong> every question, every mock test and the Find it fast drills. No subscription: you sit this once every five years.</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> Burnerwise covers the theory side only. It helps you revise; it cannot promise a pass.</p>
 </section>'''),
     "fareback": dict(
         host=FAREBACK_HOST, name="FareBack", tagline="Train delay claims and rail passenger rights",
@@ -815,7 +844,7 @@ def after_questions(app, cfg, shown, exam_id, sub=None, label=None):
     name, mock = cfg["name"], ex["mock"]
     scope = label or ("this topic" if sub and not sub.startswith("group:") else ex["short"])
     worked_txt = f", and {worked} with a step-by-step worked solution" if worked else ""
-    mock_txt = f"timed {mock['questionCount']}-question mock {'exams' if app == 'sparkwise' else 'tests'} of {duration(mock['minutes'])}"
+    mock_txt = cfg.get("mocks_line") or f"timed {mock['questionCount']}-question mock {'exams' if app == 'sparkwise' else 'tests'} of {duration(mock['minutes'])}"
     if sub:
         whole = f" Across the whole {ex['short']} there are {ex['n']:,} questions in {len(ex['topics'])} topics, plus {mock_txt}."
     else:
@@ -823,7 +852,7 @@ def after_questions(app, cfg, shown, exam_id, sub=None, label=None):
     if free == n:
         free_txt = f"<strong>All {n:,} are free</strong> in the app."
     else:
-        free_txt = f"<strong>{free:,} of them are free</strong> in the app, the rest come with Pro."
+        free_txt = f"<strong>{free:,} of them are free</strong> in the app, the rest come with {cfg.get('paid_name', 'Pro')}."
     return f"""<section class="card aq" aria-labelledby="aq-h">
 <h2 id="aq-h">You&#8217;ve seen {shown} of {n:,} questions {'in ' + E(scope) if scope else ''}</h2>
 <p>The {E(name)} app has all {n:,}, each with an explanation{worked_txt}.{whole}</p>
@@ -868,7 +897,7 @@ def after_sample(cfg, shown, key):
     worked_txt = f", and {worked} calculations have a step-by-step worked solution" if worked else ""
     return f"""<section class="card aq" aria-labelledby="aq-h">
 <h2 id="aq-h">You&#8217;ve seen {shown} of {n:,} questions for the {E(label)}</h2>
-<p>The {E(cfg['name'])} app has all {n:,} across {topics} topics, each with an explanation and where to look{worked_txt}. It also has {p.get('mocks', 'timed mock exams')}.</p>
+<p>The {E(cfg['name'])} app has all {n:,} across {topics} topics, each with an explanation and where to look{worked_txt}. It also has {p.get('mocks') or cfg.get('mocks_line', 'timed mock exams')}.</p>
 <p><strong>{free:,} of them are free</strong> in the app. {cfg['pro_line']}</p>
 <p>{PLAY_BTN.format(pos='after-questions')}</p>
 <p class="muted ios"><!--ios--></p>
@@ -959,11 +988,14 @@ def expand(app, cfg, path, body, meta):
         if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/"):
             body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
-    body = body.replace("<!--ios-->", IOS_LINE)
+    body = body.replace("<!--ios-->", cfg.get("ios_line", IOS_LINE))
     body = fill_counts(body, cfg.get("bundle"))
     # old hard-coded store links get a referrer too
     plain = re.escape(play(cfg["pkg"]))
     body = re.sub(rf'href="{plain}"', 'href="~play:inline"', body)
+    if not cfg.get("on_play", True):   # not on Google Play yet: never link to a listing that does not exist
+        body = re.sub(r'<a class="btn[^"]*" href="~play:[\w-]+"[^>]*>.*?</a>', SOON, body, flags=re.S)
+        body = re.sub(r'<a [^>]*href="~play:[\w-]+"[^>]*>(.*?)</a>', r"\1", body, flags=re.S)
     body = re.sub(r'href="~play:([\w-]+)"', lambda m: f'href="{E(play_link(cfg, path, m.group(1)))}"', body)
     return body
 
@@ -976,6 +1008,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     nav_key = meta.get("nav", "home" if path == "" else "")
     legal = path in ("privacy/", "terms/")
     promote = cfg.get("promote")
+    live = cfg.get("on_play", True)   # False: the app is not on Google Play yet (Burnerwise before launch)
     if meta.get("pack"):
         cfg = pack_cfg(cfg, meta["pack"])
         crumbs = crumbs or [("All exams", f"https://{host}/exams/")]
@@ -1032,10 +1065,14 @@ def page(app, cfg, path, meta, body, crumbs=None):
         top = f'<div class="hero">{hero}</div>'
     elif promote:
         pitch = fill_counts(meta.get("pitch") or cfg["pitch"], cfg.get("bundle"))
-        top = (f'<div class="pitch"><p>{pitch}</p>'
-               f'<a class="btn play" href="{E(play_link(cfg, path, "hero"))}">Get it on Google Play</a></div>')
+        if live:
+            top = (f'<div class="pitch"><p>{pitch}</p>'
+                   f'<a class="btn play" href="{E(play_link(cfg, path, "hero"))}">Get it on Google Play</a></div>')
+        else:   # before launch the header offers the free questions on the site instead of a dead store link
+            top = (f'<div class="pitch"><p>{pitch} <strong>Android app coming soon to Google Play.</strong></p>'
+                   f'<a class="btn play" href="{relink_href("practice/", path)}">Try free questions</a></div>')
     sticky = ""
-    if promote:
+    if promote and live:
         sticky = (f'<div class="sticky" role="complementary" aria-label="Get {E(cfg["name"])}"><div class="wrap">'
                   f'<img src="{pre}favicon.svg" width="36" height="36" alt="">'
                   f'<span class="s-txt"><strong>{E(cfg["name"])}</strong><small>{meta.get("sticky") or cfg["sticky_sub"]}</small></span>'
@@ -1290,6 +1327,112 @@ pos: inline-top
             "nav": "practice",
             "pitch": "Try free questions here, then practise all {{count:operatives}} Operatives questions in the HiVis app, with timed 50-question mocks."}
     write(out, "practice/", page("hivis", cfg, "practice/", meta, body))
+    return total
+
+
+# ---------- Burnerwise: free practice by topic (shipped CCN1 pack) ----------
+
+BW_TITLES = {   # search wording per topic (docs/seo-strategy.md, Burnerwise keyword targets)
+    "legislation": "Gas Safety Regulations Questions (GSIUR): CCN1 Practice",
+    "landlords": "Landlord Gas Safety Check Questions: CCN1 Practice",
+    "emergency": "Gas Escape and Emergency Questions: CCN1 Practice",
+    "combustion-co": "Combustion and Carbon Monoxide Questions: CCN1",
+    "unsafe-situations": "Unsafe Situations Questions: CCN1 Gas Practice",
+    "ventilation": "Gas Ventilation Questions: CCN1 Practice with Answers",
+    "pipework": "Gas Pipework Questions: CCN1 Practice with Answers",
+    "tightness-purging": "Tightness Testing and Purging Questions: CCN1 Practice",
+    "meters-controls": "Gas Meter and Emergency Control Questions: CCN1",
+    "appliances": "Gas Appliance Questions: CCN1 Practice with Answers",
+    "chimneys-flues": "Chimney and Flue Questions: CCN1 Practice with Answers",
+}
+BW_NOTES_SHOWN = 4   # notes printed in full on a paid topic's page; the free topics print all of theirs
+
+
+def bw_low(t):
+    """'Landlords, safety checks and CO alarms' -> 'landlords, safety checks and CO alarms' (keeps CO, GSIUR)."""
+    return t[0].lower() + t[1:]
+
+
+def bw_notes(tf, t, free_topic):
+    notes = tf.get("notes") or []
+    if not notes:
+        return ""
+    shown = notes if free_topic else notes[:BW_NOTES_SHOWN]
+    parts = "".join(f'<h3>{E(n["heading"])}</h3><p>{E(n["body"])}</p>' for n in shown)
+    rest = notes[len(shown):]
+    more = ""
+    if rest:
+        more = (f'<p class="more-notes"><strong>{len(rest)} more notes on this topic are in the app:</strong> '
+                + "; ".join(E(bw_low(n["heading"])) for n in rest) + ".</p>")
+    return (f'<section class="card notes" aria-labelledby="notes-h"><h2 id="notes-h">Revision notes: {E(bw_low(t["title"]))}</h2>'
+            f'{parts}{more}</section>')
+
+
+def burnerwise_practice(cfg, out):
+    files = load_bundle("burnerwise")
+    PER = 10
+    ex = files["manifest.ccn1.json"]
+    F = facts("burnerwise")["exams"]["ccn1"]
+    topics = ex["topics"]
+    host = cfg["host"]
+    total = 0
+    for i, t in enumerate(topics):
+        tf = files[t["file"]]
+        qs = pick(tf["questions"], PER)
+        total += len(qs)
+        info = F["topics"][t["id"]]
+        path = f"practice/{t['id']}/"
+        nxt, prv = topics[(i + 1) % len(topics)], topics[i - 1]
+        low = bw_low(t["title"])
+        free = ("this whole topic is free in the app" if info["free_topic"] else
+                f"{info['free']} are free in the app and the rest come with CCN1 lifetime, £9.99 once")
+        body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › {E(t.get('part', ''))}</p>
+<h1>{E(t['title'])}: free CCN1 practice questions</h1>
+<p class="lead">{E(t['summary'])}</p>
+<p class="muted">{len(qs)} original questions from the Burnerwise app, each with the answer, an explanation and the source it rests on. Try to find each answer in the document it names before you open it: knowing where a rule is matters more than memorising it. No sign-up, nothing saved. These are not the real assessment questions: no app or website can show you those.</p>
+<p>{PLAY_BTN.format(pos='top-topic')} <a class="btn ghost" href="~/ccn1-mock-exam/">How the practice mock works</a></p>
+{render_questions(qs)}
+<!--after-questions:ccn1/{t['id']} shown={len(qs)}-->
+{bw_notes(tf, t, info['free_topic'])}
+<h2 id="more">More CCN1 topics</h2>
+<ul class="links"><li><a href="~/practice/{prv['id']}/">Previous: {E(prv['title'])}<span>{E(prv['summary'])}</span></a></li>
+<li><a href="~/practice/{nxt['id']}/">Next: {E(nxt['title'])}<span>{E(nxt['summary'])}</span></a></li>
+<li><a href="~/ccn1-exam/">CCN1 guide<span>What the assessment covers, who sets it and how to prepare</span></a></li>
+<li><a href="~/ccn1-questions-and-answers/">CCN1 questions and answers<span>Ten more free questions across every topic</span></a></li></ul>
+<!--cta-->"""
+        title = BW_TITLES[t["id"]]
+        if len(title) + 13 <= 60:
+            title += " | Burnerwise"
+        desc = next(d for d in (
+            f"Free CCN1 practice questions on {low}, with answers, explanations and the source of each rule. Original questions, no sign-up.",
+            f"Free CCN1 practice questions on {low}, with answers, explanations and sources. No sign-up.",
+            f"Free CCN1 practice questions on {low}, with answers and sources.") if len(d) <= 158)
+        meta = {"title": title, "description": desc, "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY),
+                "pitch": f"The Burnerwise app has all {info['n']} CCN1 questions on {E(low)}, each with its source: {free}."}
+        write(out, path, page("burnerwise", cfg, path, meta, body, [("Free practice", f"https://{host}/practice/")]))
+    m = ex["mock"]
+    body = f"""<h1>Free CCN1 practice questions by topic</h1>
+<p class="lead">{total} free practice questions for the theory side of the ACS core domestic natural gas safety assessment (CCN1), in {len(topics)} topics, each with the answer, an explanation and the source of the rule.</p>
+<p>{PLAY_BTN.format(pos='top-practice')} <a class="btn ghost" href="~/ccn1-questions-and-answers/">Ten mixed questions</a></p>
+<p class="muted">Free, with no sign-up and nothing saved. Every question is original and comes from the Burnerwise app, which has all {{{{count:ccn1}}}}; only questions we have checked against a free public source are published. They are not the real assessment questions: no app or website can show you those.</p>
+<h2 id="topics">Choose a topic</h2>
+<p>The topics follow the areas of the CCN1 assessment criteria that can be revised from free public sources: the Gas Safety (Installation and Use) Regulations 1998, HSE&#8217;s Approved Code of Practice L56 and Approved Document J. Each page has {PER} questions and revision notes. Read the <a href="~/ccn1-exam/">CCN1 guide</a> for what the assessment covers, or the <a href="~/gas-safety-regulations-1998/">regulation finder</a> to see which regulation covers what.</p>
+{topic_links('practice/', ex, files, PER)}
+<!--appcta
+title: All {{{{count:ccn1}}}} CCN1 questions and timed mock tests in the app
+text: Every topic with explanations that name the regulation or paragraph, study notes, the Find it fast look-up drill and {m['questionCount']}-question practice mocks timed at {m['minutes']} minutes. {{{{free:ccn1}}}} of the questions and one full mock are free.
+pos: inline-practice
+-->
+<h2 id="mock">Ready for a timed test?</h2>
+<ul class="links"><li><a href="~/ccn1-mock-exam/">CCN1 mock exam<span>How the {m['questionCount']}-question practice mock works, a timing plan and ten free questions</span></a></li>
+<li><a href="~/acs-reassessment/">ACS re-assessment guide<span>The five-year renewal, when to book and how to revise for it</span></a></li></ul>
+<!--cta-->
+<!--sources-->"""
+    meta = {"title": "Free CCN1 Practice Questions by Topic (ACS Gas) | Burnerwise",
+            "description": f"{total} free CCN1 practice questions in {len(topics)} topics for the ACS core gas safety assessment, with answers, explanations and sources. No sign-up.",
+            "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY),
+            "pitch": "Try free questions here, then revise all {{count:ccn1}} in the Burnerwise app, with timed practice mocks and every answer sourced."}
+    write(out, "practice/", page("burnerwise", cfg, "practice/", meta, body))
     return total
 
 
@@ -1907,7 +2050,7 @@ def build(app):
     global CSS_VERSION
     cfg = SITES[app]
     out = os.path.join(ROOT, app)
-    css = CSS % cfg
+    css = CSS % cfg + cfg.get("css_extra", "")
     CSS_VERSION = hashlib.sha1(css.encode()).hexdigest()[:8]
     # remove previously generated pages (keeps README.md)
     for f in glob.glob(os.path.join(out, "**", "index.html"), recursive=True):
@@ -1938,6 +2081,8 @@ def build(app):
         extra = sparkwise_practice(cfg, out)
     if app == "hivis":
         extra = hivis_practice(cfg, out)
+    if app == "burnerwise":
+        extra = burnerwise_practice(cfg, out)
     if app == "fareback":
         extra = fareback_operators(cfg, out) + fareback_routes(cfg, out)
         body, meta = fb_auto_page()

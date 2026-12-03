@@ -12,12 +12,12 @@ domain, the other four apps get `kodfu.com` subdomains, and these sites replace 
 | Bluebell | https://bluebell.kodfu.com | GoDaddy `A bluebell` → 65.108.102.251, TTL 600 | box `*.kodfu.com` wildcard (Let's Encrypt, certbot + GoDaddy DNS-01, renews itself) |
 | HiVis | https://hivis.kodfu.com | GoDaddy `A hivis` → 65.108.102.251 | same wildcard |
 | Tickover | https://tickover.kodfu.com | GoDaddy `A tickover` → 65.108.102.251 | same wildcard |
-| Burnerwise | https://burnerwise.kodfu.com (since 02/12/2026; Android only, not yet on Play: `promote=False`, `on_play=False`) | GoDaddy `A burnerwise` → 65.108.102.251 | same wildcard |
+| Burnerwise | https://burnerwise.kodfu.com (since 02/12/2026; conversion site since 03/12/2026; Android only, not yet on Play: `on_play=False`, see `docs/seo-strategy.md`, "Burnerwise") | GoDaddy `A burnerwise` → 65.108.102.251 | same wildcard |
 | FareBack | https://fareback.co.uk (www → apex 301; fareback.kodfu.com → 301 to the same path, since 29/11/2026) | Cloudflare zone `be4ffacf61aa0ec5cab6a0852817648a` (Registrar, bought 29/11/2026, NS `mariah`/`phil.ns.cloudflare.com`): proxied `A` apex + `www` → 65.108.102.251. Old name: GoDaddy `A fareback` → 65.108.102.251 (keep: it serves the 301) | Cloudflare edge; origin: Cloudflare Origin CA cert (apex + `*.fareback.co.uk`, RSA, to 25/11/2041) in `/etc/nginx/fareback/` + Authenticated Origin Pulls. fareback.kodfu.com: the `*.kodfu.com` wildcard |
 
 | Piece | Where |
 | --- | --- |
-| Source | `src/<app>/` page fragments (+ `*.questions.json`, `mark.svg`) and `tools/build.py` (layout, CSS, nav, footer, practice pages, sitemap, robots, 404, JSON-LD). Practice questions for Sparkwise and HiVis come from the shipped bundles `~/Code/exam-apps/app/assets/content/{sparkwise,hivis}.json`; ids marked `verify: true` in `~/Code/exam-apps/content/` are dropped again by the build. |
+| Source | `src/<app>/` page fragments (+ `*.questions.json`, `mark.svg`) and `tools/build.py` (layout, CSS, nav, footer, practice pages, sitemap, robots, 404, JSON-LD). Practice questions for Sparkwise, HiVis and Burnerwise come from the shipped bundles `~/Code/exam-apps/app/assets/content/{sparkwise,hivis,burnerwise}.json`; ids marked `verify: true` in `~/Code/exam-apps/content/` are dropped again by the build. |
 | Output | `<app>/` folders (generated, committed). Never edit them by hand: `python3 tools/build.py` deletes and rewrites every `index.html` in them. |
 | Server | `kodfu-box` (Hetzner 65.108.102.251, SSH alias, port 2244, root). Files in `/srv/kodfu-apps-site/<app>/releases/<utc>-<sha>`, `/srv/kodfu-apps-site/<app>/current` → latest; last 5 releases kept. Nothing is built on the server. |
 | nginx | `/etc/nginx/sites-available/{sparkwiseapp.co.uk,bluebell.kodfu.com,hivis.kodfu.com,tickover.kodfu.com,fareback.kodfu.com,burnerwise.kodfu.com}` (+ `sites-enabled` links) ← `deploy/nginx/*.conf`. Static files only, `error_page 404 /404.html`, `access_log off` (the sites promise no tracking), error logs `/var/log/nginx/kodfu-apps-<app>.error.log`. Security headers incl. a CSP with no scripts (`default-src 'none'; style-src 'self'`): the pages must stay script-free (JSON-LD data blocks are fine). Shared nginx (~30 sites): only `nginx -t && nginx -s reload`, never restart, never touch another vhost. |
@@ -128,6 +128,7 @@ Search Console UI (owner's Google account). Submit each `https://<host>/sitemap.
 - 26/11/2026: Pages switched off, then back on the same day as a temporary host.
 - 27/11/2026: the five sites go live on kodfu-box (this runbook); Pages kept, with canonical links to the new hosts.
 - 02/12/2026: Burnerwise (CCN1 gas revision, Android only) added at burnerwise.kodfu.com: home, privacy and terms only, no Play link until the listing is live (then set `promote` and `on_play` to True in `tools/build.py` and add the buttons).
+- 03/12/2026: Burnerwise became a conversion site (owner: "siteyi seo ve convertiona dönük yap"): 21 pages (home, guide, re-assessment, mock exam, questions and answers, GSIUR regulation finder, FAQ, practice hub and 11 topic pages from the shipped pack), share card, screenshots. One switch for the Play launch: `on_play` in `SITES["burnerwise"]` (False: every Play button is a "Coming soon to Google Play" label, no sticky bar; True: live buttons with install referrers). `css_extra` in a site's config adds CSS for that site only, so the shared stylesheet and the other sites' files stay byte-identical.
 
 ## Google Search Console (27/11/2026)
 
