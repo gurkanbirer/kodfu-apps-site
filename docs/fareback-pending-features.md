@@ -52,9 +52,9 @@ reader", true before and after the switch). What it states about Verda, and wher
 Sources: https://verda.com/terms-and-conditions (last updated 30/10/2026), https://verda.com/privacy-policy,
 https://trust.verda.com/faq#ai-inference-and-models. Re-read them if Verda changes its terms; the policy quotes them.
 
-**Site copy: written, off.** `FAREBACK_COACH_LIVE` in `tools/build.py` (default `False`). Fragments wrap the copy in
+**Site copy: written, off.** `FAREBACK_COACH_LIVE` in `tools/build.py` (the line ends `"FAREBACK_COACH_LIVE", "0") == "1"`; change the `"0"` to `"1"`, or build with `FAREBACK_COACH_LIVE=1` to preview). Fragments wrap the copy in
 `<!--coach-->…<!--/coach-->` (shown only when on) and the wording it replaces in `<!--nocoach-->…<!--/nocoach-->`.
-Turn on when the coordinator says the coach is live on prod (`COACH_PROD=on`, app 1.2.2 on Play): set it to `True`,
+Turn on when the coordinator says the coach is live on prod (`COACH_PROD=on`, app 1.2.2 on Play): flip it,
 build, link check, commit, deploy, push. Pages: home, `/rejected-claim/` and its four reason pages, `/commuters/`,
 `/faq/`, `/support/`. Money (architecture §1): reading the reply is free (3 a month), the first drafted reply is free,
 then Pro; the copy says only "free to try" and "Pro" where it names a price rule.

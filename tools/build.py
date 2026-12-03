@@ -93,6 +93,11 @@ FAREBACK_HOST = os.environ.get("FAREBACK_HOST", "fareback.co.uk")
 # release in <!--v12-->…<!--/v12--> (shown only when FAREBACK_PLAY_VERSION >= 1.2) and the copy it replaces in
 # <!--v11-->…<!--/v11--> (shown only before). Set this after checking Play production (docs/deployment.md).
 FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.2")
+# The optional AI rejection reader (Claim Coach C1, owner decision 03/12/2026: DeepSeek hosted by Verda in Germany).
+# Copy for it sits in <!--coach-->…<!--/coach--> (shown only when True) and the wording it replaces in
+# <!--nocoach-->…<!--/nocoach-->. Turn on only when the coordinator says the coach is live on prod
+# (docs/fareback-pending-features.md). The privacy policy section is live regardless.
+FAREBACK_COACH_LIVE = os.environ.get("FAREBACK_COACH_LIVE", "0") == "1"
 
 E = html.escape
 
@@ -2000,6 +2005,9 @@ def fareback_routes(cfg, out):
 def fb_version_gate(body):
     live12 = tuple(int(x) for x in FAREBACK_PLAY_VERSION.split(".")[:2]) >= (1, 2)
     keep, drop = ("v12", "v11") if live12 else ("v11", "v12")
+    body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
+    body = body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+    keep, drop = ("coach", "nocoach") if FAREBACK_COACH_LIVE else ("nocoach", "coach")
     body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
     return body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
 
