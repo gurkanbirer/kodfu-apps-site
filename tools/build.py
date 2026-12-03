@@ -97,7 +97,7 @@ FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.2")
 # Copy for it sits in <!--coach-->…<!--/coach--> (shown only when True) and the wording it replaces in
 # <!--nocoach-->…<!--/nocoach-->. Turn on only when the coordinator says the coach is live on prod
 # (docs/fareback-pending-features.md). The privacy policy section is live regardless.
-FAREBACK_COACH_LIVE = os.environ.get("FAREBACK_COACH_LIVE", "0") == "1"
+FAREBACK_COACH_LIVE = os.environ.get("FAREBACK_COACH_LIVE", "1") == "1"   # on since 03/12/2026 (coach live in prod)
 
 E = html.escape
 

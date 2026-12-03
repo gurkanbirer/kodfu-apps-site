@@ -25,7 +25,7 @@ live with one setting: `FAREBACK_PLAY_VERSION = "1.2"` in `tools/build.py`, afte
 on-phone list, Last updated 01/12/2026), `/rejected-claim/` and its four reason pages, `/check-before-you-claim/`, every
 train company page (button under "Why claims get rejected"). Status: see the log at the end of this file.
 
-## AI rejection reader (Claim Coach C1): privacy live 03/12/2026, site copy behind a switch
+## AI rejection reader (Claim Coach C1): live 03/12/2026 (privacy and site copy)
 
 Owner decision 03/12/2026 (`~/Code/fareback/AGENTS.md`): the model is DeepSeek V4.1 Flash (`deepseek-4-1-flash-1017`),
 hosted and run by Verda (Verda Cloud Oy, Finland) on `inference.verda.com`; nothing goes to Anthropic or to DeepSeek the
@@ -63,6 +63,8 @@ Also still for the coordinator: Play Data safety for the shared text (processed 
 ## Log
 
 - 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only every 15 minutes.
+- 03/12/2026: coach live in prod since 03:42 UTC (server `2f96fbe`, app 1.2.2 on Play, Verda/Germany; coordinator checked
+  `/health` and the manifest). `FAREBACK_COACH_LIVE` turned on and deployed the same morning.
 - 02/12/2026 00:06 UTC: Play production shows 1.2.0 (versionCode 3638875, status completed; Play Developer API, read
   only). `FAREBACK_PLAY_VERSION` set to "1.2" and deployed the same night; privacy policy Last updated 02/12/2026.
 
