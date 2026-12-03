@@ -6,6 +6,18 @@ for anything a reader sees; worked-example distances come from section 11 (the r
 shown on the pages as "about … km, our own estimate"). Anything without a row was taken off the page. Re-check this
 file whenever the fact sheet changes, and before `FAREBACK_FLIGHTS_LIVE` is turned on.
 
+## Update 03/12/2026 (later): licence classes from section 13
+
+Fact sheet commit `68b4130` added section 13 (machine-friendly airline table, 56 rows, 16 CONFIRMED) and re-checked
+section 10 (UK licences from the CAA licence holder and AOC lists; EU/other by the operating company's country). The 16
+CONFIRMED rows are all brands already built: easyJet (UK Limited `UK`, Europe GmbH `EU`, Switzerland S.A. `EEA-CH`),
+TUI Airways `UK`, Loganair `UK`, Wizz Air (UK `UK`, Hungary `EU`, Malta `EU`), Aer Lingus `EU`, TAP `EU`, Volotea `EU`,
+Pegasus, Delta, Air Canada, WestJet and Singapore Airlines `other`. Each airline page now states the operating company's
+licence class and what follows from it: `UK` → departing UK, into the UK, into the EU (1.1 to 1.3); `EU` → departing UK and
+into the UK (1.1, 1.2); `other` → departing UK only, not into the UK (1.1, 1.4). `EEA-CH` (easyJet Switzerland): no
+conclusion for flights into the UK, because 1.22's result is the agent's reading; 1.23 and 1.24 (Channel Islands, Isle of
+Man, Gibraltar) likewise stay off the pages. No new airline pages: every other row is PARTIAL.
+
 ## Left out on purpose (no CONFIRMED row on 03/12/2026)
 
 - Airline pages for every directory row not marked CONFIRMED (British Airways, BA CityFlyer, BA Euroflyer, easyJet Europe

@@ -109,6 +109,11 @@ FAREBACK_FLIGHTS_LIVE = os.environ.get("FAREBACK_FLIGHTS_LIVE", "0") == "1"   # 
 # replaces in <!--nolondon-->…<!--/nolondon-->; the chrome of London pages follows FB_LONDON_CHROME. Turn on only when a
 # FareBack release with TfL refunds is live on Google Play production (docs/fareback-pending-features.md).
 FAREBACK_LONDON_LIVE = os.environ.get("FAREBACK_LONDON_LIVE", "0") == "1"   # off: no FareBack release with TfL refunds on Play yet
+# Parking ticket appeals in the app (same owner decision). The parking guides under /parking-tickets/ are free pages and
+# live regardless; app copy sits in <!--parking-->…<!--/parking--> (shown only when True) and the wording it replaces in
+# <!--noparking-->…<!--/noparking-->; chrome follows FB_PARKING_CHROME. Turn on only when a FareBack release with parking
+# appeals is live on Google Play production (docs/fareback-pending-features.md).
+FAREBACK_PARKING_LIVE = os.environ.get("FAREBACK_PARKING_LIVE", "0") == "1"   # off: no FareBack release with parking appeals on Play yet
 
 E = html.escape
 
@@ -2054,6 +2059,9 @@ def fb_version_gate(body):
     body = body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
     keep, drop = ("london", "nolondon") if FAREBACK_LONDON_LIVE else ("nolondon", "london")
     body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
+    body = body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+    keep, drop = ("parking", "noparking") if FAREBACK_PARKING_LIVE else ("noparking", "parking")
+    body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
     return body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
 
 
@@ -2263,7 +2271,7 @@ def fareback_operators(cfg, out):
 # Facts: ~/Code/fareback/docs/flight-rights-facts.md, CONFIRMED rows only; which row backs each figure on the pages:
 # docs/fareback-flight-pages-sources.md.
 
-FB_WIDER = ("flights/", "flights", "more-rights/", "london-travel/")
+FB_WIDER = ("flights/", "flights", "more-rights/", "london-travel/", "parking-tickets/")
 
 
 def fb_wider(path):
@@ -2274,8 +2282,8 @@ def fb_wider_chrome(path, meta):
     """Pitch, sticky bar, notice, footer and closing card for a wider-rights page. London pages use FB_LONDON_CHROME;
     meta `chrome: train` (the TfL refund or Delay Repay page) keeps the train pitch, bar and closing card, since the
     app's train claims are what that reader needs, with the London notice and footer."""
-    if path.startswith("london-travel/"):
-        ch = FB_LONDON_CHROME[FAREBACK_LONDON_LIVE]
+    if path.startswith(("london-travel/", "parking-tickets/")):
+        ch = (FB_LONDON_CHROME[FAREBACK_LONDON_LIVE] if path.startswith("london-travel/") else FB_PARKING_CHROME[FAREBACK_PARKING_LIVE])
         if meta.get("chrome") == "train":
             ch = {k: ch[k] for k in ("notice", "disclaimer")}
         return ch
@@ -2296,7 +2304,10 @@ RIGHTS_SECTIONS = [
          text="Tube and DLR 15 minutes or more late, London Overground and Elizabeth line 30 minutes or more: the single fare back if the cause was within TfL\u2019s control, claimed within 28 days. Plus maximum fare refunds, and when it is Delay Repay instead. Free guides.",
          links=[("london-travel/", "London delay refunds"), ("london-travel/tube-delay-refund/", "Tube"),
                 ("london-travel/maximum-fare-refund/", "Maximum fare and card clash"), ("london-travel/refund-or-delay-repay/", "Refund or Delay Repay?")]),
-    dict(key="parking", title="Parking tickets", path="parking-tickets/", live=False, text="", links=[]),
+    dict(key="parking", title="Parking tickets", path="parking-tickets/", live=True,
+         text="Council Penalty Charge Notice or private Parking Charge Notice? Which one you have, the deadlines at each stage, the grounds that work, the new private parking code from 21/12/2026, station car parks, and letters to send yourself. Free guides.",
+         links=[("parking-tickets/", "Which ticket is it?"), ("parking-tickets/private-parking-charge-appeal/", "Private charge appeal"),
+                ("parking-tickets/council-pcn-appeal/", "Council PCN appeal"), ("parking-tickets/station-car-park/", "Station car parks")]),
 ]
 
 
@@ -2379,6 +2390,32 @@ def fb_london_ops():
             + "".join(rows) + "</tbody></table></div>")
 
 
+FB_PARKING_NOTICE = '<strong>Independent guide.</strong> FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any council, Transport for London, the Department for Infrastructure, any parking company, POPLA, the IAS or any tribunal. FareBack gives general information, not legal advice. Check the dates on your own notice. You send your appeal yourself.'
+FB_PARKING_DISCLAIMER = 'FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any council, Transport for London, the Department for Infrastructure, any parking company or trade association, POPLA, the IAS, any tribunal or any train company. FareBack is not a law firm and this site is general information, not legal advice.'
+FB_PARKING_CHROME = {
+    False: dict(   # today: FareBack on Google Play does train claims only, not parking appeals
+        pitch="These parking ticket guides are free to read. FareBack itself is an Android app for train delay claims: if you also commute by train, it checks your trains and gets each Delay Repay claim ready.",
+        sticky_sub="Free app for train delay claims",
+        notice=FB_PARKING_NOTICE, disclaimer=FB_PARKING_DISCLAIMER,
+        cta='''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Also travel by train?</h2></div>
+<p>The guides on this page are free. The FareBack app is for train delays in Great Britain: add a journey or your commute and it checks your exact train with live National Rail data, tells you what you can claim under Delay Repay, gets your claim ready and helps you challenge a refusal. It does not handle parking tickets. You submit every claim yourself, and every penny goes to you.</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> Free to use; FareBack Pro is optional.</p>
+</section>'''),
+    True: dict(   # after a FareBack release with parking appeals is live on Google Play production
+        pitch="Parking ticket? FareBack tells you which kind it is, works out every deadline from the dates on your notice, picks the grounds that fit and writes the appeal you send. General information, not legal advice.",
+        sticky_sub="Free · parking and train claims",
+        notice=FB_PARKING_NOTICE, disclaimer=FB_PARKING_DISCLAIMER,
+        cta='''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Appeal it yourself, with FareBack</h2></div>
+<p>Enter the dates on your notice and FareBack says whether it is a council PCN or a private charge, works out the discount date and each appeal deadline, suggests the grounds that fit what happened and the evidence to attach, and writes the appeal for you to send. It reminds you before each deadline. You send everything yourself.</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> General information, not legal advice; the council, operator or tribunal decides.</p>
+</section>'''),
+}
+
+
 # ADR bodies (fact sheet 7.4 to 7.12, 10.A to 10.F; read 03/12/2026)
 FB_ADR = {
     "aviationadr": dict(name="AviationADR", url="https://www.aviationadr.org.uk/",
@@ -2415,6 +2452,33 @@ FB_AMOUNTS = '''<div class="table-wrap"><table>
 <p class="muted small">Per passenger, fixed: not linked to what the ticket cost. Distance is the great-circle distance to your final destination.</p>'''
 
 
+def fb_airline_covered(n, lic):
+    """Coverage by operating licence class (flight fact sheet 1.1 to 1.6 and section 13, CONFIRMED rows only). EEA/Swiss
+    licences get no conclusion: the sheet marks their treatment (1.22) as the agent's reading."""
+    if not lic:
+        return ""
+    def one(name, cls, country):
+        nm = E(name)
+        if cls == "UK":
+            return (f"<li><strong>{nm}</strong> holds a UK operating licence from the CAA. UK261 covers its flights departing the UK, "
+                    f"its flights into the UK from anywhere, and its flights into the EU from outside the UK.</li>")
+        if cls == "EU":
+            where = f" ({E(country)})" if country else ""
+            return (f"<li><strong>{nm}</strong> is licensed in an EU country{where}. UK261 covers its flights departing the UK and its "
+                    f"flights into the UK; flights departing the EU fall under the EU&#8217;s own rules.</li>")
+        if cls == "EEA-CH":
+            return (f"<li><strong>{nm}</strong> is licensed in {E(country)}, which is not an EU country. UK261 covers its flights departing "
+                    f"the UK. For a flight into the UK, ask {n} which rules it applies: we have not confirmed how UK261 treats it.</li>")
+        return (f"<li><strong>{nm}</strong> is licensed outside the UK and the EU ({E(country)}). UK261 covers its flights departing "
+                f"the UK; its flights into the UK are not covered by UK261.</li>")
+    many = len(lic) > 1
+    intro = (f"<p>{n} flies under {len(lic)} companies with different licences, and the one that operated your flight decides. "
+             f"Check which company operated yours, and ask {n} if you are not sure.</p>" if many else "")
+    return (intro + "<ul>" + "".join(one(*x) for x in lic) + "</ul>"
+            "<p>A connection booked as one trip counts as one flight from the first airport. Codeshare? Claim from the airline "
+            "that flew the plane, not the one that sold the ticket.</p>")
+
+
 def fb_airline_page(cfg, a, prev, nxt):
     n = E(a["name"])
     adr = FB_ADR[a["adr"]]
@@ -2422,7 +2486,7 @@ def fb_airline_page(cfg, a, prev, nxt):
     notes = "".join(f"<li>{x}</li>" for x in a.get("notes", []))
     src = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(t)}</a> <span class="muted">({E(p)})</span></li>' for t, p, u in a["sources"])
     checked = ddmmyyyy(a["checked"])
-    covered = a.get("covered") or (
+    covered = fb_airline_covered(n, a.get("licences")) or a.get("covered") or (
         f"<p>UK261 covers every {n} flight that <strong>departs a UK airport</strong>. A flight <strong>into</strong> the UK from "
         f"outside is covered only if the airline that flew the plane holds a UK or EU operating licence; we have not confirmed "
         f"{n}&#8217;s licence at a primary source, so for a flight into the UK, ask {n} which rules it applies. A connection booked "

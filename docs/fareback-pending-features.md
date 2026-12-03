@@ -103,6 +103,25 @@ The copy that presents the app's TfL feature is written and **off**:
 - Not gated, will need a line when it goes live: home `#more-rights` paragraph, `feature_list` JSON-LD, `/faq/`, `/support/`.
 - Facts behind every figure: `docs/fareback-london-pages-sources.md`.
 
+## Parking ticket appeals in the app (owner decision 03/12/2026): written, off
+
+The **free parking guides** under `/parking-tickets/` are live since 03/12/2026 and say the app does not handle parking
+tickets. The copy that presents the app's parking feature is written and **off**:
+
+- Switch: `FAREBACK_PARKING_LIVE` in `tools/build.py` (the line ends `"FAREBACK_PARKING_LIVE", "0") == "1"`; build with
+  `FAREBACK_PARKING_LIVE=1` to preview).
+- Fragments: `<!--parking-->…<!--/parking-->` (app boxes, positions `inline-parking`, `inline-pcn`, `inline-private`,
+  `inline-code`, `inline-keeper`, `inline-grounds`, `inline-letters`, `inline-ignored`) and `<!--noparking-->…<!--/noparking-->`.
+  Chrome of parking pages: `FB_PARKING_CHROME[FAREBACK_PARKING_LIVE]`; `/parking-tickets/station-car-park/` (meta
+  `chrome: train`) keeps the train pitch, sticky bar, closing card and its train app box in both states.
+- **Condition to flip it:** a FareBack release whose parking appeal feature is live on **Google Play production** (Play
+  Developer API, read only: `GET tracks/production` shows that version at 100% or completed) **and** the Play listing
+  names it. Re-read the "on" copy against that release first (which ticket types and nations it handles, whether it
+  reminds before each deadline, free vs Pro; it must never file or sign anything for the user or suggest a false
+  statement), then build, link check, commit, deploy, push.
+- Not gated, will need a line when it goes live: home `#more-rights` paragraph, `feature_list` JSON-LD, `/faq/`, `/support/`.
+- Facts behind every figure: `docs/fareback-parking-pages-sources.md`.
+
 ## Log
 
 - 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only every 15 minutes.
@@ -110,6 +129,7 @@ The copy that presents the app's TfL feature is written and **off**:
   `/health` and the manifest). `FAREBACK_COACH_LIVE` turned on and deployed the same morning.
 - 02/12/2026 00:06 UTC: Play production shows 1.2.0 (versionCode 3638875, status completed; Play Developer API, read
   only). `FAREBACK_PLAY_VERSION` set to "1.2" and deployed the same night; privacy policy Last updated 02/12/2026.
+- 03/12/2026: parking guides live (`/parking-tickets/`, 10 pages); `FAREBACK_PARKING_LIVE` written and off (no FareBack release with parking appeals on Play). Airline pages state licence classes from the flight sheet's section 13.
 - 03/12/2026: London guides live (`/london-travel/`, 9 pages); `FAREBACK_LONDON_LIVE` written and off (no FareBack release with TfL refunds on Play).
 - 03/12/2026: flight guides live (`/flights/`, 12 guide pages, 12 airline pages, `/more-rights/`); `FAREBACK_FLIGHTS_LIVE` written and off (no FareBack release with flights on Play).
 

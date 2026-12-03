@@ -1,11 +1,11 @@
 {
  "checked": "2026-12-03",
- "source": "~/Code/fareback/docs/flight-rights-facts.md section 10 (rows with status CONFIRMED only, read 03/12/2026 at commit 308ba6b); ADR bodies from 7.7 to 7.11 and 10.D",
+ "source": "~/Code/fareback/docs/flight-rights-facts.md sections 10 and 13 (rows with status CONFIRMED only; section 13 at commit 68b4130 for licence classes); ADR bodies from 7.7 to 7.11 and 10.D",
  "airlines": [
   {
    "slug": "aer-lingus",
    "name": "Aer Lingus",
-   "row": "10 #17",
+   "row": "10 #17; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -21,12 +21,19 @@
      "Aer Lingus",
      "https://www.aerlingus.com/support/customer-care/requests-and-enquiries/"
     ]
+   ],
+   "licences": [
+    [
+     "Aer Lingus Limited",
+     "EU",
+     "Ireland"
+    ]
    ]
   },
   {
    "slug": "air-canada",
    "name": "Air Canada",
-   "row": "10 #42",
+   "row": "10 #42; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -44,12 +51,19 @@
      "Air Canada",
      "https://www.aircanada.com/ca/en/aco/home/fly/flight-information/flight-disruptions.html"
     ]
+   ],
+   "licences": [
+    [
+     "Air Canada",
+     "other",
+     "Canada"
+    ]
    ]
   },
   {
    "slug": "delta",
    "name": "Delta Air Lines",
-   "row": "10 #40",
+   "row": "10 #40; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -67,12 +81,19 @@
      "Delta Air Lines",
      "https://www.delta.com/us/en/change-cancel/exit-eu-compensation"
     ]
+   ],
+   "licences": [
+    [
+     "Delta Air Lines Inc.",
+     "other",
+     "USA"
+    ]
    ]
   },
   {
    "slug": "easyjet",
    "name": "easyJet",
-   "row": "10 #4",
+   "row": "10 #4; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -90,12 +111,29 @@
      "easyJet",
      "https://www.easyjet.com/claim/en/eu261"
     ]
+   ],
+   "licences": [
+    [
+     "easyJet UK Limited",
+     "UK",
+     ""
+    ],
+    [
+     "easyJet Europe Airline GmbH",
+     "EU",
+     ""
+    ],
+    [
+     "easyJet Switzerland S.A.",
+     "EEA-CH",
+     "Switzerland"
+    ]
    ]
   },
   {
    "slug": "loganair",
    "name": "Loganair",
-   "row": "10 #9",
+   "row": "10 #9; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -111,12 +149,19 @@
      "Loganair",
      "https://www.loganair.co.uk/compensation/"
     ]
+   ],
+   "licences": [
+    [
+     "Loganair Limited",
+     "UK",
+     ""
+    ]
    ]
   },
   {
    "slug": "pegasus",
    "name": "Pegasus Airlines",
-   "row": "10 #38",
+   "row": "10 #38; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -132,12 +177,19 @@
      "Pegasus Airlines",
      "https://www.flypgs.com/en/useful-info/other-info/passenger-rights"
     ]
+   ],
+   "licences": [
+    [
+     "Pegasus Airlines",
+     "other",
+     "Türkiye"
+    ]
    ]
   },
   {
    "slug": "singapore-airlines",
    "name": "Singapore Airlines",
-   "row": "10 #45",
+   "row": "10 #45; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -154,12 +206,19 @@
     ]
    ],
    "claim_note": "This is Singapore Airlines&#8217; passenger rights page; follow it to the airline&#8217;s claim or feedback route.",
-   "notes": []
+   "notes": [],
+   "licences": [
+    [
+     "Singapore Airlines Limited",
+     "other",
+     "Singapore"
+    ]
+   ]
   },
   {
    "slug": "tap-air-portugal",
    "name": "TAP Air Portugal",
-   "row": "10 #24",
+   "row": "10 #24; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -177,12 +236,19 @@
      "TAP Air Portugal",
      "https://www.flytap.com/en-gb/help/delays-cancellations"
     ]
+   ],
+   "licences": [
+    [
+     "TAP Portugal",
+     "EU",
+     "Portugal"
+    ]
    ]
   },
   {
    "slug": "tui",
    "name": "TUI Airways",
-   "row": "10 #7",
+   "row": "10 #7; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -209,12 +275,19 @@
      "TUI Airways",
      "https://www.tui.co.uk/destinations/contact-us/flight-delays"
     ]
+   ],
+   "licences": [
+    [
+     "TUI Airways Limited",
+     "UK",
+     ""
+    ]
    ]
   },
   {
    "slug": "volotea",
    "name": "Volotea",
-   "row": "10 #29",
+   "row": "10 #29; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -240,12 +313,19 @@
     ]
    ],
    "claim_note": "We found no claim form page on Volotea&#8217;s site: its passenger rights document and its contact page are the routes it publishes.",
-   "notes": []
+   "notes": [],
+   "licences": [
+    [
+     "Volotea, S.L.",
+     "EU",
+     "Spain"
+    ]
+   ]
   },
   {
    "slug": "westjet",
    "name": "WestJet",
-   "row": "10 #43",
+   "row": "10 #43; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -261,12 +341,19 @@
      "WestJet",
      "https://www.westjet.com/en-us/interruptions/eu-alternate-dispute/european-regulation"
     ]
+   ],
+   "licences": [
+    [
+     "WestJet",
+     "other",
+     "Canada"
+    ]
    ]
   },
   {
    "slug": "wizz-air",
    "name": "Wizz Air",
-   "row": "10 #13",
+   "row": "10 #13; section 13 (commit 68b4130)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -283,6 +370,23 @@
      "Wizz Air claims and compensation (EC261)",
      "Wizz Air",
      "https://www.wizzair.com/en-gb/help-centre/my-wizz-account/claims-and-compensation/ec261-regulation"
+    ]
+   ],
+   "licences": [
+    [
+     "Wizz Air UK Limited",
+     "UK",
+     ""
+    ],
+    [
+     "Wizz Air Hungary Ltd",
+     "EU",
+     "Hungary"
+    ],
+    [
+     "Wizz Air Malta Limited",
+     "EU",
+     "Malta"
     ]
    ]
   }

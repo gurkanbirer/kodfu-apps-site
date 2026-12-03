@@ -288,6 +288,24 @@ commuters the app serves today: it keeps the train pitch and closing card and li
 | `/london-travel/claim-refused/` | tfl delay refund rejected | london travelwatch appeal, elizabeth line complaint ombudsman |
 | `/london-travel/examples/` | tube delay refund examples | |
 
+Parking guides (03/12/2026; fact source `~/Code/fareback/docs/parking-appeal-facts.md`, CONFIRMED rows only; rows per
+figure in `docs/fareback-parking-pages-sources.md`; app copy behind `FAREBACK_PARKING_LIVE`). Never link the look-alike
+POPLA domain; only popla.co.uk and theias.org. `/parking-tickets/station-car-park/` keeps the train pitch and closing
+card (closest to the commuters the app serves today).
+
+| Page | Primary target | Secondary |
+| --- | --- | --- |
+| `/parking-tickets/` | parking ticket appeal uk | penalty charge notice vs parking charge notice, which parking ticket |
+| `/parking-tickets/council-pcn-appeal/` | how to appeal a pcn | pcn appeal deadline, traffic penalty tribunal, london tribunals parking |
+| `/parking-tickets/private-parking-charge-appeal/` | private parking charge appeal | popla appeal, ias appeal, parking charge notice appeal |
+| `/parking-tickets/code-of-practice/` | private parking code of practice 2026 | parking charge cap £100, parking appeals charter |
+| `/parking-tickets/station-car-park/` | station car park fine | train station parking charge appeal, apcoa station parking |
+| `/parking-tickets/keeper-liability/` | parking charge keeper liability | notice to keeper 14 days, do I have to name the driver |
+| `/parking-tickets/appeal-grounds/` | parking ticket appeal grounds | wrong number plate parking appeal, broken parking machine, parking grace period |
+| `/parking-tickets/appeal-letters/` | parking appeal letter template | pcn appeal letter, private parking appeal letter |
+| `/parking-tickets/ignored-parking-charge/` | ignore private parking ticket | parking charge letter of claim, parking ccj |
+| `/parking-tickets/examples/` | parking ticket examples | |
+
 Next runs: add an airline page whenever the fact sheet confirms its row (`src/fareback/airlines.json`); watch GSC for
 which flight queries arrive before writing more.
 
