@@ -20,7 +20,7 @@ priorities below; the run log is `docs/seo-log.md`.
 | `https://tickover.kodfu.com/` | Tickover: **unpublished 27/11/2026**, to be re-released by another company | None. Keep the pages up, do not invest. | — |
 
 Search Console (account `info.kodfu@gmail.com`): `sc-domain:sparkwiseapp.co.uk` and URL-prefix
-properties for the four `*.kodfu.com` hosts. Keyword research and competitor notes from the store
+properties for the `*.kodfu.com` hosts (`https://burnerwise.kodfu.com/` added 03/12/2026, verified by the HTML file, sitemap submitted). Keyword research and competitor notes from the store
 side: `~/Code/sparkwise/store/sparkwise/aso.md` (Sparkwise, own repo since 03/12/2026; its prices and decisions are in `~/Code/sparkwise/AGENTS.md`), `~/Code/exam-apps/store/<brand>/aso.md` (Bluebell, HiVis), `~/Code/fareback/store/aso.md`.
 
 ## Measuring conversion (no trackers on the sites)
@@ -137,8 +137,9 @@ Play referrer positions on Burnerwise pages: `hero`, `sticky`, `footer`, `after-
 `top-topic`, `top-practice`, `top-mock`, `top-questions`, `top-guide`, `top-faq`, `inline-guide`, `inline-mock`,
 `inline-topic`, `inline-practice`.
 
-Next runs (Burnerwise), after the launch gate: request indexing for the new URLs, 3 per run, high intent first
-(`/ccn1-mock-exam/`, `/ccn1-questions-and-answers/`, `/practice/`); then one page per run only where free sources carry
+Next runs (Burnerwise), after the launch gate: request indexing for the remaining URLs, 3 per run, high intent first
+(`/practice/`, `/ccn1-exam/`, `/acs-reassessment/`, then the topic pages; `/`, `/ccn1-mock-exam/` and
+`/ccn1-questions-and-answers/` were requested 03/12/2026); then one page per run only where free sources carry
 it: ventilation sizing from Approved Document J Diagram 32, flue outlet positions from Diagram 34, the landlord's gas
 safety record (regulation 36), CO alarms in rented homes. Each ends in the matching topic practice and the Play CTA.
 
