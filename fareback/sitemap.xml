@@ -1,27 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fareback.co.uk/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fareback.co.uk/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://fareback.co.uk/automatic-delay-repay/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://fareback.co.uk/cancelled-trains/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/check-before-you-claim/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://fareback.co.uk/commuters/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/delay-repay/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://fareback.co.uk/faq/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fareback.co.uk/faq/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://fareback.co.uk/missed-connections/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/privacy/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/prove-train-was-late/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://fareback.co.uk/rail-ombudsman/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://fareback.co.uk/rejected-claim/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://fareback.co.uk/rejected-claim/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://fareback.co.uk/routes/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/season-tickets/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/split-tickets/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/strikes/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/support/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://fareback.co.uk/terms/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fareback.co.uk/terms/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://fareback.co.uk/train-companies/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://fareback.co.uk/rejected-claim/no-proof-of-ticket/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://fareback.co.uk/rejected-claim/out-of-time/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://fareback.co.uk/rejected-claim/train-on-time/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://fareback.co.uk/rejected-claim/underpaid/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://fareback.co.uk/rejected-claim/appeal-letter/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/rejected-claim/no-proof-of-ticket/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/rejected-claim/out-of-time/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/rejected-claim/train-on-time/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/rejected-claim/underpaid/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://fareback.co.uk/routes/basingstoke-to-london/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/routes/bedford-to-london/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fareback.co.uk/routes/birmingham-to-london/</loc><lastmod>2026-11-29</lastmod></url>
@@ -66,4 +68,26 @@
   <url><loc>https://fareback.co.uk/train-companies/transpennine-express/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://fareback.co.uk/train-companies/transport-for-wales/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://fareback.co.uk/train-companies/west-midlands-railway/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/avanti-west-coast/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/c2c/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/caledonian-sleeper/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/chiltern-railways/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/crosscountry/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/east-midlands-railway/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/grand-central/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/great-western-railway/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/greater-anglia/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/hull-trains/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/lner/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/lumo/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/merseyrail/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/northern/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/scotrail/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/south-western-railway/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/southeastern/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/southern/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/thameslink/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/transpennine-express/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/transport-for-wales/rejected/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://fareback.co.uk/train-companies/west-midlands-railway/rejected/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>

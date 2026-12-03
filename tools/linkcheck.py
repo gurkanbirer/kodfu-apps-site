@@ -86,7 +86,24 @@ def main():
                 bad.append(f"{os.path.relpath(f, ROOT)}: {href} (no file)")
             elif frag and t and t.endswith(".html") and frag not in pages.get(t, parse(t)).ids:
                 bad.append(f"{os.path.relpath(f, ROOT)}: {href} (no id '{frag}')")
-    print(f"{args[0]}: {len(pages)} HTML files, {sum(len(p.links) for p in pages.values())} links, {len(bad)} broken internal")
+    # orphans: pages in the sitemap that no other page links to
+    linked = set()
+    for f, p in pages.items():
+        for href in p.links:
+            if not re.match(r"^(https?:|mailto:|data:|#)", href):
+                t = target_file(os.path.dirname(f), href)
+                if t and os.path.normpath(t) != os.path.normpath(f):
+                    linked.add(os.path.normpath(t))
+    sm = os.path.join(site, "sitemap.xml")
+    orphans = []
+    if os.path.exists(sm):
+        for loc in re.findall(r"<loc>https?://[^/]+/(.*?)</loc>", open(sm, encoding="utf-8").read()):
+            f = os.path.normpath(os.path.join(site, loc, "index.html"))
+            if loc and f not in linked:
+                orphans.append(loc)
+    print(f"{args[0]}: {len(pages)} HTML files, {sum(len(p.links) for p in pages.values())} links, {len(bad)} broken internal, {len(orphans)} orphan pages")
+    for o in orphans:
+        print("  ORPHAN", o)
     for b in bad:
         print("  BROKEN", b)
     if live:

@@ -69,7 +69,48 @@
      "Passenger's Charter 2026 (PDF)",
      "https://www.avantiwestcoast.co.uk/-/media/avanti-pdfs/avanti-policies/2026/passenger-charter-2026.pdf"
     ]
-   ]
+   ],
+   "appeal": {
+    "page": true,
+    "how": "Log in to your Delay Repay account, or use the link in the decision email, and appeal. Avanti says to appeal if you have more information, need to change details, or think it made a mistake.",
+    "review": "If things still aren't settled, you can ask Avanti to look at its decision again; it replies in writing with its reasons or the changes.",
+    "contact": [
+     "Online: Avanti's complaint form on railhelp.co.uk",
+     "Email: customer.resolutions@avantiwestcoast.co.uk",
+     "Phone: 0345 528 0253 (08:00 to 22:00, every day)",
+     "Post: Avanti West Coast, Customer Resolutions Centre, The Square, 2 Broad Street West, Sheffield S1 2BQ"
+    ],
+    "complaints_url": "https://www.railhelp.co.uk/avantiwestcoast/make-a-complaint",
+    "response": "Its complaint handling page aims to reply within 28 working days; its older procedure PDF says 10 working days usually and 95% within 20. Delay Repay claims are processed within 20 working days.",
+    "reasons": [
+     "submitted outside 28 days",
+     "the ticket was not valid for the journey claimed",
+     "proof of purchase not acceptable (journey, ticket type, price and ticket number must be visible)",
+     "no delay of 15 minutes or more, often because the train you travelled on was given instead of the one you planned to catch",
+     "planned engineering works had amended the timetable",
+     "the journey date was entered wrongly",
+     "the delay was with a different train company",
+     "compensation is capped at a full day's travel"
+    ],
+    "reasons_label": "Avanti lists these 'common reasons for turning down a claim'",
+    "sources": [
+     [
+      "Delay Repay, why was my claim rejected",
+      "https://www.avantiwestcoast.co.uk/help-and-support/delay-repay"
+     ],
+     [
+      "Complaint handling policy",
+      "https://www.avantiwestcoast.co.uk/About-us/Policies-and-procedures/complaint-handling-policy"
+     ]
+    ],
+    "orr": "Avanti West Coast",
+    "orr_fy": {
+     "name": "Avanti West Coast",
+     "closed": 1739436,
+     "approved": 1474136,
+     "within20": 99.82
+    }
+   }
   },
   {
    "slug": "c2c",
@@ -135,7 +176,37 @@
    ],
    "commuter": false,
    "reject": [],
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": true,
+    "how": "Use 'Appeal an existing delay repay claim' on c2c's claim site with your claim reference (it starts 'c2c/DR') and the email address used on the claim. c2c revisits the claim and sends a further decision.",
+    "contact": [
+     "Online: c2c contact form (type 'Complaint')",
+     "Email: contact@c2crail.co.uk",
+     "Phone: 0345 744 4422",
+     "Post: FREEPOST c2c Customer Relations"
+    ],
+    "complaints_url": "https://www.c2c-online.co.uk/help-feedback/contact-us/",
+    "response": "c2c aims to respond to 95% of complaints within 20 working days.",
+    "ombudsman": "c2c's contact page says you can go to the Rail Ombudsman after a deadlock letter or 8 weeks; its complaints leaflet says 40 working days.",
+    "sources": [
+     [
+      "Delay Repay, how do I appeal a decision",
+      "https://www.c2c-online.co.uk/help-feedback/delay-repay/"
+     ],
+     [
+      "Contact us",
+      "https://www.c2c-online.co.uk/help-feedback/contact-us/"
+     ]
+    ],
+    "orr": "c2c",
+    "orr_fy": {
+     "name": "c2c",
+     "closed": 20208,
+     "approved": 15346,
+     "within20": 99.49
+    }
+   }
   },
   {
    "slug": "caledonian-sleeper",
@@ -193,7 +264,42 @@
    ],
    "commuter": false,
    "reject": [],
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": true,
+    "how": "Caledonian Sleeper publishes no internal appeal for Delay Repay: it explains a decline and says you can appeal to the Rail Ombudsman, with details on its contact page. Quote your CSW or CST booking reference.",
+    "contact": [
+     "Online: contact form, 'Complaint'",
+     "Email: enquiry@sleeper.scot",
+     "Phone: 0330 060 0500",
+     "Post: Caledonian Sleeper, 1 Union Street, Inverness IV1 1PP"
+    ],
+    "complaints_url": "https://www.sleeper.scot/help-support/contact-us/",
+    "response": "Caledonian Sleeper aims to respond fully to complaints within 10 working days; its policy commits to 95% within 20.",
+    "reasons": [
+     "the automatic claim link was not clicked within 28 days",
+     "bookings paid with American Express cannot be compensated",
+     "claims more than 28 days after travel"
+    ],
+    "reasons_label": "Caledonian Sleeper's after-your-trip page sets these limits",
+    "sources": [
+     [
+      "After your trip",
+      "https://www.sleeper.scot/help-support/after-your-trip/"
+     ],
+     [
+      "Contact us",
+      "https://www.sleeper.scot/help-support/contact-us/"
+     ]
+    ],
+    "orr": "Caledonian Sleeper",
+    "orr_fy": {
+     "name": "Caledonian Sleeper",
+     "closed": 7163,
+     "approved": 6939,
+     "within20": 98.67
+    }
+   }
   },
   {
    "slug": "chiltern-railways",
@@ -260,7 +366,37 @@
     ]
    ],
    "commuter": false,
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": true,
+    "how": "Log in to Chiltern's Delay Repay site and log an appeal with your claim reference (Chiltern's help centre gives this route; its compensation page does not).",
+    "review": "A follow-up is escalated to a supervisor or contact centre manager only if you ask for it.",
+    "contact": [
+     "Online: Chiltern's refunds and complaints form",
+     "Email: customer.service@chilternrailways.co.uk",
+     "Phone: 03456 005 165 (08:00 to 20:00, every day)",
+     "Post: Freepost Chiltern Railways"
+    ],
+    "complaints_url": "https://www.chilternrailways.co.uk/contact-us",
+    "response": "Chiltern's 2025 complaints procedure targets 95% of complaints answered within 10 working days, with updates every 10 working days after that.",
+    "sources": [
+     [
+      "What if I'm still not happy with the outcome of my claim",
+      "https://support.chilternrailways.co.uk/hc/en-gb/articles/9800262478749-What-if-I-m-still-not-happy-with-the-outcome-of-my-claim-complaint"
+     ],
+     [
+      "Complaints handling procedure 2025 (PDF)",
+      "https://www.chilternrailways.co.uk/sites/default/files/files/timetables/Chiltern%20Railways_Complaints%20Handling%20Procedure_2025_ACCESSIBLE.pdf"
+     ]
+    ],
+    "orr": "Chiltern Railways",
+    "orr_fy": {
+     "name": "Chiltern Railways",
+     "closed": 81640,
+     "approved": 68876,
+     "within20": 99.92
+    }
+   }
   },
   {
    "slug": "crosscountry",
@@ -319,7 +455,44 @@
     ]
    ],
    "commuter": false,
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": true,
+    "how": "CrossCountry publishes no Delay Repay appeal route. Its claim site lets you view a previous claim (claim reference and postcode), and its phone line has an option for Delay Repay queries (03447 369 123, option 3). To challenge a decision, write to Customer Relations.",
+    "review": "If you are unhappy with the first reply and contact CrossCountry again, a manager reviews it and replies with their name and position, explaining the Rail Ombudsman.",
+    "contact": [
+     "Online: CrossCountry contact form",
+     "Email: customer.relations@crosscountrytrains.co.uk",
+     "Phone: 03447 369 123 (option 4 Customer Relations)",
+     "Post: Customer Relations Team, 5th Floor, Multistory, 18 The Priory Queensway, Birmingham B4 6BS"
+    ],
+    "complaints_url": "https://www.crosscountrytrains.co.uk/help-support/contact-us",
+    "response": "CrossCountry aims to send a full reply within 10 working days; valid Delay Repay claims are resolved within 20 days, then up to 10 more days to pay.",
+    "reasons": [
+     "you knew about the delay before buying the ticket",
+     "an emergency timetable was in force (compensation is based on it)",
+     "another company caused the delay (CrossCountry passes the claim on)",
+     "a weekly or monthly season was bought during known disruption"
+    ],
+    "reasons_label": "CrossCountry's Passenger Charter says it does not normally pay when",
+    "sources": [
+     [
+      "Passenger Charter",
+      "https://www.crosscountrytrains.co.uk/about-us/passenger-charter/full-charter"
+     ],
+     [
+      "Contact us",
+      "https://www.crosscountrytrains.co.uk/help-support/contact-us"
+     ]
+    ],
+    "orr": "CrossCountry",
+    "orr_fy": {
+     "name": "CrossCountry",
+     "closed": 468423,
+     "approved": 301065,
+     "within20": 99.13
+    }
+   }
   },
   {
    "slug": "east-midlands-railway",
@@ -385,7 +558,45 @@
      "https://www.eastmidlandsrailway.co.uk/help-manage/about-us/policies/complaint-handling-procedure"
     ]
    ],
-   "commuter": false
+   "commuter": false,
+   "appeal": {
+    "page": true,
+    "how": "On EMR's claim site, open 'Appeal or Check a Delay Repay Claim' with your claim reference (it starts 'EMR/DR') and the email address used. There are two appeals: 'Appeal a rejected claim' and 'Appeal the compensation awarded on your claim'.",
+    "contact": [
+     "Online: EMR customer relations form",
+     "Email: contact@eastmidlandsrailway.co.uk",
+     "Phone: 03457 125 678 (24 hours)",
+     "Post: Freepost EMR CUSTOMER SERVICE CENTRE"
+    ],
+    "complaints_url": "https://www.eastmidlandsrailway.co.uk/form/customer-relations",
+    "response": "EMR aims to answer 95% of complaints within 20 working days and 90% within 10.",
+    "reasons": [
+     "you were told about the delay (for example engineering works) before buying the ticket",
+     "the upload was a seat reservation or receipt instead of the ticket",
+     "a screenshot (not accepted; a photo of the booking confirmation showing the price is)",
+     "a booking confirmation or receipt already used once",
+     "more than one claim per journey, or a claim to the wrong company",
+     "a claim from a third party"
+    ],
+    "reasons_label": "EMR's Delay Repay page says claims fail when",
+    "sources": [
+     [
+      "Delay Repay, how do I appeal a decision",
+      "https://www.eastmidlandsrailway.co.uk/delay-repay"
+     ],
+     [
+      "Contact us",
+      "https://www.eastmidlandsrailway.co.uk/help-manage/manage/contact-us"
+     ]
+    ],
+    "orr": "East Midlands Railway",
+    "orr_fy": {
+     "name": "East Midlands Railway",
+     "closed": 456975,
+     "approved": 377064,
+     "within20": 98.17
+    }
+   }
   },
   {
    "slug": "gatwick-express",
@@ -459,7 +670,47 @@
      "https://www.gatwickexpress.com/about-us/passengers-charter"
     ]
    ],
-   "commuter": false
+   "commuter": false,
+   "appeal": {
+    "page": false,
+    "how": "GTR's claim sites have no appeal button. To question a decision, its claim site tells you to choose 'Resubmit claim' as the delay reason, and to contact Customer Relations separately (online form, 'I would like to make a complaint').",
+    "review": "GTR's complaints procedure has an internal appeal: a senior member of the team reviews the original complaint and the reply, and writes to you within 20 working days of your request.",
+    "response": "Customer Relations aims to reply in about five working days, up to 20 working days when busy or complex; Delay Repay claims are answered within 20 working days.",
+    "reasons": [
+     "the service was not scheduled to run on that date",
+     "the ticket was not valid for the journey claimed",
+     "no delay of 15 minutes or more was found",
+     "the delay was with a different train company",
+     "an identical claim was already submitted (the same ticket given twice is a duplicate)",
+     "the maximum for a day's travel was already paid",
+     "a missed connection without enough time to change, or without a ticket for the entire journey",
+     "delays caused by planned engineering work in the timetable"
+    ],
+    "orr": "Greater Thameslink Railway",
+    "orr_note": "ORR reports Southern, Thameslink, Great Northern and Gatwick Express together as one company (GTR).",
+    "contact": [
+     "Online: contact form, 'I would like to make a complaint'",
+     "Phone: 0345 850 1530 (07:00 to 20:00)",
+     "Post: GTR, PO Box 8644, Derby DE1 9RQ"
+    ],
+    "complaints_url": "https://www.gatwickexpress.com/help-and-support/contact-us",
+    "sources": [
+     [
+      "Complaints handling procedure (PDF)",
+      "https://www.gatwickexpress.com/-/media/gtr/files/complaints_handling_procedure.pdf"
+     ],
+     [
+      "Contact us",
+      "https://www.gatwickexpress.com/help-and-support/contact-us"
+     ]
+    ],
+    "orr_fy": {
+     "name": "Greater Thameslink Railway",
+     "closed": 1054079,
+     "approved": 850029,
+     "within20": 99.92
+    }
+   }
   },
   {
    "slug": "grand-central",
@@ -522,7 +773,44 @@
     ]
    ],
    "commuter": false,
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": true,
+    "how": "Grand Central's scheme is its own Charter Compensation, not Delay Repay. For a problem with a claim, call 0345 603 4852 (option 4, then 1) with your claim reference; if you are not satisfied with a reply, write first to the Customer Relations Manager.",
+    "contact": [
+     "Online: Grand Central help centre form",
+     "Email: customer.services@grandcentralrail.com",
+     "Phone: 0345 603 4852 (option 4)",
+     "Post: Customer Relations Manager, Grand Central Rail, Ground Floor, Wakefield Kirkgate Station, Monk Street, Wakefield WF1 4EL"
+    ],
+    "complaints_url": "https://help.grandcentralrail.com/hc/en-gb/articles/12828163072913-Get-in-touch",
+    "response": "Grand Central aims to reply in full within 10 working days (allow 20 when busy); most claims are resolved within 10 working days.",
+    "reasons": [
+     "the train was less than 60 minutes late (the scheme starts at 60)",
+     "you were told about the delay before buying and still travelled",
+     "an emergency timetable was in force",
+     "you made your own arrangements when alternative transport was provided",
+     "a third-party booking without a copy of the ticket or booking confirmation"
+    ],
+    "reasons_label": "Grand Central's Passenger Charter sets these limits",
+    "sources": [
+     [
+      "Refunds and compensation",
+      "https://www.grandcentralrail.com/help/refunds-and-compensation"
+     ],
+     [
+      "Passenger Charter",
+      "https://www.grandcentralrail.com/help/passenger-charter"
+     ]
+    ],
+    "orr": "Grand Central",
+    "orr_fy": {
+     "name": "Grand Central",
+     "closed": 19992,
+     "approved": 9034,
+     "within20": 98.97
+    }
+   }
   },
   {
    "slug": "great-northern",
@@ -596,7 +884,47 @@
      "https://www.greatnorthernrail.com/about-us/our-commitments/passengers-charter"
     ]
    ],
-   "commuter": false
+   "commuter": false,
+   "appeal": {
+    "page": false,
+    "how": "GTR's claim sites have no appeal button. To question a decision, its claim site tells you to choose 'Resubmit claim' as the delay reason, and to contact Customer Relations separately (online form, 'I would like to make a complaint').",
+    "review": "GTR's complaints procedure has an internal appeal: a senior member of the team reviews the original complaint and the reply, and writes to you within 20 working days of your request.",
+    "response": "Customer Relations aims to reply in about five working days, up to 20 working days when busy or complex; Delay Repay claims are answered within 20 working days.",
+    "reasons": [
+     "the service was not scheduled to run on that date",
+     "the ticket was not valid for the journey claimed",
+     "no delay of 15 minutes or more was found",
+     "the delay was with a different train company",
+     "an identical claim was already submitted (the same ticket given twice is a duplicate)",
+     "the maximum for a day's travel was already paid",
+     "a missed connection without enough time to change, or without a ticket for the entire journey",
+     "delays caused by planned engineering work in the timetable"
+    ],
+    "orr": "Greater Thameslink Railway",
+    "orr_note": "ORR reports Southern, Thameslink, Great Northern and Gatwick Express together as one company (GTR).",
+    "contact": [
+     "Online: contact form, 'I would like to make a complaint'",
+     "Phone: 0345 026 4700 (07:00 to 20:00)",
+     "Post: GTR, PO Box 8644, Derby DE1 9RQ"
+    ],
+    "complaints_url": "https://www.greatnorthernrail.com/help-and-support/contact-us",
+    "sources": [
+     [
+      "Complaints handling procedure (PDF)",
+      "https://www.greatnorthernrail.com/-/media/gtr/files/complaints_handling_procedure.pdf"
+     ],
+     [
+      "Contact us",
+      "https://www.greatnorthernrail.com/help-and-support/contact-us"
+     ]
+    ],
+    "orr_fy": {
+     "name": "Greater Thameslink Railway",
+     "closed": 1054079,
+     "approved": 850029,
+     "within20": 99.92
+    }
+   }
   },
   {
    "slug": "great-western-railway",
@@ -664,7 +992,50 @@
      "https://www.gwr.com/about-gwr/our-business/passengers-charter"
     ]
    ],
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": true,
+    "how": "Log in to your GWR Delay Repay account, or use the link in the decision email, and appeal with any new information or details to correct.",
+    "review": "If you are still unhappy, contact GWR again and it reviews the complaint; after that, a manager can review it.",
+    "contact": [
+     "Online: GWR's complaint form on railhelp.co.uk",
+     "Phone: 03457 000 125 (08:00 to 20:00 weekdays, 09:00 to 17:00 weekends)",
+     "Post: Freepost GWR CUSTOMER SUPPORT"
+    ],
+    "complaints_url": "https://www.railhelp.co.uk/gwr/make-a-complaint",
+    "response": "GWR aims to respond to complaints within 5 working days, and within 20 when it has to investigate.",
+    "reasons": [
+     "submitted outside 28 days",
+     "the ticket was not valid for the journey claimed",
+     "proof of purchase not acceptable",
+     "no delay of 15 minutes or more, often because the train you travelled on was given instead of the one you planned",
+     "planned engineering works had amended the timetable",
+     "the journey date was entered wrongly",
+     "the delay was with a different train company",
+     "compensation is capped at a full day's travel"
+    ],
+    "reasons_label": "GWR lists these common reasons for turning down a claim",
+    "extra": [
+     "If you complain about a delayed or cancelled train without asking for compensation, GWR says it still processes a Delay Repay claim for you."
+    ],
+    "sources": [
+     [
+      "Delay Repay",
+      "https://www.gwr.com/help-and-support/refunds-and-compensation/delay-repay"
+     ],
+     [
+      "Complaints handling procedure (PDF)",
+      "https://www.gwr.com/-/media/gwr-sc-website/files/help-and-support/making-a-complaint/Complaints-Handling-April-2023-v2.pdf"
+     ]
+    ],
+    "orr": "Great Western Railway",
+    "orr_fy": {
+     "name": "Great Western Railway",
+     "closed": 1444358,
+     "approved": 1191597,
+     "within20": 99.87
+    }
+   }
   },
   {
    "slug": "greater-anglia",
@@ -730,7 +1101,42 @@
     ]
    ],
    "commuter": false,
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": true,
+    "how": "Use 'Appeal an existing Delay Repay claim' on Greater Anglia's claim site with your claim reference (it starts 'GA/DR') and your email address. If you have appealed and still disagree, contact Greater Anglia by phone, webform or email quoting the reference; it then names the Rail Ombudsman for Delay Repay decisions.",
+    "contact": [
+     "Online: Greater Anglia customer relations form",
+     "Email: contactcentre@greateranglia.co.uk",
+     "Phone: 0345 600 7245 (option 8)",
+     "Post: Freepost GREATER ANGLIA CUSTOMER RELATIONS"
+    ],
+    "complaints_url": "https://www.greateranglia.co.uk/form/customer-relations",
+    "response": "Greater Anglia aims to answer 95% of complaints within 20 working days and 90% within 10. It may close a complaint if you do not reply to it within 10 working days.",
+    "reasons": [
+     "pre-planned engineering works and replacement buses in the advertised timetable",
+     "the form must reach Greater Anglia within 28 days of the incident",
+     "Greater Anglia checks the information on claims"
+    ],
+    "reasons_label": "Greater Anglia's Delay Repay page notes",
+    "sources": [
+     [
+      "Delay Repay",
+      "https://www.greateranglia.co.uk/about-us/our-performance/delay-repay"
+     ],
+     [
+      "Contact us",
+      "https://www.greateranglia.co.uk/contact-us"
+     ]
+    ],
+    "orr": "Greater Anglia",
+    "orr_fy": {
+     "name": "Greater Anglia",
+     "closed": 272830,
+     "approved": 229740,
+     "within20": 98.87
+    }
+   }
   },
   {
    "slug": "heathrow-express",
@@ -787,7 +1193,31 @@
    ],
    "commuter": false,
    "reject": [],
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": false,
+    "how": "Heathrow Express publishes no appeal route for its own Delay Compensation Scheme; it says it gives clear reasons for its decision. Use the contact form and choose 'complaint'.",
+    "contact": [
+     "Online: contact form, query type 'complaint'",
+     "Phone: +44 (0)344 335 1801 (09:00 to 17:30)",
+     "Post: Heathrow Express Customer Relations Department, PO Box 887, 3 Manor Court, Exeter EX1 9YT"
+    ],
+    "complaints_url": "https://www.heathrowexpress.com/contact-us",
+    "response": "Heathrow Express endeavours to respond within 20 working days.",
+    "sources": [
+     [
+      "Conditions of Carriage, July 2026 (PDF)",
+      "https://www.heathrowexpress.com/docs/heathrow-express-conditions-of-carriage-july-2026.pdf"
+     ]
+    ],
+    "orr": "Heathrow Express",
+    "orr_fy": {
+     "name": "Heathrow Express",
+     "closed": 8799,
+     "approved": 5578,
+     "within20": 100.0
+    }
+   }
   },
   {
    "slug": "hull-trains",
@@ -843,7 +1273,47 @@
    ],
    "commuter": false,
    "reject": [],
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": true,
+    "how": "Email the details of your appeal to customerservices.hull@hulltrains.co.uk.",
+    "review": "If you contact Hull Trains again after its first reply, a manager reviews the complaint and gives a second full response in writing.",
+    "contact": [
+     "Online: Hull Trains complaint form on railhelp.co.uk",
+     "Email: customerservices.hull@hulltrains.co.uk",
+     "Phone: 0345 071 0222 (08:00 to 22:00)",
+     "WhatsApp: 07816 123 149",
+     "Post: FREEPOST HULL TRAINS CUSTOMER SERVICES"
+    ],
+    "complaints_url": "https://www.railhelp.co.uk/hulltrains/make-a-complaint",
+    "response": "Hull Trains aims to finalise 90% of complaints within 5 working days and all within 20.",
+    "reasons": [
+     "the delay was less than 30 minutes",
+     "the same claim was submitted twice",
+     "incorrect journey details",
+     "submitted outside 28 days of travel",
+     "the ticket was already claimed against",
+     "another company caused the delay (the claim is referred to it)"
+    ],
+    "reasons_label": "Hull Trains lists these reasons claims are unsuccessful",
+    "sources": [
+     [
+      "Refunds and compensation",
+      "https://www.hulltrains.co.uk/support-and-contact/refunds-and-compensation"
+     ],
+     [
+      "Complaints handling procedure 2026 (PDF)",
+      "https://www.hulltrains.co.uk/-/media/pdf-files/complaints-handling-procedure-2026.pdf"
+     ]
+    ],
+    "orr": "Hull Trains",
+    "orr_fy": {
+     "name": "Hull Trains",
+     "closed": 32987,
+     "approved": 24527,
+     "within20": 99.95
+    }
+   }
   },
   {
    "slug": "island-line",
@@ -907,7 +1377,32 @@
     ]
    ],
    "commuter": false,
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": false,
+    "how": "Island Line claims are South Western Railway's: appeal with the link in SWR's decline email; if the appeal fails, contact SWR Customer Relations.",
+    "contact": [
+     "Online: SWR complaints form",
+     "Phone: 0345 600 0650",
+     "Post: Freepost SWR CUSTOMER RELATIONS"
+    ],
+    "complaints_url": "https://www.southwesternrailway.com/contact-and-help/complaints",
+    "response": "SWR closes 95% of cases within 20 working days.",
+    "sources": [
+     [
+      "SWR Delay Repay",
+      "https://www.southwesternrailway.com/contact-and-help/delay-repay"
+     ]
+    ],
+    "orr": "South Western Railway",
+    "orr_note": "ORR reports Island Line within South Western Railway.",
+    "orr_fy": {
+     "name": "South Western Railway",
+     "closed": 699090,
+     "approved": 583867,
+     "within20": 99.65
+    }
+   }
   },
   {
    "slug": "lner",
@@ -970,7 +1465,46 @@
     ]
    ],
    "commuter": false,
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": true,
+    "how": "LNER publishes no Delay Repay appeal route. Check the claim in My Account (direct bookings) or on its status page (reference like LNER-YYMMDD-12345678), then use the complaints form.",
+    "review": "LNER's procedure escalates a complaint to a Senior Manager review before the Rail Ombudsman.",
+    "contact": [
+     "Online: LNER complaints form",
+     "Email: customers@LNER.co.uk",
+     "Phone: 03457 225 333 (08:00 to 22:00)",
+     "Post: LNER, Freepost RTUH-TUGH-GCLZ, Cramlington NE23 1WG"
+    ],
+    "complaints_url": "https://www.lner.co.uk/support/customer-feedback/",
+    "response": "LNER aims to respond in 3 to 10 working days and to resolve complaints in 10 to 20.",
+    "reasons": [
+     "after a cancellation you took an earlier, undisrupted train",
+     "two Advance singles for a round trip are not a return: the claim is limited to the single delayed"
+    ],
+    "reasons_label": "LNER's Delay Repay pages say no compensation (or less) when",
+    "sources": [
+     [
+      "Delay Repay",
+      "https://www.lner.co.uk/support/delay-repay/"
+     ],
+     [
+      "Customer feedback",
+      "https://www.lner.co.uk/support/customer-feedback/"
+     ],
+     [
+      "Rail Ombudsman",
+      "https://www.lner.co.uk/support/ombudsman/"
+     ]
+    ],
+    "orr": "London North Eastern Railway",
+    "orr_fy": {
+     "name": "London North Eastern Railway",
+     "closed": 483906,
+     "approved": 396414,
+     "within20": 97.93
+    }
+   }
   },
   {
    "slug": "lumo",
@@ -1029,7 +1563,48 @@
     ]
    ],
    "commuter": false,
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": true,
+    "how": "Email the details of your appeal to customerexperience@lumo.co.uk (the same inbox as complaints).",
+    "review": "Contact Lumo again after its reply and a manager reviews the complaint and the response.",
+    "contact": [
+     "Online: Lumo's complaint form on railhelp.co.uk",
+     "Email: customerexperience@lumo.co.uk",
+     "Phone: 0345 528 0409 (06:00 to 23:00)",
+     "Post: Freepost, LUMO CUSTOMER SUPPORT"
+    ],
+    "complaints_url": "https://www.lumo.co.uk/about-us/complaints-handling-procedure",
+    "response": "Lumo makes a full response to at least 95% of complaints within 20 working days, and gives a Delay Repay outcome within 20 working days.",
+    "reasons": [
+     "the delay was less than 30 minutes",
+     "the same claim was submitted twice",
+     "incorrect journey details",
+     "submitted outside 28 days",
+     "the ticket was already claimed against",
+     "another company caused the delay",
+     "you knew about the disruption before buying the ticket"
+    ],
+    "reasons_label": "Lumo lists these as the most common reasons a claim is unsuccessful",
+    "sources": [
+     [
+      "Delay Repay",
+      "https://www.lumo.co.uk/help/delay-repay"
+     ],
+     [
+      "Complaints handling procedure",
+      "https://www.lumo.co.uk/about-us/complaints-handling-procedure"
+     ]
+    ],
+    "orr": "Lumo (East Coast)",
+    "orr_note": "ORR's 2025-26 figure is for Lumo's East Coast services; its West Coast services started in 2026.",
+    "orr_fy": {
+     "name": "Lumo (East Coast)",
+     "closed": 49694,
+     "approved": 40066,
+     "within20": 99.96
+    }
+   }
   },
   {
    "slug": "merseyrail",
@@ -1080,7 +1655,43 @@
    ],
    "commuter": false,
    "reject": [],
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": true,
+    "how": "Merseyrail has no claim portal or appeal button. To contest a rejected claim, call Customer Relations on 0151 555 1111 or email comment@merseyrail.org with the full details of your claim.",
+    "contact": [
+     "Online: Merseyrail help-centre form",
+     "Email: comment@merseyrail.org",
+     "Phone: 0151 555 1111 (07:00 to 19:00 weekdays)",
+     "Post: Customer Relations Team, Merseyrail, 9th Floor Rail House, Lord Nelson Street, Liverpool L1 1JF"
+    ],
+    "complaints_url": "https://help.merseyrail.org/hc/en-gb/articles/14742454135196-Complaints-and-Feedback",
+    "response": "Merseyrail's Passenger Charter (April 2026): an acknowledgement within 5 working days and a full response within 20.",
+    "reasons": [
+     "the delay was announced before you bought the ticket",
+     "you already had a refund for the same journey",
+     "a replacement timetable was in force (compensation is based on it)",
+     "a ticket that also covers other lines gets 20% when delayed on Merseyrail"
+    ],
+    "reasons_label": "Merseyrail's help pages set these limits",
+    "sources": [
+     [
+      "Refunds and compensation FAQs",
+      "https://help.merseyrail.org/hc/en-gb/articles/14734455960604-Refunds-and-Compensation-FAQs"
+     ],
+     [
+      "Passenger Charter, April 2026 (PDF)",
+      "https://www.merseyrail.org/media/atph2gic/merseyrail-passenger-charter-booklet-web-single-pages.pdf"
+     ]
+    ],
+    "orr": "Merseyrail",
+    "orr_fy": {
+     "name": "Merseyrail",
+     "closed": 2736,
+     "approved": 2227,
+     "within20": 99.51
+    }
+   }
   },
   {
    "slug": "northern",
@@ -1150,7 +1761,54 @@
      "Delay Repay claim site",
      "https://delayrepay.northernrailway.co.uk/"
     ]
-   ]
+   ],
+   "appeal": {
+    "page": true,
+    "how": "Appeal in your Northern Delay Repay account. Without an account, or if another company passed your claim on, Northern's help centre gives enquiries@northernrailway.co.uk (another article gives delayrepay@northernrailway.co.uk) or 0800 200 60 60.",
+    "review": "If you are unhappy with the reply, Northern reviews the complaint; if it upholds its decision it issues a deadlock letter or email.",
+    "contact": [
+     "Online: Northern complaint form",
+     "Email: complaints@northernrailway.co.uk",
+     "Phone: 0800 200 6060 (06:00 to 23:00)",
+     "Post: FREEPOST Northern Railway"
+    ],
+    "complaints_url": "https://help.northernrailway.co.uk/s/article/How-to-make-a-complaint",
+    "response": "Northern aims to respond to complaints within 5 working days, and to resolve claims within 10 working days (up to 20 in busy periods).",
+    "reasons": [
+     "the journey was more than 28 days ago",
+     "no ticket image, or no visible price on it",
+     "a poor-quality, unreadable ticket image",
+     "fraud checks found an impossible journey or a duplicate claim on the same ticket",
+     "the train was not 15 minutes or more late",
+     "the service was not run by Northern",
+     "you did not complete the journey (that is a refund, not Delay Repay)",
+     "a multi-modal ticket that the scheme does not cover",
+     "a return claimed on a ticket with no visible price",
+     "an expense receipt instead of the ticket"
+    ],
+    "reasons_label": "Northern lists these reasons for rejecting a claim",
+    "sources": [
+     [
+      "Why have you rejected my claim",
+      "https://help.northernrailway.co.uk/s/article/Why-have-you-rejected-my-claim"
+     ],
+     [
+      "Delay Repay",
+      "https://help.northernrailway.co.uk/s/article/Delay-Repay"
+     ],
+     [
+      "Railway Ombudsman scheme",
+      "https://help.northernrailway.co.uk/s/article/Railway-Ombudsman-Scheme"
+     ]
+    ],
+    "orr": "Northern Trains",
+    "orr_fy": {
+     "name": "Northern Trains",
+     "closed": 534921,
+     "approved": 403175,
+     "within20": 99.38
+    }
+   }
   },
   {
    "slug": "scotrail",
@@ -1208,7 +1866,44 @@
     ]
    ],
    "commuter": false,
-   "season_divisor": null
+   "season_divisor": null,
+   "appeal": {
+    "page": true,
+    "how": "Open the claim in ScotRail's claim portal: a rejected claim shows the reason, a box to explain why it is wrong and a 'Submit Appeal' button, reviewed by an agent. The portal shows the days left to appeal.",
+    "review": "If you are not satisfied, a manager looks at your concerns again and gives you their details.",
+    "contact": [
+     "Online: ScotRail customer relations form",
+     "Email: customer.relations@scotrail.co.uk",
+     "Phone: 0344 811 0141",
+     "Post: FREEPOST ScotRail"
+    ],
+    "complaints_url": "https://www.scotrail.co.uk/about-scotrail/contact-us/customer-complaints-handling-procedure",
+    "response": "ScotRail must give a full and final response within 20 working days and targets 95% within 10; if you don't hear within 10 working days, it sends a £10 rail voucher as an apology.",
+    "reasons": [
+     "you were told about the delay before buying the ticket",
+     "a temporary timetable was in force (the guarantee is based on it)",
+     "the claim did not reach ScotRail within 28 days of the delay"
+    ],
+    "reasons_label": "ScotRail's Delay Repay conditions",
+    "sources": [
+     [
+      "Delay Repay",
+      "https://www.scotrail.co.uk/plan-your-journey/our-delay-repay-guarantee"
+     ],
+     [
+      "Customer complaints handling procedure",
+      "https://www.scotrail.co.uk/about-scotrail/contact-us/customer-complaints-handling-procedure"
+     ]
+    ],
+    "orr": "ScotRail",
+    "orr_note": "ORR notes a ScotRail system change closed old claims automatically in 2026-27 period 2.",
+    "orr_fy": {
+     "name": "ScotRail",
+     "closed": 62884,
+     "approved": 40459,
+     "within20": 97.91
+    }
+   }
   },
   {
    "slug": "south-western-railway",
@@ -1282,7 +1977,50 @@
      "Passenger's Charter",
      "https://www.southwesternrailway.com/other/about-us/passengers-charter"
     ]
-   ]
+   ],
+   "appeal": {
+    "page": true,
+    "how": "Use the link in SWR's decline email to appeal. If the appeal fails, contact Customer Relations. For a cancelled train, appeal with the route and times you actually travelled; if your contactless journey history was missing, escalate through the Delay Repay process saying so.",
+    "contact": [
+     "Online: SWR complaints form",
+     "Phone: 0345 600 0650",
+     "Post: Freepost SWR CUSTOMER RELATIONS"
+    ],
+    "complaints_url": "https://www.southwesternrailway.com/contact-and-help/complaints",
+    "response": "SWR is committed to responding within 20 working days and closes 95% of cases within that time.",
+    "reasons": [
+     "submitted outside 28 days",
+     "incorrect journey information",
+     "the delay was less than 15 minutes",
+     "a duplicate claim",
+     "the ticket was already used for a claim",
+     "the ticket or evidence could not be verified",
+     "a journey that was not possible on the timetable",
+     "the ticket was not valid for the journey",
+     "another company caused the delay",
+     "the day's maximum was already paid",
+     "another retailer's order reference"
+    ],
+    "reasons_label": "SWR lists these reasons a claim can be declined",
+    "sources": [
+     [
+      "Delay Repay",
+      "https://www.southwesternrailway.com/contact-and-help/delay-repay"
+     ],
+     [
+      "Complaints handling procedure, Sept 2026 (PDF)",
+      "https://www.southwesternrailway.com/-/media/files/other/terms-procedures-and-policies/swr-complaints-handling-procedure-sept-2026.pdf"
+     ]
+    ],
+    "orr": "South Western Railway",
+    "orr_note": "ORR's figure includes Island Line.",
+    "orr_fy": {
+     "name": "South Western Railway",
+     "closed": 699090,
+     "approved": 583867,
+     "within20": 99.65
+    }
+   }
   },
   {
    "slug": "southeastern",
@@ -1352,7 +2090,46 @@
      "Industrial action refunds",
      "https://www.southeasternrailway.co.uk/help/refunds-and-compensation/industrial-action-refunds"
     ]
-   ]
+   ],
+   "appeal": {
+    "page": true,
+    "how": "Reply to the decision email (Southeastern calls this the quickest way), or use its contact form or call 0345 322 7021, quoting your Delay Repay claim reference.",
+    "review": "A team member new to the case reviews it; if escalated, a more senior member or a manager.",
+    "contact": [
+     "Online: Southeastern 'make a complaint'",
+     "Email: customerservices@southeasternrailway.co.uk",
+     "Phone: 0345 322 7021",
+     "WhatsApp: 07866 002 690",
+     "Post: Southeastern Customer Services, PO Box 8625, Swadlincote DE11 1HZ"
+    ],
+    "complaints_url": "https://www.southeasternrailway.co.uk/get-in-touch/make-a-complaint",
+    "response": "Southeastern aims to respond within 10 working days, and to give a full response to complex cases within 20.",
+    "reasons": [
+     "more than one claim for the same journey, or several claims under one name",
+     "another retailer's order reference instead of the ticket or eTicket reference",
+     "a contactless statement without the time or journey",
+     "a receipt or confirmation email instead of the ticket",
+     "a planned timetable change (Delay Repay is based on the advised timetable)"
+    ],
+    "reasons_label": "Southeastern's Delay Repay FAQs say claims are declined for",
+    "sources": [
+     [
+      "Delay Repay FAQs",
+      "https://www.southeasternrailway.co.uk/help/support/faqs/refunds/delay-repay"
+     ],
+     [
+      "Complaints handling procedure (PDF)",
+      "https://www.southeasternrailway.co.uk/-/media/goahead/southeastern/documents/policies/complaints-handling-procedure-may-2023.pdf"
+     ]
+    ],
+    "orr": "Southeastern",
+    "orr_fy": {
+     "name": "Southeastern",
+     "closed": 600573,
+     "approved": 493578,
+     "within20": 100.0
+    }
+   }
   },
   {
    "slug": "southern",
@@ -1426,7 +2203,48 @@
      "Passenger's Charter",
      "https://www.southernrailway.com/about-us/our-commitments/passengers-charter"
     ]
-   ]
+   ],
+   "appeal": {
+    "page": true,
+    "how": "GTR's claim sites have no appeal button. To question a decision, its claim site tells you to choose 'Resubmit claim' as the delay reason, and to contact Customer Relations separately (online form, 'I would like to make a complaint').",
+    "review": "GTR's complaints procedure has an internal appeal: a senior member of the team reviews the original complaint and the reply, and writes to you within 20 working days of your request.",
+    "response": "Customer Relations aims to reply in about five working days, up to 20 working days when busy or complex; Delay Repay claims are answered within 20 working days.",
+    "reasons": [
+     "the service was not scheduled to run on that date",
+     "the ticket was not valid for the journey claimed",
+     "no delay of 15 minutes or more was found",
+     "the delay was with a different train company",
+     "an identical claim was already submitted (the same ticket given twice is a duplicate)",
+     "the maximum for a day's travel was already paid",
+     "a missed connection without enough time to change, or without a ticket for the entire journey",
+     "delays caused by planned engineering work in the timetable"
+    ],
+    "orr": "Greater Thameslink Railway",
+    "orr_note": "ORR reports Southern, Thameslink, Great Northern and Gatwick Express together as one company (GTR).",
+    "contact": [
+     "Online: contact form, 'I would like to make a complaint'",
+     "Phone: 03451 27 29 20 (07:00 to 20:00)",
+     "Post: GTR, PO Box 8644, Derby DE1 9RQ"
+    ],
+    "complaints_url": "https://www.southernrailway.com/help-and-support/contact-us",
+    "reasons_label": "Southern lists these common reasons claims are declined",
+    "sources": [
+     [
+      "Delay Repay compensation",
+      "https://www.southernrailway.com/help-and-support/delay-repay-compensation"
+     ],
+     [
+      "Complaints handling procedure",
+      "https://www.southernrailway.com/help-and-support/contact-us/complaints-handling-procedure"
+     ]
+    ],
+    "orr_fy": {
+     "name": "Greater Thameslink Railway",
+     "closed": 1054079,
+     "approved": 850029,
+     "within20": 99.92
+    }
+   }
   },
   {
    "slug": "thameslink",
@@ -1499,7 +2317,48 @@
      "Passenger's Charter",
      "https://www.thameslinkrailway.com/about-us/our-commitments/passengers-charter"
     ]
-   ]
+   ],
+   "appeal": {
+    "page": true,
+    "how": "GTR's claim sites have no appeal button. To question a decision, its claim site tells you to choose 'Resubmit claim' as the delay reason, and to contact Customer Relations separately (online form, 'I would like to make a complaint').",
+    "review": "GTR's complaints procedure has an internal appeal: a senior member of the team reviews the original complaint and the reply, and writes to you within 20 working days of your request.",
+    "response": "Customer Relations aims to reply in about five working days, up to 20 working days when busy or complex; Delay Repay claims are answered within 20 working days.",
+    "reasons": [
+     "the service was not scheduled to run on that date",
+     "the ticket was not valid for the journey claimed",
+     "no delay of 15 minutes or more was found",
+     "the delay was with a different train company",
+     "an identical claim was already submitted (the same ticket given twice is a duplicate)",
+     "the maximum for a day's travel was already paid",
+     "a missed connection without enough time to change, or without a ticket for the entire journey",
+     "delays caused by planned engineering work in the timetable"
+    ],
+    "orr": "Greater Thameslink Railway",
+    "orr_note": "ORR reports Southern, Thameslink, Great Northern and Gatwick Express together as one company (GTR).",
+    "contact": [
+     "Online: contact form, 'I would like to make a complaint'",
+     "Phone: 0345 026 4700 (07:00 to 20:00)",
+     "Post: GTR, PO Box 8644, Derby DE1 9RQ"
+    ],
+    "complaints_url": "https://www.thameslinkrailway.com/help-and-support/contact-us",
+    "reasons_label": "Thameslink lists these common reasons claims are declined",
+    "sources": [
+     [
+      "Delay Repay",
+      "https://www.thameslinkrailway.com/help-and-support/delay-repay"
+     ],
+     [
+      "Complaints handling procedure",
+      "https://www.thameslinkrailway.com/help-and-support/contact-us/complaints-handling-procedure"
+     ]
+    ],
+    "orr_fy": {
+     "name": "Greater Thameslink Railway",
+     "closed": 1054079,
+     "approved": 850029,
+     "within20": 99.92
+    }
+   }
   },
   {
    "slug": "transpennine-express",
@@ -1566,7 +2425,37 @@
      "https://www.tpexpress.co.uk/about-us/passengers-charter"
     ]
    ],
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": true,
+    "how": "Reply to TPE's decision email with any extra information or evidence. Claims made since 18/10/2026 have references starting 'TPT'; older claims stay on TPE's old claim site.",
+    "review": "You can ask TPE to review its decision before going to the Rail Ombudsman.",
+    "contact": [
+     "Online: TPE complaint form",
+     "Email: complaints@tpexpress.co.uk",
+     "Phone: 0345 600 1671 (06:00 to 23:00)",
+     "Post: Freepost TRANSPENNINE EXPRESS"
+    ],
+    "complaints_url": "https://www.tpexpress.co.uk/help/complaints",
+    "response": "TPE aims to resolve all complaints within 20 working days, with updates every 10 after that; Delay Repay replies can take up to 20 working days.",
+    "sources": [
+     [
+      "Delay Repay compensation",
+      "https://www.tpexpress.co.uk/help/delay-repay-compensation"
+     ],
+     [
+      "Complaints",
+      "https://www.tpexpress.co.uk/help/complaints"
+     ]
+    ],
+    "orr": "TransPennine Express",
+    "orr_fy": {
+     "name": "TransPennine Express",
+     "closed": 407203,
+     "approved": 323942,
+     "within20": 99.86
+    }
+   }
   },
   {
    "slug": "transport-for-wales",
@@ -1632,7 +2521,45 @@
     ]
    ],
    "commuter": false,
-   "reject": []
+   "reject": [],
+   "appeal": {
+    "page": true,
+    "how": "Click 'Check My Claim Status' on TfW's claim form and log in with your claim reference and email address; the same route covers an amount that looks wrong.",
+    "limit": "one month to appeal",
+    "review": "If you are unhappy with the reply, TfW investigates further and sends a second full response with the Rail Ombudsman's details.",
+    "contact": [
+     "Online: TfW complaint form",
+     "Phone: 03333 211 202",
+     "WhatsApp: 07790 952 507",
+     "Post: FREEPOST TFW CUSTOMER RELATIONS"
+    ],
+    "complaints_url": "https://tfw.wales/help-and-contact/rail/complaint",
+    "response": "TfW gives a full response within a maximum of 20 working days, and checks Delay Repay claims within 20 working days.",
+    "reasons": [
+     "no valid ticket for the whole journey",
+     "the delay was caused by another company (TfW passes it on)",
+     "not received within 28 days of completing the journey",
+     "the ticket details were not valid for the date of the journey"
+    ],
+    "reasons_label": "TfW's Delay Repay page notes",
+    "sources": [
+     [
+      "Delay Repay",
+      "https://tfw.wales/help-and-contact/rail/delay-repay"
+     ],
+     [
+      "Complaints handling procedure, June 2026 (PDF)",
+      "https://tfw.wales/sites/default/files/2026-06/TfW-Complaints-handling-procedure-June-2026_ENG.pdf"
+     ]
+    ],
+    "orr": "TfW Rail",
+    "orr_fy": {
+     "name": "TfW Rail",
+     "closed": 171430,
+     "approved": 125486,
+     "within20": 97.52
+    }
+   }
   },
   {
    "slug": "west-midlands-railway",
@@ -1708,7 +2635,62 @@
      "https://www.westmidlandsrailway.co.uk/about-us/our-policies/complaint-handling-procedure"
     ]
    ],
-   "commuter": false
+   "commuter": false,
+   "appeal": {
+    "page": true,
+    "how": "Use 'Check my claim status' on the claim site of the brand you claimed with (West Midlands Railway or London Northwestern Railway) with your claim reference and the email or postcode used. Postal claims: contact Customer Relations and choose 'general enquiry'.",
+    "limit": "one month to appeal a rejected or underpaid claim",
+    "review": "An escalated complaint goes to a senior person not previously involved, who replies within 10 working days.",
+    "contact": [
+     "Online: customer relations form ('Delay Repay process' is a complaint category)",
+     "Phone: WMR 0333 311 0039, LNR 0333 311 0006",
+     "Post (WMR): Freepost WEST MIDLANDS RAIL CUSTOMER RELATIONS"
+    ],
+    "complaints_url": "https://www.westmidlandsrailway.co.uk/contact-us/customer-relations",
+    "response": "Both brands' forms currently estimate 20 working days; the WMR procedure aims at 95% within 20 and 90% within 10.",
+    "reasons": [
+     "receipts or booking emails without the ticket number",
+     "planned engineering works in the advertised timetable",
+     "a delay caused by another company (claim with them)",
+     "more than one claim per journey"
+    ],
+    "reasons_label": "Both brands' Delay Repay pages say claims fail for",
+    "sources": [
+     [
+      "WMR Delay Repay",
+      "https://www.westmidlandsrailway.co.uk/about-us/delay-repay"
+     ],
+     [
+      "LNR Delay Repay",
+      "https://www.londonnorthwesternrailway.co.uk/about-us/delay-repay"
+     ],
+     [
+      "WMR customer relations",
+      "https://www.westmidlandsrailway.co.uk/contact-us/customer-relations"
+     ]
+    ],
+    "orr": "West Midlands Trains",
+    "orr_note": "ORR reports West Midlands Railway and London Northwestern Railway together as West Midlands Trains.",
+    "orr_fy": {
+     "name": "West Midlands Trains",
+     "closed": 448236,
+     "approved": 351094,
+     "within20": 98.37
+    }
+   }
   }
- ]
+ ],
+ "appeals_checked": "2026-12-03",
+ "orr": {
+  "table": "Table 4410: Delay compensation claims (4410a, annual)",
+  "url": "https://dataportal.orr.gov.uk/media/1496/4410-delay-compensation-claims.ods",
+  "page": "https://dataportal.orr.gov.uk/statistics/passenger-experience/delay-compensation-claims/table-4410-delay-compensation-claims/",
+  "published": "15/10/2026",
+  "period": "April 2025 to March 2026",
+  "gb": {
+   "closed": 9103840,
+   "approved": 7330318,
+   "within20": 99.44
+  }
+ }
 }

@@ -235,3 +235,46 @@ ORR: 1.9 million claims closed in January to March 2026, 80.4% approved (one in 
 
 Every train company page links to these from "Why <company> claims get rejected". The app's reason picker is
 described only behind the 1.2.0 gate (`docs/fareback-pending-features.md`).
+
+### Search Console baseline and appeal targets (03/12/2026)
+
+Owner 03/12/2026: "bu değişikliklere göre SEO sayfasını düzenleyelim ve güçlendirelim" (rework and strengthen FareBack's
+SEO around what the app now does: 1.2.2 on Play, the rejection reader live, reason-based replies, Before you send,
+ticket reader, delay evidence, challenge path). This section replaces the rejection-page table of 01/12 where they differ.
+
+**Search Console baseline** (`sc-domain:fareback.co.uk`, read 03/12/2026): 58 pages indexed, 3 not indexed (2
+"page with redirect": the `/guide/` stub and the old host; 1 "crawled, currently not indexed"). Performance 28/11 to
+01/12/2026: 5 clicks, about 1,800 impressions, average position 14.9, 239 queries. Top queries by impressions: "back
+rail" 17, "delay repay tpe" 12, "gatwick express delay repay" 10, "delay repay calculator" 10, "heathrow express delay
+repay" 9, "transpennine complaints" 9, "delay repay" 9, "emr delay repay check status" 8, "lnr & wmr delay repay" 8, "lnr
+delay repay" 8. Pages: Northern 202 impressions, TPE 131, Avanti 121 (1 click), GWR 113, split tickets 98 (1 click),
+CrossCountry 96, EMR 92, Rail Ombudsman 57 (1 click), home 29 (1 click), /rejected-claim/ 21 (1 click). Reading: the
+operator pages are the traffic, and complaints/status queries ("transpennine complaints", "check status") already
+appear, which the appeal pages answer. Old property fareback.kodfu.com: Change of Address running since 29/11/2026.
+
+**SERPs** (research 03/12/2026, US index; recheck on UK Google): "delay repay appeal letter / template / complaint
+letter": no result has a letter (a paid template site and an unrelated GOV.UK letter lead). "<operator> delay repay
+rejected / appeal": the operator's own Delay Repay page (only Greater Anglia and TPE explain appeals), trip.com
+boilerplate and forums; demand signals strongest for Avanti, Northern, GWR and Southern/Thameslink. "how to prove
+train was late": no UK page answers it. "was my train late" / "check if my train was late yesterday": Realtime Trains
+and Recent Train Times own them (secondary only). "train delay evidence": statistics reports (not targeted).
+
+| Page | Primary target | Secondary | Why |
+| --- | --- | --- | --- |
+| `/rejected-claim/` (the appeal landing page; no separate `/delay-repay-appeal/`, so two pages never chase one query) | delay repay rejected | delay repay claim rejected what to do, delay repay appeal, delay repay app | The hub already ranks for appeal queries; now carries the app's reader flow (screens), privacy in two lines, free vs Pro, FAQ, ORR national figure and every company's appeal route |
+| `/rejected-claim/appeal-letter/` | delay repay appeal letter | appeal template, delay repay complaint letter, train delay complaint letter template uk | Nobody ranking has a letter; one per reason, an appeal-box version, a complaint and an Ombudsman summary |
+| `/train-companies/<op>/rejected/` (22 pages) | <operator> delay repay rejected | <operator> delay repay appeal, <operator> complaints | Each company's own appeal route, complaints contacts, stated reply times, its published refusal reasons and its ORR 2025-26 claims figures. Gatwick Express, Great Northern, Island Line and Heathrow Express keep it as a section on their main page (nothing distinct beyond their group's page) |
+| `/prove-train-was-late/` | how to prove your train was late | was my train late, check if my train was late yesterday | Unanswered in UK results; leads to the delay evidence PDF |
+| Reason pages (4) | unchanged (01/12 table) | underpaid page adds "delay repay wrong amount" | Each now lists the commuter companies' appeal pages |
+| `/` | delay repay app | train delay claim app | featureList JSON-LD lists what 1.2.2 does |
+
+ORR figures per company: Table 4410 (4410a annual, April 2025 to March 2026, published 15/10/2026,
+https://dataportal.orr.gov.uk/media/1496/4410-delay-compensation-claims.ods): claims closed, approved (share
+approved = approved ÷ closed) and % closed within 20 working days. ORR reports GTR (Southern, Thameslink, Great
+Northern, Gatwick Express) and West Midlands Trains (WMR + LNR) as one company each and Island Line inside SWR; the
+pages say so. Update the figures when ORR publishes (next 14/01/2027; `orr` and `appeal.orr_fy` in
+`src/fareback/operators.json`).
+
+Next runs: watch impressions on the 22 appeal pages and the letter page; CTR on "<operator> complaints" queries; a
+"how long does delay repay take / no response" page only if GSC shows those queries (the appeal pages already carry
+reply times).

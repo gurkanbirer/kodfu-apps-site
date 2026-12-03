@@ -366,7 +366,14 @@ SITES = {
 </section>'''),
     "fareback": dict(
         host=FAREBACK_HOST, name="FareBack", tagline="Train delay claims and rail passenger rights",
-        pkg="com.kodfu.fareback", category="TravelApplication", promote=True, today="2026-11-29", og_image="assets/og.png",
+        pkg="com.kodfu.fareback", category="TravelApplication", promote=True, today="2026-12-03", og_image="assets/og.png",
+        feature_list=["Checks your exact train with live National Rail data (Darwin and Historical Service Performance)",
+                      "Delay evidence for every result, with a PDF", "Claim Pack for the train company's Delay Repay form",
+                      "Before you send: checks a claim against the usual rejection reasons",
+                      "Ticket reader: fills in a journey from a ticket photo, read on the phone",
+                      "Rejection reader: names the train company's reason, compares it with the train data and drafts a reply you edit and send",
+                      "Reason-based replies and challenge letters with Rail Ombudsman dates",
+                      "Commute checked every travel day, season ticket maths, 28-day look-back (Pro)"],
         light="--bg:#F5F6F3;--fg:#10212B;--muted:#4A5A63;--line:#DCE1DD;--card:#FFFFFF;--accent:#0A6B57;--on-accent:#FFFFFF;--chip:#E2F1EC;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#121412;--fg:#E9EFEB;--muted:#A9B3AE;--line:#2E3833;--card:#1B211E;--accent:#4CD9A0;--on-accent:#0A2E22;--chip:#12392B;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#0A6B57;--band2:#085747;--on-band:#FFFFFF;--band-muted:#D5EFE6;--band-chip:rgba(0,0,0,.18);--band-hl:#FFD66B;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#0A6B57",
@@ -387,6 +394,14 @@ SITES = {
             "05-commute": ("Your commute, checked daily", "Setting up a commute in FareBack: stations, departure times, travel days and a season ticket (Pro)"),
             "06-tracker": ("Track every claim to payout", "FareBack's paid claims list with the amount and date paid for each claim"),
             "07-money": ("See your money recovered", "FareBack's money screen: £109.75 recovered, by month and by train company (example)"),
+            # FareBack 1.2.2 (03/12/2026): rejection reader walk on prod with sample data, and two commuter store shots
+            "20-reader-paste": ("Paste their reply", "FareBack's Read their reply screen with a sample rejection from the train company pasted in, and buttons to paste, pick a screenshot or take a photo", (480, 1067)),
+            "21-reader-preview": ("This is exactly what's sent", "FareBack's preview: the name and claim reference replaced by placeholders on the phone before anything is sent, with the Send and check button (sample data)", (480, 1067)),
+            "22-reader-result": ("Their reason, checked", "What FareBack found: they say the train was on time; National Rail data shows it arrived 40 minutes late, so the claim is worth challenging, with the amount due (sample data)", (480, 1067)),
+            "23-reader-reply": ("A reply to edit and send", "The reply FareBack drafted, with the journey, the recorded arrival and the condition of travel it relies on, ready to copy into the train company's form (sample data)", (480, 1067)),
+            "24-reply-check": ("Claim rejected? FareBack reads it", "FareBack checking a rejection: their reason against the train data, with the reply below (example)"),
+            "25-evidence": ("Proof of every delay", "FareBack's delay evidence: the data source, time checked, train identity and planned against actual times, with a Share delay evidence PDF button (example)"),
+            "26-challenge": ("Claim rejected? Challenge it", "A FareBack challenge: the letter, the Delay evidence PDF, links to the claim site and complaints page, and the reply due date (example)"),
         },
         shots=["01-owed", "03-claim-pack", "05-commute"],
         notice='<strong>Independent app.</strong> FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any train company, National Rail, Network Rail, Rail Delivery Group, Great British Railways or the Department for Transport. You submit every claim yourself; the train company decides whether to pay.',
@@ -997,6 +1012,8 @@ def expand(app, cfg, path, body, meta):
         body = fb_version_gate(body)
         body = body.replace("<!--operator-list-->", fb_operator_links())
         body = body.replace("<!--route-list-->", fb_route_list())
+        body = body.replace("<!--appeal-list-->", fb_appeal_list())
+        body = body.replace("<!--appeal-list-commuter-->", fb_appeal_list(commuter=True))
         body = body.replace("{{routes}}", str(len(fb_routes()["routes"])))
         # a Play button right under the lead on every content page that has none of its own near the top
         if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/"):
@@ -1053,7 +1070,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
                     "description": desc, "operatingSystem": "Android", "applicationCategory": cfg["category"],
                     "url": url, **({"downloadUrl": play(cfg["pkg"])} if cfg.get("on_play", True) else {}), "inLanguage": "en-GB",
                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
-                    "publisher": {"@type": "Organization", "name": "Kodfu Bilisim", "email": EMAIL}})
+                    "publisher": {"@type": "Organization", "name": "Kodfu Bilisim", "email": EMAIL},
+                    **({"featureList": cfg["feature_list"]} if cfg.get("feature_list") else {})})
         lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": cfg["name"], "url": url, "inLanguage": "en-GB"})
         if app == "fareback":   # owner request 29/11/2026: Organization on the FareBack home page (no ratings)
             lds.append({"@context": "https://schema.org", "@type": "Organization", "name": "Kodfu Bilisim", "url": url,
@@ -1615,6 +1633,7 @@ pos: inline-operator
 
 <h2 id="rejected">Why {short} claims get rejected</h2>
 <ul>{rej}</ul>
+{fb_appeal_block(o)}
 <p><strong>What to answer, by reason:</strong> <a href="~/rejected-claim/train-on-time/">&#8220;the train was on time&#8221;</a> · <a href="~/rejected-claim/no-proof-of-ticket/">no proof of ticket</a> · <a href="~/rejected-claim/out-of-time/">out of time</a> · <a href="~/rejected-claim/underpaid/">underpaid</a> · <a href="~/rejected-claim/#why">every other reason</a>. Not sent yet? <a href="~/check-before-you-claim/">Check your claim before you send it</a>.</p>
 <!--v12-->
 <p><a class="btn play" href="~play:inline-rejected">Answer {short}&#8217;s reason in FareBack</a></p>
@@ -1797,6 +1816,8 @@ def fb_route_page(cfg, rt, others):
                     for x in others)
     srcs = "".join(f'<li><a href="{E(o["info_url"])}" rel="noopener">Delay Repay</a> <span class="muted">({E(o["name"])}, read 28/11/2026)</span></li>' for o in ops)
     b_title = "London" if rt["b"].startswith("London") else rt["b"]
+    appeal_links = "Appeal guides: " + ", ".join(
+        f'<a href="{fb_appeal_url(o) if o["appeal"].get("page") else "~/train-companies/" + o["slug"] + "/#appeal"}">{E(o["short"])} claim rejected</a>' for o in ops)
     body = f"""<p class="crumb"><a href="~/routes/">Commuter routes</a> › {a} to {b}</p>
 <h1>{a} to {b} Delay Repay: what a late train pays and how to claim</h1>
 <p class="lead">Direct trains from {a} to {b} are run by {E(who)}, which {pays}. Here is who to claim from, what a delay is worth on a single or a season ticket, and how FareBack checks your commute every travel day.</p>
@@ -1846,7 +1867,7 @@ pos: inline-commuter
 <li><strong>Open that company&#8217;s claim form</strong> (links above) with your ticket or smartcard number ready.</li>
 <li><strong>Claim within the deadline</strong>, usually 28 days, and keep the claim reference.</li>
 </ol>
-<p>Claim from the train company, not the website or app that sold the ticket. If your journey used more than one company, any of them must pass the claim to the one responsible (National Rail Conditions of Travel 32.1). Claim once, not from each company. Refused or underpaid? See <a href="~/rejected-claim/">how to challenge it</a>.</p>
+<p>Claim from the train company, not the website or app that sold the ticket. If your journey used more than one company, any of them must pass the claim to the one responsible (National Rail Conditions of Travel 32.1). Claim once, not from each company. Refused or underpaid? {appeal_links}, or <a href="~/rejected-claim/">every reason and what to answer</a>.</p>
 
 <h2 id="faq">{a} to {b} Delay Repay questions</h2>
 <h3 class="faq-q">Who do I claim Delay Repay from for {a} to {b}?</h3>
@@ -2012,6 +2033,186 @@ def fb_version_gate(body):
     return body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
 
 
+# ---------- FareBack: per train company appeal pages (operators.json `appeal`, checked 03/12/2026) ----------
+
+def fb_num(n):
+    return f"{n:,}"
+
+
+def fb_orr_line(o):
+    a = o["appeal"]
+    f = a.get("orr_fy")
+    if not f:
+        return ""
+    R = fb_ops()["orr"]
+    pct = round(100 * f["approved"] / f["closed"], 1)
+    gb = R["gb"]
+    gbpct = round(100 * gb["approved"] / gb["closed"], 1)
+    note = f" {E(a['orr_note'])}" if a.get("orr_note") else ""
+    return (f"<p><strong>{E(o['short'])}&#8217;s own numbers.</strong> From April 2025 to March 2026, {E(f['name'])} closed "
+            f"{fb_num(f['closed'])} delay compensation claims and approved {fb_num(f['approved'])} of them, about {pct}%, so roughly "
+            f"{fb_num(f['closed'] - f['approved'])} were not approved; {f['within20']}% were closed within 20 working days. Across Great "
+            f"Britain the share approved was {gbpct}%. Source: Office of Rail and Road, <a href=\"{E(R['page'])}\" rel=\"noopener\">"
+            f"{E(R['table'])}</a>, published {R['published']}.{note}</p>")
+
+
+def fb_appeal_url(o):
+    return f"~/train-companies/{o['slug']}/rejected/"
+
+
+def fb_appeal_block(o):
+    a = o["appeal"]
+    short = E(o["short"])
+    if a.get("page"):
+        return (f'<h3 id="appeal">Appealing a {short} decision</h3>\n<p>{E(a["how"])}</p>\n'
+                f'<p><a href="{fb_appeal_url(o)}">{short} claim rejected? The full appeal guide</a>: {short}&#8217;s complaints contacts, '
+                f'reply times, the reasons it gives and its claim figures.</p>')
+    contacts = "".join(f"<li>{E(c)}</li>" for c in a["contact"])
+    review = f" {E(a['review'])}" if a.get("review") else ""
+    return (f'<h3 id="appeal">Appealing a {short} decision</h3>\n<p>{E(a["how"])}{review}</p>\n<ul>{contacts}</ul>\n'
+            f'<p>{E(a["response"])} After a final response, or 40 working days, you can go to the <a href="~/rail-ombudsman/">Rail Ombudsman</a>.</p>\n'
+            f'{fb_orr_line(o)}')
+
+
+def fb_appeal_page(cfg, o):
+    a = o["appeal"]
+    name, short = E(o["name"]), E(o["short"])
+    checked = ddmmyyyy(fb_ops()["appeals_checked"])
+    limit = (f"{E(a['limit'][0].upper() + a['limit'][1:])}." if a.get("limit")
+             else f"{short} publishes no time limit for appeals: appeal as soon as you get the decision.")
+    reasons = ""
+    if a.get("reasons"):
+        items = "".join(f"<li>{E(r[0].upper() + r[1:])}</li>" for r in a["reasons"])
+        reasons = (f'<h2 id="reasons">Why {short} turns down claims</h2>\n<p>{E(a.get("reasons_label") or short + " lists these reasons")}:</p>\n<ul>{items}</ul>\n'
+                   f'<p>Check the reason in your decision email against this list. If it does not fit your journey, say why in your appeal.</p>')
+    else:
+        reasons = (f'<h2 id="reasons">Why {short} turns down claims</h2>\n<p>{short} does not publish a list of reasons on the pages we read; '
+                   f'the decision email gives the reason for your claim. The usual ones are below.</p>')
+    contacts = "".join(f"<li>{E(c)}</li>" for c in a["contact"])
+    review = f"<p>{E(a['review'])}</p>" if a.get("review") else ""
+    extra = "".join(f"<p>{E(x)}</p>" for x in a.get("extra", []))
+    ombuds = f"<p>{E(a['ombudsman'])}</p>" if a.get("ombudsman") else ""
+    ev = "".join(f"<li>{E(x)}</li>" for x in o["evidence"])
+    srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(t)}</a> <span class="muted">({name}, read {checked})</span></li>' for t, u in a["sources"])
+    R = fb_ops()["orr"]
+    window = E(o["window"].split(",")[0].split(" (")[0])
+    scheme_txt = E(fb_scheme(o)[1])
+    body = f"""<p class="crumb"><a href="~/train-companies/">Train companies</a> › <a href="~/train-companies/{o['slug']}/">{name}</a> › Claim rejected</p>
+<h1>{name} Delay Repay claim rejected? How to appeal</h1>
+<p class="lead">If {short} turns down or underpays your claim, you can ask it to look again, then complain, then go to the Rail Ombudsman. Here is {short}&#8217;s own appeal route, its contacts and reply times, the reasons it gives for refusing claims, and its claim figures. Checked on {short}&#8217;s own pages on {checked}.</p>
+<p><a class="btn" href="~play:inline-top">Answer {short}&#8217;s reason in FareBack</a></p>
+
+<div class="card">
+<h2 id="glance">{short} appeals at a glance</h2>
+<dl>
+<dt>Appeal</dt><dd>{E(a['how'])}</dd>
+<dt>Time limit</dt><dd>{limit}</dd>
+<dt>Complaints</dt><dd><a href="{E(a['complaints_url'])}" rel="noopener">{short} complaints</a></dd>
+<dt>Reply time</dt><dd>{E(a['response'])}</dd>
+<dt>Rail Ombudsman</dt><dd>After {short}&#8217;s final response, or 40 working days after it received your complaint; within 12 months of the final response. Free.</dd>
+<dt>Claim rules</dt><dd>{scheme_txt}; claim {window}. <a href="~/train-companies/{o['slug']}/">{short} Delay Repay guide</a></dd>
+</dl>
+</div>
+{fb_orr_line(o)}
+
+<h2 id="appeal">Step 1: ask {short} to look again</h2>
+<p>{E(a['how'])}</p>
+<p>{limit} Say which part of the decision is wrong and attach what proves it: the recorded arrival at your destination for the train you planned to catch, your ticket and, for an underpayment, your calculation.</p>
+
+{reasons}
+<p><strong>What to answer, by reason:</strong> <a href="~/rejected-claim/train-on-time/">&#8220;the train was on time&#8221;</a> · <a href="~/rejected-claim/no-proof-of-ticket/">no proof of ticket</a> · <a href="~/rejected-claim/out-of-time/">out of time</a> · <a href="~/rejected-claim/underpaid/">underpaid</a> · <a href="~/rejected-claim/#why">every other reason</a>.</p>
+
+<!--appcta
+title: Paste {short}'s reply and FareBack reads it
+text: Paste {short}'s decision, or a screenshot or photo of it (read on your phone). FareBack replaces your personal details on your phone first, names the reason, compares it with the train data for your journey, says honestly whether to challenge and drafts your reply. You read it, edit it and send it yourself. Checking a reply is free 3 times a month; your first drafted reply is free.
+pos: inline-appeal
+-->
+
+<h2 id="complain">Step 2: make a complaint to {short}</h2>
+<p>If the appeal does not settle it, complain. Contacts on {short}&#8217;s own pages:</p>
+<ul>{contacts}</ul>
+<p><strong>Reply time:</strong> {E(a['response'])}</p>
+{review}
+<p>Ask for a final response if you are still unhappy, so the Rail Ombudsman can take the case.</p>
+
+<h2 id="ombudsman">Step 3: the Rail Ombudsman</h2>
+<p>You can go to the Rail Ombudsman when {short} has sent its final response (sometimes called a deadlock letter) or has not resolved your complaint within 40 working days of receiving it, and within 12 months of its final response. It is free, and its decision binds {short} if you accept it. It cannot help if you have already accepted {short}&#8217;s offer as a settlement. <a href="~/rail-ombudsman/">How to apply</a>.</p>
+{ombuds}
+
+<h2 id="send">What to send with your appeal</h2>
+<ul>{ev}
+<li>The recorded arrival at your destination for the train you planned to catch, and where it comes from</li></ul>
+<p>Letters you can copy, for each reason: <a href="~/rejected-claim/appeal-letter/">Delay Repay appeal letter templates</a>.</p>
+{extra}
+
+<!--appcta
+title: The evidence and the dates, kept for you
+text: FareBack keeps the delay evidence for each journey (data source, time checked, planned against actual times) with a PDF to attach, a dated record of the claim, and the reply due dates up to the Rail Ombudsman.
+pos: inline-evidence
+-->
+
+<h2 id="faq">{short} appeal questions</h2>
+<h3 class="faq-q">How do I appeal a {short} Delay Repay decision?</h3>
+<div class="faq-a"><p>{E(a['how'])}</p></div>
+<h3 class="faq-q">How long does {short} take to reply to a complaint?</h3>
+<div class="faq-a"><p>{E(a['response'])}</p></div>
+<h3 class="faq-q">When can I take a {short} claim to the Rail Ombudsman?</h3>
+<div class="faq-a"><p>After {short}&#8217;s final response, or once 40 working days have passed since it received your complaint, and within 12 months of the final response. It is free.</p></div>
+
+<!--cta-->
+
+<section class="card" aria-labelledby="sources-h">
+<h2 id="sources-h">Where these facts come from</h2>
+<ul class="plain">{srcs}
+<li><a href="{E(R['page'])}" rel="noopener">{E(R['table'])}</a> <span class="muted">(Office of Rail and Road, published {R['published']}, {R['period']})</span></li>
+<li><a href="https://www.railombudsman.org/en/faq" rel="noopener">FAQ</a> <span class="muted">(Rail Ombudsman)</span></li>
+<li><a href="https://www.nationalrail.co.uk/NRCoT" rel="noopener">National Rail Conditions of Travel</a> <span class="muted">(edition from 30/07/2026)</span></li>
+</ul>
+<p class="muted small">{name} sets its own procedures and makes the final decision. FareBack is not affiliated with {name}. General information, not legal advice.</p>
+</section>
+
+<h2 id="more">More for {short} passengers</h2>
+<ul class="links"><li><a href="~/train-companies/{o['slug']}/">{name} Delay Repay<span>Amounts, deadline, automatic claims and how to claim</span></a></li>
+<li><a href="~/rejected-claim/">Claim rejected? Every reason, and what to answer<span>With a reply written for you in the app</span></a></li>
+<li><a href="~/prove-train-was-late/">How to prove your train was late<span>The record train companies check</span></a></li></ul>"""
+    for name_try in (o["name"], o["short"]):
+        title = f"{name_try} Delay Repay Rejected? How to Appeal"
+        if len(title) <= 60:
+            break
+    meta = {"title": title,
+            "description": (f"{o['name']} rejected or underpaid your Delay Repay claim? {o['short']}'s appeal route, complaints contacts, "
+                            f"reply times, refusal reasons and claim figures, and when the Rail Ombudsman can help.")[:158],
+            "nav": "rejected", "updated": fb_ops()["appeals_checked"],
+            "pitch": f"{o['short']} said no? Paste their reply and FareBack names the reason, checks it against the train data and drafts your answer. Free to try.",
+            "sticky": "Free · answers their reason"}
+    return body, meta
+
+
+def fb_appeal_list(commuter=False):
+    items = []
+    for o in fb_ops()["operators"]:
+        if commuter and not o.get("commuter"):
+            continue
+        href = fb_appeal_url(o) if o["appeal"].get("page") else f"~/train-companies/{o['slug']}/#appeal"
+        f = o["appeal"].get("orr_fy")
+        stat = f" · {round(100 * f['approved'] / f['closed'])}% of claims approved in 2025-26" if f and not o["appeal"].get("orr_note", "").startswith("ORR reports Southern") else ""
+        items.append(f'<li><a href="{href}">{E(o["name"])}: claim rejected<span>Appeal route, contacts and reply times{stat}</span></a></li>')
+    return '<ul class="links">' + "".join(items) + "</ul>"
+
+
+def fareback_appeals(cfg, out):
+    n = 0
+    for o in fb_ops()["operators"]:
+        if not o["appeal"].get("page"):
+            continue
+        body, meta = fb_appeal_page(cfg, o)
+        path = f"train-companies/{o['slug']}/rejected/"
+        crumbs = [("Train companies", f"https://{cfg['host']}/train-companies/"), (o["name"], f"https://{cfg['host']}/train-companies/{o['slug']}/")]
+        write(out, path, page("fareback", cfg, path, meta, body, crumbs))
+        n += 1
+    return n
+
+
 def fb_operator_links():
     items = []
     for o in fb_ops()["operators"]:
@@ -2101,7 +2302,7 @@ def build(app):
     if app == "burnerwise":
         extra = burnerwise_practice(cfg, out)
     if app == "fareback":
-        extra = fareback_operators(cfg, out) + fareback_routes(cfg, out)
+        extra = fareback_operators(cfg, out) + fareback_routes(cfg, out) + fareback_appeals(cfg, out)
         body, meta = fb_auto_page()
         write(out, "automatic-delay-repay/", page(app, cfg, "automatic-delay-repay/", meta, body,
                                                   [("Delay Repay", f"https://{cfg['host']}/delay-repay/")]))
@@ -2129,7 +2330,7 @@ def build(app):
     for name in os.listdir(ROOT):
         if name.startswith("google") and name.endswith(".html"):
             shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
-    print(f"{app}: {len(pages)} pages -> https://{cfg['host']}/" + (f" ({extra} {'train company and route pages' if app == 'fareback' else 'practice questions'})" if extra else ""))
+    print(f"{app}: {len(pages)} pages -> https://{cfg['host']}/" + (f" ({extra} {'train company, route and appeal pages' if app == 'fareback' else 'practice questions'})" if extra else ""))
 
 
 if __name__ == "__main__":
