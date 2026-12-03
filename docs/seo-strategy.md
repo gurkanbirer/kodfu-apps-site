@@ -236,6 +236,44 @@ ORR: 1.9 million claims closed in January to March 2026, 80.4% approved (one in 
 Every train company page links to these from "Why <company> claims get rejected". The app's reason picker is
 described only behind the 1.2.0 gate (`docs/fareback-pending-features.md`).
 
+### Flight guides and "More rights" (03/12/2026)
+
+Owner 03/12/2026 (`~/Code/fareback/AGENTS.md`, top entry): FareBack grows beyond Delay Repay to flights, London travel
+(TfL refunds) and parking ticket appeals, all "do it yourself"; the site grows with it ("buna göre sitede de içerikleri
+geliştirelim"). Bus and coach refunds stay out (owner, same day). The home page stays commuter-first; the nav item
+"More rights" (`/more-rights/`) is the one way into the wider content. Its sections come from `RIGHTS_SECTIONS` in
+`tools/build.py`: trains and flights live, `tfl` (`/london-travel/`) and `parking` (`/parking-tickets/`) waiting
+(`live=False`). Flight facts only from CONFIRMED rows of `~/Code/fareback/docs/flight-rights-facts.md`; the row behind
+each figure: `docs/fareback-flight-pages-sources.md`. The app copy for flights waits behind `FAREBACK_FLIGHTS_LIVE`
+(`docs/fareback-pending-features.md`); until then flight pages say the app is for trains and their Play links carry the
+page's own campaign (`flights-…--hero/sticky/footer`), so installs from flight readers can be told apart.
+
+SERP picture (web searches 03/12/2026, US index; recheck on UK Google): the head term "flight delay compensation (uk)"
+is held by the CAA, Which? and claims firms (AirHelp, Bott & Co, AirAdvisor) whose pages push their fee service;
+"flight delay compensation letter template" is Which? letters and an old (2018, EU-wording) Travelsupermarket template;
+"claim rejected / extraordinary circumstances" is the CAA and Which?. Angle: free, sourced, UK261-specific, no fee, with
+the 2023 amendments (3-hour "or more", one-booking connections, the legal definition of extraordinary circumstances) and
+Lipton (2024) that older pages miss.
+
+| Page | Primary target | Secondary |
+| --- | --- | --- |
+| `/flights/` | flight delay compensation uk | uk261 compensation, how much flight delay compensation, flight delayed 3 hours compensation |
+| `/flights/cancelled-flight/` | cancelled flight compensation uk | flight cancelled refund or compensation, cancelled 14 days before |
+| `/flights/denied-boarding/` | denied boarding compensation | overbooked flight compensation uk, bumped off flight |
+| `/flights/missed-connection/` | missed connecting flight compensation | missed connection separate bookings |
+| `/flights/downgraded/` | flight downgrade compensation | downgraded business to economy refund |
+| `/flights/extraordinary-circumstances/` | extraordinary circumstances flight delay | is a technical fault extraordinary, crew sickness flight delay compensation |
+| `/flights/time-limit/` | how long to claim flight delay compensation | flight delay compensation time limit scotland, 6 years |
+| `/flights/claim-letter/` | flight delay compensation letter template | uk261 claim letter, cancelled flight compensation letter |
+| `/flights/claim-rejected/` | flight delay compensation rejected | aviationadr, caa pact complaint, small claims court airline |
+| `/flights/evidence/` | flight delay compensation evidence | arrival time doors open, no boarding pass |
+| `/flights/uk261-or-eu261/` | uk261 vs eu261 | which applies |
+| `/flights/examples/` | flight delay compensation examples | short haul / long haul amounts |
+| `/flights/airlines/<airline>/` (12) | <airline> delay compensation | how to claim from <airline>, <airline> uk261 |
+
+Next runs: add an airline page whenever the fact sheet confirms its row (`src/fareback/airlines.json`); watch GSC for
+which flight queries arrive before writing more.
+
 ### Search Console baseline and appeal targets (03/12/2026)
 
 Owner 03/12/2026: "bu değişikliklere göre SEO sayfasını düzenleyelim ve güçlendirelim" (rework and strengthen FareBack's

@@ -1,0 +1,290 @@
+{
+ "checked": "2026-12-03",
+ "source": "~/Code/fareback/docs/flight-rights-facts.md section 10 (rows with status CONFIRMED only, read 03/12/2026 at commit 308ba6b); ADR bodies from 7.7 to 7.11 and 10.D",
+ "airlines": [
+  {
+   "slug": "aer-lingus",
+   "name": "Aer Lingus",
+   "row": "10 #17",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Aer Lingus requests and enquiries (choose Claim compensation)",
+     "https://www.aerlingus.com/support/customer-care/requests-and-enquiries/"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Aer Lingus requests and enquiries (choose Claim compensation)",
+     "Aer Lingus",
+     "https://www.aerlingus.com/support/customer-care/requests-and-enquiries/"
+    ]
+   ]
+  },
+  {
+   "slug": "air-canada",
+   "name": "Air Canada",
+   "row": "10 #42",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Air Canada flight disruptions",
+     "https://www.aircanada.com/ca/en/aco/home/fly/flight-information/flight-disruptions.html"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes Air Canada and Air Canada Rouge complaints for any flight that departed a UK airport."
+   ],
+   "sources": [
+    [
+     "Air Canada flight disruptions",
+     "Air Canada",
+     "https://www.aircanada.com/ca/en/aco/home/fly/flight-information/flight-disruptions.html"
+    ]
+   ]
+  },
+  {
+   "slug": "delta",
+   "name": "Delta Air Lines",
+   "row": "10 #40",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Delta’s compensation page for flights leaving the EU and UK",
+     "https://www.delta.com/us/en/change-cancel/exit-eu-compensation"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport."
+   ],
+   "sources": [
+    [
+     "Delta’s compensation page for flights leaving the EU and UK",
+     "Delta Air Lines",
+     "https://www.delta.com/us/en/change-cancel/exit-eu-compensation"
+    ]
+   ]
+  },
+  {
+   "slug": "easyjet",
+   "name": "easyJet",
+   "row": "10 #4",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "easyJet compensation claim form",
+     "https://www.easyjet.com/claim/en/eu261"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport. For easyJet it also covers flights to and from Switzerland."
+   ],
+   "sources": [
+    [
+     "easyJet compensation claim form",
+     "easyJet",
+     "https://www.easyjet.com/claim/en/eu261"
+    ]
+   ]
+  },
+  {
+   "slug": "loganair",
+   "name": "Loganair",
+   "row": "10 #9",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Loganair compensation",
+     "https://www.loganair.co.uk/compensation/"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Loganair compensation",
+     "Loganair",
+     "https://www.loganair.co.uk/compensation/"
+    ]
+   ]
+  },
+  {
+   "slug": "pegasus",
+   "name": "Pegasus Airlines",
+   "row": "10 #38",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Pegasus passenger rights (links to its claim form)",
+     "https://www.flypgs.com/en/useful-info/other-info/passenger-rights"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Pegasus passenger rights (links to its claim form)",
+     "Pegasus Airlines",
+     "https://www.flypgs.com/en/useful-info/other-info/passenger-rights"
+    ]
+   ]
+  },
+  {
+   "slug": "singapore-airlines",
+   "name": "Singapore Airlines",
+   "row": "10 #45",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Singapore Airlines passenger rights under UK regulations",
+     "https://www.singaporeair.com/en_UK/us/travel-info/customer-commitment/pax-rights-regulations-uk/"
+    ]
+   ],
+   "adr": "pact",
+   "sources": [
+    [
+     "Singapore Airlines passenger rights under UK regulations",
+     "Singapore Airlines",
+     "https://www.singaporeair.com/en_UK/us/travel-info/customer-commitment/pax-rights-regulations-uk/"
+    ]
+   ],
+   "claim_note": "This is Singapore Airlines&#8217; passenger rights page; follow it to the airline&#8217;s claim or feedback route.",
+   "notes": []
+  },
+  {
+   "slug": "tap-air-portugal",
+   "name": "TAP Air Portugal",
+   "row": "10 #24",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "TAP delays and cancellations",
+     "https://www.flytap.com/en-gb/help/delays-cancellations"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport."
+   ],
+   "sources": [
+    [
+     "TAP delays and cancellations",
+     "TAP Air Portugal",
+     "https://www.flytap.com/en-gb/help/delays-cancellations"
+    ]
+   ]
+  },
+  {
+   "slug": "tui",
+   "name": "TUI Airways",
+   "row": "10 #7",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "TUI flight delay information",
+     "https://www.tui.co.uk/destinations/info/flight-delay"
+    ],
+    [
+     "TUI flight delay claim form",
+     "https://www.tui.co.uk/destinations/contact-us/flight-delays"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport."
+   ],
+   "sources": [
+    [
+     "TUI flight delay information",
+     "TUI Airways",
+     "https://www.tui.co.uk/destinations/info/flight-delay"
+    ],
+    [
+     "TUI flight delay claim form",
+     "TUI Airways",
+     "https://www.tui.co.uk/destinations/contact-us/flight-delays"
+    ]
+   ]
+  },
+  {
+   "slug": "volotea",
+   "name": "Volotea",
+   "row": "10 #29",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Volotea passenger rights (PDF)",
+     "https://static.volotea.com/pdf/userRights/Volotea_Passenger_Rights_ENG.pdf"
+    ],
+    [
+     "Contact Volotea",
+     "https://www.volotea.com/en/contact/"
+    ]
+   ],
+   "adr": "pact",
+   "sources": [
+    [
+     "Volotea passenger rights (PDF)",
+     "Volotea",
+     "https://static.volotea.com/pdf/userRights/Volotea_Passenger_Rights_ENG.pdf"
+    ],
+    [
+     "Contact Volotea",
+     "Volotea",
+     "https://www.volotea.com/en/contact/"
+    ]
+   ],
+   "claim_note": "We found no claim form page on Volotea&#8217;s site: its passenger rights document and its contact page are the routes it publishes.",
+   "notes": []
+  },
+  {
+   "slug": "westjet",
+   "name": "WestJet",
+   "row": "10 #43",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "WestJet’s page on the European regulation",
+     "https://www.westjet.com/en-us/interruptions/eu-alternate-dispute/european-regulation"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "WestJet’s page on the European regulation",
+     "WestJet",
+     "https://www.westjet.com/en-us/interruptions/eu-alternate-dispute/european-regulation"
+    ]
+   ]
+  },
+  {
+   "slug": "wizz-air",
+   "name": "Wizz Air",
+   "row": "10 #13",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Wizz Air claims and compensation (EC261)",
+     "https://www.wizzair.com/en-gb/help-centre/my-wizz-account/claims-and-compensation/ec261-regulation"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport. For Wizz Air it also covers flights involving Hungary and Germany."
+   ],
+   "sources": [
+    [
+     "Wizz Air claims and compensation (EC261)",
+     "Wizz Air",
+     "https://www.wizzair.com/en-gb/help-centre/my-wizz-account/claims-and-compensation/ec261-regulation"
+    ]
+   ]
+  }
+ ]
+}

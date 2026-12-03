@@ -98,6 +98,12 @@ FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.2")
 # <!--nocoach-->…<!--/nocoach-->. Turn on only when the coordinator says the coach is live on prod
 # (docs/fareback-pending-features.md). The privacy policy section is live regardless.
 FAREBACK_COACH_LIVE = os.environ.get("FAREBACK_COACH_LIVE", "1") == "1"   # on since 03/12/2026 (coach live in prod)
+# Flights in the app (owner decision 03/12/2026, ~/Code/fareback/AGENTS.md: UK261 "claim it yourself"). The flight guides
+# under /flights/ are free pages and live regardless; copy that presents the APP's flight feature sits in
+# <!--flights-->…<!--/flights--> (shown only when True) and the wording it replaces in <!--noflights-->…<!--/noflights-->,
+# and the chrome of flight pages (pitch, sticky bar, closing card) follows FB_FLIGHT_CHROME below. Turn on only when a
+# FareBack release with flights is live on Google Play production (docs/fareback-pending-features.md).
+FAREBACK_FLIGHTS_LIVE = os.environ.get("FAREBACK_FLIGHTS_LIVE", "0") == "1"   # off: no FareBack release with flights on Play yet
 
 E = html.escape
 
@@ -379,8 +385,8 @@ SITES = {
         band="--band:#0A6B57;--band2:#085747;--on-band:#FFFFFF;--band-muted:#D5EFE6;--band-chip:rgba(0,0,0,.18);--band-hl:#FFD66B;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#0A6B57",
         band_edge="0",
         nav=[("home", "Home", ""), ("delay-repay", "Delay Repay", "delay-repay/"), ("operators", "Train companies", "train-companies/"),
-             ("commuters", "Commuters", "commuters/"), ("rejected", "Claim rejected?", "rejected-claim/"), ("faq", "FAQ", "faq/"),
-             ("support", "Support", "support/")],
+             ("commuters", "Commuters", "commuters/"), ("rejected", "Claim rejected?", "rejected-claim/"),
+             ("rights", "More rights", "more-rights/"), ("faq", "FAQ", "faq/"), ("support", "Support", "support/")],
         pitch="Train late? FareBack checks your exact train with live National Rail data, tells you what you can claim, gets your Delay Repay claim ready and helps you challenge a refusal. Free to use.",
         sticky_sub="Free · checks your trains",
         appcta_sub="Free to use · Pro £1.99 a month or £12.99 a year, 7-day free trial on annual",
@@ -1015,8 +1021,12 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("<!--appeal-list-->", fb_appeal_list())
         body = body.replace("<!--appeal-list-commuter-->", fb_appeal_list(commuter=True))
         body = body.replace("{{routes}}", str(len(fb_routes()["routes"])))
+        body = body.replace("<!--rights-sections-->", fb_rights_sections())
+        body = body.replace("<!--airline-list-->", fb_airline_list())
+        body = body.replace("<!--flight-amounts-->", FB_AMOUNTS)
+        body = body.replace("{{airlines}}", str(len(fb_airlines()["airlines"])))
         # a Play button right under the lead on every content page that has none of its own near the top
-        if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/"):
+        if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and not fb_wider(path):
             body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
     body = body.replace("<!--ios-->", cfg.get("ios_line", IOS_LINE))
@@ -1040,6 +1050,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
     legal = path in ("privacy/", "terms/")
     promote = cfg.get("promote")
     live = cfg.get("on_play", True)   # False: the app is not on Google Play yet (Burnerwise before launch)
+    if app == "fareback" and fb_wider(path):   # flights (and later TfL, parking): their own pitch, notice and closing card
+        cfg = dict(cfg, **FB_FLIGHT_CHROME[FAREBACK_FLIGHTS_LIVE])
     if meta.get("pack"):
         cfg = pack_cfg(cfg, meta["pack"])
         crumbs = crumbs or [("All exams", f"https://{host}/exams/")]
@@ -2030,6 +2042,9 @@ def fb_version_gate(body):
     body = body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
     keep, drop = ("coach", "nocoach") if FAREBACK_COACH_LIVE else ("nocoach", "coach")
     body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
+    body = body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+    keep, drop = ("flights", "noflights") if FAREBACK_FLIGHTS_LIVE else ("noflights", "flights")
+    body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
     return body.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
 
 
@@ -2234,6 +2249,188 @@ def fareback_operators(cfg, out):
     return len(ops)
 
 
+# ---------- FareBack: wider rights (flights now; London travel and parking tickets next) ----------
+# Owner decision 03/12/2026 (~/Code/fareback/AGENTS.md): FareBack grows beyond Delay Repay; the site grows with it.
+# Facts: ~/Code/fareback/docs/flight-rights-facts.md, CONFIRMED rows only; which row backs each figure on the pages:
+# docs/fareback-flight-pages-sources.md.
+
+FB_WIDER = ("flights/", "flights", "more-rights/")
+
+
+def fb_wider(path):
+    return path.startswith(FB_WIDER)
+
+
+# One entry per section of /more-rights/. Owner 03/12/2026: bus and coach refunds stay out; London travel (TfL refunds)
+# and parking tickets are the two sections to come. Set `live` only when that section's pages exist and are checked.
+RIGHTS_SECTIONS = [
+    dict(key="trains", title="Late and cancelled trains", path="delay-repay/", live=True,
+         text="Delay Repay from every train company in Great Britain: what a delay is worth, how to claim and how to challenge a refusal. This is what the FareBack app does.",
+         links=[("delay-repay/", "Delay Repay guide"), ("train-companies/", "Train companies"), ("rejected-claim/", "Claim rejected?")]),
+    dict(key="flights", title="Late, cancelled and overbooked flights", path="flights/", live=True,
+         text="UK261 compensation: who is covered, the £220 / £350 / £520 bands, the time limits, a letter to send the airline yourself, and what to do if it says no. Free guides.",
+         links=[("flights/", "Flight delay compensation"), ("flights/claim-letter/", "Claim letter"), ("flights/airlines/", "Airlines"),
+                ("flights/claim-rejected/", "Claim rejected?")]),
+    dict(key="tfl", title="London travel (TfL refunds)", path="london-travel/", live=False, text="", links=[]),
+    dict(key="parking", title="Parking tickets", path="parking-tickets/", live=False, text="", links=[]),
+]
+
+
+def fb_rights_sections():
+    out = []
+    for r in RIGHTS_SECTIONS:
+        if not r["live"]:
+            continue
+        links = "".join(f'<li><a href="~/{p}">{E(t)}</a></li>' for p, t in r["links"])
+        out.append(f'<section class="card" id="{r["key"]}" aria-labelledby="{r["key"]}-h">\n<h2 id="{r["key"]}-h"><a href="~/{r["path"]}">{E(r["title"])}</a></h2>\n'
+                   f'<p>{E(r["text"])}</p>\n<ul class="plain">{links}</ul>\n</section>')
+    return "\n".join(out)
+
+
+FB_FLIGHT_CHROME = {
+    False: dict(   # today: FareBack on Google Play does train claims only; the flight pages are free guides
+        pitch="These flight guides are free to read. FareBack itself is an Android app for UK train delay claims: if you also travel by train, it checks your trains and gets each Delay Repay claim ready.",
+        sticky_sub="Free app for train delay claims",
+        notice='<strong>Independent guide.</strong> FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any airline, airport, the Civil Aviation Authority (CAA), AviationADR or CEDR. FareBack is not a law firm and this is not legal advice. You send every claim yourself; the airline decides whether to pay.',
+        disclaimer='FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any airline, airport, the Civil Aviation Authority, AviationADR, CEDR, any train company or National Rail. Airline names are used only to say who to claim from. FareBack is not a law firm and this site is general information, not legal advice.',
+        cta='''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Also travel by train?</h2></div>
+<p>The guides on this page are free. The FareBack app is for train delays in Great Britain: add a journey or your commute and it checks your exact train with live National Rail data, tells you what you can claim under Delay Repay, gets your claim ready and helps you challenge a refusal. It does not handle flights. You submit every claim yourself, and every penny goes to you.</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> Free to use; FareBack Pro is optional.</p>
+</section>'''),
+    True: dict(   # after a FareBack release with flights is live on Google Play production
+        pitch="Flight late, cancelled or overbooked? FareBack works out what UK261 says you may be owed, writes the letter you send the airline and keeps the dates and the next step. Every penny goes to you.",
+        sticky_sub="Free · flight and train claims",
+        notice='<strong>Independent app.</strong> FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any airline, airport, the Civil Aviation Authority (CAA), AviationADR or CEDR. FareBack is not a law firm and this is not legal advice. You send every claim yourself; the airline decides whether to pay.',
+        disclaimer='FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any airline, airport, the Civil Aviation Authority, AviationADR, CEDR, any train company or National Rail. Airline names are used only to say who to claim from. FareBack is not a law firm and this site is general information, not legal advice.',
+        cta='''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Claim it yourself, with FareBack</h2></div>
+<p>Type in your flight and what happened. FareBack checks whether UK261 covers it, works out the band from the distance and the time the doors opened, and writes your letter to the airline in your name. It keeps a dated record, reminds you when the airline&#8217;s eight weeks are up and tells you the next step: the airline&#8217;s ADR body or the CAA. You send every letter yourself, and FareBack never takes a share.</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> General information, not legal advice; the airline decides whether to pay.</p>
+</section>'''),
+}
+
+# ADR bodies (fact sheet 7.4 to 7.12, 10.A to 10.F; read 03/12/2026)
+FB_ADR = {
+    "aviationadr": dict(name="AviationADR", url="https://www.aviationadr.org.uk/",
+                        text="AviationADR is free for passengers. Apply after the airline&#8217;s final answer or once eight weeks have passed without one, and within 12 months of its final answer (or of your last message if it never answered). It decides within 60 days of having your complete file; if you accept the decision the airline must follow it, and it pays within 30 days of getting your bank details."),
+    "pact": dict(name="the CAA&#8217;s Passenger Advice and Complaints Team (PACT)", url="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/how-the-caa-can-help/",
+                 text="This airline is not on the CAA&#8217;s list of ADR members, so the next step is the CAA&#8217;s Passenger Advice and Complaints Team (PACT), after the airline&#8217;s final answer or eight weeks without one. PACT can look at your case and put it to the airline, but it cannot force the airline to pay and there is no appeal; it will not take a case with less than a year left before the court time limit. Phone 0330 022 1916 or email passenger.complaints@caa.co.uk."),
+}
+
+_FB_AIRLINES = None
+
+
+def fb_airlines():
+    global _FB_AIRLINES
+    if _FB_AIRLINES is None:
+        _FB_AIRLINES = json.load(open(os.path.join(ROOT, "src", "fareback", "airlines.json"), encoding="utf-8"))
+    return _FB_AIRLINES
+
+
+def fb_airline_list():
+    items = []
+    for a in fb_airlines()["airlines"]:
+        adr = "AviationADR" if a["adr"] == "aviationadr" else "CAA (PACT)"
+        items.append(f'<li><a href="~/flights/airlines/{a["slug"]}/">{E(a["name"])}<span>If it says no: {adr}</span></a></li>')
+    return '<ul class="links">' + "".join(items) + "</ul>"
+
+
+FB_AMOUNTS = '''<div class="table-wrap"><table>
+<thead><tr><th>Flight distance</th><th>Arrived 3 hours or more late</th></tr></thead>
+<tbody>
+<tr><td>1,500 km or less</td><td>£220</td></tr>
+<tr><td>1,500 to 3,500 km</td><td>£350</td></tr>
+<tr><td>Over 3,500 km</td><td>£260 if 3 to 4 hours late; £520 if more than 4 hours late</td></tr>
+</tbody></table></div>
+<p class="muted small">Per passenger, fixed: not linked to what the ticket cost. Distance is the great-circle distance to your final destination.</p>'''
+
+
+def fb_airline_page(cfg, a, prev, nxt):
+    n = E(a["name"])
+    adr = FB_ADR[a["adr"]]
+    claim = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(t)}</a></li>' for t, u in a["claim"])
+    notes = "".join(f"<li>{x}</li>" for x in a.get("notes", []))
+    src = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(t)}</a> <span class="muted">({E(p)})</span></li>' for t, p, u in a["sources"])
+    checked = ddmmyyyy(a["checked"])
+    covered = a.get("covered") or (
+        f"<p>UK261 covers every {n} flight that <strong>departs a UK airport</strong>. A flight <strong>into</strong> the UK from "
+        f"outside is covered only if the airline that flew the plane holds a UK or EU operating licence; we have not confirmed "
+        f"{n}&#8217;s licence at a primary source, so for a flight into the UK, ask {n} which rules it applies. A connection booked "
+        f"as one trip counts as one flight from the first airport. Codeshare? Claim from the airline that flew the plane, not the one that sold the ticket.</p>")
+    body = f'''<p class="crumb"><a href="~/flights/">Flights</a> › <a href="~/flights/airlines/">Airlines</a> › {n}</p>
+<h1>How to claim flight delay compensation from {n}</h1>
+<p class="lead">If your {n} flight arrived three hours or more late, was cancelled at short notice or you were bumped off it, UK261 may give you £220, £350 or £520 each. Here is where to claim from {n}, what to send, and where to go if it says no. You claim yourself; it is free.</p>
+<p class="muted">Checked {checked}: {n}&#8217;s own pages, the Civil Aviation Authority and the UK261 text on legislation.gov.uk. FareBack is not affiliated with {n}. General information, not legal advice.</p>
+
+<h2 id="covered">Which {n} flights are covered</h2>
+{covered}
+
+<h2 id="amounts">What you may be owed</h2>
+{FB_AMOUNTS}
+<p>Not owed if {n} can show the delay or cancellation was caused by <a href="~/flights/extraordinary-circumstances/">extraordinary circumstances</a> it could not have avoided. A technical fault or crew illness is not one. Meals, calls and a hotel when needed are owed whatever the cause.</p>
+
+<h2 id="how">How to claim from {n}</h2>
+<ol>
+<li><strong>Use {n}&#8217;s own claim route</strong>, in your own name:<ul>{claim}</ul>{a.get("claim_note", "")}</li>
+<li><strong>Give every detail</strong>: each passenger&#8217;s name, the booking reference, flight number, date and airports, the scheduled arrival and the time the doors opened, and receipts for any costs. See <a href="~/flights/evidence/">what to keep as evidence</a>.</li>
+<li><strong>Say what you are owed and why.</strong> Our <a href="~/flights/claim-letter/">claim letter</a> sets it out; paste it into the form or send it by email.</li>
+<li><strong>Ask for money</strong>, not vouchers: vouchers only with your signed agreement.</li>
+<li><strong>Keep a copy</strong> and note the date you sent it. If {n} has not given a final answer after <strong>eight weeks</strong>, you can go to the next step.</li>
+</ol>
+
+<h2 id="refused">If {n} says no</h2>
+<p>{adr["text"]}</p>
+{"<ul>" + notes + "</ul>" if notes else ""}
+<p><a href="{E(adr["url"])}" rel="noopener">{adr["name"]}</a> · <a href="~/flights/claim-rejected/">Claim rejected: every step, with deadlines and court fees</a></p>
+
+<h2 id="time">How long you have</h2>
+<p>Six years from the flight to start a court claim in England and Wales, five years in Scotland. Escalating to ADR or the CAA has shorter limits. <a href="~/flights/time-limit/">Time limits in full</a>.</p>
+
+<!--noflights-->
+<p class="muted small">FareBack, the app behind this site, is for train delay claims in Great Britain; it does not handle flights. This page is a free guide.</p>
+<!--/noflights-->
+<!--flights-->
+<!--appcta
+title: Your {n} claim, worked out
+text: Type in your {n} flight and what happened. FareBack checks whether UK261 covers it, works out the band, writes your letter in your name and keeps the dates and the next step. You send it.
+pos: inline-flight
+-->
+<!--/flights-->
+
+<p>Other airlines: <a href="~/flights/airlines/{prev["slug"]}/">{E(prev["name"])}</a> · <a href="~/flights/airlines/{nxt["slug"]}/">{E(nxt["name"])}</a> · <a href="~/flights/airlines/">all airlines</a></p>
+
+<!--cta-->
+
+<section class="card" aria-labelledby="sources-h">
+<h2 id="sources-h">Where these facts come from</h2>
+<ul class="plain">{src}
+<li><a href="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/alternative-dispute-resolution/" rel="noopener">Alternative dispute resolution, with the list of airlines in each scheme</a> <span class="muted">(Civil Aviation Authority)</span></li>
+<li><a href="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/flight-delays-and-cancellations/delays/" rel="noopener">Delays</a> <span class="muted">(Civil Aviation Authority)</span></li>
+<li><a href="https://www.legislation.gov.uk/eur/2004/261/contents" rel="noopener">Regulation (EC) No 261/2004 as it forms part of UK law</a> <span class="muted">(legislation.gov.uk)</span></li>
+</ul>
+<p class="muted small">Read on {checked}. General information, not legal advice.</p>
+</section>'''
+    meta = dict(title=f"{a['name']} Flight Delay Compensation: How to Claim (UK261)",
+                description=fb_fit([f"Claim flight delay compensation from {a['name']}: £220 to £520 under UK261, where to claim, what to send, and {'AviationADR' if a['adr'] == 'aviationadr' else 'the CAA'} if it says no.",
+                                    f"Claim delay compensation from {a['name']}: amounts, where to claim and what to do if it says no."]),
+                updated=a["checked"], nav="rights")
+    return body, meta
+
+
+def fareback_flights(cfg, out):
+    al = fb_airlines()["airlines"]
+    host = cfg["host"]
+    crumbs = [("Flights", f"https://{host}/flights/"), ("Airlines", f"https://{host}/flights/airlines/")]
+    for i, a in enumerate(al):
+        body, meta = fb_airline_page(cfg, a, al[i - 1], al[(i + 1) % len(al)])
+        path = f"flights/airlines/{a['slug']}/"
+        write(out, path, page("fareback", cfg, path, meta, body, crumbs))
+    return len(al)
+
+
 # ---------- output ----------
 
 WRITTEN = []
@@ -2302,7 +2499,7 @@ def build(app):
     if app == "burnerwise":
         extra = burnerwise_practice(cfg, out)
     if app == "fareback":
-        extra = fareback_operators(cfg, out) + fareback_routes(cfg, out) + fareback_appeals(cfg, out)
+        extra = fareback_operators(cfg, out) + fareback_routes(cfg, out) + fareback_appeals(cfg, out) + fareback_flights(cfg, out)
         body, meta = fb_auto_page()
         write(out, "automatic-delay-repay/", page(app, cfg, "automatic-delay-repay/", meta, body,
                                                   [("Delay Repay", f"https://{cfg['host']}/delay-repay/")]))

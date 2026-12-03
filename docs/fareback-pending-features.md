@@ -60,6 +60,29 @@ build, link check, commit, deploy, push. Pages: home, `/rejected-claim/` and its
 then Pro; the copy says only "free to try" and "Pro" where it names a price rule.
 Also still for the coordinator: Play Data safety for the shared text (processed ephemerally).
 
+## Flights in the app (UK261, owner decision 03/12/2026): written, off
+
+Owner 03/12/2026 (`~/Code/fareback/AGENTS.md`, top entry): FareBack grows to flights, "claim it yourself" (the app works
+out the right and the amount, writes the letter, keeps the record, the dates and the next step; the user sends it; no share
+of the money). The **free flight guides** under `/flights/` and the `/more-rights/` hub are live since 03/12/2026 and say
+plainly that the app does train claims only. The copy that presents the app's flight feature is written and **off**:
+
+- Switch: `FAREBACK_FLIGHTS_LIVE` in `tools/build.py` (the line ends `"FAREBACK_FLIGHTS_LIVE", "0") == "1"`; change the
+  `"0"` to `"1"`, or build with `FAREBACK_FLIGHTS_LIVE=1` to preview).
+- Fragments: `<!--flights-->…<!--/flights-->` (shown only when on: an app box per page, positions `inline-flights`,
+  `inline-cancelled`, `inline-connection`, `inline-extraordinary`, `inline-evidence`, `inline-letter`, `inline-rejected`,
+  `inline-flight` on airline pages) and `<!--noflights-->…<!--/noflights-->` (the "the app does not handle flights" lines
+  they replace). The chrome of every page under `/flights/` and `/more-rights/` (header pitch, sticky bar, notice, footer
+  disclaimer, closing card) comes from `FB_FLIGHT_CHROME[FAREBACK_FLIGHTS_LIVE]` in `tools/build.py`.
+- **Condition to flip it:** a FareBack release whose flight feature is live on **Google Play production** (Play Developer
+  API, read only: `GET tracks/production` shows that version at 100% or completed) **and** the Play listing names flights.
+  Then re-read the "on" copy against what that release actually does (free vs Pro, which steps it covers, whether it keeps
+  receipts and reminds at eight weeks) and correct it before flipping; then build, link check, commit, deploy, push.
+- Not gated, will need a line when flights go live: the home page section `#more-rights` ("Flying too?"), the site
+  `pitch`, `feature_list` JSON-LD and the train closing card (`cta`) on train pages, `/faq/` and `/support/` (no flight
+  questions yet).
+- Facts behind every figure: `docs/fareback-flight-pages-sources.md`.
+
 ## Log
 
 - 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only every 15 minutes.
@@ -67,6 +90,7 @@ Also still for the coordinator: Play Data safety for the shared text (processed 
   `/health` and the manifest). `FAREBACK_COACH_LIVE` turned on and deployed the same morning.
 - 02/12/2026 00:06 UTC: Play production shows 1.2.0 (versionCode 3638875, status completed; Play Developer API, read
   only). `FAREBACK_PLAY_VERSION` set to "1.2" and deployed the same night; privacy policy Last updated 02/12/2026.
+- 03/12/2026: flight guides live (`/flights/`, 12 guide pages, 12 airline pages, `/more-rights/`); `FAREBACK_FLIGHTS_LIVE` written and off (no FareBack release with flights on Play).
 
 ## Other
 
