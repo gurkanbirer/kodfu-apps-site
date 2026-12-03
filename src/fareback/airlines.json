@@ -1,25 +1,25 @@
 {
  "checked": "2026-12-03",
- "source": "~/Code/fareback/docs/flight-rights-facts.md sections 10 and 13 (rows with status CONFIRMED only; section 13 at commit 68b4130 for licence classes); ADR bodies from 7.7 to 7.11 and 10.D",
+ "source": "~/Code/fareback/docs/flight-rights-facts.md sections 10 and 13 (rows with status CONFIRMED only, last read at commit 165b74f); ADR bodies from 7.7 to 7.11 and 10.D",
  "airlines": [
   {
    "slug": "aer-lingus",
    "name": "Aer Lingus",
-   "row": "10 #17; section 13 (commit 68b4130)",
+   "row": "10 #17; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
-     "Aer Lingus requests and enquiries (choose Claim compensation)",
-     "https://www.aerlingus.com/support/customer-care/requests-and-enquiries/"
+     "Aer Lingus flight disruption compensation claim form",
+     "https://www.aerlingus.com/app/support/forms/flight-disruption-compensation-form"
     ]
    ],
    "adr": "pact",
    "notes": [],
    "sources": [
     [
-     "Aer Lingus requests and enquiries (choose Claim compensation)",
+     "Aer Lingus flight disruption compensation claim form",
      "Aer Lingus",
-     "https://www.aerlingus.com/support/customer-care/requests-and-enquiries/"
+     "https://www.aerlingus.com/app/support/forms/flight-disruption-compensation-form"
     ]
    ],
    "licences": [
@@ -33,7 +33,7 @@
   {
    "slug": "air-canada",
    "name": "Air Canada",
-   "row": "10 #42; section 13 (commit 68b4130)",
+   "row": "10 #42; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -61,9 +61,123 @@
    ]
   },
   {
+   "slug": "air-france",
+   "name": "Air France",
+   "row": "10 #28; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Air France: make a claim",
+     "https://wwws.airfrance.co.uk/claim"
+    ],
+    [
+     "Air France claims information",
+     "https://wwws.airfrance.co.uk/information/legal/reclamation"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport."
+   ],
+   "sources": [
+    [
+     "Air France: make a claim",
+     "Air France",
+     "https://wwws.airfrance.co.uk/claim"
+    ],
+    [
+     "Air France claims information",
+     "Air France",
+     "https://wwws.airfrance.co.uk/information/legal/reclamation"
+    ]
+   ],
+   "licences": [
+    [
+     "Air France",
+     "EU",
+     "France"
+    ]
+   ],
+   "claim_note": "The claim portal lets you log in or continue without logging in."
+  },
+  {
+   "slug": "air-india",
+   "name": "Air India",
+   "row": "10 #55; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Air India EU/UK 261 compensation claim",
+     "https://www.airindia.com/in/en/contact-us/customer-support-portal/eu-uk-261-compensation-claim.html"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Air India EU/UK 261 compensation claim",
+     "Air India",
+     "https://www.airindia.com/in/en/contact-us/customer-support-portal/eu-uk-261-compensation-claim.html"
+    ]
+   ],
+   "licences": [
+    [
+     "Air India",
+     "other",
+     "India"
+    ]
+   ],
+   "claim_note": "Air India sets its own one-year window for claims through this route; that is its policy, not the legal time limit (six years in England and Wales, five in Scotland)."
+  },
+  {
+   "slug": "british-airways",
+   "name": "British Airways",
+   "row": "10 #1, #2; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "British Airways complaints and claims",
+     "https://www.britishairways.com/content/information/help-and-contacts/complaints-and-claims"
+    ],
+    [
+     "British Airways delays, cancellations and refunds",
+     "https://www.britishairways.com/content/information/delayed-or-cancelled-flights"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "New British Airways and BA CityFlyer cases go to AviationADR since 01/12/2026. A case already with CEDR before that date stays with CEDR until it ends. AviationADR takes complaints about its member airlines when the flight involves a UK airport."
+   ],
+   "sources": [
+    [
+     "British Airways complaints and claims",
+     "British Airways",
+     "https://www.britishairways.com/content/information/help-and-contacts/complaints-and-claims"
+    ],
+    [
+     "British Airways delays, cancellations and refunds",
+     "British Airways",
+     "https://www.britishairways.com/content/information/delayed-or-cancelled-flights"
+    ]
+   ],
+   "licences": [
+    [
+     "British Airways plc",
+     "UK",
+     ""
+    ],
+    [
+     "BA Cityflyer Limited",
+     "UK",
+     ""
+    ]
+   ],
+   "claim_note": "On 03/12/2026 the claim form portal showed a &#8220;high demand&#8221; holding page; if it does, try again later. BA CityFlyer flights carry BA flight numbers and use the same route."
+  },
+  {
    "slug": "delta",
    "name": "Delta Air Lines",
-   "row": "10 #40; section 13 (commit 68b4130)",
+   "row": "10 #40; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -93,7 +207,7 @@
   {
    "slug": "easyjet",
    "name": "easyJet",
-   "row": "10 #4; section 13 (commit 68b4130)",
+   "row": "10 #4; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -131,9 +245,115 @@
    ]
   },
   {
+   "slug": "iberia",
+   "name": "Iberia",
+   "row": "10 #27; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Iberia delayed flight claim form",
+     "https://www.iberia.com/gb/claims/delayed-flight/"
+    ],
+    [
+     "Iberia claims and receipts",
+     "https://www.iberia.com/gb/claims-receipts/"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Iberia delayed flight claim form",
+     "Iberia",
+     "https://www.iberia.com/gb/claims/delayed-flight/"
+    ],
+    [
+     "Iberia claims and receipts",
+     "Iberia",
+     "https://www.iberia.com/gb/claims-receipts/"
+    ]
+   ],
+   "licences": [
+    [
+     "Iberia Líneas Aéreas de España S.A. Operadora",
+     "EU",
+     "Spain"
+    ]
+   ],
+   "claim_note": "Iberia Express is a separate airline; this page covers flights operated by Iberia."
+  },
+  {
+   "slug": "jet2",
+   "name": "Jet2",
+   "row": "10 #7; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Jet2 delays and disruptions (with the claim form)",
+     "https://www.jet2.com/en/delays-and-disruptions"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Jet2 delays and disruptions (with the claim form)",
+     "Jet2",
+     "https://www.jet2.com/en/delays-and-disruptions"
+    ]
+   ],
+   "licences": [
+    [
+     "Jet2.com Limited",
+     "UK",
+     ""
+    ]
+   ]
+  },
+  {
+   "slug": "klm",
+   "name": "KLM",
+   "row": "10 #29; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "KLM claim portal",
+     "https://www.klm.co.uk/claim"
+    ],
+    [
+     "KLM compensation for delays",
+     "https://www.klm.co.uk/information/refund-compensation/compensation"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport."
+   ],
+   "sources": [
+    [
+     "KLM claim portal",
+     "KLM",
+     "https://www.klm.co.uk/claim"
+    ],
+    [
+     "KLM compensation for delays",
+     "KLM",
+     "https://www.klm.co.uk/information/refund-compensation/compensation"
+    ]
+   ],
+   "licences": [
+    [
+     "KLM Royal Dutch Airlines",
+     "EU",
+     "Netherlands"
+    ]
+   ],
+   "claim_note": "The claim portal lets you log in or continue without logging in. KLM Cityhopper is a separate operating airline."
+  },
+  {
    "slug": "loganair",
    "name": "Loganair",
-   "row": "10 #9; section 13 (commit 68b4130)",
+   "row": "10 #9; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -159,9 +379,66 @@
    ]
   },
   {
+   "slug": "lot",
+   "name": "LOT Polish Airlines",
+   "row": "10 #44; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "LOT claim after departure form",
+     "https://www.lot.com/gb/en/help-center/contact/forms/form-claim-after-departure"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "LOT claim after departure form",
+     "LOT Polish Airlines",
+     "https://www.lot.com/gb/en/help-center/contact/forms/form-claim-after-departure"
+    ]
+   ],
+   "licences": [
+    [
+     "LOT Polish Airlines",
+     "EU",
+     "Poland"
+    ]
+   ]
+  },
+  {
+   "slug": "norwegian",
+   "name": "Norwegian",
+   "row": "10 #34; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Norwegian claims or feedback",
+     "https://www.norwegian.com/uk/help-contact/claims/"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Norwegian claims or feedback",
+     "Norwegian",
+     "https://www.norwegian.com/uk/help-contact/claims/"
+    ]
+   ],
+   "licences": [
+    [
+     "Norwegian Air Shuttle AOC AS",
+     "EEA-CH",
+     "Norway"
+    ]
+   ],
+   "claim_note": "This page covers flights operated by Norwegian Air Shuttle (DY). Norwegian also flies under other companies, including one licensed in Sweden; we have not confirmed their details."
+  },
+  {
    "slug": "pegasus",
    "name": "Pegasus Airlines",
-   "row": "10 #38; section 13 (commit 68b4130)",
+   "row": "10 #38; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -187,9 +464,49 @@
    ]
   },
   {
+   "slug": "ryanair",
+   "name": "Ryanair",
+   "row": "10 #17; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Ryanair: applying for compensation",
+     "https://help.ryanair.com/hc/en-gb/articles/12891665589009-Applying-for-Compensation"
+    ],
+    [
+     "Ryanair compensation form (myRyanair login)",
+     "https://onlineform.ryanair.com/gb/en/eu-261"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes complaints about its member airlines when the flight involves a UK airport."
+   ],
+   "sources": [
+    [
+     "Ryanair: applying for compensation",
+     "Ryanair",
+     "https://help.ryanair.com/hc/en-gb/articles/12891665589009-Applying-for-Compensation"
+    ],
+    [
+     "Ryanair compensation form (myRyanair login)",
+     "Ryanair",
+     "https://onlineform.ryanair.com/gb/en/eu-261"
+    ]
+   ],
+   "licences": [
+    [
+     "Ryanair DAC",
+     "EU",
+     "Ireland"
+    ]
+   ],
+   "claim_note": "The form sends you to the myRyanair login: you need an account to claim. This page covers flights operated by Ryanair DAC; we have not confirmed every detail for the group&#8217;s other airlines (Ryanair UK, Malta Air, Buzz, Lauda)."
+  },
+  {
    "slug": "singapore-airlines",
    "name": "Singapore Airlines",
-   "row": "10 #45; section 13 (commit 68b4130)",
+   "row": "10 #45; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -218,7 +535,7 @@
   {
    "slug": "tap-air-portugal",
    "name": "TAP Air Portugal",
-   "row": "10 #24; section 13 (commit 68b4130)",
+   "row": "10 #24; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -248,7 +565,7 @@
   {
    "slug": "tui",
    "name": "TUI Airways",
-   "row": "10 #7; section 13 (commit 68b4130)",
+   "row": "10 #7; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -285,34 +602,72 @@
    ]
   },
   {
-   "slug": "volotea",
-   "name": "Volotea",
-   "row": "10 #29; section 13 (commit 68b4130)",
+   "slug": "virgin-atlantic",
+   "name": "Virgin Atlantic",
+   "row": "10 #9; section 13 (commit 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
-     "Volotea passenger rights (PDF)",
-     "https://static.volotea.com/pdf/userRights/Volotea_Passenger_Rights_ENG.pdf"
+     "Virgin Atlantic: how can I apply for compensation?",
+     "https://www.virginatlantic.com/help/articles/how-can-i-apply-for-compensation----6176430c-0b82-49ca-9d67-b92a0da9ea3e"
     ],
     [
-     "Contact Volotea",
-     "https://www.volotea.com/en/contact/"
+     "Virgin Atlantic contact forms",
+     "https://help.virginatlantic.com/gb/en/contact-forms.html?suggestedAnswerId=eu_care"
+    ]
+   ],
+   "adr": "aviationadr",
+   "notes": [
+    "AviationADR takes Virgin Atlantic complaints for flights from any airport worldwide."
+   ],
+   "sources": [
+    [
+     "Virgin Atlantic: how can I apply for compensation?",
+     "Virgin Atlantic",
+     "https://www.virginatlantic.com/help/articles/how-can-i-apply-for-compensation----6176430c-0b82-49ca-9d67-b92a0da9ea3e"
+    ],
+    [
+     "Virgin Atlantic contact forms",
+     "Virgin Atlantic",
+     "https://help.virginatlantic.com/gb/en/contact-forms.html?suggestedAnswerId=eu_care"
+    ]
+   ],
+   "licences": [
+    [
+     "Virgin Atlantic Airways Limited",
+     "UK",
+     ""
+    ]
+   ]
+  },
+  {
+   "slug": "volotea",
+   "name": "Volotea",
+   "row": "10 #29; section 13 (commits 68b4130, 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Volotea claims",
+     "https://www.volotea.com/en/contact/claims/"
+    ],
+    [
+     "Volotea passenger rights (PDF)",
+     "https://static.volotea.com/pdf/userRights/Volotea_Passenger_Rights_ENG.pdf"
     ]
    ],
    "adr": "pact",
    "sources": [
     [
+     "Volotea claims",
+     "Volotea",
+     "https://www.volotea.com/en/contact/claims/"
+    ],
+    [
      "Volotea passenger rights (PDF)",
      "Volotea",
      "https://static.volotea.com/pdf/userRights/Volotea_Passenger_Rights_ENG.pdf"
-    ],
-    [
-     "Contact Volotea",
-     "Volotea",
-     "https://www.volotea.com/en/contact/"
     ]
    ],
-   "claim_note": "We found no claim form page on Volotea&#8217;s site: its passenger rights document and its contact page are the routes it publishes.",
    "notes": [],
    "licences": [
     [
@@ -323,9 +678,47 @@
    ]
   },
   {
+   "slug": "vueling",
+   "name": "Vueling",
+   "row": "10 #26; section 13 (commit 165b74f)",
+   "checked": "2026-12-03",
+   "claim": [
+    [
+     "Vueling claims and refunds",
+     "https://help.vueling.com/hc/en-gb/articles/19798807271441-Claim-and-refunds"
+    ],
+    [
+     "Vueling compensation assistant",
+     "https://www.vueling.com/en/customer-services/assistants/compensation"
+    ]
+   ],
+   "adr": "pact",
+   "notes": [],
+   "sources": [
+    [
+     "Vueling claims and refunds",
+     "Vueling",
+     "https://help.vueling.com/hc/en-gb/articles/19798807271441-Claim-and-refunds"
+    ],
+    [
+     "Vueling compensation assistant",
+     "Vueling",
+     "https://www.vueling.com/en/customer-services/assistants/compensation"
+    ]
+   ],
+   "licences": [
+    [
+     "Vueling Airlines S.A.",
+     "EU",
+     "Spain"
+    ]
+   ],
+   "claim_note": "Vueling&#8217;s compensation page is an AI chat assistant. Keep a copy of what you send and of its answers, and make sure your claim states the flight, the arrival time and the amount, as in our letter."
+  },
+  {
    "slug": "westjet",
    "name": "WestJet",
-   "row": "10 #43; section 13 (commit 68b4130)",
+   "row": "10 #43; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [
@@ -353,7 +746,7 @@
   {
    "slug": "wizz-air",
    "name": "Wizz Air",
-   "row": "10 #13; section 13 (commit 68b4130)",
+   "row": "10 #13; section 13 (commits 68b4130, 165b74f)",
    "checked": "2026-12-03",
    "claim": [
     [

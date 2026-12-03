@@ -18,6 +18,24 @@ into the UK (1.1, 1.2); `other` → departing UK only, not into the UK (1.1, 1.4
 conclusion for flights into the UK, because 1.22's result is the agent's reading; 1.23 and 1.24 (Channel Islands, Isle of
 Man, Gibraltar) likewise stay off the pages. No new airline pages: every other row is PARTIAL.
 
+## Update 03/12/2026 (last): claim pages confirmed at 165b74f
+
+Section 13 at `165b74f`: 28 of 56 rows CONFIRMED. New airline pages for every brand whose row is now fully CONFIRMED:
+British Airways (rows 1 and 2: British Airways plc and BA Cityflyer, both `UK`; AviationADR for new cases since
+01/12/2026, older CEDR cases stay there, 7.8, 10.E; "high demand" holding page on the form portal), Jet2 (#7, `UK`, PACT,
+form on the page), Virgin Atlantic (#9, `UK`, AviationADR for any airport worldwide, 10.D), Ryanair (#17, Ryanair DAC
+`EU`, form needs a myRyanair login), Vueling (#26, `EU`, compensation page is an AI chat assistant), Iberia (#27, `EU`),
+Air France (#28, `EU`, log in or continue), KLM (#29, `EU`, log in or continue), Norwegian (#34, Norwegian Air Shuttle
+AOC `EEA-CH`: no conclusion for flights into the UK, as for easyJet Switzerland, because 1.22's result is the agent's
+reading), LOT (#44, `EU`), Air India (#55, `other`; its one-year window is airline policy, not the legal limit, 6.1).
+Updated claim URLs: Aer Lingus (#22, flight disruption compensation form), Volotea (#40, claims page; the "no claim form"
+note removed). Complaints body for each from the CAA list (7.7, 7.11).
+
+Left out at 165b74f: sister companies that share a claim page but stay PARTIAL (BA Euroflyer: ADR not named; Ryanair UK,
+Malta Air, Buzz, Lauda; Aer Lingus Regional / Emerald; Norwegian D8 and DH; Iberia Express); claim pages still blocked
+(Lufthansa, SWISS, SAS, Eurowings, Transavia, Brussels Airlines, ITA); only a general form or rights page (Emirates,
+Qatar Airways, Turkish Airlines, Etihad, United, American, Aegean); Aurigny, Skybus, Titan (PARTIAL).
+
 ## Left out on purpose (no CONFIRMED row on 03/12/2026)
 
 - Airline pages for every directory row not marked CONFIRMED (British Airways, BA CityFlyer, BA Euroflyer, easyJet Europe
