@@ -2,7 +2,7 @@
 
 Accuracy pass of 03/12/2026 (site agent) for the parking guides under `/parking-tickets/`. Fact source:
 `~/Code/fareback/docs/parking-appeal-facts.md`, first read at `30facc4`, re-read before publishing at **`3217867`**
-(then `84516e2`, station car park managers, folded into the station page in a second release; after the confirmation commits `b2c9072` England/Wales council PCNs, `dfc791e` Scotland, Northern Ireland, police FPNs,
+(then `84516e2`, station car park managers, and `195e94f`, POFA 3.9/3.10, CPR 3.51, limitation 3.53, Code cl. 10 3.56, byelaw 14B 6.5, all folded into the station page in a second release; after the confirmation commits `b2c9072` England/Wales council PCNs, `dfc791e` Scotland, Northern Ireland, police FPNs,
 `3217867` industry single code v1.1 and the transition). Only rows marked CONFIRMED carry a rule, number, deadline, body
 or URL; HELPER and UNCONFIRMED rows are off the pages, and "agent conclusion" rows appear only with "in our reading". The
 "must not do" rules of section 5 apply to every page: general information, not legal advice; check your own notice; you
@@ -19,9 +19,7 @@ the industry code has no "5-minute" rule, it is "paid in full before leaving" (3
 - London levels' start date (2.2), BCP's trial (2.3), bus lane warning notices outside London (2.22), the £8 TEC fee (2.18).
 - The London Tribunals step for Congestion Charge (2.60) and Dart Charge amounts (2.61).
 - FPN: the magistrates' court route quote (1.3 helper part); pages say "follow the notice" (5.5).
-- Private: POFA failure consequences beyond 3.4 (3.9), hire firms (3.10), the 14/28-day court response (3.51), England
-  and Wales contract limitation (3.53: the page says "check with an adviser"), debt agents (3.56), single appeals
-  service (3.32). Which code governs a charge issued before 21/12/2026 (Q1, 3.19a: "nothing published"; our reading given
+- Private: single appeals service (3.32). Which code governs a charge issued before 21/12/2026 (Q1, 3.19a: "nothing published"; our reading given
   as such).
 - Stations: Avanti West Coast and Northern (6.8l UNCONFIRMED), the level 3 fine amount (6.6), the old
   byelaw penalty (Q4), the 14B quote (6.5 helper part). Airports (6.9 per airport, 6.10 Heathrow drop-off: not used) and
@@ -47,3 +45,10 @@ the industry code has no "5-minute" rule, it is "paid in full before leaving" (3
 | Police FPN line on the hub | £30 / £40 Greater London / £60 red route / £100 endorsable (6.13, England, Wales, Scotland); Scotland 21 days (2.49) |
 | `/parking-tickets/examples/` | section 8, examples 1 to 8, with their rows |
 | `/more-rights/`, home | summary lines only (1.1, 3.20) |
+
+## Second update (195e94f)
+
+Now on the pages: keeper not liable if a POFA condition fails, only the driver (3.9; keeper page); hire firms' 28-day
+statement (3.10; keeper and grounds pages); defence 14 days, or 28 with an acknowledgment of service (3.51; ignored
+page); England and Wales 6 years for simple contract (3.53; ignored page); soft trace and accredited debt agents from
+21/12/2026 (3.56; ignored page).
