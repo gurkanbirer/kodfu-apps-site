@@ -223,7 +223,8 @@ SOON = '<span class="btn soon">Coming soon to Google Play</span>'
 SITES = {
     "sparkwise": dict(
         host="sparkwiseapp.co.uk", name="Sparkwise", tagline="UK electrician exam practice",
-        pkg="com.kodfu.sparkwise", category="EducationalApplication", bundle="sparkwise", promote=True,
+        pkg="com.kodfu.sparkwise", category="EducationalApplication", bundle="sparkwise", promote=True, og_image="assets/og.png",
+        alt_names=["Sparkwise app", "Sparkwise: UK electrician exam practice"],
         light="--bg:#FFFFFF;--fg:#14171C;--muted:#4A5260;--line:#E3E6EB;--card:#F6F7F9;--accent:#1D4ED8;--on-accent:#FFFFFF;--chip:#EEF2FF;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#0D1119;--fg:#ECEEF2;--muted:#B4BAC4;--line:#262D3A;--card:#161B26;--accent:#93C5FD;--on-accent:#0B1220;--chip:#1B2546;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#111827;--band2:#18233A;--on-band:#FFFFFF;--band-muted:#C9D1DE;--band-chip:rgba(255,255,255,.09);--band-hl:#FFC21A;--band-line:rgba(255,255,255,.12);--play:#FFC21A;--on-play:#111827",
@@ -280,7 +281,7 @@ SITES = {
 </section>'''),
     "bluebell": dict(
         host="bluebell.kodfu.com", name="Bluebell", tagline="Life in the UK Test practice",
-        pkg="com.kodfu.bluebell", category="EducationalApplication", bundle="bluebell", promote=True,
+        pkg="com.kodfu.bluebell", category="EducationalApplication", bundle="bluebell", promote=True, og_image="assets/og.png",
         light="--bg:#FFFFFF;--fg:#14171C;--muted:#4A5260;--line:#E3E6EB;--card:#F6F7F9;--accent:#4A4FB8;--on-accent:#FFFFFF;--chip:#E9EAFF;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#111316;--fg:#ECEEF2;--muted:#B4BAC4;--line:#2A2F36;--card:#1A1D22;--accent:#AEB1FF;--on-accent:#111316;--chip:#262A5C;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#4A4FB8;--band2:#3F44A8;--on-band:#FFFFFF;--band-muted:#E4E5FF;--band-chip:rgba(0,0,0,.18);--band-hl:#FFFFFF;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#3F44A8",
@@ -310,7 +311,7 @@ SITES = {
 </section>'''),
     "hivis": dict(
         host="hivis.kodfu.com", name="HiVis", tagline="CITB HS&E test practice",
-        pkg="com.kodfu.hivis", category="EducationalApplication", bundle="hivis", promote=True,
+        pkg="com.kodfu.hivis", category="EducationalApplication", bundle="hivis", promote=True, og_image="assets/og.png",
         light="--bg:#FFFFFF;--fg:#14171C;--muted:#4A5260;--line:#E3E6EB;--card:#F6F7F9;--accent:#C2410C;--on-accent:#FFFFFF;--chip:#FFF7ED;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#111316;--fg:#ECEEF2;--muted:#B4BAC4;--line:#2A2F36;--card:#1A1D22;--accent:#FDBA74;--on-accent:#111316;--chip:#3A2416;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#B23A09;--band2:#C2410C;--on-band:#FFFFFF;--band-muted:#FFE7D1;--band-chip:rgba(0,0,0,.2);--band-hl:#FFD400;--band-line:rgba(255,255,255,.18);--play:#FFD400;--on-play:#14171C",
@@ -340,7 +341,10 @@ SITES = {
 </section>'''),
     "tickover": dict(
         host="tickover.kodfu.com", name="Tickover", tagline="MOT, tax and insurance reminders",
-        pkg="com.kodfu.tickover", category="UtilitiesApplication", promote=False,
+        pkg="com.kodfu.tickover", category="UtilitiesApplication", promote=False, og_image="assets/og.png",
+        # Unpublished from Google Play on 27/11/2026 (owner, ~/Code/tickover/AGENTS.md): no store links, no
+        # "coming soon" label (no date is recorded), and only privacy and terms stay indexable (meta `robots`).
+        on_play=False, soon="",
         light="--bg:#FFFFFF;--fg:#14171C;--muted:#4A5260;--line:#E3E6EB;--card:#F6F7F9;--accent:#0B6E4F;--on-accent:#FFFFFF;--chip:#D5F2E6;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#111316;--fg:#ECEEF2;--muted:#B4BAC4;--line:#2A2F36;--card:#1A1D22;--accent:#4CC9A0;--on-accent:#00261A;--chip:#0F3B2D;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#0B6E4F;--band2:#0B6E4F;--on-band:#FFFFFF;--band-muted:#D5F2E6;--band-chip:rgba(0,0,0,.18);--band-hl:#FFFFFF;--band-line:rgba(255,255,255,.18);--play:#FFFFFF;--on-play:#0B6E4F",
@@ -1074,7 +1078,7 @@ def expand(app, cfg, path, body, meta):
     plain = re.escape(play(cfg["pkg"]))
     body = re.sub(rf'href="{plain}"', 'href="~play:inline"', body)
     if not cfg.get("on_play", True):   # not on Google Play yet: never link to a listing that does not exist
-        body = re.sub(r'<a class="btn[^"]*" href="~play:[\w-]+"[^>]*>.*?</a>', SOON, body, flags=re.S)
+        body = re.sub(r'<a class="btn[^"]*" href="~play:[\w-]+"[^>]*>.*?</a>', cfg.get("soon", SOON), body, flags=re.S)
         body = re.sub(r'<a [^>]*href="~play:[\w-]+"[^>]*>(.*?)</a>', r"\1", body, flags=re.S)
     body = re.sub(r'href="~play:([\w-]+)"', lambda m: f'href="{E(play_link(cfg, path, m.group(1)))}"', body)
     return body
@@ -1113,23 +1117,38 @@ def page(app, cfg, path, meta, body, crumbs=None):
         LASTMOD[url] = meta.get("updated", cfg.get("today", TODAY))
     og_img = ""
     if cfg.get("og_image"):   # share card: the Play feature graphic (1024x500)
-        og_img = (f'<meta property="og:image" content="https://{host}/{cfg["og_image"]}">\n'
+        img = f"https://{host}/{cfg['og_image']}"
+        alt = f"{E(cfg['name'])}: {E(cfg['tagline'])}"
+        og_img = (f'<meta property="og:image" content="{img}">\n'
                   f'<meta property="og:image:width" content="1024">\n<meta property="og:image:height" content="500">\n'
-                  f'<meta property="og:image:alt" content="{E(cfg["name"])}: {E(cfg["tagline"])}">\n')
+                  f'<meta property="og:image:alt" content="{alt}">\n'
+                  f'<meta name="twitter:image" content="{img}">\n<meta name="twitter:image:alt" content="{alt}">\n')
+    robots = ""
+    if meta.get("robots"):   # meta `robots: noindex` keeps a page out of search and out of the sitemap
+        robots = f'<meta name="robots" content="{E(meta["robots"])}">\n'
+        if "noindex" in meta["robots"]:
+            NOINDEX.add(url)
     updated = meta.get("updated", TODAY)
     lds = []
     if path == "":
-        lds.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": cfg["name"],
+        # Brand signals (SEO audit 04/12/2026): the app, the site and the maker tied together, and sameAs to the Play
+        # listing while it is public. No ratings or reviews.
+        on_store = live and app != "tickover"
+        same = [play(cfg["pkg"])] if on_store else []
+        org = {"@type": "Organization", "@id": url + "#org", "name": "Kodfu Bilisim", "email": EMAIL}
+        lds.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": url + "#app", "name": cfg["name"],
+                    **({"alternateName": cfg["alt_names"]} if cfg.get("alt_names") else {}),
                     "description": desc, "operatingSystem": "Android", "applicationCategory": cfg["category"],
-                    "url": url, **({"downloadUrl": play(cfg["pkg"])} if cfg.get("on_play", True) else {}), "inLanguage": "en-GB",
-                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
-                    "publisher": {"@type": "Organization", "name": "Kodfu Bilisim", "email": EMAIL},
+                    "url": url, **({"downloadUrl": play(cfg["pkg"]), "installUrl": play(cfg["pkg"]), "sameAs": same} if on_store else {}),
+                    "inLanguage": "en-GB", **({"image": f"https://{host}/{cfg['og_image']}"} if cfg.get("og_image") else {}),
+                    **({"offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}} if app != "tickover" else {}),
+                    "publisher": org, "author": {"@id": url + "#org"},
                     **({"featureList": cfg["feature_list"]} if cfg.get("feature_list") else {})})
-        lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": cfg["name"], "url": url, "inLanguage": "en-GB"})
-        if app == "fareback":   # owner request 29/11/2026: Organization on the FareBack home page (no ratings)
-            lds.append({"@context": "https://schema.org", "@type": "Organization", "name": "Kodfu Bilisim", "url": url,
-                        "email": EMAIL, "logo": url + "favicon.svg",
-                        "brand": {"@type": "Brand", "name": cfg["name"]}, "sameAs": [play(cfg["pkg"])]})
+        lds.append({"@context": "https://schema.org", "@type": "WebSite", "@id": url + "#site", "name": cfg["name"],
+                    **({"alternateName": cfg["alt_names"]} if cfg.get("alt_names") else {}),
+                    "url": url, "inLanguage": "en-GB", "publisher": {"@id": url + "#org"}, "about": {"@id": url + "#app"}})
+        lds.append({"@context": "https://schema.org", **org, "url": url, "logo": url + "favicon.svg",
+                    "brand": {"@type": "Brand", "name": cfg["name"]}, **({"sameAs": same} if same else {})})
     faqs = faq_items(body)
     if faqs:
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs})
@@ -1163,7 +1182,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
                   f'<span class="s-txt"><strong>{E(cfg["name"])}</strong><small>{meta.get("sticky") or cfg["sticky_sub"]}</small></span>'
                   f'<a class="btn play" href="{E(play_link(cfg, path, "sticky"))}">Get it on Google Play</a></div></div>\n')
     body_class = ' class="home"' if hero else ""
-    return f"""<!doctype html>
+    return play_rel(f"""<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -1171,7 +1190,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <meta name="color-scheme" content="light dark">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{url}">
+{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{E(cfg['name'])}">
 <meta property="og:locale" content="en_GB">
@@ -1179,6 +1198,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 {og_img}<meta name="twitter:card" content="{'summary_large_image' if og_img else 'summary'}">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
 {ld}
@@ -1202,7 +1223,19 @@ def page(app, cfg, path, meta, body, crumbs=None):
 {sticky}<!--/email_off-->
 </body>
 </html>
-"""
+""")
+
+
+def play_rel(doc):
+    """Every Play link carries the install referrer (recorded rule); rel="nofollow" stops search engines from following
+    it and indexing the tracked listing URL next to the clean one (SEO audit 04/12/2026)."""
+    def fix(m):
+        tag = m.group(0)
+        if "play.google.com/" not in tag:
+            return tag
+        tag = re.sub(r'\s+rel="[^"]*"', "", tag)
+        return tag[:-1] + ' rel="nofollow noopener">'
+    return re.sub(r"<a\s[^>]*>", fix, doc)
 
 
 # ---------- questions ----------
@@ -2626,6 +2659,7 @@ def write_redirect(out, cfg, path, target):
 
 
 CSS_VERSION = "1"
+NOINDEX = set()   # URLs whose fragment says `robots: noindex` (left out of the sitemap)
 LASTMOD = {}   # FareBack: url -> the page's own "updated" date for the sitemap
 
 
@@ -2684,7 +2718,7 @@ def build(app):
     nf = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", nf)
     nf = nf.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     open(os.path.join(out, "404.html"), "w").write(nf)
-    pages = [p for p, _ in WRITTEN[start:]]
+    pages = [p for p, _ in WRITTEN[start:] if f"https://{cfg['host']}/{p}" not in NOINDEX]
     base = f"https://{cfg['host']}/"
     urls = "\n".join(f"  <url><loc>{base}{p}</loc><lastmod>{LASTMOD.get(base + p, cfg.get('today', TODAY))}</lastmod></url>" for p in sorted(pages, key=lambda p: (p.count('/'), p)))
     open(os.path.join(out, "sitemap.xml"), "w").write(
