@@ -1,7 +1,7 @@
 <!--meta
-title: 2921-34 EV Charging Exam Questions & Practice Test | Sparkwise
+title: 2921-34 EV Charging Exam Questions and Practice Test | Sparkwise
 description: Free C&G 2921-34 EV charging exam questions with answers. Real test: 30 questions, 1 hour, about 75% to pass, open book. {{count:cg2921}} in Sparkwise.
-updated: 2026-11-28
+updated: 2026-12-04
 nav: exams
 pack: cg2921
 pitch: Practise the 2921-34 EV charging exam on your phone: {{count:cg2921}} original questions and timed 30-question mocks. Unlock it for £7.99 once, or try it free.
@@ -17,6 +17,9 @@ pitch: Practise the 2921-34 EV charging exam on your phone: {{count:cg2921}} ori
 <ul>
 <li><a href="#format">The 2921-34 exam format</a></li>
 <li><a href="#covers">What the exam covers</a></li>
+<li><a href="#worked">Worked example: a 7.4 kW home chargepoint</a></li>
+<li><a href="#pme">PME earths and open-PEN protection</a></li>
+<li><a href="#smart">Smart charge point rules in numbers</a></li>
 <li><a href="#sample">8 free EV charging exam questions</a></li>
 <li><a href="#prepare">How to prepare</a></li>
 <li><a href="#faq">FAQ</a></li>
@@ -24,7 +27,7 @@ pitch: Practise the 2921-34 EV charging exam on your phone: {{count:cg2921}} ori
 </div>
 
 <h2 id="format">The 2921-34 exam format</h2>
-<p>The full title is the Level 3 Award in the Requirements for the Design and Installation of Domestic and Small Commercial Electric Vehicle Charging Installations. It replaced 2921-31 in 2024 and is meant for electricians who already hold a Level 3 electrotechnical qualification. There is one unit and one assessment: the online test.</p>
+<p>The full title is the Level 3 Award in the Requirements for the Design and Installation of Domestic and Small Commercial Electric Vehicle Charging Installations. It replaced 2921-31 in 2024: City &amp; Guilds lists 2921-34 as available from 30/08/2024 and 2921-31 as available until 31/10/2024, with 31/08/2028 as the last registration date for 2921-34. It is meant for electricians who already hold a Level 3 electrotechnical qualification. There is one unit and one assessment: the online test. The larger-scale awards 2921-32 and 2921-33 are separate qualifications with written, scenario-based tests, and Sparkwise does not cover them.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Item</th><th>2921-34 online test</th></tr></thead>
@@ -71,9 +74,49 @@ pos: inline-format
 </div>
 </div>
 
+<h2 id="worked">Worked example: a 7.4 kW home chargepoint</h2>
+<p>Design is 12 of the 30 questions, and many of them are a chain of short sums. Here is one chain, built from worked questions in the Sparkwise EV pack. The figures are examples for practice, not a design for a real house.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1. Design current of the charger</td><td>I<sub>b</sub> = P &divide; U = 7400 &divide; 230</td><td>32.2 A</td></tr>
+<tr><td>2. New maximum demand (house 45 A after diversity, no load control)</td><td>45 + 32: no diversity on the chargepoint (Regulation 722.311)</td><td>77 A</td></tr>
+<tr><td>3. Cable for a 32 A device, C<sub>a</sub> = 0.94, C<sub>g</sub> = 0.8</td><td>I<sub>t</sub> &ge; 32 &divide; (0.94 &times; 0.8) = 32 &divide; 0.752</td><td>42.6 A</td></tr>
+<tr><td>4. Same circuit through 0.6 m of loft insulation, C<sub>i</sub> = 0.5</td><td>I<sub>t</sub> &ge; 32 &divide; 0.5</td><td>64.0 A</td></tr>
+</tbody>
+</table>
+</div>
+<p>The usual mistakes are the ones the wrong answers are built on: applying household diversity to a chargepoint that can run for hours at full load, multiplying by the rating factors instead of dividing, and dropping one factor. Step 4 shows why the cable route matters in the site survey: half a metre of insulation doubles the capacity the cable needs. Look up the tabulated values for your cable in Appendix 4 of your own copy of BS 7671.</p>
+
+<h2 id="pme">PME earths and open-PEN protection</h2>
+<p>Most UK homes have a PME supply, and an outdoor chargepoint cannot simply use the PME earth. If the PEN conductor breaks, the earthed metalwork, and so the car body, can rise to a dangerous voltage above true earth. Regulation 722.411.4.1 sets out when a PME earth may still be used; the other route is a separate TT earth. The exam asks about each option:</p>
+<ul>
+<li><strong>Three-phase load balance:</strong> only where the installation&#8217;s balance keeps the rise within 70 V if the PEN conductor is lost.</li>
+<li><strong>An installation earth electrode</strong> that limits the rise to 70 V. At a house this often means a very low electrode resistance, a few ohms, which is why it is often impractical.</li>
+<li><strong>A protective device</strong> that disconnects the vehicle, live conductors and protective conductor, when the voltage between the protective conductor and earth goes above 70 V rms, or one that watches line to neutral voltage and disconnects outside 207 V to 253 V rms. Many home chargepoints have this built in, so they can be earthed from the PME terminal without an electrode.</li>
+<li><strong>An alternative device</strong> giving no lesser degree of safety.</li>
+<li><strong>Or a TT earth for the chargepoint</strong>, kept apart from PME-earthed metalwork: a distance of 2.5 m is commonly quoted to stop someone touching both at once.</li>
+</ul>
+<p>Identify the earthing arrangement during the site survey, not on installation day: it decides which of these you need. A TN-S supply should be treated as PME for chargepoint design unless the distributor confirms it will stay TN-S. More background on supplies: <a href="~/earthing-systems/">TN-S, TN-C-S (PME and PNB) and TT explained</a>.</p>
+
+<h2 id="smart">Smart charge point rules in numbers</h2>
+<p>The Electric Vehicles (Smart Charge Points) Regulations 2021 set rules for the smart functions of the chargepoints they cover, and the test picks out their numbers. As covered in the Sparkwise legislation and features topics:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rule</th><th>What it says</th></tr></thead>
+<tbody>
+<tr><td>Peak hours (regulation 10)</td><td>8am to 11am and 4pm to 10pm on weekdays; the pre-set default charging hours must fall outside them, and at first use the owner can accept them or set different ones</td></tr>
+<tr><td>Randomised delay (regulation 11)</td><td>Up to 600 seconds when charging starts, so that many chargepoints do not switch on at once; the owner can cancel it</td></tr>
+<tr><td>Changing supplier (regulation 6)</td><td>The smart functions must keep working after the owner switches electricity supplier</td></tr>
+</tbody>
+</table>
+</div>
+<p>In England, Approved Document S adds the Building Regulations side: a chargepoint installed to meet Part S is at least Mode 3 on a dedicated circuit, with an indicator showing the charging status. Testing has one EV-specific trap too: a Mode 3 outlet stays dead until a vehicle (or a vehicle simulator) completes the pilot handshake, so loop impedance at the outlet needs a simulator.</p>
+
 <h2 id="sample">8 free EV charging exam questions</h2>
 <p class="muted">One question from each of eight Sparkwise EV topics, with the answer and a short explanation. They are original questions written from legislation, GOV.UK guidance and BS 7671, not the real City &amp; Guilds questions, and they do not copy the IET Code of Practice.</p>
-<!--sample:cg2921 n=8-->
+<!--sample:cg2921 n=8 ids=sw-cg2921-leg-0021,sw-cg2921-mod-0023,sw-cg2921-fea-0017,sw-cg2921-sur-0015,sw-cg2921-cct-0014,sw-cg2921-pme-0014,sw-cg2921-tst-0019,sw-cg2921-v2x-0033-->
 <!--after-sample:cg2921-->
 
 <h2 id="prepare">How to prepare</h2>
@@ -96,6 +139,8 @@ pos: inline-prepare
 <div class="faq-a"><p>Yes. It is open book: paper copies of the IET Code of Practice for Electric Vehicle Charging Equipment Installation (5th edition) and BS 7671, plus a non-programmable calculator. Check with your centre which edition of BS 7671 to bring.</p></div>
 <h3 class="faq-q" id="faq-entry">Can I do 2921-34 without being an electrician?</h3>
 <div class="faq-a"><p>City &amp; Guilds expects candidates to hold a Level 3 electrotechnical qualification achieved within the last 5 years, or evidence that they are current with the latest wiring regulations. The course is not a route into electrical work on its own.</p></div>
+<h3 class="faq-q" id="faq-pme">Can a chargepoint use a PME earth?</h3>
+<div class="faq-a"><p>For a charging point outdoors, only with one of the measures in Regulation 722.411.4.1: a three-phase balance that keeps the rise within 70 V, an earth electrode that does the same, an open-PEN device (built into many home chargepoints) or an equivalent device. Otherwise the chargepoint gets its own TT earth. Which one you use is decided at the site survey.</p></div>
 <h3 class="faq-q" id="faq-real">Are these the real 2921 exam questions?</h3>
 <div class="faq-a"><p>No. They are original practice questions on the same topics. Sparkwise is an independent app and is not linked to City &amp; Guilds, the IET or OZEV.</p></div>
 <h3 class="faq-q" id="faq-cost">How much is EV 2921-34 in Sparkwise?</h3>

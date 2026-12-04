@@ -1,7 +1,7 @@
 <!--meta
-title: 2391 Exam Questions: 2391-52, 2391-50, 2391-51 Practice | Sparkwise
+title: 2391 Exam Questions: 2391-52, 2391-50, 2391-51 | Sparkwise
 description: Free 2391-52, 2391-50 and 2391-51 inspection and testing exam questions with answers, plus formats. {{count:cg2391|cg2391-50|cg2391-51}} in Sparkwise, one £9.99 unlock.
-updated: 2026-11-28
+updated: 2026-12-04
 nav: exams
 pack: cg2391
 pitch: Practise the 2391-52, 2391-50 and 2391-51 online exams on your phone: {{count:cg2391|cg2391-50|cg2391-51}} original questions and timed mocks in each format. One £9.99 unlock for all three.
@@ -18,6 +18,8 @@ pitch: Practise the 2391-52, 2391-50 and 2391-51 online exams on your phone: {{c
 <li><a href="#which">Which 2391 do you need?</a></li>
 <li><a href="#format">The online exam format</a></li>
 <li><a href="#covers">What the exams cover</a></li>
+<li><a href="#sequence">The test sequence at initial verification</a></li>
+<li><a href="#worked">Worked example: from R<sub>1</sub>+R<sub>2</sub> to pass or fail</a></li>
 <li><a href="#sample">10 free 2391 exam questions</a></li>
 <li><a href="#prepare">How to prepare</a></li>
 <li><a href="#faq">FAQ</a></li>
@@ -31,7 +33,18 @@ pitch: Practise the 2391-52, 2391-50 and 2391-51 online exams on your phone: {{c
 <li><strong>2391-50, Initial Verification:</strong> inspecting, testing and certifying new installation work only.</li>
 <li><strong>2391-51, Periodic Inspection and Testing:</strong> inspecting and testing installations in use and writing condition reports, including classifying observations as C1, C2, C3 or FI.</li>
 </ul>
-<p>Each award also has a practical assignment and a written task at the centre. Sparkwise covers the online multiple-choice exam of each one.</p>
+<p>City &amp; Guilds describes who each one is for: 2391-50 for people who will verify new installations and may never need periodic inspection; 2391-51 for people who already hold an initial verification qualification, perhaps through an apprenticeship, and want to report on existing installations; 2391-52 for experienced electricians who have never had a formal inspection and testing qualification, or who want to update their skills.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Award</th><th>Guided learning hours</th><th>Total qualification time</th></tr></thead>
+<tbody>
+<tr><td>2391-50</td><td>41</td><td>55 hours</td></tr>
+<tr><td>2391-51</td><td>41</td><td>55 hours</td></tr>
+<tr><td>2391-52</td><td>50</td><td>67 hours</td></tr>
+</tbody>
+</table>
+</div>
+<p>Assessment for each award is a multiple-choice online test plus practical work at the centre. Sparkwise covers the online multiple-choice exam of each one. After a 2391, City &amp; Guilds lists the Level 4 Award in the Design and Verification of Electrical Installations as a next step.</p>
 
 <h2 id="format">The online exam format</h2>
 <div class="table-wrap">
@@ -78,9 +91,35 @@ pos: inline-format
 </div>
 </div>
 
+<h2 id="sequence">The test sequence at initial verification</h2>
+<p>Many 2391 questions are not about a single test but about order: what comes first, and why. The usual sequence, as the Sparkwise 2391-50 topic teaches it from Section 643 of BS 7671 and IET Guidance Note 3:</p>
+<ol>
+<li><strong>Dead tests, before the supply is connected:</strong> continuity of protective conductors first (a break would leave part of the circuit untested to earth, and the later loop test current flows through the cpc), then continuity of ring final circuit conductors, insulation resistance (a fault would cause danger or damage on switch-on), separation of SELV circuits after insulation resistance, and polarity (so parts thought dead are not left live).</li>
+<li><strong>Earth electrode resistance</strong> on a TT installation, with a dedicated earth electrode tester if there is no supply yet.</li>
+<li><strong>Energise</strong>, only once every dead test is satisfactory.</li>
+<li><strong>Live tests:</strong> earth fault loop impedance and prospective fault current, then RCD operation (it needs the supply on and a proven earth path), phase sequence on three-phase work, and functional testing of switchgear and controls late in the sequence.</li>
+</ol>
+<p>If a test fails and you put it right, repeat that test and any earlier test the repair may have affected: a cpc trapped against a line terminal means repeating both insulation resistance and continuity. Passing live tests never makes the dead tests optional.</p>
+
+<h2 id="worked">Worked example: from R<sub>1</sub>+R<sub>2</sub> to pass or fail</h2>
+<p>The most common 2391 calculation chain, built from worked questions in the Sparkwise 2391 topics. A 30 m radial in 2.5/1.5&nbsp;mm&sup2; cable is protected by a 32 A Type B circuit-breaker, and Z<sub>e</sub> measured at the origin is 0.28&nbsp;&Omega;.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1. Resistance per metre at 20 &deg;C</td><td>7.41 + 12.10 m&Omega;/m (line + cpc, from the conductor resistance tables)</td><td>19.51 m&Omega;/m</td></tr>
+<tr><td>2. Expected R<sub>1</sub>+R<sub>2</sub></td><td>30 &times; 19.51 &divide; 1000</td><td>0.59 &Omega;</td></tr>
+<tr><td>3. Expected Z<sub>s</sub></td><td>Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>) = 0.28 + 0.59</td><td>0.87 &Omega;</td></tr>
+<tr><td>4. Check value for a measured reading</td><td>80% of the tabulated 1.37 &Omega; for a B32: 0.8 &times; 1.37</td><td>1.10 &Omega;</td></tr>
+<tr><td>5. Verdict</td><td>0.87 &Omega; is below 1.10 &Omega;</td><td>Acceptable</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two traps sit in the wrong answers. Multiplying by 1.2 gives the value at 70 &deg;C (0.70 &Omega; for this circuit), which is for design, not for comparing with a reading taken on a cold circuit. And a measured Z<sub>s</sub> a little lower than Z<sub>e</sub> plus R<sub>1</sub>+R<sub>2</sub> is usually down to parallel earth paths through bonded metalwork, not a faulty instrument. Check the tabulated maximum Z<sub>s</sub> in your own copy of BS 7671, or see our <a href="~/max-zs/">max Z<sub>s</sub> table and the 80% rule</a>.</p>
+
 <h2 id="sample">10 free 2391 exam questions</h2>
 <p class="muted">Questions from across the 2391 topics in Sparkwise, with the answer and a short explanation. They are original questions written from public sources on the same topics, not City &amp; Guilds questions, and they never reproduce BS 7671 or Guidance Note 3 text.</p>
-<!--sample:cg2391|cg2391-50|cg2391-51 n=10-->
+<!--sample:cg2391|cg2391-50|cg2391-51 n=10 ids=sw-cg2391-efl-0005,sw-cg2391-iso-0013,sw-cg2391-insp-0023,sw-cg2391-cont-0023,sw-cg2391-irp-0020,sw-cg2391-rcd-0011,sw-cg2391-pir-0015,sw-cg2391-50-seq-0020,sw-cg2391-51-eicr-0020,sw-cg2391-51-test-0020-->
 <!--after-sample:cg2391|cg2391-50|cg2391-51-->
 
 <h2 id="prepare">How to prepare</h2>
@@ -103,6 +142,10 @@ pos: inline-prepare
 <div class="faq-a"><p>Yes. You can take paper copies of BS 7671, the IET On-Site Guide and IET Guidance Note 3, with tabs and highlighting but no added notes, plus a non-programmable calculator.</p></div>
 <h3 class="faq-q" id="faq-which">What is the difference between 2391-50, 2391-51 and 2391-52?</h3>
 <div class="faq-a"><p>2391-50 covers initial verification of new work, 2391-51 covers periodic inspection and testing of installations in use, and 2391-52 covers both. Sparkwise has all three behind one unlock.</p></div>
+<h3 class="faq-q" id="faq-hours">How long is the 2391 course?</h3>
+<div class="faq-a"><p>City &amp; Guilds gives 41 guided learning hours (55 hours total qualification time) for 2391-50 and for 2391-51, and 50 guided learning hours (67 hours total) for 2391-52. How a centre spreads that over days varies, so ask your centre.</p></div>
+<h3 class="faq-q" id="faq-order">What order are the tests done in?</h3>
+<div class="faq-a"><p>Dead tests first, starting with continuity of protective conductors, then ring continuity, insulation resistance and polarity; then the supply goes on for earth fault loop impedance, prospective fault current, RCD and functional tests. See <a href="#sequence">the test sequence</a> above.</p></div>
 <h3 class="faq-q" id="faq-real">Are these the real 2391 exam questions?</h3>
 <div class="faq-a"><p>No. Every question is original. Sparkwise is an independent app and is not linked to City &amp; Guilds or the IET, and it does not cover the practical assignment or written task.</p></div>
 <h3 class="faq-q" id="faq-cost">How much is the 2391 in Sparkwise?</h3>

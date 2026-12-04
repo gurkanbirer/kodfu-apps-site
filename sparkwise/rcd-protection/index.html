@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>RCD Protection Explained: 30 mA, Types AC, A, F and B, Testing | Sparkwise</title>
-<meta name="description" content="When BS 7671 needs 30 mA RCD additional protection, how to choose Type AC, A, F or B, RCD test times after A2, and 18th Edition exam tips, in plain English.">
+<title>RCD Protection: 30 mA Rules, Types AC, A, F, B and Testing | Sparkwise</title>
+<meta name="description" content="When BS 7671 requires 30 mA RCD protection (sockets up to 32 A, outdoor equipment, cables under 50 mm, lighting in homes), which RCD type, and test times.">
 <link rel="canonical" href="https://sparkwiseapp.co.uk/rcd-protection/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sparkwise">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://sparkwiseapp.co.uk/rcd-protection/">
-<meta property="og:title" content="RCD Protection Explained: 30 mA, Types AC, A, F and B, Testing | Sparkwise">
-<meta property="og:description" content="When BS 7671 needs 30 mA RCD additional protection, how to choose Type AC, A, F or B, RCD test times after A2, and 18th Edition exam tips, in plain English.">
+<meta property="og:title" content="RCD Protection: 30 mA Rules, Types AC, A, F, B and Testing | Sparkwise">
+<meta property="og:description" content="When BS 7671 requires 30 mA RCD protection (sockets up to 32 A, outdoor equipment, cables under 50 mm, lighting in homes), which RCD type, and test times.">
 <meta property="og:image" content="https://sparkwiseapp.co.uk/assets/og.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
@@ -20,8 +20,8 @@
 <meta name="twitter:image" content="https://sparkwiseapp.co.uk/assets/og.png">
 <meta name="twitter:image:alt" content="Sparkwise: UK electrician exam practice">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RCD Protection Explained: 30 mA, Types AC, A, F and B, Testing | Sparkwise">
-<meta name="twitter:description" content="When BS 7671 needs 30 mA RCD additional protection, how to choose Type AC, A, F or B, RCD test times after A2, and 18th Edition exam tips, in plain English.">
+<meta name="twitter:title" content="RCD Protection: 30 mA Rules, Types AC, A, F, B and Testing | Sparkwise">
+<meta name="twitter:description" content="When BS 7671 requires 30 mA RCD protection (sockets up to 32 A, outdoor equipment, cables under 50 mm, lighting in homes), which RCD type, and test times.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css?v=49a979bf">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do all socket-outlets need a 30 mA RCD?", "acceptedAnswer": {"@type": "Answer", "text": "Socket-outlets rated up to 32 A need 30 mA additional protection under Regulation 411.3.3. The only exception is for socket-outlets in \"other locations\" (not those used by ordinary persons or children), and only with a documented risk assessment made with a skilled person and attached to the certificate. Sockets above 32 A are outside this regulation, though other rules may apply."}}, {"@type": "Question", "name": "Can I still fit Type AC RCDs?", "acceptedAnswer": {"@type": "Answer", "text": "Only to serve fixed equipment where the load current is known to contain no DC components, which has been the rule since A2:2022. For general socket-outlet and lighting circuits with electronic loads, Type A is the usual minimum, with Type F or B where the equipment needs it."}}, {"@type": "Question", "name": "Is the 5 × IΔn RCD test still required?", "acceptedAnswer": {"@type": "Answer", "text": "No. Since A2:2022 the required test is an AC test at the rated residual operating current, with a maximum of 300 ms for a general non-delay RCD. Tests at ½ × IΔn and 5 × IΔn are optional and can help with fault finding."}}, {"@type": "Question", "name": "What is the difference between an RCD, an RCCB and an RCBO?", "acceptedAnswer": {"@type": "Answer", "text": "RCD is the general name. An RCCB is a residual current circuit-breaker without overcurrent protection, so it needs a fuse or circuit-breaker as well. An RCBO combines residual current and overcurrent protection in one device, which lets each circuit have its own RCD and reduces unwanted tripping."}}, {"@type": "Question", "name": "Will an RCD protect someone who touches line and neutral?", "acceptedAnswer": {"@type": "Answer", "text": "No. Current through the body from line to neutral is balanced, so the RCD sees no residual current. That is why a 30 mA RCD is additional protection, alongside basic protection (insulation and enclosures) and fault protection."}}]}</script>
@@ -38,7 +38,9 @@
 <main id="main" class="wrap">
 <p class="notice"><strong>Not a government app.</strong> Sparkwise is an independent study app made by Kodfu Bilisim. It is not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. It does not contain the real exam questions and never reproduces BS 7671 text.</p>
 <h1>RCD protection explained: where, which type and how to test</h1>
-<p class="lead">Residual current devices come up in almost every part of the 18th Edition: fault protection on TT systems, additional protection for socket-outlets, the choice of RCD type, and the verification tests in Part 6. This guide pulls the pieces together: what an RCD does, where 30 mA additional protection is required, how Types AC, A, F and B differ, and what the test results should look like.</p>
+<p class="lead">BS 7671 requires 30 mA RCD additional protection for socket-outlets rated up to 32 A, mobile equipment up to 32 A used outdoors, AC final circuits supplying luminaires in homes, and cables concealed less than 50 mm deep in walls that are not otherwise protected. Since A2:2022 Type AC is only for fixed equipment with no DC in the load current; most domestic circuits need at least Type A. A general RCD must trip within 300 ms at its rated residual current. Below: the detail, how Types AC, A, F and B differ, and what the test results should look like.</p>
+<p class="actions"><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Drcd-protection--top-topic%26utm_content%3Dtop-topic" rel="nofollow noopener">Practise RCD questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#where">Where 30 mA RCDs are required</a></p>
+<p class="facts">Free in the app: 110 18th Edition questions and one full 60-question mock. Pro, £12.99 once: all 550 questions, including 56 on protection against electric shock, every mock, plus the ECS health and safety test. No subscription. Android now; iPhone version not yet available.</p>
 <p class="muted">This page is our own explanation, not the text of BS 7671. Check the exact wording, exceptions and notes in your own copy of BS 7671:2018+A4:2026.</p>
 
 <div class="toc">
@@ -131,7 +133,7 @@
 <tbody>
 <tr><td>Ring final, kitchen</td><td>30 mA Type A RCBO</td><td>24 ms</td><td>Satisfactory (≤ 300 ms)</td></tr>
 <tr><td>Shower</td><td>30 mA Type A RCBO</td><td>31 ms</td><td>Satisfactory (≤ 300 ms)</td></tr>
-<tr><td>Garage sub-main</td><td>100 mA S-type RCD</td><td>210 ms</td><td>Satisfactory (130–500 ms), but it cannot count as additional protection</td></tr>
+<tr><td>Garage sub-main</td><td>100 mA S-type RCD</td><td>210 ms</td><td>Satisfactory (130 to 500 ms), but it cannot count as additional protection</td></tr>
 <tr><td>Garage socket-outlets</td><td>30 mA Type AC RCBO</td><td>28 ms</td><td>Trips in time, but Type AC is not suitable for general socket-outlets: replace with Type A or better</td></tr>
 </tbody>
 </table>
@@ -170,9 +172,9 @@
 
 <section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="../favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise both exams in the Sparkwise app</h2></div>
-<p>929 original questions across every Part of BS 7671:2018+A4:2026 and every ECS HS&amp;E syllabus area, timed mock exams in the real format, worked solutions for calculations and explanations that show where to look in the book.</p>
+<p>939 original questions across every Part of BS 7671:2018+A4:2026 and every ECS HS&amp;E syllabus area, timed mock exams in the real format, worked solutions for calculations and explanations that show where to look in the book.</p>
 <ul class="plain">
-<li>18th Edition: 540 questions, 60-question mock exams in 2 hours, a maximum Z<sub>s</sub> calculator and a guide to Amendment 4</li>
+<li>18th Edition: 550 questions, 60-question mock exams in 2 hours, a maximum Z<sub>s</sub> calculator and a guide to Amendment 4</li>
 <li>ECS HS&amp;E: 389 questions and 50-question mock tests in 30 minutes</li>
 <li>Works offline. No ads, no account, no data collected.</li>
 </ul>
@@ -199,7 +201,7 @@
 <footer class="site"><div class="wrap">
 <p>Sparkwise is an independent study app made by Kodfu Bilisim. Not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. Practice questions are original; always check real installations against your own copy of BS 7671.</p>
 <p><a href="../">Home</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms of use</a> · <a href="mailto:gurkancaner@kodfu.com">gurkancaner@kodfu.com</a></p>
-<p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim · Last updated 27/11/2026</p>
+<p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim · Last updated 04/12/2026</p>
 </div></footer>
 <div class="sticky" role="complementary" aria-label="Get Sparkwise"><div class="wrap"><img src="../favicon.svg" width="36" height="36" alt=""><span class="s-txt"><strong>Sparkwise</strong><small>Free to try · Pro £12.99 once</small></span><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Drcd-protection--sticky%26utm_content%3Dsticky" rel="nofollow noopener">Get it on Google Play</a></div></div>
 <!--/email_off-->

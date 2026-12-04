@@ -1411,7 +1411,7 @@ def hivis_practice(cfg, out):
         path = f"practice/{t['id']}/"
         nxt, prv = topics[(i + 1) % len(topics)], topics[i - 1]
         body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › {E(t.get('area', ''))}</p>
-<h1>{E(t['title'])}: free HS&amp;E test practice questions</h1>
+<h1>{E(t['title'])} questions: free CITB HS&amp;E test practice</h1>
 <p class="lead">{E(t['summary'])}</p>
 <p class="muted">{len(qs)} original questions from the HiVis app for the CITB HS&amp;E Operatives test, each with the answer and an explanation. No sign-up, nothing saved. These are not the real test questions: no app or website can show you those.</p>
 {render_questions(qs)}
@@ -1420,17 +1420,21 @@ def hivis_practice(cfg, out):
 <h2 id="more">More topics</h2>
 <ul class="links"><li><a href="~/practice/{prv['id']}/">Previous: {E(prv['title'])}<span>{E(prv['summary'])}</span></a></li>
 <li><a href="~/practice/{nxt['id']}/">Next: {E(nxt['title'])}<span>{E(nxt['summary'])}</span></a></li>
+<li><a href="~/citb-mock-test/">CITB mock test<span>50 questions in 45 minutes, a timing plan and 10 free questions</span></a></li>
 <li><a href="~/guide/">HS&amp;E test guide<span>Format, pass mark, booking, ID and how to prepare</span></a></li></ul>
 <!--cta-->"""
-        meta = {"title": short_title(t['title'], "HS&E Test", "HiVis"),
-                "description": f"Free CITB HS&E test practice questions on {t['title'].lower()}, with answers and explanations. Original questions, no sign-up."[:158],
+        tt = t['title']   # search wording: "<topic> questions" + CITB test (never CSCS in a title, owner policy)
+        title = next((x for x in (f"{tt} Questions and Answers: CITB Test | HiVis", f"{tt} Questions: CITB HS&E Test | HiVis",
+                                  f"{tt} Questions: CITB Test | HiVis", f"{tt} Questions: CITB Test") if len(x) <= 60), f"{tt} | CITB Test")
+        meta = {"title": title,
+                "description": f"Free {tt.lower()} questions with answers for the CITB health and safety (CSCS card) test: {len(qs)} original Operatives questions, explained. No sign-up."[:158],
                 "nav": "practice", "pitch": topic_pitch(cfg, "hivis", "operatives", t["id"], "Operatives")}
         write(out, path, page("hivis", cfg, path, meta, body, [("Free practice", f"https://{cfg['host']}/practice/")]))
     m = ex["mock"]
-    body = f"""<h1>Free CITB HS&amp;E test practice questions</h1>
+    body = f"""<h1>Free CITB test practice questions: HS&amp;E Operatives, by topic</h1>
 <p class="lead">{total} free practice questions for the CITB Health, Safety and Environment Operatives test, by topic, each with the answer and an explanation.</p>
 <p class="muted">Free, with no sign-up and nothing saved. Every question is original and comes from the HiVis app, which has {{{{count:operatives}}}} Operatives questions and {{{{count:all}}}} across all seven tests. No app or website can show you the real test questions.</p>
-<p>{E(ex['description'])} The real test has {m['questionCount']} questions in {m['minutes']} minutes. Read the <a href="~/guide/">HS&amp;E test guide</a> for the format, booking and what to bring.</p>
+<p>{E(ex['description'])} The real test has {m['questionCount']} questions in {m['minutes']} minutes. Read the <a href="~/guide/">HS&amp;E test guide</a> for the format, booking and what to bring, take the <a href="~/citb-mock-test/">CITB mock test</a> for a timing plan, or try 12 mixed <a href="~/citb-test-questions-and-answers/">CITB test questions and answers</a> from every area.</p>
 <!--appcta
 title: Practise all {{{{count:operatives}}}} Operatives questions in HiVis
 text: Every topic, simple explanations with read aloud, and full 50-question mock tests timed at 45 minutes with 45 to pass. {{{{free:operatives}}}} of the Operatives questions are free in the app.
@@ -1440,8 +1444,8 @@ pos: inline-top
 {topic_links('practice/', ex, files, PER)}
 <!--cta-->
 <!--sources-->"""
-    meta = {"title": "Free CITB HS&E Test Practice Questions 2026 | HiVis",
-            "description": f"{total} free CITB HS&E Operatives test practice questions by topic, with answers and explanations. Original questions, no sign-up, nothing saved.",
+    meta = {"title": "Free CITB Test Practice Questions 2026, by Topic | HiVis",
+            "description": f"{total} free CITB health and safety (CSCS card) test practice questions in {len(topics)} topics, with answers and explanations. 50 questions, 45 to pass. No sign-up.",
             "nav": "practice",
             "pitch": "Try free questions here, then practise all {{count:operatives}} Operatives questions in the HiVis app, with timed 50-question mocks."}
     write(out, "practice/", page("hivis", cfg, "practice/", meta, body))
@@ -1622,11 +1626,18 @@ def fb_operator_page(cfg, o, prev, nxt):
     rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in o["bands"])
     head_ret = "Return ticket (one way delayed)"
     bands_note = f'<p class="muted small">{E(o["bands_note"])}</p>' if o.get("bands_note") else ""
+    # CTR fix 04/12/2026: the lead answers the query on the first screen (threshold, amount, deadline, claim link)
+    lead_name = E(fb_lead_name(o))
+    lead_form = f'<a href="{E(o["claim_url"])}" rel="noopener">{short}&#8217;s online claim form</a>'
+    if o.get("claim_url2"):
+        lead_form += f' (London Northwestern Railway has <a href="{E(o["claim_url2"][1])}" rel="noopener">its own form</a>)'
+    lead_end = f"Below: how much you get, each step and what to do if {short} {'say' if ' and ' in o['short'] else 'says'} no."
     if o["scheme"] == "own":
-        lead = f"{name} runs its own compensation scheme ({E(o['scheme_name'])}) instead of the standard Delay Repay bands. Claim {E(o['window'])}."
+        lead = (f"{lead_name} runs its own compensation scheme ({E(o['scheme_name'])}) instead of the standard Delay Repay bands: "
+                f"{E(fb_pay_range(o))}, for delays of {E(o['start'])}. Claim on {lead_form} {E(o['window'])}. {lead_end}")
     else:
-        lead = (f"{name} {'pay' if ' and ' in o['name'] else 'pays'} Delay Repay when your train arrives at least {o['scheme'][2:]} minutes late ({scheme}). "
-                f"Claim {E(o['window'])}. Here is how much you get, how to claim and what to do if {short} says no.")
+        lead = (f"{lead_name} {'pay' if ' and ' in o['name'] else 'pays'} Delay Repay when your train arrives at least {o['scheme'][2:]} minutes late ({scheme}): "
+                f"{E(fb_pay_range(o))}, depending on the delay. Claim on {lead_form} {E(o['window'])}. {lead_end}")
     auto = o.get("auto")
     auto_html = (f"<h2 id=\"automatic\">Does {short} pay automatically?</h2>\n<p><strong>{E(auto[0])}.</strong> {E(auto[1])}</p>\n"
                  f"<p>Anything it does not cover, you claim yourself. <a href=\"~/automatic-delay-repay/\">How every train company&#8217;s automatic scheme compares</a>.</p>") if auto else (
@@ -1763,28 +1774,46 @@ pos: inline-operator
 
 
 
-FB_TITLES = {   # keyword research 29/11/2026 (docs/seo-strategy.md, FareBack section)
-    "TP": "TPE Delay Repay 2026: New Portal, Payit and How to Claim",
-    "GR": "LNER Delay Repay: 30-Minute Rules and How to Claim",
-    "XC": "CrossCountry Delay Repay: 30-Minute Rules and Amounts",
-    "SR": "ScotRail Delay Repay: 30-Minute Rules and How to Claim",
-    "CC": "c2c Delay Repay: Automatic Claims, eVouchers and Amounts",
-    "SW": "SWR Delay Repay: How to Claim South Western Compensation",
-    "LM": "West Midlands Railway and LNR Delay Repay: How to Claim",
-    "GC": "Grand Central Compensation: 60-Minute Rules and How to Claim",
-    "HX": "Heathrow Express Delay Compensation: How to Claim",
-    "ME": "Merseyrail Delay Compensation: How to Claim",
+FB_TITLES = {   # CTR fix 04/12/2026 (GSC: 100 to 240 impressions per company page, almost no clicks); the rest use the template
+    "TP": "TransPennine Express (TPE) Delay Repay: Claim From 15 Mins",
+    "LM": "LNR & WMR Delay Repay: How to Claim From 15 Minutes Late",
+    "GC": "Grand Central Delay Repay: Compensation From 60 Minutes Late",
+    "HX": "Heathrow Express Delay Repay: 25% Back From 30 Minutes Late",
+    "ME": "Merseyrail Delay Repay: Full Fare Back After 30 Minutes",
+    "EM": "EMR Delay Repay: East Midlands Railway, From 15 Mins Late",
 }
+
+FB_DESC_HOOK = {   # one query-led sentence per company where GSC shows a specific search (04/12/2026)
+    "TP": "TransPennine complaints and appeals covered.",
+    "LM": "LNR has its own claim form.",
+}
+FB_DESC_NAME = {"LM": "LNR & WMR"}   # GSC: "lnr delay repay", "lnr & wmr delay repay"
+
+
+def fb_lead_name(o):
+    """'TransPennine Express (TPE)': the short name the searcher types, added when the full name does not contain it."""
+    return o["name"] if o["short"] in o["name"] else f"{o['name']} ({o['short']})"
+
+
+def fb_pay_range(o):
+    """'25% to 100% of the fare' from the company's own single-ticket bands."""
+    pcts = [p for p in (fb_pct(b[1]) for b in o["bands"]) if p is not None]
+    lo, hi = min(pcts), max(pcts)
+    if lo == hi == 1:
+        return "the full fare back"
+    return f"{lo * 100:.0f}% to {hi * 100:.0f}% of the fare"
 
 
 def fb_operator_title(o):
     if o["code"] in FB_TITLES:
         return FB_TITLES[o["code"]]
-    for name in (o["name"], o["short"]):
-        t = f"{name} Delay Repay 2026: Amounts and How to Claim"
+    n = o["scheme"][2:]
+    for t in (f"{o['name']} Delay Repay: How to Claim From {n} Minutes Late",
+              f"{o['name']} Delay Repay: Claim From {n} Minutes Late",
+              f"{o['short']} Delay Repay: How to Claim From {n} Minutes Late"):
         if len(t) <= 60:
             return t
-    return f"{o['short']} Delay Repay: Amounts and How to Claim"
+    return f"{o['short']} Delay Repay: Claim From {n} Minutes Late"
 
 
 def fb_fit(cands, n=158):
@@ -1805,14 +1834,21 @@ def fb_join(names):
 
 
 def fb_operator_desc(o):
-    """A unique, complete meta description per company (CTR: the threshold, deadline and auto scheme in the snippet)."""
-    pay = (f"its own scheme for delays of {o['start']}" if o["scheme"] == "own" else f"paid from {o['scheme'][2:]} minutes late")
-    claim = "claim within 28 days" if o["window"].startswith(("within 28 days", "up to 28 days")) else "claim as soon as you can"
-    auto = f"{o['auto'][0]} for some tickets" if o.get("auto") else "no automatic claims"
-    tails = [f"Amounts, season tickets and what to do if {o['short']} rejects a claim.",
-             "Amounts, season tickets and rejected claims.", "Amounts and season tickets."]
-    cands = [f"{nm} Delay Repay: {pay}, {claim}, {auto}. {t}" for nm in dict.fromkeys((o["name"], o["short"])) for t in tails]
-    return fb_fit(cands + [f"{o['short']} Delay Repay: {pay}, {claim}. {tails[2]}"])
+    """A unique, complete meta description per company (CTR fix 04/12/2026: how much, from when, the deadline, where to
+    claim and the free check; 140 to 158 characters, no cut words)."""
+    when = f"for delays of {o['start']}" if o["scheme"] == "own" else f"from {o['scheme'][2:]} minutes late"
+    claim = "Claim online within 28 days." if o["window"].startswith(("within 28 days", "up to 28 days")) else "Claim online as soon as you can."
+    auto = [f"{o['auto'][0]} covers some tickets. "] if o.get("auto") else []
+    tails = ["How to claim, amounts and a free FareBack check.", "Steps and a free FareBack check.", "Free FareBack check."]
+    names = list(dict.fromkeys(([FB_DESC_NAME[o["code"]]] if o["code"] in FB_DESC_NAME else []) + [fb_lead_name(o), o["name"], o["short"]]))
+    # a searched-for hook (FB_DESC_HOOK) beats the full name; the full name beats the automatic-scheme line
+    order = ([(nm, FB_DESC_HOOK[o["code"]] + " ") for nm in names] if o["code"] in FB_DESC_HOOK else []) + \
+            [(nm, h) for nm in names for h in auto + [""]]
+    cands = [f"{nm} Delay Repay: {fb_pay_range(o)} {when}. {claim} {h}{t}" for nm, h in order for t in tails]
+    for c in cands:
+        if 140 <= len(c) <= 158:
+            return c
+    return fb_fit([c for c in cands if len(c) <= 158] or cands)
 
 
 def fb_pct(p):
@@ -2705,6 +2741,16 @@ def build(app):
         body, meta = fb_auto_page()
         write(out, "automatic-delay-repay/", page(app, cfg, "automatic-delay-repay/", meta, body,
                                                   [("Delay Repay", f"https://{cfg['host']}/delay-repay/")]))
+    # A folder with pages below it but no page of its own answered 403 (Search Console, Sparkwise
+    # /practice/18th-edition/, audit 04/12/2026): give it a moved-page stub to the nearest page above it.
+    for d in sorted(glob.glob(os.path.join(out, "**", ""), recursive=True)):
+        rel = os.path.relpath(d, out).replace(os.sep, "/")
+        if rel == "." or rel.split("/")[0] == "assets" or os.path.exists(os.path.join(d, "index.html")):
+            continue
+        up = rel.rsplit("/", 1)[0] if "/" in rel else ""
+        while up and not os.path.exists(os.path.join(out, up, "index.html")):
+            up = up.rsplit("/", 1)[0] if "/" in up else ""
+        write_redirect(out, cfg, rel + "/", (up + "/") if up else "")
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     open(os.path.join(out, "favicon.svg"), "w").write(favicon(app, cfg) + "\n")

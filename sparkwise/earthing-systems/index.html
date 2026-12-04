@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Earthing Systems Explained: TN-S, TN-C-S (PME, PNB) and TT | Sparkwise</title>
-<meta name="description" content="TN-S, TN-C-S (PME and the new PNB) and TT earthing systems in plain English: how each works, typical Ze values, TT RCD worked example and 18th Edition exam tips.">
+<title>Earthing Systems: TN-S, TN-C-S (PME, PNB) and TT | Sparkwise</title>
+<meta name="description" content="TN-S, TN-C-S (PME and PNB) and TT earthing explained: how to tell them apart, typical Ze of 0.8, 0.35 and 21 ohms, a TT worked example and exam tips.">
 <link rel="canonical" href="https://sparkwiseapp.co.uk/earthing-systems/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sparkwise">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://sparkwiseapp.co.uk/earthing-systems/">
-<meta property="og:title" content="Earthing Systems Explained: TN-S, TN-C-S (PME, PNB) and TT | Sparkwise">
-<meta property="og:description" content="TN-S, TN-C-S (PME and the new PNB) and TT earthing systems in plain English: how each works, typical Ze values, TT RCD worked example and 18th Edition exam tips.">
+<meta property="og:title" content="Earthing Systems: TN-S, TN-C-S (PME, PNB) and TT | Sparkwise">
+<meta property="og:description" content="TN-S, TN-C-S (PME and PNB) and TT earthing explained: how to tell them apart, typical Ze of 0.8, 0.35 and 21 ohms, a TT worked example and exam tips.">
 <meta property="og:image" content="https://sparkwiseapp.co.uk/assets/og.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
@@ -20,8 +20,8 @@
 <meta name="twitter:image" content="https://sparkwiseapp.co.uk/assets/og.png">
 <meta name="twitter:image:alt" content="Sparkwise: UK electrician exam practice">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Earthing Systems Explained: TN-S, TN-C-S (PME, PNB) and TT | Sparkwise">
-<meta name="twitter:description" content="TN-S, TN-C-S (PME and the new PNB) and TT earthing systems in plain English: how each works, typical Ze values, TT RCD worked example and 18th Edition exam tips.">
+<meta name="twitter:title" content="Earthing Systems: TN-S, TN-C-S (PME, PNB) and TT | Sparkwise">
+<meta name="twitter:description" content="TN-S, TN-C-S (PME and PNB) and TT earthing explained: how to tell them apart, typical Ze of 0.8, 0.35 and 21 ohms, a TT worked example and exam tips.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css?v=49a979bf">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which earthing system is most common in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "For new and many existing domestic supplies it is TN-C-S, usually in its PME form. TN-S is common on older underground supplies, and TT is typical for overhead rural supplies or where a PME earth is not allowed. Always confirm on site and with the distributor."}}, {"@type": "Question", "name": "What is the difference between PME and PNB?", "acceptedAnswer": {"@type": "Answer", "text": "Both are forms of TN-C-S. In PME the distributor earths the combined neutral and protective conductor at several points along the network. In PNB, recognised by Amendment 4, there is a single connection point for a small number of consumers, with the PEN conductor earthed by an electrode close to their supply terminals. The A4 certificates and reports record them as separate options."}}, {"@type": "Question", "name": "Why do TT systems need RCDs?", "acceptedAnswer": {"@type": "Answer", "text": "The earth fault path in a TT system goes through the ground, so its impedance is high and the fault current is usually too low for a fuse or circuit-breaker to disconnect quickly enough. An RCD detects a small residual current, typically 30 mA or 100 mA, and disconnects even when the fault current is low."}}, {"@type": "Question", "name": "What is Ze, and are 0.8, 0.35 and 21 ohms the limits?", "acceptedAnswer": {"@type": "Answer", "text": "Ze is the external earth fault loop impedance: the part of the loop outside the installation. 0.8 Ω (TN-S), 0.35 Ω (TN-C-S) and 21 Ω (TT) are typical figures the IET quotes for what distributors declare. They are not test limits. Measure Ze on site, and use the declared or measured value in your design."}}, {"@type": "Question", "name": "Do I need to draw earthing systems in the 18th Edition exam?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 2382-26 exam is on-screen multiple choice, so you will not draw anything. You do need to recognise each system from a description or diagram and know where it is covered in BS 7671, which is why tabbing Part 3 helps."}}]}</script>
@@ -38,7 +38,9 @@
 <main id="main" class="wrap">
 <p class="notice"><strong>Not a government app.</strong> Sparkwise is an independent study app made by Kodfu Bilisim. It is not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. It does not contain the real exam questions and never reproduces BS 7671 text.</p>
 <h1>Earthing systems explained: TN-S, TN-C-S and TT</h1>
-<p class="lead">Every installation you work on, and many 18th Edition exam questions, start with one fact: what type of earthing system it has. This guide explains the letter codes, how TN-S, TN-C-S (PME and the PNB form recognised by Amendment 4) and TT systems work, the typical external earth fault loop impedance (Ze) for each, and a worked TT example.</p>
+<p class="lead">You will meet three earthing systems in UK installations. <strong>TN-S:</strong> the earth comes back to the source on a separate conductor, in older underground supplies usually the cable sheath (typical declared Ze 0.8&nbsp;&Omega;). <strong>TN-C-S:</strong> neutral and earth share one PEN conductor in the supply, usually as PME, and since Amendment 4 also as PNB (typical Ze 0.35&nbsp;&Omega;). <strong>TT:</strong> the installation has its own earth electrode and relies on RCDs (typical 21&nbsp;&Omega;, not counting your electrode). Below: what the letters mean, how each works, how to tell them apart on site, and a worked TT example.</p>
+<p class="actions"><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dearthing-systems--top-topic%26utm_content%3Dtop-topic" rel="nofollow noopener">Practise earthing questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#compare">See the side-by-side table</a></p>
+<p class="facts">Free in the app: the maximum Z<sub>s</sub> calculator, 110 18th Edition questions and one full mock. Pro, £12.99 once: all 550 questions, including 42 on earthing and bonding, every mock, plus the ECS health and safety test. No subscription. Android now; iPhone version not yet available.</p>
 <p class="muted">This page is our own explanation, not the text of BS 7671. Check the detail, figures and diagrams in your own copy of BS 7671:2018+A4:2026.</p>
 
 <div class="toc">
@@ -129,7 +131,7 @@
 </ul>
 <p>Never assume from appearance alone. Labels go missing, and installations are altered.</p>
 
-<aside class="appcta" aria-label="Sparkwise app"><img src="../favicon.svg" width="44" height="44" alt=""><div><p><strong>Practise earthing questions in Sparkwise</strong></p><p>42 questions on protective devices, earthing and bonding and 45 on general characteristics, each pointing to where to look in BS 7671. Check Z<sub>s</sub> answers with the free maximum Z<sub>s</sub> calculator, with the working shown.</p><p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dearthing-systems--inline-earthing%26utm_content%3Dinline-earthing" rel="nofollow noopener">Get it on Google Play</a></p><p class="sub">Free to try · Pro £12.99 one-off, both exams · no subscription · Android now; iPhone version not yet available.</p></div></aside>
+<aside class="appcta" aria-label="Sparkwise app"><img src="../favicon.svg" width="44" height="44" alt=""><div><p><strong>Practise earthing questions in Sparkwise</strong></p><p>42 questions on protective devices, earthing and bonding and 46 on general characteristics, each pointing to where to look in BS 7671. Check Z<sub>s</sub> answers with the free maximum Z<sub>s</sub> calculator, with the working shown.</p><p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dearthing-systems--inline-earthing%26utm_content%3Dinline-earthing" rel="nofollow noopener">Get it on Google Play</a></p><p class="sub">Free to try · Pro £12.99 one-off, both exams · no subscription · Android now; iPhone version not yet available.</p></div></aside>
 
 <h2 id="exam">Exam tips for 2382-26</h2>
 <ul>
@@ -161,9 +163,9 @@
 
 <section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="../favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise both exams in the Sparkwise app</h2></div>
-<p>929 original questions across every Part of BS 7671:2018+A4:2026 and every ECS HS&amp;E syllabus area, timed mock exams in the real format, worked solutions for calculations and explanations that show where to look in the book.</p>
+<p>939 original questions across every Part of BS 7671:2018+A4:2026 and every ECS HS&amp;E syllabus area, timed mock exams in the real format, worked solutions for calculations and explanations that show where to look in the book.</p>
 <ul class="plain">
-<li>18th Edition: 540 questions, 60-question mock exams in 2 hours, a maximum Z<sub>s</sub> calculator and a guide to Amendment 4</li>
+<li>18th Edition: 550 questions, 60-question mock exams in 2 hours, a maximum Z<sub>s</sub> calculator and a guide to Amendment 4</li>
 <li>ECS HS&amp;E: 389 questions and 50-question mock tests in 30 minutes</li>
 <li>Works offline. No ads, no account, no data collected.</li>
 </ul>
@@ -190,7 +192,7 @@
 <footer class="site"><div class="wrap">
 <p>Sparkwise is an independent study app made by Kodfu Bilisim. Not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. Practice questions are original; always check real installations against your own copy of BS 7671.</p>
 <p><a href="../">Home</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms of use</a> · <a href="mailto:gurkancaner@kodfu.com">gurkancaner@kodfu.com</a></p>
-<p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim · Last updated 27/11/2026</p>
+<p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim · Last updated 04/12/2026</p>
 </div></footer>
 <div class="sticky" role="complementary" aria-label="Get Sparkwise"><div class="wrap"><img src="../favicon.svg" width="36" height="36" alt=""><span class="s-txt"><strong>Sparkwise</strong><small>Free to try · Pro £12.99 once</small></span><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dearthing-systems--sticky%26utm_content%3Dsticky" rel="nofollow noopener">Get it on Google Play</a></div></div>
 <!--/email_off-->
