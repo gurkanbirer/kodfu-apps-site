@@ -1,6 +1,6 @@
 <!--meta
 title: FareBack privacy policy
-description: How FareBack handles your data: no account, claim details stay on your phone, journeys checked under a random ID, no ads and no tracking.
+description: How FareBack handles your data: no account, claim details stay on your phone, journeys checked under a random ID, anonymous usage counts you can switch off, no ads and no tracking.
 updated: 2026-12-04
 -->
 <h1>FareBack privacy policy</h1>
@@ -20,7 +20,10 @@ date.</li>
 <li>If you choose to use the rejection reader, the train company&#8217;s reply is sent, with your personal details
 replaced on your phone first, to be read by an AI model run by Verda in Germany. Nothing is stored; see
 <a href="#rejection-reader">Rejection reader</a>.</li>
-<li>No analytics, no crash reporting service, no advertising and no tracking.</li>
+<li>From version 1.3.1 the app sends anonymous usage data (which screens and features are used) to our own analytics
+server, with no journey details, amounts or personal details and no IP address kept. You can switch it off in
+<strong>More</strong> &gt; <strong>Privacy</strong>; see <a href="#usage-analytics">Usage analytics</a>.</li>
+<li>No crash reporting service, no advertising and no tracking.</li>
 <li>You can export your data, and <strong>Delete all my data</strong> in the app removes it from our server straight
 away.</li>
 </ul>
@@ -148,10 +151,32 @@ of text processed, never the text. The result is kept on your phone with the cla
 <li><strong>Your choice, every time:</strong> you can always pick the reason yourself instead, and nothing is sent.</li>
 </ul>
 
+<h2 id="usage-analytics">Usage analytics</h2>
+<p>From version 1.3.1, FareBack sends anonymous usage events to <strong>Vantage</strong>, an analytics server that we
+run ourselves on our own server (hosted by Hetzner in the European Economic Area). No third-party analytics company is
+involved. We use it to see which parts of the app are used and where people get stuck, so we can improve FareBack.</p>
+<ul>
+<li><strong>What an event says:</strong> which screen or feature was used (for example, opening the Pro page or a
+step of a purchase), with simple values such as yes/no answers, counts and rough bands (for example, an amount band such
+as &#8220;5 to 20 pounds&#8221;, never the amount). A train company code may be included.</li>
+<li><strong>What comes with each event:</strong> a random install ID made on your phone for this purpose only (it is not
+your random ID on our journey server, and not a store or advertising ID), the app version, the platform (iOS or
+Android) and whether FareBack Pro is free, yearly, monthly or lapsed.</li>
+<li><strong>Never in an event:</strong> stations, routes, travel dates or train times, ticket prices or any amount,
+names, email addresses, postal addresses, booking or claim references, smartcard numbers, pasted text or text read from
+a picture, letters, journey or claim IDs, or anything you type into a form.</li>
+<li><strong>No IP address is kept</strong> by the analytics server. The data is not used for advertising, not shared
+with anyone, not used to track you across other apps or websites, and not linked to you.</li>
+<li><strong>On by default, your choice:</strong> switch it off at any time in <strong>More</strong> &gt;
+<strong>Privacy</strong> &gt; <strong>Share anonymous usage data</strong>. Switching it off also drops any events
+still waiting on your phone. If you are offline, events wait on your phone until they can be sent.</li>
+<li><strong>Delete all my data</strong> also clears the install ID, so a new one starts.</li>
+</ul>
+
 <h2>What we do not do</h2>
-<p>FareBack currently uses no analytics, no crash reporting service, no advertising and no tracking. We do not sell your
-data and we do not use it for marketing. If we ever add analytics or crash reporting, it will be optional and switched
-off unless you turn it on, and we will update this policy before it starts.</p>
+<p>FareBack uses no crash reporting service, no advertising and no tracking. We do not sell your data and we do not use
+it for marketing. If we ever add crash reporting, it will be optional and switched off unless you turn it on, and we
+will update this policy before it starts.</p>
 
 <h2>Why we use your data (lawful bases)</h2>
 <p>Under the UK GDPR, we need a lawful basis for each use of personal data:</p>
@@ -161,14 +186,16 @@ off unless you turn it on, and we will update this policy before it starts.</p>
 <tr><td>Checking your journeys, estimating amounts, sending alerts and providing FareBack Pro features you use</td><td>Contract: we need it to provide the service you asked for (Article 6(1)(b))</td></tr>
 <tr><td>Reading a train company&#8217;s reply with the optional rejection reader</td><td>Contract: you ask for it each time, and you see and confirm what is sent before it goes (Article 6(1)(b))</td></tr>
 <tr><td>Keeping the service secure and preventing abuse, including rate limits and server logs</td><td>Legitimate interests: keeping FareBack safe and available for everyone (Article 6(1)(f))</td></tr>
-<tr><td>Any analytics or crash reporting, if added in future</td><td>Consent: only if you switch it on, and you can switch it off at any time (Article 6(1)(a))</td></tr>
+<tr><td>Anonymous usage analytics</td><td>Legitimate interests: understanding which parts of the app are used so we can improve it; it carries no journey or personal details, and you can switch it off at any time in the app (Article 6(1)(f))</td></tr>
+<tr><td>Any crash reporting, if added in future</td><td>Consent: only if you switch it on, and you can switch it off at any time (Article 6(1)(a))</td></tr>
 </tbody>
 </table>
 
 <h2>Who receives data</h2>
 <p>We share data only with the following, and only as described here:</p>
 <ul>
-<li><strong>Hetzner Online GmbH</strong> hosts our server, in a data centre in the European Economic Area.</li>
+<li><strong>Hetzner Online GmbH</strong> hosts our server, including our own usage analytics server, in a data centre
+in the European Economic Area.</li>
 <li><strong>Verda Cloud Oy</strong> (Finland) runs the AI model for the optional rejection reader, in Germany, only
 when you choose to use it; see <a href="#rejection-reader">Rejection reader</a>.</li>
 <li><strong>Google Firebase Cloud Messaging</strong> delivers push notifications, only when server alerts are switched
@@ -197,6 +224,7 @@ process data outside the UK, they do so under their UK transfer safeguards: the 
 <tr><td>Push notification tokens</td><td>Deleted if not refreshed for 90 days</td></tr>
 <tr><td>Rate-limit counters</td><td>Expire within a day</td></tr>
 <tr><td>Server logs</td><td>Up to 14 days</td></tr>
+<tr><td>Anonymous usage events</td><td>Up to 2 years (730 days), plus daily backup copies kept for 7 days</td></tr>
 <tr><td>Rejection reader: the train company&#8217;s reply and the drafted answer</td><td>Not stored on our server; Verda holds request context in memory for up to 2 hours</td></tr>
 <tr><td>Rejection reader: monthly counts under your random ID</td><td>Deleted with your other data (when you delete your data, or 13 months after we last saw your install)</td></tr>
 <tr><td>Everything linked to an install we have not seen for 13 months</td><td>Deleted, with all its data</td></tr>
@@ -219,7 +247,8 @@ process data outside the UK, they do so under their UK transfer safeguards: the 
 <li><strong>Erasure:</strong> open the <strong>More</strong> tab and tap <strong>Delete all my data</strong>. This deletes your data from our
 server straight away and wipes FareBack's data from your phone.</li>
 <li><strong>Rectification:</strong> edit your journeys and settings in the app.</li>
-<li><strong>Objection and restriction:</strong> change the relevant settings in the app, or email us.</li>
+<li><strong>Objection and restriction:</strong> change the relevant settings in the app (for usage analytics, switch
+off <strong>Share anonymous usage data</strong>), or email us.</li>
 </ul>
 <p>You can also email <a href="mailto:gurkancaner@kodfu.com?subject=FareBack%20data%20request">gurkancaner@kodfu.com</a>.
 Because we do not know who you are, we may need you to make some requests from the app itself. We reply within one
