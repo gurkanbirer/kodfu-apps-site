@@ -92,7 +92,7 @@ FAREBACK_HOST = os.environ.get("FAREBACK_HOST", "fareback.co.uk")
 # FareBack app copy gate: describe only what the Google Play production version does. Fragments wrap copy for a
 # release in <!--v12-->…<!--/v12--> (shown only when FAREBACK_PLAY_VERSION >= 1.2) and the copy it replaces in
 # <!--v11-->…<!--/v11--> (shown only before). Set this after checking Play production (docs/deployment.md).
-FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.2")
+FAREBACK_PLAY_VERSION = os.environ.get("FAREBACK_PLAY_VERSION", "1.3")   # 1.3.0 on Play production since 04/12/2026
 
 
 def fb_live13():
@@ -110,24 +110,29 @@ FAREBACK_COACH_LIVE = os.environ.get("FAREBACK_COACH_LIVE", "1") == "1"   # on s
 # <!--flights-->…<!--/flights--> (shown only when True) and the wording it replaces in <!--noflights-->…<!--/noflights-->,
 # and the chrome of flight pages (pitch, sticky bar, closing card) follows FB_FLIGHT_CHROME below. Turn on only when a
 # FareBack release with flights is live on Google Play production (docs/fareback-pending-features.md).
-FAREBACK_FLIGHTS_LIVE = os.environ.get("FAREBACK_FLIGHTS_LIVE", "0") == "1"   # off: no FareBack release with flights on Play yet
+FAREBACK_FLIGHTS_LIVE = os.environ.get("FAREBACK_FLIGHTS_LIVE", "1") == "1"   # on since 04/12/2026 (1.3.0 on Play production)
 # TfL refunds in the app (same owner decision). The London guides under /london-travel/ are free pages and live regardless;
 # copy that presents the APP's TfL feature sits in <!--london-->…<!--/london--> (shown only when True) and the wording it
 # replaces in <!--nolondon-->…<!--/nolondon-->; the chrome of London pages follows FB_LONDON_CHROME. Turn on only when a
 # FareBack release with TfL refunds is live on Google Play production (docs/fareback-pending-features.md).
-FAREBACK_LONDON_LIVE = os.environ.get("FAREBACK_LONDON_LIVE", "0") == "1"   # off: no FareBack release with TfL refunds on Play yet
+FAREBACK_LONDON_LIVE = os.environ.get("FAREBACK_LONDON_LIVE", "1") == "1"   # on since 04/12/2026 (1.3.0 on Play production)
 # Parking ticket appeals in the app (same owner decision). The parking guides under /parking-tickets/ are free pages and
 # live regardless; app copy sits in <!--parking-->…<!--/parking--> (shown only when True) and the wording it replaces in
 # <!--noparking-->…<!--/noparking-->; chrome follows FB_PARKING_CHROME. Turn on only when a FareBack release with parking
 # appeals is live on Google Play production (docs/fareback-pending-features.md).
-FAREBACK_PARKING_LIVE = os.environ.get("FAREBACK_PARKING_LIVE", "0") == "1"   # off: no FareBack release with parking appeals on Play yet
+FAREBACK_PARKING_LIVE = os.environ.get("FAREBACK_PARKING_LIVE", "1") == "1"   # on since 04/12/2026 (1.3.0 on Play production)
 # FareBack Pro sold yearly only (owner decision 03/12/2026, ~/Code/fareback/AGENTS.md: £12.99 a year, renewing every year at
 # the same price, 7-day free trial; the £1.99 monthly plan goes). The live app still sells the monthly plan, so the yearly
 # wording sits in <!--yearly-->…<!--/yearly--> (shown only when True) and the monthly wording in <!--monthly-->…<!--/monthly-->;
 # meta keys `sticky-yearly` / `description-yearly` replace `sticky` / `description`. Never a monthly comparison or "save 45%".
 # Turn on only when the FareBack release that carries the yearly-only paywall is live on Google Play production
 # (docs/fareback-pending-features.md).
-FAREBACK_YEARLY_PRICE_LIVE = os.environ.get("FAREBACK_YEARLY_PRICE_LIVE", "0") == "1"   # off: Play still sells the monthly plan
+FAREBACK_YEARLY_PRICE_LIVE = os.environ.get("FAREBACK_YEARLY_PRICE_LIVE", "1") == "1"   # on since 04/12/2026 (1.3.0, yearly-only paywall, on Play)
+# The other claim kinds live in the app (flights, London travel, parking), for the train pitch and closing card.
+FB_MORE_KINDS = [k for k, on in (("flight delay claims under UK261", FAREBACK_FLIGHTS_LIVE),
+                                 ("TfL delay refunds", FAREBACK_LONDON_LIVE),
+                                 ("parking ticket appeals", FAREBACK_PARKING_LIVE)) if on]
+FB_MORE_TXT = (", ".join(FB_MORE_KINDS[:-1]) + " and " + FB_MORE_KINDS[-1]) if len(FB_MORE_KINDS) > 1 else "".join(FB_MORE_KINDS)
 # Ends the "one delay pays ..." line inside appcta boxes (which cannot hold <!--yearly--> tags: they are comments themselves).
 FB_PRO_PAYS = (": a few delayed journeys can cover a whole year of Pro." if FAREBACK_YEARLY_PRICE_LIVE else ", more than a month of Pro.")
 
@@ -418,7 +423,8 @@ SITES = {
         nav=[("home", "Home", ""), ("delay-repay", "Delay Repay", "delay-repay/"), ("operators", "Train companies", "train-companies/"),
              ("commuters", "Commuters", "commuters/"), ("rejected", "Claim rejected?", "rejected-claim/"),
              ("rights", "More rights", "more-rights/"), ("faq", "FAQ", "faq/"), ("support", "Support", "support/")],
-        pitch="Train late? FareBack checks your exact train with live National Rail data, tells you what you can claim, gets your Delay Repay claim ready and helps you challenge a refusal. Free to use.",
+        pitch="Train late? FareBack checks your exact train with live National Rail data, tells you what you can claim, gets your Delay Repay claim ready and helps you challenge a refusal."
+              + (f" It also helps with {FB_MORE_TXT} and writes what you send." if FB_MORE_KINDS else "") + " Free to use.",
         sticky_sub="Free · checks your trains",
         appcta_sub="Free to use · Pro <!--monthly-->£1.99 a month or £12.99 a year, 7-day free trial on annual<!--/monthly--><!--yearly-->£12.99 a year, 7-day free trial<!--/yearly-->",
         pro_line=("FareBack Pro is £12.99 a year, renews every year at the same price, with a 7-day free trial." if FAREBACK_YEARLY_PRICE_LIVE
@@ -443,14 +449,14 @@ SITES = {
         },
         shots=["01-owed", "03-claim-pack", "05-commute"],
         notice='<strong>Independent app.</strong> FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any train company, National Rail, Network Rail, Rail Delivery Group, Great British Railways or the Department for Transport. You submit every claim yourself; the train company decides whether to pay.',
-        disclaimer='FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any train company, National Rail, Network Rail, Rail Delivery Group, Great British Railways, the Rail Ombudsman or the Department for Transport. &#8220;Delay Repay&#8221; is the name of the train companies&#8217; compensation scheme and is used here only to describe that scheme. This site is general information, not legal advice.',
+        disclaimer='FareBack is made by Kodfu Bilisim. It is not affiliated with or endorsed by any train company, National Rail, Network Rail, Rail Delivery Group, Great British Railways, the Rail Ombudsman or the Department for Transport' + (', nor with any airline, airport, the Civil Aviation Authority, Transport for London, any council, any parking company, POPLA or the IAS' if FB_MORE_KINDS else '') + '. &#8220;Delay Repay&#8221; is the name of the train companies&#8217; compensation scheme and is used here only to describe that scheme. This site is general information, not legal advice.',
         cta='''<section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Let FareBack watch your trains</h2></div>
-<p>Add a journey or your whole commute and FareBack checks your exact train with live National Rail data once it is due. If you can claim, you see the delay, the train company&#8217;s rule, an estimate and the evidence behind it, and your Claim Pack is ready: every detail with a copy button and a link to the right claim form. If the claim is rejected, underpaid or ignored, FareBack writes your challenge letter and tracks the dates to the Rail Ombudsman. You submit everything yourself, and every penny goes to you.</p>
-<!--shots-->
-<p><strong>Free:</strong> 30 journeys a month, Claim Packs, delay evidence with a PDF, a dated record of every claim, challenge letters with reminders, and an offline Delay Repay calculator with claim links for every train company.<br><!--monthly--><strong>FareBack Pro, £1.99 a month or £12.99 a year</strong> (7-day free trial on annual): <!--/monthly--><!--yearly--><strong>FareBack Pro, £12.99 a year</strong> (renews every year at the same price, with a 7-day free trial): <!--/yearly-->your commute checked every travel day, the full 28-day look-back, season ticket maths, journeys with changes, split tickets and missed connections, a monthly reliability report, unlimited journeys and claim history export. Prices include VAT.</p>
+<p>Add a journey or your whole commute and FareBack checks your exact train with live National Rail data once it is due. If you can claim, you see the delay, the train company&#8217;s rule, an estimate and the evidence behind it, and your Claim Pack is ready: every detail with a copy button and a link to the right claim form.<!--v13--> On the claim form, Fill in this page puts those details into the empty boxes for you to check.<!--/v13--> If the claim is rejected, underpaid or ignored, FareBack writes your challenge letter and tracks the dates to the Rail Ombudsman. You submit everything yourself, and every penny goes to you.</p>
+''' + (f'<p>The same app also helps with {FB_MORE_TXT}: it works out what you may be owed or which grounds may fit, and by when, writes what you send and keeps a dated record. The check is free, and so is your first claim of each kind. General information, not legal advice.</p>\n' if FB_MORE_KINDS else '') + '''<!--shots-->
+<p><strong>Free:</strong> 30 journeys a month, Claim Packs, delay evidence with a PDF, a dated record of every claim, challenge letters with reminders, and an offline Delay Repay calculator with claim links for every train company.<br><!--monthly--><strong>FareBack Pro, £1.99 a month or £12.99 a year</strong> (7-day free trial on annual): <!--/monthly--><!--yearly--><strong>FareBack Pro, £12.99 a year</strong> (renews every year at the same price, with a 7-day free trial): <!--/yearly-->your commute checked every travel day, the full 28-day look-back, season ticket maths, journeys with changes, split tickets and missed connections, a monthly reliability report, unlimited journeys<!--v13-->, claim forms filled in on every claim<!--/v13--> and claim history export. Prices include VAT.</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
-<p class="muted small"><!--ios--> For train journeys in Great Britain. FareBack never takes a cut.</p>
+<p class="muted small"><!--ios--> ''' + ("Train claims in Great Britain, plus flights, London travel and parking tickets." if FB_MORE_KINDS else "For train journeys in Great Britain.") + ''' FareBack never takes a cut.</p>
 </section>'''),
 }
 

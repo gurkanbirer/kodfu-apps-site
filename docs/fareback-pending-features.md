@@ -150,6 +150,18 @@ year at the same price, 7-day free trial; the £1.99 monthly plan goes; monthly 
   the monthly base plan is off sale. When flipping, also move `/terms/` "Last updated" and its `updated:` meta to that
   day (the price text changes), then build, link check, commit, deploy, push.
 
+## Live since 04/12/2026 (FareBack 1.3.0 on Google Play production, 16:48 Console time)
+
+The coordinator confirmed 1.3.0 on Play production; the committed defaults in `tools/build.py` are now
+`FAREBACK_PLAY_VERSION = "1.3"`, `FAREBACK_FLIGHTS_LIVE`, `FAREBACK_LONDON_LIVE`, `FAREBACK_PARKING_LIVE` and
+`FAREBACK_YEARLY_PRICE_LIVE` on (`"1"`), so every later build keeps them. The sections below describe how each was
+gated; they stay for reference and for switching one off again (set its default back to `"0"`, build, deploy).
+Terms "Last updated" stays 4 December 2026 (the yearly price went live the same day as the 1.3.0 terms text).
+Added at go-live: the train header pitch and the train closing card name the live kinds (`FB_MORE_KINDS` in
+`tools/build.py`, built from the three switches) and the closing card's small line and the train footer disclaimer
+cover flights, London travel and parking; `/support/` has a "Flights, London travel and parking tickets" section
+(`#more-claims`, gated per kind; its heading follows the flights switch). The watch app is still not mentioned.
+
 ## Log
 
 - 04/12/2026: privacy policy and terms updated and deployed for the 1.3.0 features (wording "in versions of the app that
@@ -160,7 +172,7 @@ year at the same price, 7-day free trial; the £1.99 monthly plan goes; monthly 
   build: flight evidence box no longer says FareBack keeps receipts (it lists them in letters), the connection box no
   longer asks for each leg (first and last airport only), each "on" closing card names the money rule (check free, first
   claim of the kind free, later ones Pro); new gated lines in home `#more-rights` and the Pro list, `/faq/` (one question
-  per kind) and `feature_list`. Still ungated for the kinds: the site `pitch`, the train closing card and `/support/`.
+  per kind) and `feature_list`. Still ungated for the kinds: the site `pitch`, the train closing card and `/support/` (done at go-live the same day).
 
 - 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only every 15 minutes.
 - 03/12/2026: coach live in prod since 03:42 UTC (server `2f96fbe`, app 1.2.2 on Play, Verda/Germany; coordinator checked
