@@ -78,9 +78,8 @@ plainly that the app does train claims only. The copy that presents the app's fl
   API, read only: `GET tracks/production` shows that version at 100% or completed) **and** the Play listing names flights.
   Then re-read the "on" copy against what that release actually does (free vs Pro, which steps it covers, whether it keeps
   receipts and reminds at eight weeks) and correct it before flipping; then build, link check, commit, deploy, push.
-- Not gated, will need a line when flights go live: the home page section `#more-rights` ("Flying too?"), the site
-  `pitch`, `feature_list` JSON-LD and the train closing card (`cta`) on train pages, `/faq/` and `/support/` (no flight
-  questions yet).
+- Gated since 04/12/2026: home `#more-rights` and Pro list, `feature_list` JSON-LD, `/faq/`. Still not gated: the site
+  `pitch`, the train closing card (`cta`) on train pages and `/support/`.
 - Facts behind every figure: `docs/fareback-flight-pages-sources.md`.
 
 ## TfL refunds in the app (London, owner decision 03/12/2026): written, off
@@ -100,7 +99,7 @@ The copy that presents the app's TfL feature is written and **off**:
   names it. Re-read the "on" copy against that release first (it must never sign in to the user's TfL account: TfL's
   open data terms forbid scraping the Oyster site; reminders at 48 hours and before 28 days / 8 weeks only if the app
   really sends them; free vs Pro), then build, link check, commit, deploy, push.
-- Not gated, will need a line when it goes live: home `#more-rights` paragraph, `feature_list` JSON-LD, `/faq/`, `/support/`.
+- Gated since 04/12/2026: home `#more-rights` paragraph and Pro list, `feature_list` JSON-LD, `/faq/`. Still not gated: `/support/`.
 - Facts behind every figure: `docs/fareback-london-pages-sources.md`.
 
 ## Parking ticket appeals in the app (owner decision 03/12/2026): written, off
@@ -119,10 +118,49 @@ tickets. The copy that presents the app's parking feature is written and **off**
   names it. Re-read the "on" copy against that release first (which ticket types and nations it handles, whether it
   reminds before each deadline, free vs Pro; it must never file or sign anything for the user or suggest a false
   statement), then build, link check, commit, deploy, push.
-- Not gated, will need a line when it goes live: home `#more-rights` paragraph, `feature_list` JSON-LD, `/faq/`, `/support/`.
+- Gated since 04/12/2026: home `#more-rights` paragraph and Pro list, `feature_list` JSON-LD, `/faq/`. Still not gated: `/support/`.
 - Facts behind every figure: `docs/fareback-parking-pages-sources.md`.
 
+## FareBack 1.3.0 train features: written, off (04/12/2026)
+
+Claim form filling ("Fill in this page": Pro, the first filled claim free; the copy drawer stays free) and booking e-mail
+import (share, open with or paste; read on the phone; free) are in `<!--v13-->…<!--/v13-->` (shown only when
+`FAREBACK_PLAY_VERSION` is "1.3" or later; `<!--pre13-->…<!--/pre13-->` is the counterpart, unused so far). Pages: home
+(steps 1 and 4, Free and Pro lists), `/faq/` (two questions, "claim for me", "cost"), `/support/` (How FareBack works,
+"Does FareBack claim for me?"), `feature_list` JSON-LD. **Condition:** Play production shows 1.3.0 (read only, as for
+1.2.0) and its listing names the features; then set `FAREBACK_PLAY_VERSION = "1.3"`, build, link check, commit, deploy,
+push. Facts: `~/Code/fareback/docs/architecture/more-claims-form-fill.md`, `more-claims-email-import.md`.
+The watch app is not on the site anywhere (not on Play yet).
+
+## Yearly-only Pro price: written, off (04/12/2026)
+
+Owner decision 03/12/2026 (`~/Code/fareback/AGENTS.md`, "FareBack Pro is sold yearly only"): £12.99 a year, renews every
+year at the same price, 7-day free trial; the £1.99 monthly plan goes; monthly subscribers keep Pro until they cancel.
+
+- Switch: `FAREBACK_YEARLY_PRICE_LIVE` in `tools/build.py` (the line ends `"FAREBACK_YEARLY_PRICE_LIVE", "0") == "1"`;
+  change the `"0"` to `"1"`, or build with `FAREBACK_YEARLY_PRICE_LIVE=1` to preview).
+- Fragments: `<!--monthly-->…<!--/monthly-->` (today's wording) and `<!--yearly-->…<!--/yearly-->`; meta lines
+  `sticky-yearly:` and `description-yearly:` replace `sticky:` / `description:` when on; in `tools/build.py` the
+  `appcta_sub`, `pro_line`, the train closing card and `FB_PRO_PAYS` (the "one delay pays £2.50 …" line in operator and
+  route app boxes, which cannot hold tags because app boxes are comments). Pages: home, `/commuters/` (the table's last
+  column becomes "claims like it to cover a year of Pro": 6, 3, 3, 2), `/faq/`, `/rejected-claim/`, `/support/`,
+  `/terms/`, and every app box and closing card. Off builds byte-identical to the output before the switch existed
+  (checked 04/12/2026); on leaves no "£1.99" in any FareBack page.
+- **Condition to flip it:** the FareBack release with the yearly-only paywall is live on Google Play production and
+  the monthly base plan is off sale. When flipping, also move `/terms/` "Last updated" and its `updated:` meta to that
+  day (the price text changes), then build, link check, commit, deploy, push.
+
 ## Log
+
+- 04/12/2026: privacy policy and terms updated and deployed for the 1.3.0 features (wording "in versions of the app that
+  have them", true before and after the release): My details in secure storage, booking e-mail import and claim form
+  filling on the phone, flight / London / parking claims kept on the phone (the server only serves their rules files),
+  terms: form filling is not submitting, flights / TfL / parking "not a law firm, not legal advice", affiliations,
+  OurAirports. Yearly price and the v13 gate written, off. Kind copy (switches still off) corrected against the 1.3.0
+  build: flight evidence box no longer says FareBack keeps receipts (it lists them in letters), the connection box no
+  longer asks for each leg (first and last airport only), each "on" closing card names the money rule (check free, first
+  claim of the kind free, later ones Pro); new gated lines in home `#more-rights` and the Pro list, `/faq/` (one question
+  per kind) and `feature_list`. Still ungated for the kinds: the site `pitch`, the train closing card and `/support/`.
 
 - 01/12/2026: 1.2.0 lines prepared behind the gate; Play production polled read-only every 15 minutes.
 - 03/12/2026: coach live in prod since 03:42 UTC (server `2f96fbe`, app 1.2.2 on Play, Verda/Germany; coordinator checked
