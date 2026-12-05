@@ -90,15 +90,26 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
 
 Recorded in `~/Code/sparkwise/AGENTS.md`, "Owner decisions", 05/12/2026: (1) free site pages and a free guide that keep
 visitors busy and send them to the app ("honey pot"); plan, page list and work packages in
-`docs/sparkwise-free-pages-plan-2026-12-05.md`. (2) Sparkwise sells one year of access and drops "pay once" as a selling
-point; the details (renewal, yearly prices, date) are still open. Until the owner settles them: **no new Sparkwise copy may
-say "pay once", "one-off", "lifetime", "no subscription" or name an app price**; say "free to try" and point to Google Play
-for the current price. Pages with meta `offer: open` are checked by the build (`lint_open()` in `tools/build.py`). The older
-pages and the shared Sparkwise chrome (`sticky_sub`, `appcta_sub`, `pro_line`, `cta`, `pack_cfg()`) still carry the lifetime
-wording; they change in one pass when the owner's yearly details are known, not page by page.
+`docs/sparkwise-free-pages-plan-2026-12-05.md`. (2) Sparkwise sells **one year of access** for one payment that does not
+renew (live on Google Play with 1.3.0 since 05/12/2026; iOS still keeps lifetime products until its own step). Settled the
+same day, so the earlier "no app price, details open" rule is replaced:
 
-Build Sparkwise pages against the bundle of the version on Google Play production (`SPARKWISE=<export of that commit>`,
-see the plan), so counts and sample questions match what a visitor installs.
+- **Price wording (every Sparkwise page and the shared chrome):** "£X for 1 year" or "1 year of access"; the terms line is
+  the app's own: "One payment. Access for 12 months from the day you buy. It does not renew." Prices: 18th Edition + ECS
+  HS&E £12.99, 2391 £9.99, AM2 £9.99, every other exam £7.99, All exams £24.99 (any exam added during the year
+  included). Never "pay once", "one-off", "£X once", "no subscription", "subscription", "monthly", "no time limit" or
+  "every exam we add later". "Lifetime" / "for life" only where the home page, `/exams/`, `/faq/` and `/terms/` explain that
+  earlier lifetime buyers keep their unlocks. `lint_sw_price()` in `tools/build.py` stops the build on any of these.
+  Do not call the £12.99 unlock "Pro" in new copy (the app names it "ECS HS&E + 18th Edition").
+- **Free pages (`offer: open`)** stay price-free ("free to try", "see Google Play for the current price"; `lint_open()`), as
+  before; they may name the terms where a visitor would ask, but do not need to.
+- Paywall screenshots (`PRICE_SHOTS`) show the old lifetime paywall and are retired from every Sparkwise page.
+
+**Build Sparkwise against the bundle of the version on Google Play production.** Since 05/12/2026 that is 1.3.0 = content v16,
+which is the app repo's committed bundle, so a plain `python3 tools/build.py` is right. After every Sparkwise release reaches
+Play production, rebuild and deploy (counts change); while a newer bundle is committed but not yet on Play, build with
+`SPARKWISE=<export of the released commit>` (see the plan, section 1). Totals count `questions` plus `richQuestions` (order,
+type-the-number and picture items, as the app shows them); samples and mini mocks draw only from `questions`.
 
 ## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
 

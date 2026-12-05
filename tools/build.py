@@ -238,9 +238,12 @@ SITES = {
              ("exams", "All 12 exams", "exams/"), ("practice", "Practice", "practice/"), ("guide", "Free guide", "electrician-exams-guide/"),
              ("a4", "Amendment 4", "amendment-4/"), ("faq", "FAQ", "faq/")],
         pitch="Practise for the 18th Edition and the ECS HS&amp;E on your phone: {{count:bs7671+ecs-hse}} original questions, timed mock exams and worked calculations.",
-        sticky_sub="Free to try · Pro £12.99 once",
-        appcta_sub="Free to try · Pro £12.99 one-off, both exams · no subscription",
-        pro_line="Sparkwise Pro is £12.99 one-off and unlocks every question, every mock exam and every worked solution for both exams. No subscription.",
+        # Price wording (owner decision 05/12/2026, live on Google Play with 1.3.0): one year of access for one payment, it
+        # does not renew. Never "pay once", "one-off", "lifetime", "subscription" or "monthly" (docs/seo-strategy.md).
+        sticky_sub="Free to try · 1 year from £7.99",
+        appcta_sub="Free to try · 18th Edition + ECS HS&amp;E: £12.99 for 1 year, it does not renew",
+        pro_line="The 18th Edition + ECS HS&amp;E unlock is £12.99 for 1 year of access: every question, every mock exam and every worked solution for both exams. One payment; it does not renew.",
+        paid_name="a year of access",
         screens={
             "01-home": ("Prepare for the 18th Edition", "Sparkwise home screen with a readiness score, the days left to the exam and today's practice"),
             "02-exams": ("ECS test and 18th Edition", "Choosing the ECS HS&E assessment, the 18th Edition exam or both in Sparkwise"),
@@ -274,14 +277,14 @@ SITES = {
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise both exams in the Sparkwise app</h2></div>
 <p>{{count:bs7671+ecs-hse}} original questions across every Part of BS 7671:2018+A4:2026 and every ECS HS&amp;E syllabus area, timed mock exams in the real format, worked solutions for calculations and explanations that show where to look in the book.</p>
 <ul class="plain">
-<li>18th Edition: {{count:bs7671}} questions, 60-question mock exams in 2 hours, a maximum Z<sub>s</sub> calculator and a guide to Amendment 4</li>
-<li>ECS HS&amp;E: {{count:ecs-hse}} questions and 50-question mock tests in 30 minutes</li>
-<li>Works offline. No ads, no account, no data collected.</li>
+<li>18th Edition: {{count:bs7671}} questions, 60-question mock exams in 2 hours in book order, short mocks, timed Find it fast drills, a maximum Z<sub>s</sub> calculator and a guide to Amendment 4</li>
+<li>ECS HS&amp;E: {{count:ecs-hse}} questions, 50-question mock tests in 30 minutes and short mocks</li>
+<li>Works offline. No ads, no account.</li>
 </ul>
 <!--shots-->
-<p><strong>Free:</strong> two full topics in each exam, three questions in every other topic, one full mock exam for each exam, the maximum Z<sub>s</sub> calculator and checklists.<br><strong>Sparkwise Pro, £12.99 one-off:</strong> every question, every mock exam and every worked solution, for both exams. No subscription.</p>
+<p><strong>Free:</strong> two full topics in each exam, three questions in every other topic, one full mock and one short mock for each exam, a Find it fast round, the maximum Z<sub>s</sub> calculator and checklists.<br><strong>18th Edition + ECS HS&amp;E, £12.99 for 1 year:</strong> every question, every mock exam and every worked solution, for both exams. One payment. Access for 12 months from the day you buy. It does not renew.</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
-<p class="muted small">Also in Sparkwise, each sold on its own: <a href="~/pat-testing-exam-2377/">PAT 2377</a>, <a href="~/ev-charging-exam-2921/">EV 2921-34</a>, <a href="~/inspection-testing-exam-2391/">2391</a>, <a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a>, <a href="~/am2-knowledge-test/">AM2 knowledge test</a>, <a href="~/ewa-entry-test/">EWA entry test</a> and <a href="~/solar-pv-battery-exam-2922-2923/">solar PV and battery storage</a>, or <a href="~/exams/">all {{count:exams}} exams for {{price:all}}</a>.</p>
+<p class="muted small">Also in Sparkwise, each sold on its own: <a href="~/pat-testing-exam-2377/">PAT 2377</a>, <a href="~/ev-charging-exam-2921/">EV 2921-34</a>, <a href="~/inspection-testing-exam-2391/">2391</a>, <a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a>, <a href="~/am2-knowledge-test/">AM2 knowledge test</a>, <a href="~/ewa-entry-test/">EWA entry test</a> and <a href="~/solar-pv-battery-exam-2922-2923/">solar PV and battery storage</a>, or <a href="~/exams/">all {{count:exams}} exams for {{price:all}} for 1 year</a>.</p>
 <p class="muted small"><!--ios--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''),
     "bluebell": dict(
@@ -476,6 +479,8 @@ SITES = {
 # A fragment with `pack: <key>` in its meta gets the pack's sticky bar, app boxes, after-questions
 # line, closing card (<!--cta-->) and sources card (<!--sources-->). {{price:<key>|pro|all}} prints a price.
 PRO_PRICE = "£12.99"
+# The terms line of the 1.3.0 paywall on Google Play (~/Code/sparkwise/docs/yearly-access-2026-12-05.md, section 4).
+SW_TERMS = "One payment. Access for 12 months from the day you buy. It does not renew."
 ALL_EXAMS_PRICE = "£24.99"
 C_G = "https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/"
 PACKS = {
@@ -483,7 +488,7 @@ PACKS = {
         short="PAT 2377", exams=["cg2377"], unlock="PAT 2377", price="£7.99", page="pat-testing-exam-2377/",
         label="PAT testing (2377-77)", what="the C&amp;G 2377-77 PAT testing exam",
         mocks="timed 50-question mocks of 1 hour 45 minutes with the 40-of-50 pass mark",
-        shots=["21-pat-mock", "22-pat-explain", "24-pat-paywall"],
+        shots=["21-pat-mock", "22-pat-explain", "23-pat-result"],
         sources=[("2377 Electrical Equipment Maintenance and Testing", "City & Guilds", C_G + "2377-electrical-equipment-maintenance-and-testing"),
                  ("Maintaining portable electrical equipment (INDG236)", "Health and Safety Executive (HSE)", "https://www.hse.gov.uk/pubns/indg236.htm"),
                  ("Portable appliance testing FAQs", "Health and Safety Executive (HSE)", "https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm"),
@@ -517,7 +522,7 @@ PACKS = {
         short="AM2", exams=["am2"], unlock="AM2 knowledge", price="£9.99", page="am2-knowledge-test/",
         label="AM2 knowledge test", what="the AM2, AM2S and AM2E knowledge test (Section E)",
         mocks="timed 45-question mocks of 90 minutes, the AM2S v1 Section E format",
-        shots=["31-am2-mock", "32-am2-explain", "33-am2-paywall"],
+        shots=["30-am2-mocks", "31-am2-mock", "32-am2-explain"],
         sources=[("AM2", "NET", "https://www.netservices.org.uk/am2/"),
                  ("AM2S v1", "NET", "https://www.netservices.org.uk/am2s-v1/"),
                  ("AM2E", "NET", "https://www.netservices.org.uk/am2e/"),
@@ -527,7 +532,7 @@ PACKS = {
         short="EWA", exams=["ewa"], unlock="EWA entry test", price="£7.99", page="ewa-entry-test/",
         label="EWA entry test", what="the EWA entry test",
         mocks="timed 50-question mocks of 100 minutes, scored by Part 1 and Part 2",
-        shots=["41-ewa-mock", "42-ewa-result", "43-ewa-paywall"],
+        shots=["40-ewa-topics", "41-ewa-mock", "42-ewa-result"],
         sources=[("EWA entry test", "Electrotechnical Skills Partnership (TESP)", "https://www.electrical-ewa.org.uk/entry-test/"),
                  ("Experienced Worker Entry Test", "NAPIT", "https://www.napit.org.uk/napit-training/electrical-training/ewet/"),
                  ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/")]),
@@ -557,31 +562,34 @@ def pack_cfg(cfg, key):
     one = len(p["exams"]) == 1
     scope = "this exam" if one else "these exams"
     each = "" if one else " in each exam"
-    free_line = (f"two full topics and three questions in every other topic{each}, and one full mock "
-                 + ("" if one else "for each exam ") + "({{free:" + k + "}} questions)")
-    pro_line = (f"The {p['unlock']} unlock is {p['price']} one-off: every question and every mock for {scope}. "
-                f"Or get All exams, {ALL_EXAMS_PRICE} one-off: all {{{{count:exams}}}} exams in Sparkwise and any exam added later. No subscription.")
+    book = facts("sparkwise")["exams"][p["exams"][0]]["mock"].get("openBook")
+    free_line = ("{{free:" + k + "}} questions (two full topics and three questions in every other topic" + each + "), "
+                 + ("one full mock, one short mock and a Find it fast round" if book else "one full mock and one short mock")
+                 + ("" if one else " for each exam"))
+    pro_line = (f"The {p['unlock']} unlock is {p['price']} for 1 year of access: every question and every mock for {scope}. "
+                f"Or get All exams, {ALL_EXAMS_PRICE} for 1 year: all {{{{count:exams}}}} exams in Sparkwise, and any exam added during your year. "
+                f"One payment; it does not renew.")
     cta = f'''<section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise {p['what']} in the Sparkwise app</h2></div>
 <p>{{{{count:{k}}}}} original questions for {p['what']}, each with an explanation and where to look, and {p['mocks']}. Spaced review brings back the questions you got wrong.</p>
 <ul class="plain">
-<li>Works offline. No ads, no account, no data collected.</li>
+<li>Works offline. No ads, no account.</li>
 <li>The same app has the 18th Edition, the ECS HS&amp;E and every other exam: <a href="~/exams/">see all {{{{count:exams}}}}</a>.</li>
 </ul>
 <!--shots-->
-<p><strong>Free:</strong> {free_line}.<br><strong>{p['unlock']}, {p['price']} one-off:</strong> every question and every mock for {scope}.<br><strong>All exams, {ALL_EXAMS_PRICE} one-off:</strong> all {{{{count:exams}}}} exams in Sparkwise and every exam we add later. No subscription.</p>
+<p><strong>Free:</strong> {free_line}.<br><strong>{p['unlock']}, {p['price']} for 1 year:</strong> every question and every mock for {scope}.<br><strong>All exams, {ALL_EXAMS_PRICE} for 1 year:</strong> all {{{{count:exams}}}} exams in Sparkwise, and any exam added during your year.<br>{SW_TERMS}</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small"><!--ios--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''
     return dict(cfg, pack=key, cta=cta, pro_line=pro_line, shots=p["shots"],
-                sticky_sub=f"Free to try · {p['short']} {p['price']} once",
-                appcta_sub=f"Free to try · {p['price']} one-off for {scope} · no subscription")
+                sticky_sub=f"Free to try · {p['short']}: {p['price']} for 1 year",
+                appcta_sub=f"Free to try · {p['price']} for 1 year of {scope} · it does not renew")
 
 
 # ---------- Sparkwise free pages (owner decision 05/12/2026: "honey pot" pages and a free guide) ----------
 # Plan: docs/sparkwise-free-pages-plan-2026-12-05.md. A fragment with meta `offer: open` is a free page:
 #  * open chrome: sticky bar, app boxes, after-sample line and closing card never name an app price or "pay once"
-#    (owner decision 05/12/2026: Sparkwise moves to one year of access, details open). They say "free to try" and point
+#    (owner decision 05/12/2026; other Sparkwise pages name the 1-year prices, see lint_sw_price). They say "free to try" and point
 #    to Google Play for the current price. Meta `exam: <key>` (OPEN_SCOPES) scopes the closing card to one exam.
 #  * lint_open() stops the build if the page says "pay once", "one-off", "lifetime", "no subscription", "£x once",
 #    "official", uses {{price:}} or `pack:`, or contains an em or en dash.
@@ -592,8 +600,8 @@ def pack_cfg(cfg, key):
 #  * <!--sources\nTitle | Publisher | URL | DD/MM/YYYY\n...--> "Where these facts come from" card with read dates.
 #  * <!--byline--> who wrote it (independent study app maker) and the date it was checked (meta `updated`).
 # App features not yet on Google Play production are gated: copy in <!--shortmock-->…<!--/shortmock--> shows only when
-# SW_SHORT_MOCK_LIVE is True, and <!--noshortmock-->…<!--/noshortmock--> only before (Play production 1.2.2 has no short mock).
-SW_SHORT_MOCK_LIVE = os.environ.get("SW_SHORT_MOCK_LIVE", "0") == "1"
+# SW_SHORT_MOCK_LIVE is True, and <!--noshortmock-->…<!--/noshortmock--> only before (off until 1.3.0 reached Play production on 05/12/2026).
+SW_SHORT_MOCK_LIVE = os.environ.get("SW_SHORT_MOCK_LIVE", "1") == "1"   # on since 05/12/2026: 1.3.0 (short mock) live on Play
 # The closing card and the end of a mini mock for one exam (meta `exam:` on an open page, or the mini mock's exams).
 OPEN_SCOPES = {
     "bs7671": dict(what="the 18th Edition exam (C&amp;G 2382-26)", key="bs7671", exams=["bs7671"], label="18th Edition",
@@ -606,6 +614,9 @@ OPEN_SCOPES["cg2391-50"] = OPEN_SCOPES["cg2391-51"] = OPEN_SCOPES["cg2391"]
 OPEN_SCOPES["cg2923"] = OPEN_SCOPES["cg2922"]
 # Screens whose caption or alt text names a price or "pay once": never on an open page.
 PRICE_SHOTS = {"08-results", "24-pat-paywall", "33-am2-paywall", "43-ewa-paywall", "50-2391-paywall"}
+# Since 1.3.0 (05/12/2026) these images show wording the app no longer uses ("Pay once", "Lifetime", "One-off"): no Sparkwise
+# page shows them (shots_strip and shot_img skip them). Replace with 1.3.0 paywall screens if wanted later.
+SITES["sparkwise"]["retired_shots"] = PRICE_SHOTS
 OPEN_PRICE_LINE = "The rest unlock in the app: see Google Play for the current price."
 
 
@@ -623,13 +634,13 @@ def open_cfg(cfg, meta):
         head = f"Practise {sc['what']} in the Sparkwise app"
         lead = (f"{{{{count:{k}}}}} original questions for {sc['what']}, each with an explanation and where it comes from, "
                 f"and {mocks} in the real format. Spaced review brings back the questions you got wrong.")
-        free = f"{{{{free:{k}}}}} questions and one full mock exam are free"
+        free = f"{{{{free:{k}}}}} questions, one full mock and one short mock are free"
         shots = [s for s in sc["shots"] if s not in PRICE_SHOTS]
     else:
         head = "Keep practising in the Sparkwise app"
         lead = ("{{count:all}} original questions for {{count:exams}} UK electrician exams, from the 18th Edition and the ECS HS&amp;E "
                 "to 2391, AM2, EWA, PAT, EV charging and solar PV, each with an explanation and where it comes from, and timed mock exams in the real format.")
-        free = "every exam has free questions and one full mock exam"
+        free = "every exam has free questions, one full mock and one short mock"
         shots = ["03-mock", "04-question", "11-exam-switch"]
     cta = f'''<section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">{head}</h2></div>
@@ -662,6 +673,21 @@ def lint_open(path, doc):
         raise SystemExit(f"sparkwise/{path}: never 'official' on an open page: {text[max(0, m.start() - 60):m.end() + 60]!r}")
     if 'href="https://play.google.com/' not in doc:
         raise SystemExit(f"sparkwise/{path}: no Google Play link")
+
+
+# Every Sparkwise page (05/12/2026, 1.3.0 on Google Play): price wording is "1 year of access ... it does not renew". The old
+# lifetime wording stops the build anywhere; "lifetime" and "for life" may appear only where the terms and FAQ explain what
+# earlier lifetime buyers keep (SW_LIFETIME_OK).
+SW_OLD_PRICE = re.compile(r"pay once|paid once|one-off|subscription|no time limit|£\s?\d+(?:\.\d\d)?\s+once|"
+                          r"\{\{price:[\w|-]+\}\}\s+once|any exam (?:we add|added) later|every exam we add", re.I)
+SW_LIFETIME_OK = {"", "faq/", "exams/", "terms/"}
+
+
+def lint_sw_price(path, doc):
+    text = re.sub(r'<script type="application/ld\+json">.*?</script>', "", doc, flags=re.S)
+    m = SW_OLD_PRICE.search(text) or (path not in SW_LIFETIME_OK and re.search(r"lifetime|for life(?![\w-])", text, re.I))
+    if m:
+        raise SystemExit(f"sparkwise/{path}: old price wording: {text[max(0, m.start() - 60):m.end() + 60]!r}")
 
 
 def sw_gate(body):
@@ -816,7 +842,7 @@ def minimock(cfg, path, spec, args, used, seq):
 <p class="mm-done" role="status"><strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex['short'])} mocks against {pm} of {qc}; at that rate you would need {need} of these {n}.</p>
 <h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
 <p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
-<p><strong>Free to try:</strong> {{{{free:{k}}}}} questions and one full mock exam are free. {OPEN_PRICE_LINE}</p>
+<p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
 <p class="mm-actions">{PLAY_BTN.format(pos=pos)} <button type="reset" class="btn ghost">Start again</button></p>
 <p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios--></p>
 </section>
@@ -1121,6 +1147,11 @@ def load_bundle(brand):
         for f in files.values():
             if isinstance(f, dict) and isinstance(f.get("questions"), list):
                 f["questions"] = [q for q in f["questions"] if q.get("id") not in bad and q.get("correct") and q.get("options")]
+            # Sparkwise content v16+: ORDER, NUMERIC and picture items live in `richQuestions` (the app appends them to the
+            # topic). They count in every total the site shows (the app has them) but are never rendered here: samples,
+            # mini mocks and practice pages read `questions` only (no scripts, no images of the new kinds).
+            if isinstance(f, dict) and isinstance(f.get("richQuestions"), list):
+                f["richQuestions"] = [q for q in f["richQuestions"] if isinstance(q, dict) and q.get("id") not in bad]
         _BUNDLES[brand] = files
     return _BUNDLES[brand]
 
@@ -1140,7 +1171,7 @@ def facts(brand):
         free_ids, per = m.get("freeTopicIds", []), m.get("freeQuestionsPerTopic", 0)
         topics = {}
         for t in m["topics"]:
-            qs = files[t["file"]]["questions"]
+            qs = files[t["file"]]["questions"] + files[t["file"]].get("richQuestions", [])   # counted as the app shows them
             n = len(qs)
             free_q = qs if t["id"] in free_ids else qs[:per]   # free = free topics in full + first N of the rest
             topics[t["id"]] = dict(n=n, free=len(free_q), free_topic=t["id"] in free_ids,
@@ -1155,7 +1186,8 @@ def facts(brand):
                               free_ids=free_ids, per=per, n=len(ids), ids=ids, free_set=free_set, worked_set=worked_set,
                               free=len(free_set), worked=len(worked_set), description=m.get("description", ""),
                               order=m.get("order", 99))
-    total = sum(len(f["questions"]) for f in files.values() if isinstance(f, dict) and isinstance(f.get("questions"), list))
+    total = sum(len(f["questions"]) + len(f.get("richQuestions", [])) for f in files.values()
+                if isinstance(f, dict) and isinstance(f.get("questions"), list))
     _FACTS[brand] = dict(exams=exams, total=total)
     return _FACTS[brand]
 
@@ -1289,7 +1321,7 @@ SHOT_W, SHOT_H = 480, 853
 
 
 def ensure_screens(app, cfg, out):
-    names = list(cfg.get("screens", {}))
+    names = [n for n in cfg.get("screens", {}) if n not in cfg.get("retired_shots", ())]
     if not names:
         return
     src = os.path.join(ROOT, "src", app, "screens")
@@ -1306,6 +1338,8 @@ def ensure_screens(app, cfg, out):
 
 
 def shot_img(cfg, name, eager=False):
+    if name in cfg.get("retired_shots", ()):
+        return ""
     cap, alt, *size = cfg["screens"][name]
     w, h = size[0] if size else (SHOT_W, SHOT_H)   # emulator shots (1.2.0) are 480x1067
     lazy = "" if eager else ' loading="lazy"'
@@ -1314,7 +1348,7 @@ def shot_img(cfg, name, eager=False):
 
 
 def shots_strip(cfg, names):
-    names = [n for n in names if n in cfg.get("screens", {})]
+    names = [n for n in names if n in cfg.get("screens", {}) and n not in cfg.get("retired_shots", ())]
     if not names:
         return ""
     items = "".join(f"<li>{shot_img(cfg, n)}</li>" for n in names)
@@ -1544,6 +1578,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
 """)
     if cfg.get("offer") == "open":
         lint_open(path, doc)
+    if app == "sparkwise":
+        lint_sw_price(path, doc)
     return doc
 
 
@@ -1630,7 +1666,7 @@ def topic_links(base, exam, files, per_page):
 
 def topic_pitch(cfg, bundle, exam_id, topic_id, short):
     t = facts(bundle)["exams"][exam_id]["topics"][topic_id]
-    free = "all free" if t["free"] == t["n"] else f"{t['free']} free, the rest with Pro"
+    free = "all free" if t["free"] == t["n"] else f"{t['free']} free, the rest with {cfg.get('paid_name', 'Pro')}"
     return f"The {cfg['name']} app has all {t['n']} {E(short)} questions in this topic, with explanations: {free}."
 
 
@@ -1643,7 +1679,7 @@ def more_exams_links():
         names = " and ".join(F["exams"][e]["title"] for e in p["exams"]) if len(p["exams"]) < 3 else \
             "2391-52, 2391-50 and 2391-51 inspection and testing"
         items.append(f'<li><a href="~/{p["page"]}">{E(p["label"][0].upper() + p["label"][1:])}: free exam questions'
-                     f'<span>{names} · {fact("sparkwise", "count", k):,} questions in the app · {p["price"]} once</span></a></li>')
+                     f'<span>{names} · {fact("sparkwise", "count", k):,} questions in the app · {p["price"]} for 1 year</span></a></li>')
     return '<ul class="links">' + "".join(items) + "</ul>"
 
 

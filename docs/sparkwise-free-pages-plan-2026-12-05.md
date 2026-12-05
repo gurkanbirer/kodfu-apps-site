@@ -34,6 +34,8 @@ every answer, choice of length), `~/Code/sparkwise/docs/growth-plan-2026-12-03.m
   SPARKWISE="$SW13" python3 tools/build.py sparkwise && python3 tools/linkcheck.py sparkwise
   ```
   When the next Sparkwise release is live on Play production, build without `SPARKWISE=` (or export that release's commit).
+  **Done 05/12/2026:** 1.3.0 (content v16) is live on Play production; the site builds without `SPARKWISE=`, counts include
+  `richQuestions`, the short-mock switch is on and the price wording pass is done (`docs/seo-strategy.md`).
   Note: the generated `sparkwise/` committed at `1234d70` was built from a newer working tree (3,355 questions, not the live
   3,331); a v13 build corrects those counts.
   v13 limits: look-up drills (`kind=lookup`, the `findItFast` items) exist only for the 18th Edition (60 items, none in the
