@@ -86,6 +86,20 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
   1.1.0 / FareBack 1.0.1 updates have been out about a week (≈ from 05/12/2026), the coordinator turns
   Pages off. The routine only reports when that point looks reached.
 
+## Sparkwise free pages and price wording (owner decisions 05/12/2026)
+
+Recorded in `~/Code/sparkwise/AGENTS.md`, "Owner decisions", 05/12/2026: (1) free site pages and a free guide that keep
+visitors busy and send them to the app ("honey pot"); plan, page list and work packages in
+`docs/sparkwise-free-pages-plan-2026-12-05.md`. (2) Sparkwise sells one year of access and drops "pay once" as a selling
+point; the details (renewal, yearly prices, date) are still open. Until the owner settles them: **no new Sparkwise copy may
+say "pay once", "one-off", "lifetime", "no subscription" or name an app price**; say "free to try" and point to Google Play
+for the current price. Pages with meta `offer: open` are checked by the build (`lint_open()` in `tools/build.py`). The older
+pages and the shared Sparkwise chrome (`sticky_sub`, `appcta_sub`, `pro_line`, `cta`, `pack_cfg()`) still carry the lifetime
+wording; they change in one pass when the owner's yearly details are known, not page by page.
+
+Build Sparkwise pages against the bundle of the version on Google Play production (`SPARKWISE=<export of that commit>`,
+see the plan), so counts and sample questions match what a visitor installs.
+
 ## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
 
 Site of the ACS gas app (CCN1 theory, Android only; `~/Code/exam-apps/docs/spec/07-gas-acs.md`). Built like

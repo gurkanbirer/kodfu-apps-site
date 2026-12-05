@@ -42,6 +42,11 @@ Fragment placeholders (all optional):
                              closing card, after-sample line and sources; meta `sticky:` overrides the bar
   <!--sources-->             official sources card (on pack pages: "Where the exam facts come from")
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
+  Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
+                             gives price-free chrome and a lint that stops the build on "pay once" wording, "official" or dashes;
+                             <!--minimock:<exam>[/<topic>] n=10 [min=20] [kind=lookup] [ids=..] [title="..."]--> a script-free
+                             timed mini mock; <!--sources\nTitle | Publisher | https://… | DD/MM/YYYY\n--> dated sources card;
+                             <!--byline--> who wrote the page; <!--shortmock-->…<!--/shortmock--> app copy gated on SW_SHORT_MOCK_LIVE
 FAQ items `<h3 class="faq-q">…</h3><div class="faq-a">…</div>` become FAQPage JSON-LD.
 
 Burnerwise (conversion site since 03/12/2026): /practice/ and one page per CCN1 topic come from the shipped bundle
@@ -230,8 +235,8 @@ SITES = {
         band="--band:#111827;--band2:#18233A;--on-band:#FFFFFF;--band-muted:#C9D1DE;--band-chip:rgba(255,255,255,.09);--band-hl:#FFC21A;--band-line:rgba(255,255,255,.12);--play:#FFC21A;--on-play:#111827",
         band_edge="1px solid #262D3A",
         nav=[("home", "Home", ""), ("exam", "18th Edition", "18th-edition-exam/"), ("ecs", "ECS HS&E", "ecs-hse-assessment/"),
-             ("exams", "All 12 exams", "exams/"), ("practice", "Practice", "practice/"), ("a4", "Amendment 4", "amendment-4/"),
-             ("faq", "FAQ", "faq/")],
+             ("exams", "All 12 exams", "exams/"), ("practice", "Practice", "practice/"), ("guide", "Free guide", "electrician-exams-guide/"),
+             ("a4", "Amendment 4", "amendment-4/"), ("faq", "FAQ", "faq/")],
         pitch="Practise for the 18th Edition and the ECS HS&amp;E on your phone: {{count:bs7671+ecs-hse}} original questions, timed mock exams and worked calculations.",
         sticky_sub="Free to try · Pro £12.99 once",
         appcta_sub="Free to try · Pro £12.99 one-off, both exams · no subscription",
@@ -516,7 +521,8 @@ PACKS = {
         sources=[("AM2", "NET", "https://www.netservices.org.uk/am2/"),
                  ("AM2S v1", "NET", "https://www.netservices.org.uk/am2s-v1/"),
                  ("AM2E", "NET", "https://www.netservices.org.uk/am2e/"),
-                 ("AM2 pre-assessment manual", "NET", "https://www.netservices.org.uk/pre-assessment-manual/")]),
+                 ("AM2 pre-assessment manual", "NET", "https://www.netservices.org.uk/pre-assessment-manual/"),
+                 ("AM2E v1 Full Candidate Checklist (October 2026)", "NET", "https://www.netservices.org.uk/wp-content/uploads/2026/10/NET-AM2E-v1-Full-Candidate-Checklist-2610-WE2.pdf")]),
     "ewa": dict(
         short="EWA", exams=["ewa"], unlock="EWA entry test", price="£7.99", page="ewa-entry-test/",
         label="EWA entry test", what="the EWA entry test",
@@ -570,6 +576,302 @@ def pack_cfg(cfg, key):
     return dict(cfg, pack=key, cta=cta, pro_line=pro_line, shots=p["shots"],
                 sticky_sub=f"Free to try · {p['short']} {p['price']} once",
                 appcta_sub=f"Free to try · {p['price']} one-off for {scope} · no subscription")
+
+
+# ---------- Sparkwise free pages (owner decision 05/12/2026: "honey pot" pages and a free guide) ----------
+# Plan: docs/sparkwise-free-pages-plan-2026-12-05.md. A fragment with meta `offer: open` is a free page:
+#  * open chrome: sticky bar, app boxes, after-sample line and closing card never name an app price or "pay once"
+#    (owner decision 05/12/2026: Sparkwise moves to one year of access, details open). They say "free to try" and point
+#    to Google Play for the current price. Meta `exam: <key>` (OPEN_SCOPES) scopes the closing card to one exam.
+#  * lint_open() stops the build if the page says "pay once", "one-off", "lifetime", "no subscription", "£x once",
+#    "official", uses {{price:}} or `pack:`, or contains an em or en dash.
+#  * <!--minimock:<exam>[|<exam>][/<topic>] n=10 min=20 [kind=lookup] [ids=a,b] [title="..."]-->: a free timed mini mock
+#    from the shipped bank that works with no script (the CSP forbids scripts): radio buttons, CSS :has() marking, CSS
+#    counters for the score, an @property countdown, a reset button. Nothing is stored. kind=lookup draws the
+#    findItFast items ("Find it in the book"). Questions already shown on the page are never repeated.
+#  * <!--sources\nTitle | Publisher | URL | DD/MM/YYYY\n...--> "Where these facts come from" card with read dates.
+#  * <!--byline--> who wrote it (independent study app maker) and the date it was checked (meta `updated`).
+# App features not yet on Google Play production are gated: copy in <!--shortmock-->…<!--/shortmock--> shows only when
+# SW_SHORT_MOCK_LIVE is True, and <!--noshortmock-->…<!--/noshortmock--> only before (Play production 1.2.2 has no short mock).
+SW_SHORT_MOCK_LIVE = os.environ.get("SW_SHORT_MOCK_LIVE", "0") == "1"
+# The closing card and the end of a mini mock for one exam (meta `exam:` on an open page, or the mini mock's exams).
+OPEN_SCOPES = {
+    "bs7671": dict(what="the 18th Edition exam (C&amp;G 2382-26)", key="bs7671", exams=["bs7671"], label="18th Edition",
+                   shots=["03-mock", "04-question", "05-worked"]),
+    "ecs-hse": dict(what="the ECS HS&amp;E assessment", key="ecs-hse", exams=["ecs-hse"], label="ECS HS&amp;E",
+                    shots=["03-mock", "02-exams", "04-question"]),
+    **{k: dict(what=p["what"], key=pack_key(p), exams=p["exams"], label=p["label"], shots=p["shots"]) for k, p in PACKS.items()},
+}
+OPEN_SCOPES["cg2391-50"] = OPEN_SCOPES["cg2391-51"] = OPEN_SCOPES["cg2391"]
+OPEN_SCOPES["cg2923"] = OPEN_SCOPES["cg2922"]
+# Screens whose caption or alt text names a price or "pay once": never on an open page.
+PRICE_SHOTS = {"08-results", "24-pat-paywall", "33-am2-paywall", "43-ewa-paywall", "50-2391-paywall"}
+OPEN_PRICE_LINE = "The rest unlock in the app: see Google Play for the current price."
+
+
+def open_cfg(cfg, meta):
+    """Site config for a free page (meta `offer: open`): no app price anywhere, Google Play names the price."""
+    if meta.get("pack"):
+        raise SystemExit("an `offer: open` page must not use `pack:` (its chrome names prices)")
+    sc = OPEN_SCOPES.get(meta.get("exam", ""))
+    if meta.get("exam") and not sc:
+        raise SystemExit(f"unknown exam '{meta['exam']}' in meta `exam:` (OPEN_SCOPES)")
+    if sc:
+        k = sc["key"]
+        first = facts("sparkwise")["exams"][sc["exams"][0]]
+        mocks = f"timed {first['mock']['questionCount']}-question mock exams of {duration(first['mock']['minutes'])}"
+        head = f"Practise {sc['what']} in the Sparkwise app"
+        lead = (f"{{{{count:{k}}}}} original questions for {sc['what']}, each with an explanation and where it comes from, "
+                f"and {mocks} in the real format. Spaced review brings back the questions you got wrong.")
+        free = f"{{{{free:{k}}}}} questions and one full mock exam are free"
+        shots = [s for s in sc["shots"] if s not in PRICE_SHOTS]
+    else:
+        head = "Keep practising in the Sparkwise app"
+        lead = ("{{count:all}} original questions for {{count:exams}} UK electrician exams, from the 18th Edition and the ECS HS&amp;E "
+                "to 2391, AM2, EWA, PAT, EV charging and solar PV, each with an explanation and where it comes from, and timed mock exams in the real format.")
+        free = "every exam has free questions and one full mock exam"
+        shots = ["03-mock", "04-question", "11-exam-switch"]
+    cta = f'''<section class="card cta" aria-labelledby="cta-h">
+<div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">{head}</h2></div>
+<p>{lead}</p>
+<ul class="plain">
+<li>Works offline. No ads, no account.</li>
+<li>One app for every exam on your route: <a href="~/exams/">see all {{{{count:exams}}}}</a>.</li>
+</ul>
+<!--shots-->
+<p><strong>Free to try:</strong> {free}. {OPEN_PRICE_LINE}</p>
+<p>''' + PLAY_BTN.format(pos="footer") + '''</p>
+<p class="muted small"><!--ios--> Sparkwise helps you prepare; it cannot promise a pass.</p>
+</section>'''
+    return dict(cfg, offer="open", cta=cta, pro_line=OPEN_PRICE_LINE, shots=shots, paid_name="an unlock in the app",
+                sticky_sub="Free to try on Android", appcta_sub="Free to try · current price on Google Play")
+
+
+OPEN_BANNED = re.compile(r"pay once|paid once|one-off|one off|lifetime|no subscription|no time limit|keep it forever|"
+                         r"£\s?\d+(?:\.\d\d)?\s+once|\{\{price:|[–—]", re.I)
+
+
+def lint_open(path, doc):
+    """Hard rules for the free pages (owner decisions 05/12/2026, docs/seo-strategy.md): stop the build on a break."""
+    m = OPEN_BANNED.search(doc)
+    if m:
+        raise SystemExit(f"sparkwise/{path}: banned wording on an open page: {doc[max(0, m.start() - 60):m.end() + 60]!r}")
+    text = strip_tags(re.sub(r'<script type="application/ld\+json">.*?</script>', "", doc, flags=re.S))
+    m = re.search(r"\bofficial", text, re.I)
+    if m:
+        raise SystemExit(f"sparkwise/{path}: never 'official' on an open page: {text[max(0, m.start() - 60):m.end() + 60]!r}")
+    if 'href="https://play.google.com/' not in doc:
+        raise SystemExit(f"sparkwise/{path}: no Google Play link")
+
+
+def sw_gate(body):
+    """Copy for app features that are not on Google Play production yet (SW_SHORT_MOCK_LIVE)."""
+    on, off = ("shortmock", "noshortmock") if SW_SHORT_MOCK_LIVE else ("noshortmock", "shortmock")
+    body = re.sub(rf"<!--{off}-->.*?<!--/{off}-->", "", body, flags=re.S)
+    return body.replace(f"<!--{on}-->", "").replace(f"<!--/{on}-->", "")
+
+
+def open_sources(block):
+    """<!--sources\nTitle | Publisher | URL | read DD/MM/YYYY\n--> as a dated sources card."""
+    items = []
+    for line in block.strip().splitlines():
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) != 4 or not parts[2].startswith("https://") or not re.fullmatch(r"\d\d/\d\d/\d{4}", parts[3]):
+            raise SystemExit(f"<!--sources--> line needs 'Title | Publisher | https://… | DD/MM/YYYY': {line!r}")
+        t, p, u, d = parts
+        items.append(f'<li><a href="{E(u)}" rel="noopener">{t}</a> <span class="muted">({p}, read {d})</span></li>')
+    return (f'<section class="card" aria-labelledby="sources-h">\n<h2 id="sources-h">Where these facts come from</h2>\n'
+            f'<p class="muted">Each fact on this page comes from one of these public pages, read on the date shown. Rules, fees and '
+            f'centre arrangements change, so check them, or ask your centre, before you book.</p>\n<ul class="plain">\n' + "\n".join(items) +
+            '\n</ul>\n<p class="muted small">Sparkwise is not linked to any awarding body, assessment body or card scheme.</p>\n</section>')
+
+
+def byline(meta):
+    return (f'<p class="byline">Written by the makers of Sparkwise, an independent study app for UK electrician exams (Kodfu Bilisim). '
+            f'Not linked to City &amp; Guilds, EAL, NET, the ECS, the JIB, the IET or any exam body. Free to read, no sign-up. '
+            f'Checked {ddmmyyyy(meta.get("updated", TODAY))}.</p>')
+
+
+MM_KINDS = ("single", "truefalse", "scenario")
+# What the mini mock says about books, per exam where the plain open/closed line would claim more than the exam body
+# publishes (fact check 05/12/2026, docs/sparkwise-free-pages-factcheck-2026-12-05.md, "Needs a decision" 1 and 2).
+MM_BOOK_RULE = {
+    "open": "Have your copy of the book open, as you would in the exam.",
+    "closed": "Closed book: no notes, as in the real test.",
+    "ecs-esu": "No notes: the ECS bans reference material in remote sittings; for a centre sitting, ask your provider.",
+    "am2": "Have BS 7671 and the On-Site Guide open: in the real test the centre supplies the books, and you bring none.",
+    "ewa": "Have BS 7671 and the On-Site Guide open: NAPIT says its entry test is open book; ask your provider what yours allows.",
+}
+
+
+def mock_questions(brand, spec, n, ids=None, kind="mock", exclude=()):
+    """Questions for a mini mock: one answer only, an explanation and a source; spread over the topics by mockWeight
+    (topic order kept, like a book-order paper); kind=lookup takes only findItFast items, kind=mock never does."""
+    files = load_bundle(brand)
+    exams_part, _, topic = spec.partition("/")
+    seen, topics, by_id = set(), [], {}
+    for e in exams_part.split("|"):
+        if f"manifest.{e}.json" not in files:
+            raise SystemExit(f"{brand}: unknown exam '{e}' in <!--minimock:{spec}-->")
+        for t in files[f"manifest.{e}.json"]["topics"]:
+            if t["file"] in seen or (topic and t["id"] != topic):
+                continue
+            seen.add(t["file"])
+            qs = files[t["file"]]["questions"]
+            for q in qs:
+                by_id[q["id"]] = q
+            ok = [q for q in qs if q["type"] in MM_KINDS and len(q["correct"]) == 1 and q.get("source")
+                  and len(q.get("explanation", "")) >= 40 and q["id"] not in exclude
+                  and (("findItFast" in q.get("tags", [])) == (kind == "lookup"))]
+            if ok:
+                topics.append((t.get("mockWeight") or 1.0, ok))
+    if ids:
+        bad = [i for i in ids if i not in by_id or by_id[i]["type"] not in MM_KINDS or len(by_id[i]["correct"]) != 1]
+        if bad:
+            raise SystemExit(f"{brand}: minimock ids not shipped or not single-answer: {bad}")
+        return [by_id[i] for i in ids]
+    if not topics:
+        raise SystemExit(f"{brand}: no {kind} questions for <!--minimock:{spec}-->")
+    total = sum(w for w, _ in topics)
+    share = [w * n / total for w, _ in topics]
+    take = [min(int(s), len(ok)) for s, (_, ok) in zip(share, topics)]
+    for i in sorted(range(len(topics)), key=lambda i: share[i] - int(share[i]), reverse=True):   # largest remainder
+        if sum(take) >= n:
+            break
+        if take[i] < len(topics[i][1]):
+            take[i] += 1
+    while sum(take) < n and any(take[i] < len(topics[i][1]) for i in range(len(topics))):
+        i = max(range(len(topics)), key=lambda i: len(topics[i][1]) - take[i])
+        take[i] += 1
+    out = []
+    for (w, ok), k in zip(topics, take):
+        mid = sorted(ok, key=lambda q: (q.get("difficulty") != 2, q["id"]))   # middle difficulty first, stable
+        pool = sorted(mid[:k * 3], key=lambda q: q["id"])
+        out += [pool[len(pool) // 2]] if k == 1 else (pick(pool, k) if k else [])
+    return out[:n]
+
+
+def minimock(cfg, path, spec, args, used, seq):
+    """A timed mini mock that works without scripts (see the block comment above OPEN_SCOPES)."""
+    kind = args.get("kind", "mock")
+    n = int(args.get("n", 10))
+    ids = [i.strip() for i in args["ids"].split(",")] if args.get("ids") else None
+    qs = mock_questions(cfg["bundle"], spec, n, ids, kind, used)
+    used.update(q["id"] for q in qs)
+    n = len(qs)
+    exam0 = facts("sparkwise")["exams"][spec.partition("/")[0].split("|")[0]]["mock"]
+    same_pace = max(1, round(n * exam0["minutes"] / exam0["questionCount"]))
+    minutes = int(args.get("min", n * 2 if kind == "lookup" else same_pace))
+    if not 1 <= minutes <= 60:
+        raise SystemExit(f"<!--minimock:{spec}--> min must be 1 to 60")
+    mid = f"mm{seq}"   # ids are per page: the first mini mock on a page is #mm1
+    exam_id = spec.partition("/")[0].split("|")[0]
+    F = facts("sparkwise")
+    ex = F["exams"][exam_id]
+    sc = OPEN_SCOPES.get(exam_id, {"key": exam_id, "label": ex["short"]})
+    k = sc["key"]
+    count = fact("sparkwise", "count", k)
+    files = load_bundle("sparkwise")
+    checked = files[f"manifest.{exam_id}.json"].get("checked") or {}
+    lookup = kind == "lookup"
+    title = args.get("title") or (f"Find it in the book: {n} look-up questions" if lookup else f"Free {ex['short']} mini mock: {n} questions in {minutes} minutes")
+    letters = "ABCDEFGH"
+    items = []
+    for i, q in enumerate(qs, 1):
+        qid = f"{mid}-q{i}"
+        c = q["correct"][0]
+        key_cls, req = ' class="k"', " required"
+        opts = "".join(
+            f'<input type="radio" name="{qid}" id="{qid}-{j}" value="{j}"{key_cls if j == c else ""}{req if j == 0 else ""}>'
+            f'<label for="{qid}-{j}"><b>{letters[j]}</b><span>{E(o)}</span></label>' for j, o in enumerate(q["options"]))
+        scen = f'<p class="scenario">{E(q["scenario"])}</p>' if q.get("scenario") else ""
+        where = "Where to look" if ex["mock"].get("openBook") else "Source"
+        items.append(
+            f'<li class="mq" id="{qid}"><fieldset><legend>{"Find it" if lookup else "Question"} {i} of {n} · '
+            f'{"True or false?" if q["type"] == "truefalse" else "Choose one answer"}</legend>{scen}<h3>{E(q["stem"])}</h3>'
+            f'<div class="mo">{opts}</div>'
+            f'<div class="mfb" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one. The answer is {letters[c]}: {E(q["options"][c])}.</p>'
+            f'<p>{E(q.get("explanation", ""))}</p><p class="src">{where}: {E(q["source"])}</p></div></fieldset></li>')
+    mock = ex["mock"]
+    pm, qc = mock["passMark"], mock["questionCount"]
+    need = -(-pm * n // qc)   # ceiling: the same rate on n questions
+    pace = ("Open your copy of the book and aim for about 2 minutes a question, the pace of the real open-book exam."
+            if lookup else
+            (f"The real-format mock in the app is {qc} questions in {duration(mock['minutes'])}; this is the same pace on {n}."
+             if minutes == same_pace else f"You have {minutes} minutes for {n} questions.")
+            + " " + MM_BOOK_RULE.get(exam_id, MM_BOOK_RULE["open"] if mock.get("openBook") else MM_BOOK_RULE["closed"]))
+    pos = "after-drill" if lookup else "after-mock"
+    checked_line = f" Checked against {E(checked['against'])} on {ddmmyyyy(checked['date'])}." if checked.get("date") else ""
+    return f"""<form class="mm mm-t{minutes}" id="{mid}" aria-labelledby="{mid}-h">
+<div class="mm-head">
+<h2 id="{mid}-h">{E(title)}</h2>
+<p>{pace} Tap an answer to see straight away whether it is right, with the explanation and {"where to look" if mock.get("openBook") else "the source"}. Nothing is saved and nothing is sent: the page forgets your answers when you leave.</p>
+<p><input type="checkbox" class="mm-go" id="{mid}-go"><label class="btn mm-start" for="{mid}-go">Start the {minutes}-minute timer</label> <span class="muted small">or just answer without it.</span></p>
+</div>
+<ol class="mm-list">
+{chr(10).join(items)}
+</ol>
+<div class="mm-bar" aria-label="Timer and score"><span class="mm-clock" role="timer"></span><span class="mm-tally"><span class="mm-okc"></span> right · <span class="mm-donec"></span> of {n} answered</span><span class="mm-up">Time is up</span><span class="mm-prog"><i></i></span></div>
+<section class="card aq mm-end" aria-labelledby="{mid}-e">
+<p class="mm-done" role="status"><strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex['short'])} mocks against {pm} of {qc}; at that rate you would need {need} of these {n}.</p>
+<h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
+<p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
+<p><strong>Free to try:</strong> {{{{free:{k}}}}} questions and one full mock exam are free. {OPEN_PRICE_LINE}</p>
+<p class="mm-actions">{PLAY_BTN.format(pos=pos)} <button type="reset" class="btn ghost">Start again</button></p>
+<p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios--></p>
+</section>
+</form>"""
+
+
+SW_OPEN_CSS = (
+    ":root{--bad:#B42318;--badbg:#FDECEA}\n@media (prefers-color-scheme:dark){:root{--bad:#FCA5A5;--badbg:#3A1616}}\n"
+    ".answer{border:2px solid var(--accent);border-radius:14px;padding:12px 16px;margin:16px 0;background:var(--card)}\n"
+    ".answer>:first-child{margin-top:0}.answer>:last-child{margin-bottom:0}\n"
+    ".byline{font-size:.9375rem;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:12px 0 20px;max-width:none}\n"
+    "button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}\nbutton.btn.ghost{border:1.5px solid var(--line)}\n"
+    "@property --mm-s{syntax:'<integer>';inherits:false;initial-value:0}\n@property --mm-m{syntax:'<integer>';inherits:false;initial-value:0}\n"
+    ".mm{display:flex;flex-direction:column;margin:28px 0;counter-reset:mmok mmdone}\n"
+    ".mm-head{order:0}.mm-bar{order:1}.mm-list{order:2}.mm-end{order:3}\n"
+    ".mm-head h2{margin-top:0}\n"
+    ".mm-go{position:absolute;opacity:0;width:1px;height:1px;margin:0}\n.mm-go:focus-visible+.mm-start{outline:3px solid var(--accent);outline-offset:2px}\n"
+    ".mm-start{cursor:pointer}\n.mm:has(.mm-go:checked) .mm-start,.mm:has(.mm-go:checked) .mm-start+.muted{display:none}\n"
+    ".mm-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--band);color:var(--on-band);border-radius:12px;padding:8px 14px;margin:8px 0 0;font-size:.9375rem}\n"
+    ".mm-clock{--mm-m:calc(var(--mm-s) / 60 - .5);counter-reset:mmm var(--mm-m) mmss calc(var(--mm-s) - var(--mm-m) * 60);font-weight:800;font-size:1.125rem;font-variant-numeric:tabular-nums;--mm-s:var(--mm-total)}\n"
+    ".mm-clock::after{content:counter(mmm) \":\" counter(mmss,decimal-leading-zero)}\n"
+    ".mm-okc::after{content:counter(mmok)}.mm-donec::after{content:counter(mmdone)}\n"
+    ".mm-up{visibility:hidden;font-weight:700;color:var(--band-hl)}\n"
+    ".mm-prog{flex:1 1 100%;height:4px;background:var(--band-line);border-radius:2px;overflow:hidden}\n"
+    ".mm-prog i{display:block;height:100%;background:var(--band-hl);transform-origin:left}\n"
+    "@keyframes mm-count{to{--mm-s:0}}@keyframes mm-shrink{to{transform:scaleX(0)}}@keyframes mm-show{to{visibility:visible}}\n"
+    ".mm:has(.mm-go:checked) .mm-clock{animation:mm-count calc(var(--mm-total) * 1s) linear forwards}\n"
+    ".mm:has(.mm-go:checked) .mm-prog i{animation:mm-shrink calc(var(--mm-total) * 1s) linear forwards}\n"
+    ".mm:has(.mm-go:checked) .mm-up{animation:mm-show 1ms linear calc(var(--mm-total) * 1s) forwards}\n"
+    + "".join(f".mm-t{m}{{--mm-total:{m * 60}}}" for m in range(1, 61)) + "\n"
+    ".mm-list{list-style:none;margin:12px 0 0;padding:0}\n"
+    ".mq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px;max-width:none}\n"
+    ".mq fieldset{border:0;margin:0;padding:0;min-width:0}\n"
+    ".mq legend{padding:0;font-size:.875rem;font-weight:700;color:var(--accent);margin:0 0 4px}\n"
+    ".mq h3{font-size:1.125rem;margin:0 0 10px}.mq .scenario{font-style:italic;margin:0 0 6px}\n"
+    ".mo{position:relative;display:grid;gap:8px;margin:10px 0}\n"
+    ".mo input{position:absolute;opacity:0;width:1px;height:1px;margin:0}\n"
+    ".mo label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}\n"
+    ".mo label b{flex:none;width:1.5em}.mo label span{flex:1}\n"
+    ".mo label:hover{border-color:var(--accent)}.mo input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}\n"
+    ".mq:has(input:checked) .mo label{pointer-events:none;cursor:default}\n"
+    ".mq:has(input:checked) .mo input.k+label{border:2px solid var(--ok);background:var(--okbg)}\n"
+    ".mo input:not(.k):checked+label{border:2px solid var(--bad);background:var(--badbg)}\n"
+    ".mo label::after{flex:none;font-size:.8125rem;font-weight:700;align-self:center}\n"
+    ".mq:has(input:checked) .mo input.k+label::after{content:'Correct answer';color:var(--ok)}\n"
+    ".mq:has(input.k:checked) .mo input.k+label::after{content:'Your answer: correct'}\n"
+    ".mo input:not(.k):checked+label::after{content:'Your answer';color:var(--bad)}\n"
+    ".mfb{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}\n.mq:has(input:checked) .mfb{display:block}\n"
+    ".mfb .m-ok{color:var(--ok);font-weight:700}.mfb .m-no{color:var(--bad);font-weight:700}\n"
+    ".mq:has(input:not(.k):checked) .m-ok,.mq:has(input.k:checked) .m-no{display:none}\n"
+    ".mfb .src{font-size:.875rem;color:var(--muted)}\n"
+    ".mq input:checked{counter-increment:mmdone}.mq input.k:checked{counter-increment:mmdone mmok}\n"
+    ".mm :invalid{box-shadow:none}\n.mm-done{display:none;background:var(--okbg);border-radius:10px;padding:8px 12px}\n.mm:valid .mm-done{display:block}\n"
+    ".mm-actions{display:flex;flex-wrap:wrap;gap:10px}\n")
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS
 
 
 CSS = """:root{color-scheme:light dark;%(light)s;%(band)s}
@@ -1048,14 +1350,27 @@ def expand(app, cfg, path, body, meta):
         return after_questions(app, cfg, shown, exam, sub or None, m.group(3))
     body = re.sub(r"<!--after-questions:([^\s>]+?)(?: shown=(\d+))?(?: label=([^>]*?))?-->", aq, body)
     shown = {}
+    used = set()   # question ids already on this page (a mini mock never repeats them)
 
     def sample(m):
         ids = [i.strip() for i in m.group(3).split(",")] if m.group(3) else None
         qs = sample_questions(cfg["bundle"], m.group(1).split("|"), int(m.group(2) or 8), ids)
         shown[m.group(1)] = len(qs)
+        used.update(q["id"] for q in qs)
         return render_questions(qs)
     body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?-->", sample, body)
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
+    if app == "sparkwise":   # free pages (docs/sparkwise-free-pages-plan-2026-12-05.md)
+        seq = [0]
+
+        def mm(m):
+            args = {k: (v[1:-1] if v.startswith('"') else v) for k, v in re.findall(r'(\w+)=("[^"]*"|[^\s"]+)', m.group(2))}
+            seq[0] += 1
+            return minimock(cfg, path, m.group(1), args, used, seq[0])
+        body = re.sub(r"<!--minimock:([\w|/-]+)(.*?)-->", mm, body, flags=re.S)
+        body = re.sub(r"<!--sources\n(.*?)-->", lambda m: open_sources(m.group(1)), body, flags=re.S)
+        body = body.replace("<!--byline-->", byline(meta))
+        body = sw_gate(body)
     if app == "fareback":
         body = fb_version_gate(body)
         body = body.replace("<!--operator-list-->", fb_operator_links())
@@ -1097,7 +1412,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
         meta = dict(meta, **{k[:-len("-yearly")]: v for k, v in meta.items() if k.endswith("-yearly")})
     if app == "fareback" and fb_wider(path):   # flights (and later TfL, parking): their own pitch, notice and closing card
         cfg = dict(cfg, **fb_wider_chrome(path, meta))
-    if meta.get("pack"):
+    if meta.get("offer") == "open":   # Sparkwise free page: no app price anywhere (open_cfg, lint_open)
+        cfg = open_cfg(cfg, meta)
+        LASTMOD[url] = meta.get("updated", TODAY)
+    elif meta.get("pack"):
         cfg = pack_cfg(cfg, meta["pack"])
         crumbs = crumbs or [("All exams", f"https://{host}/exams/")]
     body = expand(app, cfg, path, body, meta)
@@ -1182,7 +1500,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
                   f'<span class="s-txt"><strong>{E(cfg["name"])}</strong><small>{meta.get("sticky") or cfg["sticky_sub"]}</small></span>'
                   f'<a class="btn play" href="{E(play_link(cfg, path, "sticky"))}">Get it on Google Play</a></div></div>\n')
     body_class = ' class="home"' if hero else ""
-    return play_rel(f"""<!doctype html>
+    doc = play_rel(f"""<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -1224,6 +1542,9 @@ def page(app, cfg, path, meta, body, crumbs=None):
 </body>
 </html>
 """)
+    if cfg.get("offer") == "open":
+        lint_open(path, doc)
+    return doc
 
 
 def play_rel(doc):
@@ -1344,10 +1665,12 @@ def sparkwise_practice(cfg, out):
             exam_line = ("Open book: have your copy of BS 7671:2018+A4:2026 ready and look each answer up, as you would in the exam."
                          if slug == "18th-edition" else
                          "Closed book, like the real assessment: answer first, then open the explanation.")
+            not_real = ("These are not the real assessment questions; the ECS prints its own bank, with answers, in its free revision guide."
+                        if slug == "ecs-hse" else "These are not the real exam questions: no app or website can show you those.")
             body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › <a href="~/practice/#{slug}">{E(short)}</a></p>
 <h1>{E(t['title'])}: free {E(short)} practice questions</h1>
 <p class="lead">{E(t['summary'])}</p>
-<p class="muted">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. These are not the real exam questions: no app or website can show you those.</p>
+<p class="muted">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}</p>
 {render_questions(qs, label)}
 <!--after-questions:{exam_id}/{t['id']} shown={len(qs)}-->
 {notes_html(tf.get('notes'))}
