@@ -146,8 +146,8 @@ PAT 2377 £7.99, EV 2921-34 £7.99, 2391-52 + 2391-50 + 2391-51 £9.99, ECS ESU 
 EWA entry test £7.99, solar PV 2922 + battery 2923 £7.99; Pro £12.99 still covers 18th Edition + ECS HS&E;
 All exams £24.99. `PACKS` in `tools/build.py` holds each pack's page, price, sources and screenshots, and a
 fragment with `pack: <key>` gets that pack's sticky bar, app boxes, closing card and sources. Counts are
-unique question ids (`{{count:a|b}}`), never sums of shared topic files. The pages wait for 1.2.0 on Play:
-see the deploy gate in `docs/seo-strategy.md`.
+unique question ids (`{{count:a|b}}`), never sums of shared topic files. The pages went live with 1.2.0 on Play
+(28/11/2026) and are deployed like any other page.
 
 Educated guesses (28/11/2026, site session; the owner can override):
 - URLs name the exam and its code: `/pat-testing-exam-2377/`, `/ev-charging-exam-2921/`,
