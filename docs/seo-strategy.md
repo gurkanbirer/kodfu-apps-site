@@ -376,3 +376,61 @@ pages say so. Update the figures when ORR publishes (next 14/01/2027; `orr` and 
 Next runs: watch impressions on the 22 appeal pages and the letter page; CTR on "<operator> complaints" queries; a
 "how long does delay repay take / no response" page only if GSC shows those queries (the appeal pages already carry
 reply times).
+
+### Search Console baseline and the company page pass (06/12/2026)
+
+Why: the ASO review of 06/12/2026 (`~/Code/fareback/docs/progress/aso-opportunities-2026-12-06.md`, action 1) found the
+Play listing converts the few people who see it; the lever is Google traffic through this site. This pass is the
+"08/12 operator page check" of the December review, done early; the 08/12 run should not redo it, only read it.
+
+**Baseline** (`sc-domain:fareback.co.uk`, read 06/12/2026 13:00 UTC, account `info.kodfu@gmail.com` in the owner's
+Chrome, which is signed in as `/u/1/`; data 28/11 to 04/12/2026, which is also "since launch"): 9 clicks, about 3,910
+impressions, CTR 0.2%, average position 15.8, 459 queries. Index: 58 indexed, 3 not indexed (2 page with redirect, 1
+crawled not indexed; report not refreshed since about 03/12), sitemap read 05/12 (Success, 148 URLs). Manual actions:
+none.
+
+| Page | Clicks / impressions | Position |
+| --- | --- | --- |
+| `/train-companies/northern/` | 0 / 344 | 10.8 |
+| `/train-companies/transpennine-express/` | 0 / 297 | 12.4 |
+| `/train-companies/avanti-west-coast/` | 1 / 243 | 15.3 |
+| `/train-companies/east-midlands-railway/` | 0 / 218 | 14.2 |
+| `/train-companies/west-midlands-railway/` | 0 / 215 | 13.6 |
+| `/train-companies/great-western-railway/` | 1 / 210 | 13.8 |
+| `/split-tickets/` | 1 / 194 | 9.5 |
+| `/train-companies/southeastern/` | 0 / 161 | 15.6 |
+| `/train-companies/transport-for-wales/` | 1 / 160 | 10.5 |
+| `/cancelled-trains/` | 0 / 153 | 26.7 |
+| `/delay-repay/` | 0 / 132 | 24.5 |
+| `/train-companies/southern/` | 0 / 130 | 14.9 |
+| `/train-companies/greater-anglia/` | 1 / 104 | 15.0 |
+| `/rail-ombudsman/` | 1 / 94 | 8.9 |
+
+Top queries: "lnr delay repay" 50 at 9.3, "back rail" 39 at 64, "delay repay" 26 at 28.7, "gatwick express delay repay" 24
+at 9.6, "delay repay tpe" 23 at 6.2, "tpe complaints" 18 at 8.8, "heathrow express delay repay" 17, "transpennine
+complaints" 17, "tpe refunds" 16, "greater anglia delay repay" 15 at 22.5, "avanti west coast delay repay" 13 at 10,
+"delay repay calculator" 13 at 27.1, "tfw delay repay amount" 11, "delay repay checker" 11 at 12.9. What the company
+pages are searched for, beyond "<company> delay repay": the name people type ("northern rail", "tfw", "ga", "tpe"),
+"claim form" / "claims portal" (Avanti 9 + 9 + 5), "complaints", "refunds", "email address", "compensation",
+"calculator" (GWR) and "how long does ... take".
+
+**What changed** (template `fb_operator_page`, so all 26 company pages; titles for six):
+- Titles (`FB_TITLES`): Northern "Northern Rail Delay Repay: Claim Form, Amounts From 15 Mins"; TPE "TransPennine (TPE)
+  Delay Repay, Refunds and Complaints"; Avanti "... Claim Form, Amounts, Appeals"; GWR "GWR Delay Repay Calculator:
+  Amounts and How to Claim"; TfW "TfW Delay Repay: Transport for Wales Compensation Amounts"; Greater Anglia "... Claim
+  Form, Amounts From 15 Mins". Descriptions lead with the typed name (`FB_DESC_NAME`: Northern Rail, TfW, GA) and hooks
+  for Avanti (claim form) and GWR (calculator). Lead names "Northern (often called Northern Rail)", "Greater Anglia (GA)".
+- At a glance card: "Claim form" row, new "How long it takes" row (the company's ORR 2025-26 share of claims closed within
+  20 working days, already on the appeal pages), "Complaints and appeals" row with the company's appeal guide.
+- One honest line under the top Play button: free on Google Play, checks the train, you send the claim yourself.
+- Four more FAQ items (FAQPage JSON-LD): where is the claim form, how long it takes, refund or Delay Repay, how to complain.
+- "Other delays and tickets on <company>" links: calculator, cancelled trains, split tickets, missed connections, prove
+  your train was late (these pages sit at 15 to 27 and get links from all 26 company pages now).
+- Sitemap `lastmod` of the company pages is 06/12/2026 (`FB_OP_PAGE_UPDATED`); the facts keep their 28/11 checked date.
+No new facts: everything comes from `src/fareback/operators.json` (company pages read 28/11/2026 and the ORR table 4410).
+
+**Compare on or after 20/12/2026** (two weeks of data after the change): clicks, CTR and position for the 14 pages above
+and for the queries "northern rail delay repay", "tpe complaints", "avanti claim form", "gwr delay repay calculator", "tfw
+delay repay amount", "greater anglia delay repay". Success = company pages under position 10 and CTR above 1%; then
+Play referrer rows `train-companies-*--inline-top`. If titles hurt (CTR down at the same position), revert the six
+`FB_TITLES` lines only. Next lever if positions do not move: `/cancelled-trains/` and `/delay-repay/` (page 3).

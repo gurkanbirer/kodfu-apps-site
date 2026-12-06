@@ -2025,6 +2025,22 @@ text: Save a journey and FareBack checks the real arrival time after the train i
 pos: inline-operator
 -->"""
     window_short = "28 days" if "28 days" in o["window"] else "the deadline"
+    # 06/12/2026: answers for the searches these pages get ("<company> claim form", "complaints", "refunds", "how long")
+    orr_fy = o.get("appeal", {}).get("orr_fy")
+    speed = (f"{E(orr_fy['name'])} closed {orr_fy['within20']}% of its delay compensation claims within 20 working days "
+             f"(Office of Rail and Road, April 2025 to March 2026)") if orr_fy else ""
+    speed_dt = f"<dt>How long it takes</dt><dd>{speed}</dd>" if speed else ""
+    has_appeal = o.get("appeal", {}).get("page")
+    appeal_dd = f' · <a href="{fb_appeal_url(o)}">{short} claim rejected? Appeal guide</a>' if has_appeal else ""
+    form_more = f' London Northwestern Railway has <a href="{E(o["claim_url2"][1])}" rel="noopener">its own form</a>.' if o.get("claim_url2") else ""
+    faq_more = f"""<h3 class="faq-q">Where is the {short} Delay Repay claim form?</h3>
+<div class="faq-a"><p>On {short}&#8217;s own website: <a href="{E(o['claim_url'])}" rel="noopener">{short} claim form</a>.{form_more} Account needed: {E(o['account'][0].lower() + o['account'][1:])} Postal claims: {E(o['postal'][0].lower() + o['postal'][1:])}</p></div>
+""" + (f"""<h3 class="faq-q">How long does {short} Delay Repay take to pay?</h3>
+<div class="faq-a"><p>{speed}. When the money arrives after that depends on the payment method you choose (see how {short} pays, above).</p></div>
+""" if speed else "") + f"""<h3 class="faq-q">Is it a refund or Delay Repay?</h3>
+<div class="faq-a"><p>Delay Repay is compensation when you travel and arrive late. A refund is for a journey you did not make, for example because the train was cancelled and you chose not to go, and you ask the retailer that sold the ticket. See <a href="~/cancelled-trains/">train cancelled: refund or Delay Repay</a>.</p></div>
+<h3 class="faq-q">How do I complain to {short}?</h3>
+<div class="faq-a"><p>Use <a href="{E(o['complaints_url'])}" rel="noopener">{complaints_label}</a>. {E(o['appeal']['response']) if o.get('appeal', {}).get('response') else ''}{(' For a rejected or underpaid claim, follow the <a href="' + fb_appeal_url(o) + '">' + short + ' appeal guide</a>.') if has_appeal else ''} If you are still unhappy after the final response, or after 40 working days, the <a href="~/rail-ombudsman/">Rail Ombudsman</a> is free.</p></div>"""
     faq = f"""<h2 id="faq">{short} Delay Repay questions</h2>
 <h3 class="faq-q">Is {short} DR15 or DR30?</h3>
 <div class="faq-a"><p>{('It is ' + scheme + ': ' + name + ' pays from ' + o['scheme'][2:] + ' minutes late.') if o['scheme'] != 'own' else (name + ' runs its own scheme instead of Delay Repay: it pays for delays of ' + E(o['start']) + '.')} The amounts are in the table above. Checked on {short}&#8217;s own pages on {ddmmyyyy(fb_ops()['checked'])}.</p></div>
@@ -2035,11 +2051,13 @@ pos: inline-operator
 <h3 class="faq-q">I bought my ticket from another website. Who do I claim from?</h3>
 <div class="faq-a"><p>From the train company whose train delayed you, not the website or app that sold the ticket. If your journey used several companies, you can send the claim to any of them and it must pass it on to the one responsible (National Rail Conditions of Travel 32.1). Refunds for journeys you did not make are different: those go to the retailer.</p></div>
 <h3 class="faq-q">What if {short} rejects or underpays my claim?</h3>
-<div class="faq-a"><p>Ask {short} to look again, with your evidence, then make a complaint. Train companies should usually give a full response within 20 working days. If you are still unhappy after its final response, or 40 working days have passed, take it to the Rail Ombudsman, which is free. See <a href="~/rejected-claim/">how to challenge a rejected claim</a>.</p></div>"""
+<div class="faq-a"><p>Ask {short} to look again, with your evidence, then make a complaint. Train companies should usually give a full response within 20 working days. If you are still unhappy after its final response, or 40 working days have passed, take it to the Rail Ombudsman, which is free. See <a href="~/rejected-claim/">how to challenge a rejected claim</a>.</p></div>
+{faq_more}"""
     body = f"""<p class="crumb"><a href="~/train-companies/">Train companies</a> › {name}</p>
 <h1>{name} Delay Repay: how to claim for a late train</h1>
 <p class="lead">{lead}</p>
 <p><a class="btn" href="~play:inline-top">Check my {short} train in FareBack</a></p>
+<p class="muted small">Free on Google Play. FareBack checks your train against National Rail data and gets the claim ready; you send it to {short} yourself.</p>
 <div class="card" aria-labelledby="glance-h">
 <h2 id="glance-h">{short} at a glance</h2>
 <dl>
@@ -2047,8 +2065,9 @@ pos: inline-operator
 <dt>Claim window</dt><dd>{E(o['window'][0].upper() + o['window'][1:])}</dd>
 <dt>Automatic claims</dt><dd>{E(auto[0]) + ', for some tickets' if auto else 'None: claim yourself'}</dd>
 <dt>Account needed</dt><dd>{E(o['account'])}</dd>
-<dt>Claim online</dt><dd><a href="{E(o['claim_url'])}" rel="noopener">{short} claim form</a>{claim2} · <a href="{E(o['info_url'])}" rel="noopener">{short}&#8217;s Delay Repay page</a></dd>
-<dt>Complaints</dt><dd><a href="{E(o['complaints_url'])}" rel="noopener">{complaints_label}</a></dd>
+<dt>Claim form</dt><dd><a href="{E(o['claim_url'])}" rel="noopener">{short} claim form</a>{claim2} · <a href="{E(o['info_url'])}" rel="noopener">{short}&#8217;s Delay Repay page</a></dd>
+{speed_dt}
+<dt>Complaints and appeals</dt><dd><a href="{E(o['complaints_url'])}" rel="noopener">{complaints_label}</a>{appeal_dd}</dd>
 </dl>
 <p class="muted small">Checked {ddmmyyyy(fb_ops()['checked'])} on {name}&#8217;s own pages (sources below). Rules can change: the claim form shows the current ones, and {short} makes the final decision.</p>
 </div>
@@ -2119,6 +2138,12 @@ pos: inline-operator
 </section>
 
 {fb_route_links_for(o)}
+<h2 id="related">Other delays and tickets on {short}</h2>
+<ul class="links"><li><a href="~/delay-repay/">Delay Repay calculator<span>What any delay is worth, singles, returns and seasons</span></a></li>
+<li><a href="~/cancelled-trains/">Train cancelled<span>Refund or Delay Repay, and which to ask for</span></a></li>
+<li><a href="~/split-tickets/">Split tickets<span>Yes, you can claim: the delay counts at your destination</span></a></li>
+<li><a href="~/missed-connections/">Missed connection<span>The delay counts at your final destination</span></a></li>
+<li><a href="~/prove-train-was-late/">Prove your train was late<span>The evidence a claim or an appeal needs</span></a></li></ul>
 <h2 id="more">Other train companies</h2>
 <ul class="links"><li><a href="~/train-companies/{prev['slug']}/">{E(prev['name'])}<span>{E(fb_scheme(prev)[1])}</span></a></li>
 <li><a href="~/train-companies/{nxt['slug']}/">{E(nxt['name'])}<span>{E(fb_scheme(nxt)[1])}</span></a></li>
@@ -2126,7 +2151,7 @@ pos: inline-operator
 <!--cta-->"""
     meta = {"title": fb_operator_title(o),
             "description": fb_operator_desc(o),
-            "nav": "operators", "updated": fb_ops()["checked"],
+            "nav": "operators", "updated": max(fb_ops()["checked"], FB_OP_PAGE_UPDATED),
             "pitch": f"Train late on {o['short']}? FareBack checks your journey against National Rail data and gets your {o['short']} claim ready. Free to use.",
             "sticky": "Free · checks your trains"}
     return body, meta
@@ -2134,7 +2159,13 @@ pos: inline-operator
 
 
 FB_TITLES = {   # CTR fix 04/12/2026 (GSC: 100 to 240 impressions per company page, almost no clicks); the rest use the template
-    "TP": "TransPennine Express (TPE) Delay Repay: Claim From 15 Mins",
+    # 06/12/2026 (GSC 28 days to 04/12: the searches name "Northern Rail", "TfW", the claim form, refunds and complaints)
+    "TP": "TransPennine (TPE) Delay Repay, Refunds and Complaints",
+    "NT": "Northern Rail Delay Repay: Claim Form, Amounts From 15 Mins",
+    "VT": "Avanti West Coast Delay Repay: Claim Form, Amounts, Appeals",
+    "GW": "GWR Delay Repay Calculator: Amounts and How to Claim",
+    "AW": "TfW Delay Repay: Transport for Wales Compensation Amounts",
+    "LE": "Greater Anglia Delay Repay: Claim Form, Amounts From 15 Mins",
     "LM": "LNR & WMR Delay Repay: How to Claim From 15 Minutes Late",
     "GC": "Grand Central Delay Repay: Compensation From 60 Minutes Late",
     "HX": "Heathrow Express Delay Repay: 25% Back From 30 Minutes Late",
@@ -2142,15 +2173,22 @@ FB_TITLES = {   # CTR fix 04/12/2026 (GSC: 100 to 240 impressions per company pa
     "EM": "EMR Delay Repay: East Midlands Railway, From 15 Mins Late",
 }
 
+FB_OP_PAGE_UPDATED = "2026-12-06"   # last change to the company page template (sitemap lastmod); facts keep their own checked date
+
 FB_DESC_HOOK = {   # one query-led sentence per company where GSC shows a specific search (04/12/2026)
     "TP": "TransPennine complaints and appeals covered.",
     "LM": "LNR has its own claim form.",
+    "GW": "Calculator table for any fare.",   # 06/12: "gwr delay repay calculator"
+    "VT": "Claim form link and appeals.",   # 06/12: "avanti claim form", "avanti claims portal"
 }
-FB_DESC_NAME = {"LM": "LNR & WMR"}   # GSC: "lnr delay repay", "lnr & wmr delay repay"
+FB_DESC_NAME = {"LM": "LNR & WMR", "NT": "Northern Rail", "AW": "TfW (Transport for Wales)", "LE": "Greater Anglia (GA)"}   # GSC: the names people type
+FB_LEAD_NAME = {"NT": "Northern (often called Northern Rail)", "LE": "Greater Anglia (GA)"}   # 06/12/2026, same reason
 
 
 def fb_lead_name(o):
     """'TransPennine Express (TPE)': the short name the searcher types, added when the full name does not contain it."""
+    if o["code"] in FB_LEAD_NAME:
+        return FB_LEAD_NAME[o["code"]]
     return o["name"] if o["short"] in o["name"] else f"{o['name']} ({o['short']})"
 
 
