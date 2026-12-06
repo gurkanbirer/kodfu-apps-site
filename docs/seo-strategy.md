@@ -427,6 +427,7 @@ pages are searched for, beyond "<company> delay repay": the name people type ("n
 - "Other delays and tickets on <company>" links: calculator, cancelled trains, split tickets, missed connections, prove
   your train was late (these pages sit at 15 to 27 and get links from all 26 company pages now).
 - Sitemap `lastmod` of the company pages is 06/12/2026 (`FB_OP_PAGE_UPDATED`); the facts keep their 28/11 checked date.
+Live 06/12/2026 13:13 UTC (release `20261206-131326-158c788d09a6`, 148/148 sitemap URLs 200). Indexing requested in Search Console (URL inspection) for Northern, TPE, Avanti, GWR, TfW, Greater Anglia, EMR and WMR; sitemap resubmitted and read the same day (148 URLs).
 No new facts: everything comes from `src/fareback/operators.json` (company pages read 28/11/2026 and the ORR table 4410).
 
 **Compare on or after 20/12/2026** (two weeks of data after the change): clicks, CTR and position for the 14 pages above
