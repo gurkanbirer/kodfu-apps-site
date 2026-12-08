@@ -15,7 +15,7 @@ priorities below; the run log is `docs/seo-log.md`.
 | `https://sparkwiseapp.co.uk/` | Sparkwise `com.kodfu.sparkwise` (12 exams since 1.2.0: 18th Edition C&G 2382-26, ECS HS&E, 2391-52/-50/-51, AM2 knowledge, EWA entry test, PAT 2377, EV 2921-34, ECS ESU, solar PV 2922 + battery 2923) | Play installs → an unlock: Pro £12.99 (18th Edition + ECS HS&E), one exam £7.99 or £9.99, All exams £24.99. The only app with a sale (25/11/2026). | **Lead: most runs** |
 | `https://bluebell.kodfu.com/` | Bluebell `com.kodfu.bluebell` (Life in the UK Test) | Play installs → Pro (£6.99). Very crowded market: win high-intent long-tail searches. | Second |
 | `https://hivis.kodfu.com/` | HiVis `com.kodfu.hivis` (CITB HS&E test for the CSCS card) | Play installs → Pro (£5.99). Test-level and topic practice searches. | Third |
-| `https://fareback.co.uk/` (fareback.kodfu.com 301s here since 29/11/2026) | FareBack `com.kodfu.fareback` (Delay Repay claims; live rail data since 27/11/2026) | Play installs → Pro (£1.99 a month / £12.99 a year). Full rail passenger-rights site since 28/11/2026: one page per train company and per right. | Occasional (see FareBack section) |
+| `https://fareback.co.uk/` (fareback.kodfu.com 301s here since 29/11/2026) | FareBack `com.kodfu.fareback` (Delay Repay claims; live rail data since 27/11/2026) | Play installs → Pro (£12.99 a year). Full rail passenger-rights site since 28/11/2026: one page per train company and per right. | Raised 08/12/2026 (owner: the site is how people find FareBack, see "Owner 08/12/2026" below); still after Sparkwise |
 | `https://burnerwise.kodfu.com/` | Burnerwise `com.kodfu.burnerwise` (ACS gas CCN1 theory; Android only; in Google Play review since 02/12/2026) | Play installs → CCN1 lifetime (£9.99 once). Conversion site since 03/12/2026: see the Burnerwise section. | Fourth, after HiVis; **launch gate first** |
 | `https://tickover.kodfu.com/` | Tickover: **unpublished 27/11/2026**, to be re-released by another company | None. Keep the pages up, do not invest. | — |
 
@@ -435,3 +435,57 @@ and for the queries "northern rail delay repay", "tpe complaints", "avanti claim
 delay repay amount", "greater anglia delay repay". Success = company pages under position 10 and CTR above 1%; then
 Play referrer rows `train-companies-*--inline-top`. If titles hurt (CTR down at the same position), revert the six
 `FB_TITLES` lines only. Next lever if positions do not move: `/cancelled-trains/` and `/delay-repay/` (page 3).
+
+### Owner 08/12/2026: the site gets the most effort; calculator, 15-minute and how-long guides
+
+Owner 08/12/2026 (`~/Code/fareback/AGENTS.md`, "Owner 2026-12-08"): fareback.co.uk is the main way people find FareBack
+(Play listing: 182 impressions in 6 months), so new visibility work goes here before the store listing. The Play title
+becomes "FareBack: Delay Repay Claims"; the watch app is cancelled, so the site never mentions a watch.
+
+**Baseline** (`sc-domain:fareback.co.uk`, read 08/12/2026 about 18:20 UTC in the owner's Chrome `/u/1/`; 28 days, data
+28/11 to 06/12/2026): 14 clicks, about 5,890 impressions, CTR 0.2%, average position 19.5, 788 queries; 148 pages
+indexed, 2 not indexed (redirects). The 06/12 company page pass went live at 13:13 UTC on 06/12, so this is still its
+before picture. Gaps found: "delay repay" 36 at 37.4, "delay repay calculator" 13 at 27.1, "how is delay repay
+calculated" 6 at 76, "delay repay season ticket" 8 at 72.6 and "season ticket delay repay" 4 at 75, "delay repay time
+limit" 6 at 53, "how long does delay repay take" 4 at 17.5, "delay repay checker" 12 at 12.2, "refund for train
+cancellation" 5 at 50, "southern rail delay repay" 10 at 29, "lnwr delay repay" 15 at 56.5, "emt delay repay" 13 at 29.
+Pages: `/delay-repay/` 178 at 26.4, `/cancelled-trains/` 182 at 31.1, `/automatic-delay-repay/` 134 at 44.2,
+`/season-tickets/` 40 at 34.2, `/strikes/` 31 at 35.5. Many queries are whole questions ("my train was cancelled and I
+decided not to travel, what do I do", "how does delay repay work for season ticket holders ..."), so pages now answer
+those in a short box under the lead and in FAQ items.
+
+**What changed** (site commit `06a46cb`, live 08/12/2026 18:33 UTC, release `20261208-183316-06a46cbd0220`, 151/151
+sitemap URLs 200):
+- New `/delay-repay-calculator/` ("delay repay calculator", "how is delay repay calculated", "checker"): static lookup
+  tables (the CSP forbids scripts) for singles £2 to £200, returns, annual, monthly, weekly and Flexi seasons, built by
+  `FB_CALC` in `tools/build.py` (`<!--calc:single-->` etc.; half-up rounding to the penny), 6 FAQ.
+- New `/delay-repay-15-minutes/` ("delay repay 15 minutes", "lner delay repay 30 minutes"): every company's starting
+  point and single bands from `operators.json` (`<!--threshold-table-->`, `{{names:DR15}}`, `{{count:DR15}}`), 5 FAQ.
+- New `/how-long-does-delay-repay-take/` ("how long does delay repay take", "delay repay time limit", "check status"):
+  timeline (NRCoT 33.1, 33.2, 34.1; ORR Complaints Code 1.49; Rail Ombudsman 40 working days), ORR Table 4410 share
+  within 20 working days per company and each company's own reply-time wording (`<!--reply-table-->`,
+  `{{orr:gb-within20}}`), what to do with no reply, 5 FAQ.
+- `/delay-repay/` retitled to the head term ("Delay Repay Explained: How Much You Get and How to Claim (2026)"), short
+  answer box, links to the three new pages, 2 more FAQ. `/season-tickets/` new title, short answer, per-company season
+  table (`<!--season-table-->`, each company's own wording) and FAQ. `/cancelled-trains/` and `/strikes/` new titles,
+  short answers (strikes: a three-row table) and FAQ for the question-style searches.
+- Company pages: Southern title "Southern Rail Delay Repay: ...", lead and description name "Southern Rail"; WMR/LNR lead
+  adds "sometimes written LNWR"; EMR lead adds "took over from East Midlands Trains, EMT".
+- Home "Know your rights" and `/faq/` link the calculator and the how-long page.
+- Search Console: indexing requested for the three new pages, `/delay-repay/` and `/season-tickets/`; sitemap resubmitted
+  08/12/2026 (151 URLs in the file).
+
+No new facts outside `src/fareback/operators.json` (company pages read 28/11/2026, appeal pages 03/12/2026, ORR 4410
+published 15/10/2026) and the CONFIRMED rows of `~/Code/fareback/docs/passenger-rights-facts.md` (1.6, 1.10, 1.11, 4.2,
+4.6, 5.1 to 5.7, 6.3, 6.5, 6.7). One general fact added without a facts-file row: EMR took over from East Midlands Trains.
+
+**Compare on or after 22/12/2026** (two weeks of data; GSC lags about two days): site totals against the baseline above;
+pages `/delay-repay-calculator/`, `/delay-repay-15-minutes/`, `/how-long-does-delay-repay-take/` (indexed? impressions?),
+`/delay-repay/`, `/season-tickets/`, `/cancelled-trains/`, `/strikes/`, Southern, WMR, EMR; queries "delay repay",
+"delay repay calculator", "delay repay season ticket", "how long does delay repay take", "delay repay time limit",
+"southern rail delay repay", "lnwr delay repay", "emt delay repay". Success = the new pages indexed with impressions,
+`/delay-repay/` and `/season-tickets/` under position 20, site CTR above 0.5%. Then Play referrer rows
+`delay-repay-calculator--*`, `how-long-does-delay-repay-take--*`, `delay-repay-15-minutes--*`. The 06/12 company page
+check (20/12) is read first; do not revert its six titles because of this pass. If `/delay-repay/` loses its calculator
+impressions without the calculator page picking them up by 22/12, put "Calculator" back in its title.
+
