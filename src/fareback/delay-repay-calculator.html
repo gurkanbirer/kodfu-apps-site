@@ -1,0 +1,114 @@
+<!--meta
+title: Delay Repay Calculator: Your Fare, Your Delay, Your Money Back
+description: Delay Repay calculator tables: find your single, return or season ticket price and read off what a 15, 30, 60 or 120 minute delay pays. Every train company.
+updated: 2026-12-08
+nav: delay-repay
+parent: Delay Repay|delay-repay/
+-->
+<p class="crumb"><a href="~/delay-repay/">Delay Repay</a> › Calculator</p>
+<h1>Delay Repay calculator: what your late train is worth</h1>
+<p class="lead">Find what you paid in the tables below and read across to the delay at your destination. On most train companies a single pays <strong>25% from 15 minutes late, 50% from 30 minutes and 100% from 60 minutes</strong>; a return pays half those shares of the return fare when one way is late, and the whole return from 2 hours. Season tickets are worked out per journey.</p>
+<div class="card">
+<p><strong>Quick answer.</strong> £20.00 single, 34 minutes late: 50%, so <strong>£10.00</strong>. £40.00 return with the way home 20 minutes late: 12.5% of the return, <strong>£5.00</strong>. £4,640 annual season, 20 minutes late: £4,640 ÷ 464 = £10.00 a journey, 25% of it, <strong>£2.50</strong>.</p>
+</div>
+<p class="muted">The bands are the ones the train companies publish (checked on each company&#8217;s own pages on 28/11/2026). {{count:DR15}} companies pay from 15 minutes (DR15), {{count:DR30}} from 30 minutes (DR30), and three run their own schemes. Each company makes the final decision and may round to the penny differently.</p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#which">Step 1: does your company pay from 15 or 30 minutes?</a></li>
+<li><a href="#single">Single tickets</a></li>
+<li><a href="#return">Return tickets</a></li>
+<li><a href="#season">Season tickets: annual, monthly, weekly, Flexi</a></li>
+<li><a href="#own">Grand Central, Heathrow Express and Merseyrail</a></li>
+<li><a href="#rules">Rules that change the answer</a></li>
+<li><a href="#checker">Checking whether your train was late enough</a></li>
+<li><a href="#faq">Questions</a></li>
+</ul>
+</div>
+
+<h2 id="which">Step 1: does your company pay from 15 or 30 minutes?</h2>
+<p><strong>From 15 minutes (DR15):</strong> {{names:DR15}}.</p>
+<p><strong>From 30 minutes (DR30):</strong> {{names:DR30}}. On these, ignore the 15 to 29 minute column: a delay under 30 minutes pays nothing. Hull Trains and Lumo also have no 120-minute band, so from 60 minutes they pay the full single or half the return.</p>
+<p>Every company&#8217;s bands side by side: <a href="~/delay-repay-15-minutes/">which train companies pay from 15 minutes</a>.</p>
+
+<h2 id="single">Single tickets</h2>
+<p>The share is of the price you paid for the single. A delay of 60 minutes or more pays the whole fare back on every Delay Repay company.</p>
+<!--calc:single-->
+<p class="muted small">Fare not listed? Add two rows together: a £33.00 single, 40 minutes late, is the £30.00 row plus the £3.00 row: £15.00 + £1.50 = £16.50.</p>
+
+<!--appcta
+title: Skip the tables: FareBack works it out for you
+text: Save your journey and FareBack checks the real arrival time in National Rail data once the train is due, applies your train company's own bands and shows the amount, such as "about £6.20", with the evidence behind it. The calculator in the app also works offline for single, return and season tickets.
+pos: inline-calculator
+-->
+
+<h2 id="return">Return tickets</h2>
+<p>On a return, the share is of the <strong>whole return fare</strong> and is half the single share when only one way is late. If either way is 2 hours late or more, most companies give the whole return back. If both ways are late, claim each way.</p>
+<!--calc:return-->
+<p class="muted small">DR30 companies pay nothing in the first column. Hull Trains and Lumo stop at 50% of a return (no 120-minute band).</p>
+
+<h2 id="season">Season tickets: annual, monthly, weekly, Flexi</h2>
+<p>A season ticket is claimed per delayed journey. The company values one journey at the season price divided by a set number (464 for an annual, 40 for a monthly, 10 for a weekly, 16 for a Flexi Season on most companies) and pays the usual share of that. You can claim the morning and evening journeys, up to one day&#8217;s travel a day.</p>
+<h3 id="annual">Annual season (price ÷ 464)</h3>
+<!--calc:annual-->
+<h3 id="monthly">Monthly season (price ÷ 40)</h3>
+<!--calc:monthly-->
+<h3 id="weekly">Weekly season (price ÷ 10)</h3>
+<!--calc:weekly-->
+<h3 id="flexi">Flexi Season (price ÷ 16)</h3>
+<!--calc:flexi-->
+<p class="muted small">For 120 minutes or more, many companies pay a return journey&#8217;s value (twice the &#8220;one journey&#8221; column), for example GWR, South Western Railway, Chiltern, c2c and the GTR companies; Avanti West Coast and CrossCountry publish 100% of a journey. Some companies write the maths differently (West Midlands Railway divides by return journeys with half the percentages; Hull Trains and Lumo use 928 and 464) and get the same results. Each company&#8217;s rule: <a href="~/season-tickets/#companies">season tickets by train company</a>.</p>
+
+<h2 id="own">Grand Central, Heathrow Express and Merseyrail</h2>
+<ul>
+<li><strong>Grand Central</strong> pays from 60 minutes: 50% of a single for 60 to 119 minutes, 75% for 120 to 179 and 100% from 180. A £60.00 single 75 minutes late pays £30.00. <a href="~/train-companies/grand-central/">Grand Central guide</a>.</li>
+<li><strong>Heathrow Express</strong> pays 25% of the price paid from 30 minutes and 50% from 60. A £25.00 ticket 40 minutes late pays £6.25. <a href="~/train-companies/heathrow-express/">Heathrow Express guide</a>.</li>
+<li><strong>Merseyrail</strong> pays the full single (or half a return) for a delay of more than 30 minutes. <a href="~/train-companies/merseyrail/">Merseyrail guide</a>.</li>
+</ul>
+
+<h2 id="rules">Rules that change the answer</h2>
+<ul>
+<li><strong>The delay is measured at your destination,</strong> for the train you planned to catch, against the timetable in force that day (Conditions of Travel 32.1 and 33.1). A late start that you make up on the way does not count.</li>
+<li><strong>Never more than the ticket.</strong> You cannot get back more than you paid (Conditions of Travel 32.2); on a season the cap is one day&#8217;s travel.</li>
+<li><strong>Claim in time.</strong> Usually within 28 days of the journey; some companies need the claim to reach them within 28 days. See <a href="~/how-long-does-delay-repay-take/">how long Delay Repay takes</a>.</li>
+<li><strong>Cancelled and you did not travel?</strong> That is a full refund from the retailer, not Delay Repay: <a href="~/cancelled-trains/">cancelled trains</a>.</li>
+<li><strong>Several tickets for one journey?</strong> See <a href="~/split-tickets/">split tickets</a> and <a href="~/missed-connections/">missed connections</a>.</li>
+</ul>
+
+<h2 id="checker">Checking whether your train was late enough</h2>
+<p>The table is only as good as the arrival time you read it with. Train companies check every claim against the recorded arrival of the train you planned to catch, so a claim based on a guess can be refused. <a href="~/prove-train-was-late/">How to prove your train was late</a> explains where the record comes from. FareBack does that check for you: it reads the train&#8217;s recorded times from National Rail data, shows planned against actual arrival and keeps the evidence as a PDF you can attach to the claim.</p>
+<p><a class="btn play" href="~play:inline-checker">Check my train in FareBack</a></p>
+
+<h2 id="faq">Delay Repay calculator questions</h2>
+<h3 class="faq-q">How is Delay Repay calculated?</h3>
+<div class="faq-a"><p>As a share of what you paid, set by how late you reached your destination. On DR15 companies a single pays 25% for 15 to 29 minutes, 50% for 30 to 59 minutes and 100% from 60 minutes. A return pays half those shares of the return fare when one way is late, and the whole return from 2 hours. A season ticket is valued per journey (for example the annual price divided by 464) and the same shares apply.</p></div>
+<h3 class="faq-q">How much Delay Repay do I get for 15 minutes?</h3>
+<div class="faq-a"><p>25% of a single, or 12.5% of a return when one way is late, on the companies that pay from 15 minutes. A £20.00 single pays £5.00. Companies that start at 30 minutes pay nothing for a 15 to 29 minute delay.</p></div>
+<h3 class="faq-q">How much do I get if my train is 30 minutes late?</h3>
+<div class="faq-a"><p>50% of a single, or 25% of a return when one way is late, on almost every company. A £20.00 single pays £10.00.</p></div>
+<h3 class="faq-q">How much do I get if my train is an hour late?</h3>
+<div class="faq-a"><p>The whole single fare back, or half of a return when one way is an hour late. From 2 hours late, most companies give the whole return back.</p></div>
+<h3 class="faq-q">How much Delay Repay do I get on an annual season ticket?</h3>
+<div class="faq-a"><p>Divide the price by 464 for one journey&#8217;s value, then apply the share. On a £4,640 annual: £2.50 for 15 to 29 minutes, £5.00 for 30 to 59 minutes and £10.00 for 60 to 119 minutes. See the season tables above.</p></div>
+<h3 class="faq-q">Is there a Delay Repay checker that tells me if my train was late enough?</h3>
+<div class="faq-a"><p>The train company checks your claim against its running records, and you can check the same public record yourself (see <a href="~/prove-train-was-late/">how to prove your train was late</a>). The FareBack app checks your exact train with National Rail data, applies your train company&#8217;s rules and shows the estimate and the evidence. You still send the claim yourself.</p></div>
+
+<!--cta-->
+
+<section class="card" aria-labelledby="sources-h">
+<h2 id="sources-h">Where these facts come from</h2>
+<p class="muted">Read on 28/11/2026:</p>
+<ul class="plain">
+<li><a href="https://www.nationalrail.co.uk/NRCoT" rel="noopener">National Rail Conditions of Travel</a> <span class="muted">(edition from 30/07/2026: conditions 32 and 33)</span></li>
+<li><a href="https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/" rel="noopener">Compensation and refunds</a> <span class="muted">(National Rail)</span></li>
+<li>Bands and season divisors: each train company&#8217;s Delay Repay page, linked from our <a href="~/train-companies/">train company guides</a></li>
+</ul>
+<p class="muted small">The tables are arithmetic on the published bands. Each train company sets its own rules and makes the final decision. General information, not legal advice.</p>
+</section>
+
+<h2 id="more">More on Delay Repay</h2>
+<ul class="links"><li><a href="~/delay-repay/">Delay Repay explained<span>The rules, the 28-day deadline and how to claim</span></a></li>
+<li><a href="~/delay-repay-15-minutes/">15 or 30 minutes?<span>Every train company&#8217;s starting point and bands</span></a></li>
+<li><a href="~/how-long-does-delay-repay-take/">How long Delay Repay takes<span>Time limits, reply times and what to do if nothing comes</span></a></li>
+<li><a href="~/season-tickets/">Season ticket Delay Repay<span>What each delayed journey is worth</span></a></li></ul>

@@ -1417,6 +1417,17 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("<!--flight-amounts-->", FB_AMOUNTS)
         body = body.replace("<!--london-operators-->", fb_london_ops())
         body = body.replace("{{airlines}}", str(len(fb_airlines()["airlines"])))
+        # 08/12/2026 guides: lookup tables and per-company tables from operators.json
+        body = re.sub(r"<!--calc:(\w+)-->", lambda m: FB_CALC[m.group(1)](), body)
+        body = body.replace("<!--threshold-table-->", fb_threshold_table())
+        body = body.replace("<!--reply-table-->", fb_reply_table())
+        body = body.replace("<!--season-table-->", fb_season_table())
+        for sch in ("DR15", "DR30"):
+            body = body.replace("{{names:" + sch + "}}", fb_threshold_names(sch))
+            body = body.replace("{{count:" + sch + "}}", str(sum(o["scheme"] == sch for o in fb_ops()["operators"])))
+        body = body.replace("{{orr:gb-within20}}", str(fb_orr_gb()[0]["within20"]))
+        body = body.replace("{{orr:gb-approved}}", str(fb_orr_gb()[1]))
+        body = body.replace("{{orr:gb-closed}}", fb_num(fb_orr_gb()[0]["closed"]))
         # a Play button right under the lead on every content page that has none of its own near the top
         if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and (not fb_wider(path) or meta.get("chrome") == "train"):
             body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
@@ -2171,6 +2182,8 @@ FB_TITLES = {   # CTR fix 04/12/2026 (GSC: 100 to 240 impressions per company pa
     "HX": "Heathrow Express Delay Repay: 25% Back From 30 Minutes Late",
     "ME": "Merseyrail Delay Repay: Full Fare Back After 30 Minutes",
     "EM": "EMR Delay Repay: East Midlands Railway, From 15 Mins Late",
+    # 08/12/2026 (GSC 28 days to 06/12: "southern rail delay repay" 10 at 29, "southern railway delay repay" 7 at 27)
+    "SN": "Southern Rail Delay Repay: How to Claim From 15 Minutes Late",
 }
 
 FB_OP_PAGE_UPDATED = "2026-12-06"   # last change to the company page template (sitemap lastmod); facts keep their own checked date
@@ -2181,8 +2194,13 @@ FB_DESC_HOOK = {   # one query-led sentence per company where GSC shows a specif
     "GW": "Calculator table for any fare.",   # 06/12: "gwr delay repay calculator"
     "VT": "Claim form link and appeals.",   # 06/12: "avanti claim form", "avanti claims portal"
 }
-FB_DESC_NAME = {"LM": "LNR & WMR", "NT": "Northern Rail", "AW": "TfW (Transport for Wales)", "LE": "Greater Anglia (GA)"}   # GSC: the names people type
-FB_LEAD_NAME = {"NT": "Northern (often called Northern Rail)", "LE": "Greater Anglia (GA)"}   # 06/12/2026, same reason
+FB_DESC_NAME = {"LM": "LNR & WMR", "NT": "Northern Rail", "AW": "TfW (Transport for Wales)", "LE": "Greater Anglia (GA)",
+                "SN": "Southern Rail"}   # GSC: the names people type
+FB_LEAD_NAME = {"NT": "Northern (often called Northern Rail)", "LE": "Greater Anglia (GA)",   # 06/12/2026, same reason
+                # 08/12/2026: "lnwr delay repay" 15 at 56, "emt delay repay" 13 at 29, "southern rail delay repay" 10 at 29
+                "LM": "West Midlands Railway and London Northwestern Railway (WMR and LNR, sometimes written LNWR)",
+                "EM": "East Midlands Railway (EMR, which took over from East Midlands Trains, EMT)",
+                "SN": "Southern (often called Southern Rail)"}
 
 
 def fb_lead_name(o):
@@ -2529,6 +2547,94 @@ pos: inline-auto
             "pitch": "Automatic Delay Repay misses most tickets. FareBack checks the trains you save against National Rail data and gets each claim ready. Free to use.",
             "sticky": "Free · checks your trains"}
     return body, meta
+
+
+# ---------- FareBack: data tables for the guides of 08/12/2026 (owner: the site gets the most effort) ----------
+# /delay-repay-calculator/, /delay-repay-15-minutes/, /how-long-does-delay-repay-take/ and /season-tickets/ use these
+# placeholders; every figure comes from src/fareback/operators.json or is plain arithmetic on the published bands.
+
+def fb_pence(x):
+    """Money rounded half up to the penny (12.5% of £5 is £0.63), never banker's rounding."""
+    from decimal import Decimal, ROUND_HALF_UP
+    d = Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return f"£{d:,.2f}"
+
+
+def fb_lookup(prices, divisor, cols, label):
+    """Static lookup table: one row per price, the journey value (price / divisor) and each band's share of it."""
+    head = f"<th>{E(label)}</th>" + ("<th>One journey</th>" if divisor != 1 else "") + "".join(f"<th>{E(c)}</th>" for c, _ in cols)
+    rows = []
+    for p in prices:
+        per = p / divisor
+        cells = (f"<td>{fb_pence(per)}</td>" if divisor != 1 else "") + "".join(f"<td>{fb_pence(per * pct)}</td>" for _, pct in cols)
+        rows.append(f"<tr><td>{fb_money(float(p))}</td>{cells}</tr>")
+    return f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+FB_CALC = {
+    "single": lambda: fb_lookup([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 22, 25, 28, 30, 35, 40, 45, 50, 60, 70, 80,
+                                 90, 100, 120, 150, 200], 1,
+                                [("15 to 29 min (25%)", 0.25), ("30 to 59 min (50%)", 0.5), ("60 min or more (100%)", 1.0)], "Single fare"),
+    "return": lambda: fb_lookup([5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300], 1,
+                                [("One way 15 to 29 min (12.5%)", 0.125), ("One way 30 to 59 min (25%)", 0.25),
+                                 ("One way 60 to 119 min (50%)", 0.5), ("120 min or more (100%)", 1.0)], "Return fare"),
+    "annual": lambda: fb_lookup([1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 7000, 8000, 9000, 10000], 464,
+                                [("15 to 29 min", 0.25), ("30 to 59 min", 0.5), ("60 to 119 min", 1.0)], "Annual season"),
+    "monthly": lambda: fb_lookup([60, 80, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800], 40,
+                                 [("15 to 29 min", 0.25), ("30 to 59 min", 0.5), ("60 to 119 min", 1.0)], "Monthly season"),
+    "weekly": lambda: fb_lookup([20, 30, 40, 50, 60, 80, 100, 120, 150, 200], 10,
+                                [("15 to 29 min", 0.25), ("30 to 59 min", 0.5), ("60 to 119 min", 1.0)], "Weekly season"),
+    "flexi": lambda: fb_lookup([80, 100, 120, 150, 180, 200, 250, 300], 16,
+                               [("15 to 29 min", 0.25), ("30 to 59 min", 0.5), ("60 to 119 min", 1.0)], "Flexi Season (8 days in 28)"),
+}
+
+
+def fb_from(o):
+    return f"{o['scheme'][2:]} minutes late ({o['scheme']})" if o["scheme"] != "own" else f"its own scheme: {o['start']}"
+
+
+def fb_threshold_table():
+    """Every company's starting point and single-ticket bands (search intent "delay repay 15 minutes")."""
+    rows = "".join(
+        f'<tr><td><a href="~/train-companies/{o["slug"]}/">{E(o["name"])}</a></td><td>{E(fb_from(o))}</td>'
+        f'<td>{"; ".join(E(b) + ": " + E(sp) for b, sp, _ in o["bands"])}</td></tr>' for o in fb_ops()["operators"])
+    return ('<div class="table-wrap"><table><thead><tr><th>Train company</th><th>Pays from</th><th>Single ticket, by delay at your destination</th>'
+            f'</tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def fb_threshold_names(scheme):
+    """Linked short names; "WMR and LNR" becomes two names so the list needs no Oxford comma."""
+    names = []
+    for o in fb_ops()["operators"]:
+        if o["scheme"] == scheme:
+            names += [f'<a href="~/train-companies/{o["slug"]}/">{E(n)}</a>' for n in o["short"].split(" and ")]
+    return fb_join(names)
+
+
+def fb_reply_table():
+    """ORR's share of claims closed within 20 working days per company, and what the company says about reply times."""
+    rows = []
+    for o in fb_ops()["operators"]:
+        f = o.get("appeal", {}).get("orr_fy")
+        orr = f"{f['within20']}%" + (f" <span class=\"muted small\">({E(f['name'])})</span>" if f["name"] not in (o["name"], o["short"]) else "") if f else "Not published"
+        rows.append(f'<tr><td><a href="~/train-companies/{o["slug"]}/">{E(o["name"])}</a></td><td>{orr}</td>'
+                    f'<td>{E(o.get("appeal", {}).get("response", ""))}</td></tr>')
+    return ('<div class="table-wrap"><table><thead><tr><th>Train company</th><th>Claims closed within 20 working days (ORR, 2025 to 2026)</th>'
+            f'<th>What the company says about reply times</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def fb_season_table():
+    """What each company publishes about season tickets (its own wording, read on its pages)."""
+    rows = "".join(
+        f'<tr><td><a href="~/train-companies/{o["slug"]}/#season-tickets">{E(o["name"])}</a></td><td>{E(fb_from(o))}</td>'
+        f'<td>{E(o.get("season", "Not published on the pages we read."))}</td></tr>' for o in fb_ops()["operators"])
+    return ('<div class="table-wrap"><table><thead><tr><th>Train company</th><th>Pays from</th><th>Season tickets, as the company publishes it</th>'
+            f'</tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def fb_orr_gb():
+    gb = fb_ops()["orr"]["gb"]
+    return gb, round(100 * gb["approved"] / gb["closed"], 1)
 
 
 def fareback_routes(cfg, out):
