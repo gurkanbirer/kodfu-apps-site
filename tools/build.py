@@ -326,9 +326,9 @@ SITES = {
         band_edge="4px solid #FFD400",
         nav=[("home", "Home", ""), ("guide", "Test guide", "guide/"), ("practice", "Free practice", "practice/")],
         pitch="Practise for the CITB HS&amp;E test on your phone: {{count:all}} original questions for seven tests and full 50-question mock tests.",
-        sticky_sub="Free to try · Pro £5.99 once",
-        appcta_sub="Free to try · Pro £5.99 one-off, every test · no subscription",
-        pro_line="HiVis Pro is £5.99 one-off: every question and every mock test for all test levels. No subscription.",
+        sticky_sub="Free to try · Pro £5.99 for 1 year",
+        appcta_sub="Free to try · Pro £5.99 for 1 year, every test · it does not renew",
+        pro_line="HiVis Pro is £5.99 for 1 year of access: every question and every mock test for all test levels. One payment; it does not renew.",
         screens={
             "01-home": ("Prepare for your HS&E test", "HiVis home screen for the Operatives test with a readiness score and the days left to the test"),
             "02-mock": ("50 questions in 45 minutes", "A HiVis mock test: question 23 of 50 with the 45-minute timer"),
@@ -343,7 +343,7 @@ SITES = {
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise every test in the HiVis app</h2></div>
 <p>{{count:all}} original questions for the Operatives, Supervisory, Managers and Professionals and specialist HS&amp;E tests, full timed mock tests of 50 questions in 45 minutes, simple explanations with read aloud, a study plan and spaced review. It works offline, with no ads and no account.</p>
 <!--shots-->
-<p><strong>Free:</strong> three topics in full, three questions in every other topic, one full mock test for each test, the Card Finder and Site words.<br><strong>HiVis Pro, £5.99 one-off:</strong> every question and every mock test for all test levels. No subscription.</p>
+<p><strong>Free:</strong> three topics in full, three questions in every other topic, one full mock test for each test, the Card Finder and Site words.<br><strong>HiVis Pro, £5.99 for 1 year:</strong> every question and every mock test for all test levels. One payment; it does not renew.</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small"><!--ios--> HiVis helps you prepare; it cannot promise a pass.</p>
 </section>'''),
