@@ -16,7 +16,7 @@ priorities below; the run log is `docs/seo-log.md`.
 | `https://bluebell.kodfu.com/` | Bluebell `com.kodfu.bluebell` (Life in the UK Test) | Play installs → Pro (£6.99). Very crowded market: win high-intent long-tail searches. | Second |
 | `https://hivis.kodfu.com/` | HiVis `com.kodfu.hivis` (CITB HS&E test for the CSCS card) | Play installs → Pro (£5.99). Test-level and topic practice searches. | Third |
 | `https://fareback.co.uk/` (fareback.kodfu.com 301s here since 29/11/2026) | FareBack `com.kodfu.fareback` (Delay Repay claims; live rail data since 27/11/2026) | Play installs → Pro (£12.99 a year). Full rail passenger-rights site since 28/11/2026: one page per train company and per right. | Raised 08/12/2026 (owner: the site is how people find FareBack, see "Owner 08/12/2026" below); still after Sparkwise |
-| `https://burnerwise.kodfu.com/` | Burnerwise `com.kodfu.burnerwise` (ACS gas CCN1 theory; Android only; in Google Play review since 02/12/2026) | Play installs → CCN1 lifetime (£9.99 once). Conversion site since 03/12/2026: see the Burnerwise section. | Fourth, after HiVis; **launch gate first** |
+| `https://burnerwise.kodfu.com/` | Burnerwise `com.kodfu.burnerwise` (ACS gas CCN1 theory; Android only; public on Google Play since 09/12/2026, 1.1.0) | Play installs → Burnerwise Pro (£9.99 for 1 year, does not renew). Conversion site since 03/12/2026; Play buttons live since 10/12/2026: see the Burnerwise section. | Fourth, after HiVis |
 | `https://tickover.kodfu.com/` | Tickover: **unpublished 27/11/2026**, to be re-released by another company | None. Keep the pages up, do not invest. | — |
 
 Search Console (account `info.kodfu@gmail.com`): `sc-domain:sparkwiseapp.co.uk` and URL-prefix
@@ -120,15 +120,7 @@ regulation finder), `/faq/`, and `/practice/` with one page per topic generated 
 (`burnerwise_practice()`: 10 questions, the first 4 study notes in full and the other headings as a "more in the app"
 line; the two free topics print every note).
 
-**Launch gate (first job of every run until done).** The app has been in Google Play's production review since
-02/12/2026 and the site is live before the listing. `SITES["burnerwise"]["on_play"]` is `False`: every `~play:` button
-renders as a "Coming soon to Google Play" label, the header button goes to `/practice/`, there is no sticky bar and no
-JSON-LD `downloadUrl`. As soon as
-`curl -s -o /dev/null -w '%{http_code}' 'https://play.google.com/store/apps/details?id=com.kodfu.burnerwise&hl=en_GB&gl=GB'`
-answers 200: set `on_play=True` in `tools/build.py`, `python3 tools/build.py burnerwise`, check a page for Play links
-with `utm_source%3Dburnerwise.kodfu.com`, `python3 tools/linkcheck.py burnerwise`, commit, `deploy/deploy.sh burnerwise`,
-`deploy/deploy.sh check`, push, log it, then delete this paragraph and the "in review" note in the table above. Never
-flip it earlier: a button to a 404 listing is worse than no button.
+**Launch gate: done 10/12/2026** (routine). The app is public on Google Play (1.0.0 approved by 09/12, 1.1.0 live 09/12/2026); `on_play=True` in `tools/build.py`, so every `~play:` button, the header button and the sticky bar link to the listing with `utm_source%3Dburnerwise.kodfu.com`.
 
 Rules on top of the hard rules below:
 - "Gas Safe" is a registered mark: descriptive sentences only (registration, the Register itself), never in a title, H1,
@@ -141,8 +133,10 @@ Rules on top of the hard rules below:
   always "the app's own practice format". "Open book" only as attributed to a named centre's page (Leicester College,
   read 03/12/2026: six open-book papers and one closed-book paper).
 - Android only: no iPhone or App Store wording. Theory only: the practical assessment is not covered. Never promise a pass.
-- Offer: free = two full topics, the first 3 questions and first note of every other topic, one full mock; CCN1 lifetime
-  £9.99 once = every question, every mock and Find it fast. "Pay once, no subscription" leads.
+- Offer: free = two full topics, the first 3 questions and first note of every other topic, one full mock; Burnerwise Pro
+  £9.99 for 1 year (prepaid `one-year` plan since 09/12/2026, lifetime off sale; earlier lifetime buyers keep it) = every
+  question, every mock and Find it fast. Wording: "£9.99 for 1 year", "one payment; it does not renew"; never "once",
+  "one-off", "lifetime" or "no subscription" in new copy.
 
 Keyword targets (web searches 03/12/2026, no volumes; recheck on UK Google when GSC has data). SERP picture: templated quiz
 sites with invented formats ("45 questions, 90 minutes, 80%"), iOS apps and spam PDFs; no page says where an answer comes
@@ -162,7 +156,7 @@ Play referrer positions on Burnerwise pages: `hero`, `sticky`, `footer`, `after-
 `top-topic`, `top-practice`, `top-mock`, `top-questions`, `top-guide`, `top-faq`, `inline-guide`, `inline-mock`,
 `inline-topic`, `inline-practice`.
 
-Next runs (Burnerwise), after the launch gate: request indexing for the remaining URLs, 3 per run, high intent first
+Next runs (Burnerwise): request indexing for the remaining URLs, 3 per run, high intent first
 (`/practice/`, `/ccn1-exam/`, `/acs-reassessment/`, then the topic pages; `/`, `/ccn1-mock-exam/` and
 `/ccn1-questions-and-answers/` were requested 03/12/2026); then one page per run only where free sources carry
 it: ventilation sizing from Approved Document J Diagram 32, flue outlet positions from Diagram 34, the landlord's gas

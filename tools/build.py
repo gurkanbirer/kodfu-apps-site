@@ -375,8 +375,8 @@ SITES = {
     # install referrers. Flip it, build, deploy: docs/seo-strategy.md, "Burnerwise". Android only: no App Store wording.
     "burnerwise": dict(
         host="burnerwise.kodfu.com", name="Burnerwise", tagline="CCN1 gas safety revision",
-        pkg="com.kodfu.burnerwise", category="EducationalApplication", bundle="burnerwise", promote=True, on_play=False,
-        today="2026-12-03", og_image="assets/og.png", ios_line="For Android phones.", paid_name="CCN1 lifetime",
+        pkg="com.kodfu.burnerwise", category="EducationalApplication", bundle="burnerwise", promote=True, on_play=True,
+        today="2026-12-10", og_image="assets/og.png", ios_line="For Android phones.", paid_name="Burnerwise Pro",
         mocks_line="timed 40-question mock tests of 1 hour in the app&#8217;s own practice format",
         css_extra=(".btn.soon{background:var(--chip);color:var(--fg);border:1.5px dashed var(--accent);cursor:default}\n"
                    ".band .btn.soon{background:var(--band-chip);color:var(--on-band);border-color:var(--band-hl)}\n"
@@ -389,12 +389,12 @@ SITES = {
              ("mock", "Mock exam", "ccn1-mock-exam/"), ("reassess", "Re-assessment", "acs-reassessment/"),
              ("regs", "Gas regulations", "gas-safety-regulations-1998/"), ("faq", "FAQ", "faq/")],
         pitch="Revise for the theory side of CCN1 on your phone: {{count:ccn1}} original questions in {{topics:ccn1}} topics, every answer with its source, and timed mock tests.",
-        sticky_sub="Free to try · £9.99 once, no subscription",
-        appcta_sub="Free to try · CCN1 lifetime £9.99 one-off · no subscription",
-        pro_line="CCN1 lifetime is £9.99 one-off: every question, every mock test and the Find it fast drills. No subscription.",
+        sticky_sub="Free to try · Pro £9.99 for 1 year",
+        appcta_sub="Free to try · Burnerwise Pro £9.99 for 1 year · it does not renew",
+        pro_line="Burnerwise Pro is £9.99 for 1 year of access: every question, every mock test and the Find it fast drills. One payment; it does not renew.",
         screens={
             "01-home": ("Revise for your ACS: CCN1", "Burnerwise home screen with a readiness score, the days left to the test and today's practice"),
-            "02-results": ("Pay once. No subscription.", "A Burnerwise practice mock result: 35 of 40 with the score by area (sample data)"),
+            "02-results": ("Results by area after every mock", "A Burnerwise practice mock result: 35 of 40 with the score by area (sample data)"),
             "03-topics": ("11 topics, every one sourced", "The Burnerwise topic list for CCN1 with progress in each topic"),
             "04-question": ("Know where the rule is", "An answered Burnerwise question with the explanation and its source, GSIUR 1998 regulation 3(3)"),
             "05-mock": ("Timed 40-question mocks", "A Burnerwise practice mock: question 23 of 40 with the timer and the open book label"),
@@ -409,7 +409,7 @@ SITES = {
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Revise for CCN1 in the Burnerwise app</h2></div>
 <p>{{count:ccn1}} original practice questions in {{topics:ccn1}} topics, each with an explanation that names the regulation or paragraph it comes from, timed 40-question mock tests, study notes and the &#8220;Find it fast&#8221; look-up drill. It works offline, with no ads and no account.</p>
 <!--shots-->
-<p><strong>Free:</strong> two full topics (gas escapes and emergency actions, combustion and carbon monoxide), three questions in every other topic and one full mock test: {{free:ccn1}} questions in all.<br><strong>CCN1 lifetime, £9.99 one-off:</strong> every question, every mock test and the Find it fast drills. No subscription: you sit this once every five years.</p>
+<p><strong>Free:</strong> two full topics (gas escapes and emergency actions, combustion and carbon monoxide), three questions in every other topic and one full mock test: {{free:ccn1}} questions in all.<br><strong>Burnerwise Pro, £9.99 for 1 year:</strong> every question, every mock test and the Find it fast drills. One payment for 12 months; it does not renew and your card is not charged again.</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small"><!--ios--> Burnerwise covers the theory side only. It helps you revise; it cannot promise a pass.</p>
 </section>'''),
@@ -1877,7 +1877,7 @@ def burnerwise_practice(cfg, out):
         nxt, prv = topics[(i + 1) % len(topics)], topics[i - 1]
         low = bw_low(t["title"])
         free = ("this whole topic is free in the app" if info["free_topic"] else
-                f"{info['free']} are free in the app and the rest come with CCN1 lifetime, £9.99 once")
+                f"{info['free']} are free in the app and the rest come with Burnerwise Pro, £9.99 for 1 year")
         body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › {E(t.get('part', ''))}</p>
 <h1>{E(t['title'])}: free CCN1 practice questions</h1>
 <p class="lead">{E(t['summary'])}</p>
