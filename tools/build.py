@@ -296,9 +296,9 @@ SITES = {
         band_edge="0",
         nav=[("home", "Home", ""), ("guide", "Test guide", "guide/"), ("practice", "Free practice", "practice/")],
         pitch="Practise for the Life in the UK Test on your phone: {{count:all}} original questions and full 24-question mock tests.",
-        sticky_sub="Free to try · Pro £6.99 once",
-        appcta_sub="Free to try · Pro £6.99 one-off · no subscription",
-        pro_line="Bluebell Pro is £6.99 one-off: every question, every mock test and every study note. No subscription.",
+        sticky_sub="Free to try · Pro £6.99 for 1 year",
+        appcta_sub="Free to try · Pro £6.99 for 1 year · it does not renew",
+        pro_line="Bluebell Pro is £6.99 for 1 year of access: every question, every mock test and every study note. One payment; it does not renew.",
         screens={
             "01-home": ("Life in the UK Test practice", "Bluebell home screen with a readiness score, a test date countdown and today's practice"),
             "02-mock": ("Mock tests like the real one", "A Bluebell mock test: question 7 of 24 with the 45-minute timer"),
@@ -313,7 +313,7 @@ SITES = {
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Want more practice? Get the Bluebell app</h2></div>
 <p>{{count:all}} original practice questions across all five chapters of the handbook, plain-English explanations, full mock tests of 24 questions in 45 minutes, spaced review and a mistakes list. It works offline, with no ads and no account.</p>
 <!--shots-->
-<p><strong>Free:</strong> Chapter 1 in full, six free questions in every other topic, two full mock tests and all the tools.<br><strong>Bluebell Pro, £6.99 one-off:</strong> every question, every mock test and every study note. No subscription.</p>
+<p><strong>Free:</strong> Chapter 1 in full, six free questions in every other topic, two full mock tests and all the tools.<br><strong>Bluebell Pro, £6.99 for 1 year:</strong> every question, every mock test and every study note. One payment; it does not renew and your card is not charged again.</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small"><!--ios--> Bluebell helps you prepare; it cannot promise a pass.</p>
 </section>'''),
