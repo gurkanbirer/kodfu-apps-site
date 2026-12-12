@@ -38,6 +38,8 @@ Fragment placeholders (all optional):
                              {{count:exams}} = number of exams in the bundle; {{price:<pack>|pro|all}}
   <!--sample:<a>[|<b>] n=8 [ids=x,y]-->  free sample from the shipped bank (one per topic, spread)
   <!--after-sample:<a>[|<b>]-->          "You've seen 8 of N" card for that sample
+  <!--qa:<exam>\nHeading | id,id\n-->    printable questions and answers (12/12/2026): grouped questions, then one answer key;
+                             wrap it in <section class="qa-print"> and printing the page prints only that section
   meta `pack: <key>`         exam page of a Sparkwise 1.2.0 pack (PACKS): its own sticky bar, app boxes,
                              closing card, after-sample line and sources; meta `sticky:` overrides the bar
   <!--sources-->             official sources card (on pack pages: "Where the exam facts come from")
@@ -48,6 +50,8 @@ Fragment placeholders (all optional):
                              timed mini mock; <!--sources\nTitle | Publisher | https://… | DD/MM/YYYY\n--> dated sources card;
                              <!--byline--> who wrote the page; <!--shortmock-->…<!--/shortmock--> app copy gated on SW_SHORT_MOCK_LIVE
 FAQ items `<h3 class="faq-q">…</h3><div class="faq-a">…</div>` become FAQPage JSON-LD.
+Sitemap lastmod (12/12/2026): the day each page's content last changed, kept in src/lastmod.json (see content_lastmod());
+FareBack keeps its per-page `updated` dates.
 
 Burnerwise (conversion site since 03/12/2026): /practice/ and one page per CCN1 topic come from the shipped bundle
 (burnerwise_practice()). SITES["burnerwise"]["on_play"] is the one switch for the Play launch: False turns every
@@ -68,6 +72,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.parse
 
@@ -896,7 +901,18 @@ SW_OPEN_CSS = (
     ".mfb .src{font-size:.875rem;color:var(--muted)}\n"
     ".mq input:checked{counter-increment:mmdone}.mq input.k:checked{counter-increment:mmdone mmok}\n"
     ".mm :invalid{box-shadow:none}\n.mm-done{display:none;background:var(--okbg);border-radius:10px;padding:8px 12px}\n.mm:valid .mm-done{display:block}\n"
-    ".mm-actions{display:flex;flex-wrap:wrap;gap:10px}\n")
+    ".mm-actions{display:flex;flex-wrap:wrap;gap:10px}\n"
+    # printable questions and answers (<!--qa:-->, owner 12/12/2026): printing a page that has a .qa-print section prints
+    # only that section (plus the footer disclaimer), with no menu, buttons, screenshots or sticky bar
+    ".qa-q,.qa-key{padding-left:28px}.qa-q>li{margin:0 0 16px}.qa-q .qa-stem{margin:0 0 4px;font-weight:600}\n"
+    ".qa-q .opts{margin:0;padding-left:24px}.qa-q .opts li{margin:2px 0}.qa-q .scenario{font-style:italic;margin:0 0 4px}\n"
+    ".qa-key li{margin:0 0 10px}.qa-key .src{font-size:.875rem;color:var(--muted)}\n"
+    ".print-only{display:none}\n"
+    "@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:11pt}a{color:inherit;text-decoration:none}"
+    "header.site,.sticky,.skip,.actions,.btn,.shot,.shots,.appcta,.cta,.mm-bar,.toc{display:none!important}"
+    "main:has(.qa-print)>:not(.qa-print){display:none}.qa-print .print-only{display:block}.screen-only{display:none}"
+    ".qa-q>li,.qa-key li{break-inside:avoid}.qa-print h3{break-after:avoid}footer.site{border:0;padding:8px 0 0}"
+    "footer.site p:not(:first-child){display:none}}\n")
 SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS
 
 
@@ -1394,6 +1410,7 @@ def expand(app, cfg, path, body, meta):
         return render_questions(qs)
     body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?-->", sample, body)
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
+    body = re.sub(r"<!--qa:(.*?)-->", lambda m: qa_block(cfg["bundle"], m.group(1), used), body, flags=re.S)
     if app == "sparkwise":   # free pages (docs/sparkwise-free-pages-plan-2026-12-05.md)
         seq = [0]
 
@@ -1641,6 +1658,44 @@ def render_questions(qs, source_label="Source"):
     return "\n".join(out)
 
 
+def qa_block(brand, spec, used):
+    """<!--qa:<exam>\\nGroup heading | id,id,...\\n...--> (owner 12/12/2026): a printable questions-and-answers sheet. The
+    questions, grouped under headings, show their options with no answer; one answer key follows with the answer, the
+    explanation and where to look. Ids are pinned by hand from the shipped bundle (unverified ids are already dropped by
+    load_bundle) and may not repeat a question shown elsewhere on the same page."""
+    exam, _, rest = spec.partition("\n")
+    exam = exam.strip()
+    files = load_bundle(brand)
+    if f"manifest.{exam}.json" not in files:
+        raise SystemExit(f"{brand}: unknown exam '{exam}' in <!--qa:-->")
+    by_id = {q["id"]: q for t in files[f"manifest.{exam}.json"]["topics"] for q in files[t["file"]]["questions"]}
+    letters = "ABCDEFGH"
+    where = "Where to look" if files[f"manifest.{exam}.json"].get("mock", {}).get("openBook") else "Source"
+    out, key, n = [], [], 0
+    for line in [l for l in rest.strip().split("\n") if l.strip()]:
+        head, _, ids = line.rpartition("|")
+        ids = [i.strip() for i in ids.split(",") if i.strip()]
+        bad = [i for i in ids if i not in by_id or i in used]
+        if bad:
+            raise SystemExit(f"{brand}: qa ids not shipped, unverified or already on the page: {bad}")
+        items = []
+        for i in ids:
+            q = by_id[i]
+            used.add(i)
+            n += 1
+            scen = f'<p class="scenario">{E(q["scenario"])}</p>' if q.get("scenario") else ""
+            opts = "".join(f"<li>{E(o)}</li>" for o in q["options"])
+            note = f' <span class="muted small">({hint(q)})</span>' if q["type"] in ("multi", "truefalse") else ""
+            items.append(f'<li id="qa{n}">{scen}<p class="qa-stem">{E(q["stem"])}{note}</p>'
+                         f'<ol class="opts" type="A">{opts}</ol></li>')
+            ans = "; ".join(f"{letters[c]}: {E(q['options'][c])}" for c in sorted(q["correct"]))
+            src = f' <span class="src">{where}: {E(q["source"])}.</span>' if q.get("source") else ""
+            key.append(f'<li><strong>{ans}.</strong> {E(q.get("explanation", ""))}{src}</li>')
+        out.append(f'<h3>{E(head.strip())}</h3>\n<ol class="qa-q" start="{n - len(ids) + 1}">\n' + "\n".join(items) + "\n</ol>")
+    out.append(f'<h3 id="qa-answers">Answers and explanations</h3>\n<ol class="qa-key">\n' + "\n".join(key) + "\n</ol>")
+    return "\n".join(out)
+
+
 def short_title(topic, kind, brand):
     for t in (f"{topic}: {kind} Practice Questions | {brand}", f"{topic}: {kind} Practice | {brand}",
               f"{topic}: {kind} Practice", f"{topic} | {kind}"):
@@ -1694,6 +1749,22 @@ def more_exams_links():
     return '<ul class="links">' + "".join(items) + "</ul>"
 
 
+# CTR fix (owner 12/12/2026): topic pages on Google's first page with impressions but no clicks get a title, description and
+# H1 that promise the free questions with their count. Counts are filled from the shipped bundle at build time.
+SW_PRACTICE_SEO = {
+    ("ecs-hse", "work-at-height"): dict(
+        title="Work at Height Questions and Answers: 10 Free (ECS HS&E) | Sparkwise",
+        description="10 free work at height questions with answers and explanations: the Work at Height Regulations, ladders, "
+                    "towers, scaffolds and MEWPs. All {{count:ecs-hse/work-at-height}} in Sparkwise.",
+        h1="Work at height questions and answers: 10 free ECS HS&amp;E practice questions"),
+    ("ecs-hse", "manual-handling"): dict(
+        title="Manual Handling Questions and Answers: 10 Free (ECS HS&E) | Sparkwise",
+        description="10 free manual handling questions with answers and explanations: avoiding and assessing lifting risks, "
+                    "safe lifting and handling aids. All {{count:ecs-hse/manual-handling}} in Sparkwise.",
+        h1="Manual handling questions and answers: 10 free ECS HS&amp;E practice questions"),
+}
+
+
 def sparkwise_practice(cfg, out):
     files = load_bundle("sparkwise")
     PER = 10
@@ -1709,13 +1780,14 @@ def sparkwise_practice(cfg, out):
             path = f"practice/{slug}/{t['id']}/"
             nxt = topics[(i + 1) % len(topics)]
             prv = topics[i - 1]
+            seo = SW_PRACTICE_SEO.get((slug, t["id"]), {})
             exam_line = ("Open book: have your copy of BS 7671:2018+A4:2026 ready and look each answer up, as you would in the exam."
                          if slug == "18th-edition" else
                          "Closed book, like the real assessment: answer first, then open the explanation.")
             not_real = ("These are not the real assessment questions; the ECS prints its own bank, with answers, in its free revision guide."
                         if slug == "ecs-hse" else "These are not the real exam questions: no app or website can show you those.")
             body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › <a href="~/practice/#{slug}">{E(short)}</a></p>
-<h1>{E(t['title'])}: free {E(short)} practice questions</h1>
+<h1>{seo.get('h1') or E(t['title']) + ': free ' + E(short) + ' practice questions'}</h1>
 <p class="lead">{E(t['summary'])}</p>
 <p class="muted">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}</p>
 {render_questions(qs, label)}
@@ -1724,10 +1796,11 @@ def sparkwise_practice(cfg, out):
 <h2 id="more">More {E(short)} topics</h2>
 <ul class="links"><li><a href="~/practice/{slug}/{prv['id']}/">Previous: {E(prv['title'])}<span>{E(prv['summary'])}</span></a></li>
 <li><a href="~/practice/{slug}/{nxt['id']}/">Next: {E(nxt['title'])}<span>{E(nxt['summary'])}</span></a></li>
+<li><a href="~/{'18th-edition-exam-questions' if slug == '18th-edition' else 'ecs-hse-mock-test'}/">{'18th Edition exam questions and answers' if slug == '18th-edition' else 'ECS mock test'}<span>{'Questions from every Part of BS 7671 with answers and explanations, to try or print' if slug == '18th-edition' else 'Two free timed sets of 17 questions, the real format and a timing plan'}</span></a></li>
 <li><a href="~/{'18th-edition-exam' if slug == '18th-edition' else 'ecs-hse-assessment'}/">{'18th Edition exam guide' if slug == '18th-edition' else 'ECS HS&amp;E assessment guide'}<span>Format, rules, booking and how to prepare</span></a></li></ul>
 <!--cta-->"""
-            meta = {"title": short_title(t['title'], short, "Sparkwise"),
-                    "description": f"Free {short} practice questions on {t['title'].lower()}, with answers and explanations. "
+            meta = {"title": seo.get("title") or short_title(t['title'], short, "Sparkwise"),
+                    "description": seo.get("description") or f"Free {short} practice questions on {t['title'].lower()}, with answers and explanations. "
                                    + ("BS 7671:2018+A4:2026, C&G 2382-26." if slug == "18th-edition" else "ECS Health, Safety & Environmental assessment."),
                     "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY),
                     "pitch": topic_pitch(cfg, "sparkwise", exam_id, t["id"], short),
@@ -1736,7 +1809,8 @@ def sparkwise_practice(cfg, out):
                               "02-exams,08-results" if slug == "ecs-hse" else "")}
             if not meta["shots"]:
                 del meta["shots"]
-            meta["description"] = meta["description"][:158]
+            if not seo:
+                meta["description"] = meta["description"][:158]
             write(out, path, page("sparkwise", cfg, path, meta, body, [("Free practice", f"https://{cfg['host']}/practice/")]))
     bs, ecs = files["manifest.bs7671.json"], files["manifest.ecs-hse.json"]
     body = f"""<h1>Free 18th Edition and ECS HS&amp;E practice questions</h1>
@@ -1744,7 +1818,7 @@ def sparkwise_practice(cfg, out):
 <p class="muted">Free, with no sign-up and nothing saved. Every question is original and comes from the Sparkwise app, which has all {{{{count:bs7671+ecs-hse}}}}; only questions we have checked are published. No app or website can show you the real exam questions.</p>
 <div class="toc"><a href="#18th-edition">18th Edition topics</a> · <a href="#ecs-hse">ECS HS&amp;E topics</a> · <a href="#more-exams">2391, AM2, EWA, PAT, EV, ESU, solar PV</a></div>
 <h2 id="18th-edition">18th Edition practice (BS 7671:2018+A4:2026)</h2>
-<p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>.</p>
+<p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book.</p>
 {topic_links('practice/18th-edition/', bs, files, PER)}
 <p class="muted">Sitting the 2391, AM2, EWA entry test, PAT, EV charging, the ECS Electrical Safety Unit or solar PV? <a href="#more-exams">Jump to those exams</a>.</p>
 <!--appcta
@@ -3201,6 +3275,70 @@ CSS_VERSION = "1"
 NOINDEX = set()   # URLs whose fragment says `robots: noindex` (left out of the sitemap)
 LASTMOD = {}   # FareBack: url -> the page's own "updated" date for the sitemap
 
+# Sitemap lastmod = the day a page's content last changed (owner 12/12/2026; before, every page showed 27/11 or 05/12).
+# src/lastmod.json keeps url -> {hash, date}. The hash covers the title, the description and <main> (not the shared header,
+# footer, stylesheet version or sticky bar). A page whose hash changes gets today's date (UTC); a page not in the file yet
+# gets the date of the commit that first published its current content (from git history), else today. FareBack keeps
+# its own per-page `updated` dates (LASTMOD above).
+LASTMOD_FILE = os.path.join(ROOT, "src", "lastmod.json")
+
+
+def content_key(doc):
+    parts = []
+    for pat in (r"<title>(.*?)</title>", r'<meta name="description" content="([^"]*)"', r"<main\b[^>]*>(.*?)</main>"):
+        m = re.search(pat, doc, re.S)
+        parts.append(m.group(1) if m else "")
+    return hashlib.sha1("\x00".join(parts).encode()).hexdigest()[:16]
+
+
+def git_content_date(rel, key, cat):
+    """Oldest commit date in the newest unbroken run of commits whose copy of `rel` has this content key; None if the
+    committed copy differs (the page changes in this build) or the file was never committed."""
+    log = subprocess.run(["git", "log", "--format=%H %cs", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    date = None
+    for sha, day in zip(log[0::2], log[1::2]):
+        cat.stdin.write(f"{sha}:{rel}\n".encode())
+        cat.stdin.flush()
+        head = cat.stdout.readline().split()
+        if len(head) < 3 or head[1] != b"blob":
+            break
+        blob = cat.stdout.read(int(head[2]) + 1)[:-1].decode("utf-8", "replace")
+        if content_key(blob) != key:
+            break
+        date = day
+    return date
+
+
+def content_lastmod(app, cfg, written):
+    """Sets LASTMOD for every page of `app` from src/lastmod.json (see LASTMOD_FILE) and saves the file."""
+    base = f"https://{cfg['host']}/"
+    data = json.load(open(LASTMOD_FILE)) if os.path.exists(LASTMOD_FILE) else {}
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    cat = None
+    fresh = {}
+    for p, f in written:
+        url = base + p
+        key = content_key(open(f, encoding="utf-8").read())
+        old = data.get(url)
+        if old and old["hash"] == key:
+            date = old["date"]
+        elif old:
+            date = today
+        else:
+            if cat is None:
+                cat = subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            date = git_content_date(os.path.relpath(f, ROOT), key, cat) or today
+        fresh[url] = {"date": date, "hash": key}
+        LASTMOD[url] = date
+    if cat:
+        cat.stdin.close()
+        cat.wait()
+    data = {u: v for u, v in data.items() if not u.startswith(base)}
+    data.update(fresh)
+    with open(LASTMOD_FILE, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+
 
 def build(app):
     global CSS_VERSION
@@ -3268,6 +3406,8 @@ def build(app):
     nf = nf.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     open(os.path.join(out, "404.html"), "w").write(nf)
     pages = [p for p, _ in WRITTEN[start:] if f"https://{cfg['host']}/{p}" not in NOINDEX]
+    if app != "fareback":
+        content_lastmod(app, cfg, [(p, f) for p, f in WRITTEN[start:] if p in pages])
     base = f"https://{cfg['host']}/"
     urls = "\n".join(f"  <url><loc>{base}{p}</loc><lastmod>{LASTMOD.get(base + p, cfg.get('today', TODAY))}</lastmod></url>" for p in sorted(pages, key=lambda p: (p.count('/'), p)))
     open(os.path.join(out, "sitemap.xml"), "w").write(

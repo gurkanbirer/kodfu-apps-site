@@ -51,6 +51,24 @@ BreadcrumbList.
 The conversion placeholders (`~play:<position>`, `<!--appcta-->`, `<!--after-questions:…-->`,
 `<!--shots:…-->`, `<!--hero-->`, `{{count:…}}`) are listed at the top of `tools/build.py`.
 
+**Sitemap `lastmod` (owner 12/12/2026).** Each URL's `lastmod` is the day its content last changed, not a fixed date.
+`src/lastmod.json` (committed; the build updates it) keeps `url -> {hash, date}`; the hash covers the page's title,
+description and `<main>`, so the shared header, footer, stylesheet version and sticky bar do not count. A changed hash
+gets the build day (UTC); a URL missing from the file gets the date of the commit that first published its current
+content (from git history). Commit `src/lastmod.json` with the generated folders. FareBack keeps its own per-page
+`updated` dates.
+
+**Printable questions and answers (12/12/2026).** `<!--qa:<exam>` with lines `Heading | id,id,…` then `-->` renders
+pinned shipped questions grouped under headings and one answer key (answer, explanation, where to look). Wrap it in
+`<section class="qa-print">`: on Sparkwise, printing such a page (or "Save as PDF" in the browser) prints only that
+section and the footer disclaimer (`@media print` in `SW_OPEN_CSS`). Used on `/ewa-entry-test/` and
+`/18th-edition-exam-questions/`. Never promise a downloadable PDF: the page offers the browser's print.
+
+**Moved Sparkwise pages (301).** A merged page keeps a `redirect: <new>/` fragment (noindex stub for the GitHub Pages
+copy) and gets a `location` line with `return 301` in `deploy/nginx/sparkwiseapp.co.uk.conf`, installed with
+`deploy/deploy.sh nginx sparkwise` (nginx -t, reload, restore on failure; touches only that vhost). Since 12/12/2026:
+`/ecs-health-and-safety-test-questions/` → `/ecs-hse-mock-test/`; `deploy/deploy.sh check` prints it.
+
 Every page body is wrapped in `<!--email_off-->…<!--/email_off-->` (30/11/2026): Cloudflare's Email
 Obfuscation on sparkwiseapp.co.uk otherwise rewrote `mailto:` links to `/cdn-cgi/l/email-protection`
 (404 in Search Console) and injected its `email-decode.min.js`, breaking the no-scripts rule. Keep it.

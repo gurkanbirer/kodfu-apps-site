@@ -62,6 +62,7 @@ case "${1:-all}" in
       done
     done
     curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://www.sparkwiseapp.co.uk/\n" https://www.sparkwiseapp.co.uk/
+    curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://sparkwiseapp.co.uk/ecs-health-and-safety-test-questions/\n" https://sparkwiseapp.co.uk/ecs-health-and-safety-test-questions/
     curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://$FAREBACK_HOST/guide/\n" "https://$FAREBACK_HOST/guide/"
     if [ "$FAREBACK_HOST" != fareback.kodfu.com ]; then
       curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://www.$FAREBACK_HOST/\n" "https://www.$FAREBACK_HOST/"

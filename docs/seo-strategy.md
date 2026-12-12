@@ -53,11 +53,17 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
    questions (and answers pdf)", "solar pv / battery storage course exam 2922 2923". Once they have GSC
    data, work their CTR and UTM conversion like the 18th Edition pages; a next page per exam (mock test,
    topic explainer such as EICR codes for 2391-51) is a good use of a run.
-3. **Sparkwise topic depth that feeds a buyer path.** Regulation-area explainers that electricians
-   search (RCD protection, earthing TN-C-S/TN-S/TT, bathroom zones, cable sizing and voltage drop, Zs and
-   max earth fault loop impedance, SPDs after A4, EV charging 722, solar PV 712, inspection and testing
-   sequence, EICR codes C1/C2/C3/FI), each ending in the matching app practice and Play CTA. One solid
-   page beats three thin ones: 600–1,200 words, a worked example or table, 3–6 FAQ items.
+3. **Niche, high-intent exam pages, never broad topic guides** (owner 12/12/2026; replaces the 27/11 item "Sparkwise
+   topic depth that feeds a buyer path"). Search Console to 09/12: only niche pages win clicks (`/ewa-entry-test/` on page
+   1 at 10.9% CTR, `/pme-vs-pnb/` the best start), while the broad regulation guides (RCD protection, earthing systems,
+   cable sizing, Amendment 4, bathroom zones, SPDs) sit on pages 4 to 8 with almost no clicks. So the routine **adds no
+   more broad topic guides**. A new page answers one narrow search a candidate types close to the test: an exam or a
+   named part of it, its questions and answers, its mock test, a format or rule question (models: `/ewa-entry-test/`,
+   `/pme-vs-pnb/`, `/2391-51-exam/`). It leads with free questions and ends in the Play CTA. The existing broad guides
+   stay; they get only CTR work and links to the niche pages. One URL per search intent: before adding a page, check
+   that no page already targets that search. When two pages compete, the fix is to merge them into the stronger one and
+   301 the other (`docs/deployment.md`, "Moved Sparkwise pages"; done for the ECS practice pages on 12/12/2026); the 301
+   is an nginx change, so the routine records the proposal in its log row and a site session makes it.
 4. **CTR fixes** from Search Console data: titles and meta descriptions that promise the practice
    (free questions, mock exams, worked answers) to the query the page actually gets.
 5. **Bluebell, HiVis, FareBack** content in that order, same rules: high-intent first.
@@ -110,6 +116,32 @@ which is the app repo's committed bundle, so a plain `python3 tools/build.py` is
 Play production, rebuild and deploy (counts change); while a newer bundle is committed but not yet on Play, build with
 `SPARKWISE=<export of the released commit>` (see the plan, section 1). Totals count `questions` plus `richQuestions` (order,
 type-the-number and picture items, as the app shows them); samples and mini mocks draw only from `questions`.
+
+## Sparkwise Search Console pass (owner 12/12/2026, "do all recommendations")
+
+Findings (GSC data to 09/12/2026): impressions growing, clicks tiny, average position about 30; only niche pages convert
+(`/ewa-entry-test/` on page 1 at 10.9% CTR, `/pme-vs-pnb/` the best start); broad targets on pages 4 to 8;
+`/18th-edition-exam-questions/` "crawled, currently not indexed"; sitemap `lastmod` only ever 27/11 or 05/12; Play shows
+no install tagged with a site UTM yet. What changed (logged in `docs/seo-log.md`, 12/12/2026):
+- `/18th-edition-exam-questions/`: linked from the home hero and guide list, the top of `/18th-edition-exam/`, the mock
+  test, Amendment 4, resit, exam-only and look-up pages, the practice hub and all 16 18th Edition topic pages (it had two
+  links before); new section of 20 questions and answers by Part of BS 7671, none repeating the sample, printable.
+- `/ewa-entry-test/`: 22 printable EWA questions and answers (two per topic, both parts) for "ewa entry test questions
+  and answers pdf", ending in a Play box (`ewa-entry-test--inline-qa`); title and description unchanged (page 1, 10.9%).
+- CTR: titles and descriptions promise the free questions with the count on `/practice/ecs-hse/work-at-height/`,
+  `/practice/ecs-hse/manual-handling/` (`SW_PRACTICE_SEO` in `tools/build.py`), `/ev-charging-course-2921/` and
+  `/pme-vs-pnb/`.
+- ECS: `/ecs-health-and-safety-test-questions/` (two timed sets) merged into `/ecs-hse-mock-test/` (one page for "ecs mock
+  test / practice test / test questions"), nginx 301 from the old URL. `/which-ecs-test/`, `/is-the-ecs-test-hard/`,
+  `/ecs-test-online-at-home/` and `/ecs-hse-vs-electrical-safety-unit/` answer other questions and stay.
+- Sitemap `lastmod` per page from a content hash (`src/lastmod.json`).
+- Privacy page: in-app feedback section and the daily reminder line.
+
+Compare on or after 26/12/2026: is `/18th-edition-exam-questions/` indexed, with impressions; CTR of the four retitled
+pages against their 0 clicks; position of `/ecs-hse-mock-test/` for "ecs mock test", "ecs practice test", "ecs test
+questions" (was 50 to 60); `/ewa-entry-test/` CTR and queries containing "pdf"; then Play referrer rows
+`ewa-entry-test--inline-qa` and `18th-edition-exam-questions--*`. If a retitled page loses impressions at the same
+position, restore its old title only.
 
 ## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
 
