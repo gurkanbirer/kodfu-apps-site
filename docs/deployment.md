@@ -81,7 +81,11 @@ above the fold (on phones a sticky bottom bar, CSS only, hidden from 760px up), 
 the content, and app screenshots (`src/<app>/screens/*.webp`, 480×853, made from
 `~/Code/sparkwise/store/sparkwise/screenshots/android/`, `~/Code/exam-apps/store/<app>/screenshots/android/`). Question counts in CTAs come from the shipped
 bundles at build time (`{{count:…}}` tokens), never typed by hand. No App Store links while the iOS
-release is on hold; pages say "Android now; iPhone version not yet available."
+release is on hold; pages say "Android now; iPhone version not yet available." Sparkwise instead (13/12/2026, the browser
+version on sale through Stripe, `~/Code/sparkwise/docs/web-sales.md`): `<!--ios[:<position>]-->` becomes "On iPhone or a
+computer? Use Sparkwise in your browser", a secondary link next to the Play button, made by `web_link()` (`~web:<position>`
+in fragments) and tagged `?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`.
+The Play button stays the main call to action; never claim the App Store until Sparkwise is live there.
 
 Every Play link is made by `play_link()` in `tools/build.py`. Never type a store URL in a fragment:
 write `href="~play:<position>"` (a plain store URL is rewritten with position `inline`).

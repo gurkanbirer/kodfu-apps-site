@@ -24,11 +24,12 @@ Sources (edit these, never the generated <app>/ files):
 Fragment placeholders (all optional):
   ~/path/                    link inside the site (href or src), made relative here
   ~play:<position>           a Google Play link with the install referrer for this page + position
+  ~web:<position>            Sparkwise only: the browser version, tagged like the Play referrer (web_link())
   <!--cta-->                 closing app card (Play button, free vs Pro, screenshot strip)
   <!--appcta\nkey: value\n-->  inline app box; keys: title, text, pos (default inline)
   <!--after-questions:<exam>[/<topic>|/group:<n>]-->   "You've seen 10 of N" card
   <!--shots:a,b,c-->         screenshot strip; <!--shot:name[:eager]--> one screenshot
-  <!--ios-->                 the honest iPhone line
+  <!--ios[:<position>]-->    the honest iPhone line (Sparkwise: the link to the browser version; position default `top`)
   <!--hero-->...<!--/hero--> home hero, moved into the coloured header band
   {{count:all|<exam>|<exam>/<topic>|<exam>/group:<n>|<exam>+<exam>}}, {{free:...}}, {{worked:...}},
                              (Sparkwise: use {{count:bs7671+ecs-hse}}, not all: the bundle also
@@ -169,6 +170,17 @@ def play_link(cfg, path, pos):
     return play(cfg["pkg"]) + "&referrer=" + urllib.parse.quote(ref, safe="")
 
 
+def web_link(cfg, path, pos):
+    """Sparkwise in the browser (on sale through Stripe since 13/12/2026, ~/Code/sparkwise/docs/web-sales.md): the secondary
+    route for iPhone and computer visitors, next to the Play button, which stays the main call to action. Tagged with the
+    same source, page and position names as the Play referrer."""
+    camp = campaign_slug(path)
+    if UTM_POSITION_IN_CAMPAIGN:
+        camp = f"{camp}--{pos}"
+    return cfg["web_url"] + "?" + urllib.parse.urlencode(
+        {"utm_source": cfg["host"], "utm_medium": "site", "utm_campaign": camp, "utm_content": pos})
+
+
 SOURCES = {
     "sparkwise": [
         ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/"),
@@ -249,6 +261,9 @@ SITES = {
         appcta_sub="Free to try · 18th Edition + ECS HS&amp;E: £12.99 for 1 year, it does not renew",
         pro_line="The 18th Edition + ECS HS&amp;E unlock is £12.99 for 1 year of access: every question, every mock exam and every worked solution for both exams. One payment; it does not renew.",
         paid_name="a year of access",
+        # The browser version (13/12/2026): not on the App Store yet, so this is the iPhone visitor's route. Never claim the App Store.
+        web_url="https://app.sparkwiseapp.co.uk/",
+        ios_line='On iPhone or a computer? <a href="~web:{pos}">Use Sparkwise in your browser</a>.',
         screens={
             "01-home": ("Prepare for the 18th Edition", "Sparkwise home screen with a readiness score, the days left to the exam and today's practice"),
             "02-exams": ("ECS test and 18th Edition", "Choosing the ECS HS&E assessment, the 18th Edition exam or both in Sparkwise"),
@@ -290,7 +305,7 @@ SITES = {
 <p><strong>Free:</strong> two full topics in each exam, three questions in every other topic, one full mock and one short mock for each exam, a Find it fast round, the maximum Z<sub>s</sub> calculator and checklists.<br><strong>18th Edition + ECS HS&amp;E, £12.99 for 1 year:</strong> every question, every mock exam and every worked solution, for both exams. One payment. Access for 12 months from the day you buy. It does not renew.</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small">Also in Sparkwise, each sold on its own: <a href="~/pat-testing-exam-2377/">PAT 2377</a>, <a href="~/ev-charging-exam-2921/">EV 2921-34</a>, <a href="~/inspection-testing-exam-2391/">2391</a>, <a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a>, <a href="~/am2-knowledge-test/">AM2 knowledge test</a>, <a href="~/ewa-entry-test/">EWA entry test</a> and <a href="~/solar-pv-battery-exam-2922-2923/">solar PV and battery storage</a>, or <a href="~/exams/">all {{count:exams}} exams for {{price:all}} for 1 year</a>.</p>
-<p class="muted small"><!--ios--> Sparkwise helps you prepare; it cannot promise a pass.</p>
+<p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''),
     "bluebell": dict(
         host="bluebell.kodfu.com", name="Bluebell", tagline="Life in the UK Test practice",
@@ -584,7 +599,7 @@ def pack_cfg(cfg, key):
 <!--shots-->
 <p><strong>Free:</strong> {free_line}.<br><strong>{p['unlock']}, {p['price']} for 1 year:</strong> every question and every mock for {scope}.<br><strong>All exams, {ALL_EXAMS_PRICE} for 1 year:</strong> all {{{{count:exams}}}} exams in Sparkwise, and any exam added during your year.<br>{SW_TERMS}</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
-<p class="muted small"><!--ios--> Sparkwise helps you prepare; it cannot promise a pass.</p>
+<p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''
     return dict(cfg, pack=key, cta=cta, pro_line=pro_line, shots=p["shots"],
                 sticky_sub=f"Free to try · {p['short']}: {p['price']} for 1 year",
@@ -657,7 +672,7 @@ def open_cfg(cfg, meta):
 <!--shots-->
 <p><strong>Free to try:</strong> {free}. {OPEN_PRICE_LINE}</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
-<p class="muted small"><!--ios--> Sparkwise helps you prepare; it cannot promise a pass.</p>
+<p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''
     return dict(cfg, offer="open", cta=cta, pro_line=OPEN_PRICE_LINE, shots=shots, paid_name="an unlock in the app",
                 sticky_sub="Free to try on Android", appcta_sub="Free to try · current price on Google Play")
@@ -849,7 +864,7 @@ def minimock(cfg, path, spec, args, used, seq):
 <p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
 <p class="mm-actions">{PLAY_BTN.format(pos=pos)} <button type="reset" class="btn ghost">Start again</button></p>
-<p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios--></p>
+<p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios:{pos}--></p>
 </section>
 </form>"""
 
@@ -1285,7 +1300,7 @@ def after_questions(app, cfg, shown, exam_id, sub=None, label=None):
 <p>The {E(name)} app has all {n:,}, each with an explanation{worked_txt}.{whole}</p>
 <p>{free_txt} {cfg['pro_line']}</p>
 <p>{PLAY_BTN.format(pos='after-questions')}</p>
-<p class="muted ios"><!--ios--></p>
+<p class="muted ios"><!--ios:after-questions--></p>
 </section>"""
 
 
@@ -1327,7 +1342,7 @@ def after_sample(cfg, shown, key):
 <p>The {E(cfg['name'])} app has all {n:,} across {topics} topics, each with an explanation and where to look{worked_txt}. It also has {p.get('mocks') or cfg.get('mocks_line', 'timed mock exams')}.</p>
 <p><strong>{free:,} of them are free</strong> in the app. {cfg['pro_line']}</p>
 <p>{PLAY_BTN.format(pos='after-questions')}</p>
-<p class="muted ios"><!--ios--></p>
+<p class="muted ios"><!--ios:after-questions--></p>
 </section>"""
 
 
@@ -1380,7 +1395,7 @@ def appcta(cfg, block):
     pos = kv.get("pos", "inline")
     return (f'<aside class="appcta" aria-label="{E(cfg["name"])} app"><img src="~/favicon.svg" width="44" height="44" alt="">'
             f'<div><p><strong>{kv["title"]}</strong></p><p>{kv["text"]}</p>'
-            f'<p>{PLAY_BTN.format(pos=pos)}</p><p class="sub">{cfg.get("appcta_sub", "")} · <!--ios--></p></div></aside>')
+            f'<p>{PLAY_BTN.format(pos=pos)}</p><p class="sub">{cfg.get("appcta_sub", "")} · <!--ios:{pos}--></p></div></aside>')
 
 
 def expand(app, cfg, path, body, meta):
@@ -1449,7 +1464,9 @@ def expand(app, cfg, path, body, meta):
         if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and (not fb_wider(path) or meta.get("chrome") == "train"):
             body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
-    body = body.replace("<!--ios-->", cfg.get("ios_line", IOS_LINE))
+    body = re.sub(r"<!--ios(?::([\w-]+))?-->", lambda m: cfg.get("ios_line", IOS_LINE).replace("{pos}", m.group(1) or "top"), body)
+    if cfg.get("web_url"):   # Sparkwise in the browser; rel as on Play links (play_rel): tracked URLs are not for crawlers
+        body = re.sub(r'href="~web:([\w-]+)"', lambda m: f'href="{E(web_link(cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
     body = fill_counts(body, cfg.get("bundle"))
     # old hard-coded store links get a referrer too
     plain = re.escape(play(cfg["pkg"]))
