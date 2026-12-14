@@ -180,3 +180,9 @@ button.btn.ghost{border:1.5px solid var(--line)}
 .qa-key li{margin:0 0 10px}.qa-key .src{font-size:.875rem;color:var(--muted)}
 .print-only{display:none}
 @media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:11pt}a{color:inherit;text-decoration:none}header.site,.sticky,.skip,.actions,.btn,.shot,.shots,.appcta,.cta,.mm-bar,.toc{display:none!important}main:has(.qa-print)>:not(.qa-print){display:none}.qa-print .print-only{display:block}.screen-only{display:none}.qa-q>li,.qa-key li{break-inside:avoid}.qa-print h3{break-after:avoid}footer.site{border:0;padding:8px 0 0}footer.site p:not(:first-child){display:none}}
+.get{display:inline-flex;flex-wrap:wrap;gap:10px;vertical-align:middle}
+.band .btn.web{background:var(--play);color:var(--on-play)}
+.pitch .get{flex:none}
+.sticky .get,.sticky .btn{flex:none}
+.sticky .btn{padding:0 12px}
+@media (max-width:480px){.sticky img{display:none}.sticky .wrap{gap:8px}.sticky .btn{padding:0 10px;font-size:.875rem}}

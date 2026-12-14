@@ -5,7 +5,7 @@
     python3 tools/build.py            # writes sparkwise/ bluebell/ hivis/ tickover/ fareback/ burnerwise/
 
 Goal (owner decision 27/11/2026): conversion. Every page sends visitors to the Google Play
-listing: the app's own look, a Play button above the fold, app screenshots, CTAs after the
+listing (Sparkwise since 14/12/2026: to the browser version first and the Play listing, sw_two_routes()): the app's own look, a Play button above the fold, app screenshots, CTAs after the
 content, a sticky mobile bar, and every Play link carries an install referrer (see play_link()).
 
 Sources (edit these, never the generated <app>/ files):
@@ -171,14 +171,44 @@ def play_link(cfg, path, pos):
 
 
 def web_link(cfg, path, pos):
-    """Sparkwise in the browser (on sale through Stripe since 13/12/2026, ~/Code/sparkwise/docs/web-sales.md): the secondary
-    route for iPhone and computer visitors, next to the Play button, which stays the main call to action. Tagged with the
-    same source, page and position names as the Play referrer."""
+    """Sparkwise in the browser (on sale through Stripe since 13/12/2026, ~/Code/sparkwise/docs/web-sales.md). Since the owner
+    decision of 14/12/2026 it is one of the two equal routes: every Play button gets a "Start in your browser" button before
+    it (sw_two_routes()). Tagged with the same source, page and position names as the Play referrer."""
     camp = campaign_slug(path)
     if UTM_POSITION_IN_CAMPAIGN:
         camp = f"{camp}--{pos}"
     return cfg["web_url"] + "?" + urllib.parse.urlencode(
         {"utm_source": cfg["host"], "utm_medium": "site", "utm_campaign": camp, "utm_content": pos})
+
+
+# Two routes on Sparkwise (owner decision 14/12/2026: "the site must sell through the web too"): wherever a page offers the
+# Google Play app it offers the browser version first, because the browser works for every visitor (iPhone, iPad, computer,
+# Android) and Play only for Android. The sites carry no scripts (CSP), so the order cannot change per device.
+WEB_BTN = "Start in your browser"
+_PLAY_TEXT_GENERIC = {"get it on google play", "get sparkwise on google play"}
+
+
+def sw_two_routes(body):
+    """Every `btn play` button becomes a pair (browser button first); every Play text link gets the browser route beside
+    it, unless its paragraph already offers one (a `~web:` link). Same position tag on both."""
+    def btn(m):
+        pos, play_btn, web = m.group(1), m.group(0), WEB_BTN
+        lead = re.fullmatch(r"(.+?): (?:get )?Sparkwise on Google Play", m.group(2).strip())
+        if lead:   # "Practise for it: Sparkwise on Google Play" -> "Practise for it in your browser" + "Get it on Google Play"
+            web = f"{lead.group(1)} in your browser"
+            play_btn = f'<a class="btn play" href="~play:{pos}">Get it on Google Play</a>'
+        return f'<span class="get"><a class="btn web" href="~web:{pos}">{web}</a> {play_btn}</span>'
+    body = re.sub(r'<a class="btn play" href="~play:([\w-]+)"[^>]*>(.*?)</a>', btn, body, flags=re.S)
+
+    def txt(m):
+        start, end = body.rfind("<p", 0, m.start()), body.find("</p>", m.end())
+        if "~web:" in body[max(start, 0):end if end > 0 else m.end()]:   # the paragraph already offers the browser
+            return m.group(0)
+        pos, label = m.group(1), m.group(2)
+        if strip_tags(label).strip().lower() in _PLAY_TEXT_GENERIC:
+            return f'<a href="~web:{pos}">{WEB_BTN}</a> or <a href="~play:{pos}">get it on Google Play</a>'
+        return f'{m.group(0)} (or <a href="~web:{pos}">in your browser</a>)'
+    return re.sub(r'<a href="~play:([\w-]+)"(?: rel="[^"]*")?>(.*?)</a>', txt, body, flags=re.S)
 
 
 SOURCES = {
@@ -254,16 +284,18 @@ SITES = {
         nav=[("home", "Home", ""), ("exam", "18th Edition", "18th-edition-exam/"), ("ecs", "ECS HS&E", "ecs-hse-assessment/"),
              ("exams", "All 12 exams", "exams/"), ("practice", "Practice", "practice/"), ("guide", "Free guide", "electrician-exams-guide/"),
              ("a4", "Amendment 4", "amendment-4/"), ("faq", "FAQ", "faq/")],
-        pitch="Practise for the 18th Edition and the ECS HS&amp;E on your phone: {{count:bs7671+ecs-hse}} original questions, timed mock exams and worked calculations.",
+        pitch="Practise for the 18th Edition and the ECS HS&amp;E on your phone or computer: {{count:bs7671+ecs-hse}} original questions, timed mock exams and worked calculations.",
         # Price wording (owner decision 05/12/2026, live on Google Play with 1.3.0): one year of access for one payment, it
         # does not renew. Never "pay once", "one-off", "lifetime", "subscription" or "monthly" (docs/seo-strategy.md).
         sticky_sub="Free to try · 1 year from £7.99",
         appcta_sub="Free to try · 18th Edition + ECS HS&amp;E: £12.99 for 1 year, it does not renew",
-        pro_line="The 18th Edition + ECS HS&amp;E unlock is £12.99 for 1 year of access: every question, every mock exam and every worked solution for both exams. One payment; it does not renew.",
+        pro_line="The 18th Edition + ECS HS&amp;E unlock is £12.99 for 1 year of access: every question, every mock exam and every worked solution for both exams. One payment; it does not renew. Same price in your browser.",
         paid_name="a year of access",
-        # The browser version (13/12/2026): not on the App Store yet, so this is the iPhone visitor's route. Never claim the App Store.
+        # The browser version (on sale since 13/12/2026; one of the two equal routes since 14/12/2026, sw_two_routes()). Not on
+        # the App Store yet: never claim it. ios_line sits under the button pair, so it explains the browser button, no link.
         web_url="https://app.sparkwiseapp.co.uk/",
-        ios_line='On iPhone or a computer? <a href="~web:{pos}">Use Sparkwise in your browser</a>.',
+        ios_line="The browser version needs no download: use it on an iPhone, iPad or computer.",
+        footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
         screens={
             "01-home": ("Prepare for the 18th Edition", "Sparkwise home screen with a readiness score, the days left to the exam and today's practice"),
             "02-exams": ("ECS test and 18th Edition", "Choosing the ECS HS&E assessment, the 18th Edition exam or both in Sparkwise"),
@@ -302,7 +334,7 @@ SITES = {
 <li>Works offline. No ads, no account.</li>
 </ul>
 <!--shots-->
-<p><strong>Free:</strong> two full topics in each exam, three questions in every other topic, one full mock and one short mock for each exam, a Find it fast round, the maximum Z<sub>s</sub> calculator and checklists.<br><strong>18th Edition + ECS HS&amp;E, £12.99 for 1 year:</strong> every question, every mock exam and every worked solution, for both exams. One payment. Access for 12 months from the day you buy. It does not renew.</p>
+<p><strong>Free:</strong> two full topics in each exam, three questions in every other topic, one full mock and one short mock for each exam, a Find it fast round, the maximum Z<sub>s</sub> calculator and checklists.<br><strong>18th Edition + ECS HS&amp;E, £12.99 for 1 year:</strong> every question, every mock exam and every worked solution, for both exams. One payment. Access for 12 months from the day you buy. It does not renew.<br>{{sw:where}}</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small">Also in Sparkwise, each sold on its own: <a href="~/pat-testing-exam-2377/">PAT 2377</a>, <a href="~/ev-charging-exam-2921/">EV 2921-34</a>, <a href="~/inspection-testing-exam-2391/">2391</a>, <a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a>, <a href="~/am2-knowledge-test/">AM2 knowledge test</a>, <a href="~/ewa-entry-test/">EWA entry test</a> and <a href="~/solar-pv-battery-exam-2922-2923/">solar PV and battery storage</a>, or <a href="~/exams/">all {{count:exams}} exams for {{price:all}} for 1 year</a>.</p>
 <p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
@@ -501,6 +533,11 @@ SITES = {
 PRO_PRICE = "£12.99"
 # The terms line of the 1.3.0 paywall on Google Play (~/Code/sparkwise/docs/yearly-access-2026-12-05.md, section 4).
 SW_TERMS = "One payment. Access for 12 months from the day you buy. It does not renew."
+# Owner decision 14/12/2026 (two routes): the browser shop sells the same products at the same prices (its deploy refuses a
+# price that differs from ~/Code/sparkwise/config/sparkwise.json; sw_price_guard() checks the site against both), and a
+# purchase unlocks only the version it was made in (terms of sale, section 7).
+SW_WHERE = "Same price in your browser and on Google Play; a purchase unlocks the version you buy it in."
+SITES["sparkwise"]["cta"] = SITES["sparkwise"]["cta"].replace("{{sw:where}}", SW_WHERE)
 ALL_EXAMS_PRICE = "£24.99"
 C_G = "https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/"
 PACKS = {
@@ -567,6 +604,29 @@ PACKS = {
 }
 
 
+def sw_price_guard():
+    """Owner decision 14/12/2026 (two routes): the site names one price per unlock for both routes, so it must equal the
+    Google Play price (`1y` products of ~/Code/sparkwise/config/sparkwise.json PRODUCTS) and the browser shop's price
+    (~/Code/sparkwise/web/shop/shop.json, the shop's source of truth). Stops the build on any difference. When a price
+    changes: the app repo first (config, stores, shop.json, terms of sale), then PRO_PRICE, ALL_EXAMS_PRICE and PACKS here."""
+    cfgf, shopf = os.path.join(SPARKWISE, "config", "sparkwise.json"), os.path.join(SPARKWISE, "web", "shop", "shop.json")
+    if not (os.path.exists(cfgf) and os.path.exists(shopf)):
+        raise SystemExit(f"sparkwise: price guard needs {cfgf} and {shopf}")
+    want = {frozenset(["ecs-hse", "bs7671"]): PRO_PRICE, frozenset(["*"]): ALL_EXAMS_PRICE,
+            **{frozenset(p["exams"]): p["price"] for p in PACKS.values()}}
+    play_prices, web_prices = {}, {}
+    for entry in json.load(open(cfgf))["PRODUCTS"].split(";"):
+        pid, exams, gbp, term, sale = entry.split("|")
+        if term == "1y" and "android" in sale.split(","):
+            play_prices[frozenset(exams.split(","))] = gbp
+    for prod in json.load(open(shopf))["products"]:
+        web_prices[frozenset(prod["exams"])] = f"£{prod['price_pence'] / 100:.2f}"
+    for exams, gbp in want.items():
+        for where, got in (("Google Play (config/sparkwise.json)", play_prices), ("the browser shop (web/shop/shop.json)", web_prices)):
+            if got.get(exams) != gbp:
+                raise SystemExit(f"sparkwise: site price {gbp} for {sorted(exams)} differs from {where}: {got.get(exams)}")
+
+
 def price(key):
     return {"pro": PRO_PRICE, "all": ALL_EXAMS_PRICE}.get(key) or PACKS[key]["price"]
 
@@ -588,7 +648,7 @@ def pack_cfg(cfg, key):
                  + ("" if one else " for each exam"))
     pro_line = (f"The {p['unlock']} unlock is {p['price']} for 1 year of access: every question and every mock for {scope}. "
                 f"Or get All exams, {ALL_EXAMS_PRICE} for 1 year: all {{{{count:exams}}}} exams in Sparkwise, and any exam added during your year. "
-                f"One payment; it does not renew.")
+                f"One payment; it does not renew. Same price in your browser.")
     cta = f'''<section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise {p['what']} in the Sparkwise app</h2></div>
 <p>{{{{count:{k}}}}} original questions for {p['what']}, each with an explanation and where to look, and {p['mocks']}. Spaced review brings back the questions you got wrong.</p>
@@ -597,7 +657,7 @@ def pack_cfg(cfg, key):
 <li>The same app has the 18th Edition, the ECS HS&amp;E and every other exam: <a href="~/exams/">see all {{{{count:exams}}}}</a>.</li>
 </ul>
 <!--shots-->
-<p><strong>Free:</strong> {free_line}.<br><strong>{p['unlock']}, {p['price']} for 1 year:</strong> every question and every mock for {scope}.<br><strong>All exams, {ALL_EXAMS_PRICE} for 1 year:</strong> all {{{{count:exams}}}} exams in Sparkwise, and any exam added during your year.<br>{SW_TERMS}</p>
+<p><strong>Free:</strong> {free_line}.<br><strong>{p['unlock']}, {p['price']} for 1 year:</strong> every question and every mock for {scope}.<br><strong>All exams, {ALL_EXAMS_PRICE} for 1 year:</strong> all {{{{count:exams}}}} exams in Sparkwise, and any exam added during your year.<br>{SW_TERMS}<br>{SW_WHERE}</p>
 <p>''' + PLAY_BTN.format(pos="footer") + '''</p>
 <p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''
@@ -637,7 +697,7 @@ PRICE_SHOTS = {"08-results", "24-pat-paywall", "33-am2-paywall", "43-ewa-paywall
 # Since 1.3.0 (05/12/2026) these images show wording the app no longer uses ("Pay once", "Lifetime", "One-off"): no Sparkwise
 # page shows them (shots_strip and shot_img skip them). Replace with 1.3.0 paywall screens if wanted later.
 SITES["sparkwise"]["retired_shots"] = PRICE_SHOTS
-OPEN_PRICE_LINE = "The rest unlock in the app: see Google Play for the current price."
+OPEN_PRICE_LINE = "The rest unlock in the app: see Google Play or the browser version for the current price."
 
 
 def open_cfg(cfg, meta):
@@ -675,7 +735,7 @@ def open_cfg(cfg, meta):
 <p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''
     return dict(cfg, offer="open", cta=cta, pro_line=OPEN_PRICE_LINE, shots=shots, paid_name="an unlock in the app",
-                sticky_sub="Free to try on Android", appcta_sub="Free to try · current price on Google Play")
+                sticky_sub="Free to try in your browser or on Android", appcta_sub="Free to try · current price in the app")
 
 
 OPEN_BANNED = re.compile(r"pay once|paid once|one-off|one off|lifetime|no subscription|no time limit|keep it forever|"
@@ -928,7 +988,15 @@ SW_OPEN_CSS = (
     "main:has(.qa-print)>:not(.qa-print){display:none}.qa-print .print-only{display:block}.screen-only{display:none}"
     ".qa-q>li,.qa-key li{break-inside:avoid}.qa-print h3{break-after:avoid}footer.site{border:0;padding:8px 0 0}"
     "footer.site p:not(:first-child){display:none}}\n")
-SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS
+# Two routes (14/12/2026): the browser button and the Play button side by side, wrapping as a pair on phones.
+SW_ROUTES_CSS = (
+    ".get{display:inline-flex;flex-wrap:wrap;gap:10px;vertical-align:middle}\n"
+    ".band .btn.web{background:var(--play);color:var(--on-play)}\n"
+    ".pitch .get{flex:none}\n"
+    ".sticky .get,.sticky .btn{flex:none}\n.sticky .btn{padding:0 12px}\n"
+    "@media (max-width:480px){.sticky img{display:none}.sticky .wrap{gap:8px}.sticky .btn{padding:0 10px;font-size:.875rem}}\n"
+)
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS
 
 
 CSS = """:root{color-scheme:light dark;%(light)s;%(band)s}
@@ -1464,6 +1532,8 @@ def expand(app, cfg, path, body, meta):
         if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and (not fb_wider(path) or meta.get("chrome") == "train"):
             body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
+    if cfg.get("web_url"):   # Sparkwise: the browser route beside every Play route (owner decision 14/12/2026)
+        body = sw_two_routes(body)
     body = re.sub(r"<!--ios(?::([\w-]+))?-->", lambda m: cfg.get("ios_line", IOS_LINE).replace("{pos}", m.group(1) or "top"), body)
     if cfg.get("web_url"):   # Sparkwise in the browser; rel as on Play links (play_rel): tracked URLs are not for crawlers
         body = re.sub(r'href="~web:([\w-]+)"', lambda m: f'href="{E(web_link(cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
@@ -1535,12 +1605,19 @@ def page(app, cfg, path, meta, body, crumbs=None):
         org = {"@type": "Organization", "@id": url + "#org", "name": "Kodfu Bilisim", "email": EMAIL}
         lds.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": url + "#app", "name": cfg["name"],
                     **({"alternateName": cfg["alt_names"]} if cfg.get("alt_names") else {}),
-                    "description": desc, "operatingSystem": "Android", "applicationCategory": cfg["category"],
+                    "description": desc, "operatingSystem": "Android, Web browser" if cfg.get("web_url") else "Android",
+                    "applicationCategory": cfg["category"],
                     "url": url, **({"downloadUrl": play(cfg["pkg"]), "installUrl": play(cfg["pkg"]), "sameAs": same} if on_store else {}),
                     "inLanguage": "en-GB", **({"image": f"https://{host}/{cfg['og_image']}"} if cfg.get("og_image") else {}),
                     **({"offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}} if app != "tickover" else {}),
                     "publisher": org, "author": {"@id": url + "#org"},
                     **({"featureList": cfg["feature_list"]} if cfg.get("feature_list") else {})})
+        if cfg.get("web_url"):   # Sparkwise in the browser (14/12/2026): the same app as a web application, free to try
+            lds.append({"@context": "https://schema.org", "@type": "WebApplication", "@id": url + "#web-app",
+                        "name": f"{cfg['name']} in your browser", "url": cfg["web_url"], "browserRequirements": "A recent web browser",
+                        "operatingSystem": "Any (web browser)", "applicationCategory": cfg["category"], "inLanguage": "en-GB",
+                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+                        "publisher": {"@id": url + "#org"}})
         lds.append({"@context": "https://schema.org", "@type": "WebSite", "@id": url + "#site", "name": cfg["name"],
                     **({"alternateName": cfg["alt_names"]} if cfg.get("alt_names") else {}),
                     "url": url, "inLanguage": "en-GB", "publisher": {"@id": url + "#org"}, "about": {"@id": url + "#app"}})
@@ -1566,7 +1643,11 @@ def page(app, cfg, path, meta, body, crumbs=None):
         top = f'<div class="hero">{hero}</div>'
     elif promote:
         pitch = fill_counts(meta.get("pitch") or cfg["pitch"], cfg.get("bundle"))
-        if live:
+        if live and cfg.get("web_url"):   # Sparkwise: both routes, the browser first (owner decision 14/12/2026)
+            top = (f'<div class="pitch"><p>{pitch}</p><span class="get">'
+                   f'<a class="btn web" href="{E(web_link(cfg, path, "hero"))}" rel="nofollow noopener">{WEB_BTN}</a> '
+                   f'<a class="btn play" href="{E(play_link(cfg, path, "hero"))}">Get it on Google Play</a></span></div>')
+        elif live:
             top = (f'<div class="pitch"><p>{pitch}</p>'
                    f'<a class="btn play" href="{E(play_link(cfg, path, "hero"))}">Get it on Google Play</a></div>')
         else:   # before launch the header offers the free questions on the site instead of a dead store link
@@ -1577,7 +1658,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
         sticky = (f'<div class="sticky" role="complementary" aria-label="Get {E(cfg["name"])}"><div class="wrap">'
                   f'<img src="{pre}favicon.svg" width="36" height="36" alt="">'
                   f'<span class="s-txt"><strong>{E(cfg["name"])}</strong><small>{meta.get("sticky") or cfg["sticky_sub"]}</small></span>'
-                  f'<a class="btn play" href="{E(play_link(cfg, path, "sticky"))}">Get it on Google Play</a></div></div>\n')
+                  + (f'<a class="btn web" href="{E(web_link(cfg, path, "sticky"))}" rel="nofollow noopener">Use in browser</a>'
+                     if cfg.get("web_url") else "")
+                  + f'<a class="btn play" href="{E(play_link(cfg, path, "sticky"))}">'
+                  + ('Google Play' if cfg.get("web_url") else 'Get it on Google Play') + '</a></div></div>\n')
     body_class = ' class="home"' if hero else ""
     doc = play_rel(f"""<!doctype html>
 <html lang="en-GB">
@@ -1614,7 +1698,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 </main>
 <footer class="site"><div class="wrap">
 <p>{cfg['disclaimer']}</p>
-<p><a href="{home}">{'Home' if cfg['nav'][0][1] == 'Home' else 'Support'}</a> · {relink(cfg.get('footer_links', ''), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p><a href="{home}">{'Home' if cfg['nav'][0][1] == 'Home' else 'Support'}</a> · {relink(cfg.get('footer_links', ''), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · {cfg.get('footer_legal', '')}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim{footer_date}</p>
 </div></footer>
 {sticky}<!--/email_off-->
@@ -3389,6 +3473,7 @@ def build(app):
         write(out, path, page(app, cfg, path, meta, body, crumbs))
     extra = None
     if app == "sparkwise":
+        sw_price_guard()
         extra = sparkwise_practice(cfg, out)
     if app == "hivis":
         extra = hivis_practice(cfg, out)

@@ -1,9 +1,13 @@
 # Conversion strategy and daily routine (Kodfu UK app sites)
 
-Owner decision 27/11/2026 (latest): **conversion is the only goal** ("bizim yegane hedefimiz dönüşüm,
-sistemi buna göre kurgula"). A site, page or change is judged only by Google Play installs and Pro
-purchases it produces, never by traffic, impressions or rankings on their own. SEO is the way people
-arrive; the page's job is to send them to the Play listing. A daily scheduled task
+Owner decision 27/11/2026: **conversion is the only goal** ("bizim yegane hedefimiz dönüşüm,
+sistemi buna göre kurgula"). A site, page or change is judged only by the installs and purchases it produces, never by
+traffic, impressions or rankings on their own. SEO is the way people arrive; the page's job is to send them to the app.
+For Bluebell, HiVis, Burnerwise and FareBack that means the Play listing (Play installs and Pro purchases). **For
+Sparkwise (owner decision 14/12/2026: "şimdi web sitesi sadece google play uygulamasına yönelik, bunun biz webden de
+satışına yönelik yapmamız lazım, onun için siteyi baştan sona düzenle") it means two routes:** the browser version at
+`https://app.sparkwiseapp.co.uk/` (browser starts and web purchases through Stripe) and the Play listing (Play installs
+and purchases); see "Sparkwise: two routes" below. A daily scheduled task
 (`kodfu-apps-seo-gunluk`) works on this with full authority and never asks the owner. This file is what
 that routine reads first on every run. Newer monthly reviews in `docs/seo-reviews/` override the
 priorities below; the run log is `docs/seo-log.md`.
@@ -12,7 +16,7 @@ priorities below; the run log is `docs/seo-log.md`.
 
 | Host | App (Google Play) | Goal | Weight |
 |---|---|---|---|
-| `https://sparkwiseapp.co.uk/` | Sparkwise `com.kodfu.sparkwise` (12 exams since 1.2.0: 18th Edition C&G 2382-26, ECS HS&E, 2391-52/-50/-51, AM2 knowledge, EWA entry test, PAT 2377, EV 2921-34, ECS ESU, solar PV 2922 + battery 2923) | Play installs → an unlock: Pro £12.99 (18th Edition + ECS HS&E), one exam £7.99 or £9.99, All exams £24.99. The only app with a sale (25/11/2026). | **Lead: most runs** |
+| `https://sparkwiseapp.co.uk/` | Sparkwise `com.kodfu.sparkwise` (12 exams since 1.2.0: 18th Edition C&G 2382-26, ECS HS&E, 2391-52/-50/-51, AM2 knowledge, EWA entry test, PAT 2377, EV 2921-34, ECS ESU, solar PV 2922 + battery 2923) | Two routes since 14/12/2026: browser starts and web purchases (Stripe) plus Play installs → an unlock: 18th Edition + ECS HS&E £12.99, one exam £7.99 or £9.99, All exams £24.99 for 1 year, the same price on both routes. The only app with a sale (25/11/2026). | **Lead: most runs** |
 | `https://bluebell.kodfu.com/` | Bluebell `com.kodfu.bluebell` (Life in the UK Test) | Play installs → Pro (£6.99). Very crowded market: win high-intent long-tail searches. | Second |
 | `https://hivis.kodfu.com/` | HiVis `com.kodfu.hivis` (CITB HS&E test for the CSCS card) | Play installs → Pro (£5.99). Test-level and topic practice searches. | Third |
 | `https://fareback.co.uk/` (fareback.kodfu.com 301s here since 29/11/2026) | FareBack `com.kodfu.fareback` (Delay Repay claims; live rail data since 27/11/2026) | Play installs → Pro (£12.99 a year). Full rail passenger-rights site since 28/11/2026: one page per train company and per right. | Raised 08/12/2026 (owner: the site is how people find FareBack, see "Owner 08/12/2026" below); still after Sparkwise |
@@ -33,6 +37,11 @@ installers and the conversion rate per page and per button; Play Console orders 
 show Pro purchases. Search Console shows how many people reach each page. The funnel per page is:
 GSC clicks → listing visitors (UTM) → installers → Pro. The weakest step is where the work goes.
 Never add analytics, cookies or scripts to measure more: the apps declare "Data not collected".
+Sparkwise browser links carry the same names as query tags (`?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`),
+but **nothing reads them yet** (14/12/2026): the web app ignores the tags and its server keeps no visitor logs. Until the app
+side records them, web conversions are read only in total: Stripe payments (Granta Intella Ltd dashboard, or
+`~/Code/sparkwise/docs/web-sales.md`, "Check a purchase") and Vantage `purchase_success` events from the web build. A run can
+compare web sales before and after a change, never per page or button.
 
 ## What to work on (priority order, until a monthly review says otherwise)
 
@@ -70,6 +79,14 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
 
 ## Hard rules (owner conventions; breaking one is a failed run)
 
+- **Sparkwise: two routes (14/12/2026).** Wherever a Sparkwise page offers Google Play it also offers the browser version,
+  browser first: a `btn play` button always stands as a pair with "Start in your browser" (`sw_two_routes()` adds it, so
+  write fragments with the Play button only), a Play text link always has the browser route beside it, and the header and
+  sticky bar carry both. iPhone, iPad and computer visitors are never left with only a Play button. Copy never assumes "the
+  app" means an Android download ("on Google Play or in your browser"); pages whose search intent is "online" or "at home"
+  lead with the browser version. A purchase unlocks only the version it is made in (browser or Play) and progress does not
+  move between them; never say otherwise. No App Store or iPhone app claim until Sparkwise is live there.
+
 - Never imply official status; no logos; never copy BS 7671, the Life in the UK handbook, CITB/ECS/City &
   Guilds question banks or official text. Questions shown on the sites come only from the apps' shipped
   bundles (`~/Code/sparkwise/app/assets/content/sparkwise.json`, `~/Code/exam-apps/app/assets/content/<brand>.json`); ids marked `verify: true` in
@@ -92,6 +109,28 @@ Never add analytics, cookies or scripts to measure more: the apps declare "Data 
   1.1.0 / FareBack 1.0.1 updates have been out about a week (≈ from 05/12/2026), the coordinator turns
   Pages off. The routine only reports when that point looks reached.
 
+## Sparkwise: two routes (owner decision 14/12/2026)
+
+Recorded in `~/Code/sparkwise/AGENTS.md`, "Owner decisions", 14/12/2026; replaces, for Sparkwise, the 27/11/2026 rule that
+pages send visitors only to the Play listing. What it means on the site (built 14/12/2026, `docs/seo-log.md`):
+- **Buttons:** "Start in your browser" then "Get it on Google Play" (a button labelled "<lead>: Sparkwise on Google Play"
+  becomes "<lead> in your browser" and "Get it on Google Play"); sticky bar "Use in browser" and "Google Play". Both links
+  carry the page and position (`web_link()`, `play_link()`). No scripts, so the order is the same on Android.
+- **Prices:** one price per unlock for both routes. Source of truth: `~/Code/sparkwise/config/sparkwise.json` (`PRODUCTS`,
+  Play `1y`) and `~/Code/sparkwise/web/shop/shop.json` (the shop; its deploy refuses a price that differs from the config).
+  **When a price changes**, the app repo changes first (config, stores, `shop.json`, terms of sale), then on this site
+  `PRO_PRICE`, `ALL_EXAMS_PRICE` and `PACKS` in `tools/build.py` and any price typed in `src/sparkwise/*.html` (grep `£`);
+  `sw_price_guard()` stops the build until the site matches both. Free pages (`offer: open`) stay price-free.
+- **Facts the copy may use** (from `~/Code/sparkwise/docs/web-sales.md` and the terms of sale): sold by Granta Intella Ltd,
+  paid on Stripe's page by card, Apple Pay or Google Pay; 1 year of access, does not renew; a licence code (SW-XXXX-XXXX-XXXX)
+  shown after paying and on Stripe's receipt restores access in any browser or device ("Enter a licence code"); lost code:
+  hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
+  kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
+  offline use of the browser version, an iPhone app.
+- **Measuring:** Play as before; browser: totals only (see "Measuring conversion").
+- **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
+  node for the browser version (free offer, no ratings).
+
 ## Sparkwise free pages and price wording (owner decisions 05/12/2026)
 
 Recorded in `~/Code/sparkwise/AGENTS.md`, "Owner decisions", 05/12/2026: (1) free site pages and a free guide that keep
@@ -107,7 +146,7 @@ same day, so the earlier "no app price, details open" rule is replaced:
   "every exam we add later". "Lifetime" / "for life" only where the home page, `/exams/`, `/faq/` and `/terms/` explain that
   earlier lifetime buyers keep their unlocks. `lint_sw_price()` in `tools/build.py` stops the build on any of these.
   Do not call the £12.99 unlock "Pro" in new copy (the app names it "ECS HS&E + 18th Edition").
-- **Free pages (`offer: open`)** stay price-free ("free to try", "see Google Play for the current price"; `lint_open()`), as
+- **Free pages (`offer: open`)** stay price-free ("free to try", "see Google Play or the browser version for the current price"; `lint_open()`), as
   before; they may name the terms where a visitor would ask, but do not need to.
 - Paywall screenshots (`PRICE_SHOTS`) show the old lifetime paywall and are retired from every Sparkwise page.
 

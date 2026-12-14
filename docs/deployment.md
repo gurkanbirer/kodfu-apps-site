@@ -76,16 +76,23 @@ Obfuscation on sparkwiseapp.co.uk otherwise rewrote `mailto:` links to `/cdn-cgi
 ## Conversion system and Play install referrer (27/11/2026)
 
 Owner decision 27/11/2026 (`~/Code/exam-apps/AGENTS.md`): the only goal is Google Play installs and Pro
-purchases. Every page has the app's colours and mark in the header, a one-line pitch and a Play button
+purchases (for Sparkwise since 14/12/2026 also browser starts and web purchases, `docs/seo-strategy.md`). Every page has the app's colours and mark in the header, a one-line pitch and a Play button
 above the fold (on phones a sticky bottom bar, CSS only, hidden from 760px up), CTAs inside and after
 the content, and app screenshots (`src/<app>/screens/*.webp`, 480×853, made from
 `~/Code/sparkwise/store/sparkwise/screenshots/android/`, `~/Code/exam-apps/store/<app>/screenshots/android/`). Question counts in CTAs come from the shipped
 bundles at build time (`{{count:…}}` tokens), never typed by hand. No App Store links while the iOS
-release is on hold; pages say "Android now; iPhone version not yet available." Sparkwise instead (13/12/2026, the browser
-version on sale through Stripe, `~/Code/sparkwise/docs/web-sales.md`): `<!--ios[:<position>]-->` becomes "On iPhone or a
-computer? Use Sparkwise in your browser", a secondary link next to the Play button, made by `web_link()` (`~web:<position>`
-in fragments) and tagged `?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`.
-The Play button stays the main call to action; never claim the App Store until Sparkwise is live there.
+release is on hold; pages say "Android now; iPhone version not yet available." **Sparkwise sells two routes (owner
+decision 14/12/2026, replaces the 13/12/2026 secondary link):** the browser version (`https://app.sparkwiseapp.co.uk/`, on
+sale through Stripe since 13/12/2026, `~/Code/sparkwise/docs/web-sales.md`) and Google Play. `sw_two_routes()` in
+`tools/build.py` turns every `btn play` button in a Sparkwise page into a pair, "Start in your browser" first and the Play
+button second, and puts the browser route beside every Play text link; the header pitch (760px and up) and the mobile
+sticky bar ("Use in browser", "Google Play") carry both. The browser link is made by `web_link()` (`~web:<position>` in
+fragments) with the same page and position names as the Play referrer:
+`?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`. The order is
+the same on every device (no scripts). `<!--ios[:<position>]-->` is now a plain line under the pair ("The browser version
+needs no download ..."). Prices: one price per unlock for both routes; `sw_price_guard()` stops the build if
+`PRO_PRICE`, `ALL_EXAMS_PRICE` or `PACKS` differ from `~/Code/sparkwise/config/sparkwise.json` (Play `1y`) or
+`~/Code/sparkwise/web/shop/shop.json` (the shop). Never claim the App Store until Sparkwise is live there.
 
 Every Play link is made by `play_link()` in `tools/build.py`. Never type a store URL in a fragment:
 write `href="~play:<position>"` (a plain store URL is rewritten with position `inline`).

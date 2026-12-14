@@ -20,5 +20,6 @@ Edit `src/<app>/` and run `python3 tools/build.py`; never edit the generated `<a
 `python3 tools/linkcheck.py <app>` checks every internal link and anchor (`--live` also every sitemap URL on the host).
 Hosting, DNS, certificates and how to deploy: `docs/deployment.md`.
 Plain static HTML/CSS, en-GB, light/dark, no scripts, cookies, analytics or trackers.
-Goal: Google Play installs and Pro purchases (owner decision 27/11/2026). Every Play link carries an
-install referrer naming the page and the button; the scheme and where to read it: `docs/deployment.md`.
+Goal: Google Play installs and Pro purchases (owner decision 27/11/2026); for Sparkwise since 14/12/2026 also the
+browser version and its web shop (two routes, browser button first; `docs/seo-strategy.md`). Every Play and browser link
+names the page and the button; the scheme and where to read it: `docs/deployment.md`.
