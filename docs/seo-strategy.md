@@ -114,7 +114,7 @@ compare web sales before and after a change, never per page or button.
 Recorded in `~/Code/sparkwise/AGENTS.md`, "Owner decisions", 14/12/2026; replaces, for Sparkwise, the 27/11/2026 rule that
 pages send visitors only to the Play listing. What it means on the site (built 14/12/2026, `docs/seo-log.md`):
 - **Buttons:** "Start in your browser" then "Get it on Google Play" (a button labelled "<lead>: Sparkwise on Google Play"
-  becomes "<lead> in your browser" and "Get it on Google Play"); sticky bar "Use in browser" and "Google Play". Both links
+  becomes "<lead> in your browser" and "Get it on Google Play"); sticky bar "Start in browser" and "Google Play" (since the 14/12 conversion design). Both links
   carry the page and position (`web_link()`, `play_link()`). No scripts, so the order is the same on Android.
 - **Prices:** one price per unlock for both routes. Source of truth: `~/Code/sparkwise/config/sparkwise.json` (`PRODUCTS`,
   Play `1y`) and `~/Code/sparkwise/web/shop/shop.json` (the shop; its deploy refuses a price that differs from the config).
@@ -130,6 +130,40 @@ pages send visitors only to the Play listing. What it means on the site (built 1
 - **Measuring:** Play as before; browser: totals only (see "Measuring conversion").
 - **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
   node for the browser version (free offer, no ratings).
+
+## Sparkwise page pattern: conversion design (owner 14/12/2026)
+
+Owner 14/12/2026 (recorded in `~/Code/sparkwise/AGENTS.md`): "abi bizim ana sayfamız sparkwiseapp.co.uk ... insanlar oraya
+gidiyor zaten doğrusu da bu" (sparkwiseapp.co.uk is the storefront, not the app subdomain) and "siteyi de adam et
+conversiona odaklansın" (the design must be conversion focused). Built in the shared templates (`SW_DESIGN_CSS`,
+`sw_layout()`, `sw_nudge()` and `sparkwise_practice()` in `tools/build.py`; home `src/sparkwise/index.html`). Keep it:
+- **One primary action per screen.** The browser button ("Start in your browser", `btn web`, brand yellow, arrow) is the
+  primary action everywhere: it works for every visitor (Android, iPhone, iPad, computer) with nothing to install, and
+  most visitors come from Google on a phone wanting to practise now. Google Play is always next to it as the secondary
+  action (outlined, a play mark). Other links in a button row (`btn ghost`) show as plain text links. Sticky bar on phones:
+  only the two buttons.
+- **Top panel.** On every page whose first button row (`<p class="actions">`) comes before the first `<h2>`, the crumb,
+  h1, lead, buttons and the price line after them (`<p class="facts">`) are wrapped in one panel (`.intro`), and on
+  phones the header pitch is hidden there (the sticky bar carries both routes). A new page keeps that order: h1, lead,
+  actions with the Play button (the pair is made by `sw_two_routes()`), facts.
+- **Independence notice:** still on every page, whole and unchanged, but as a calm grey note after the top panel (or
+  before the first section, or at the end of a page with neither), never a yellow box above the offer. The home page
+  places it in "Who makes Sparkwise" with `<!--notice-->`. The footer disclaimer stays.
+- **Practice topic pages:** button row under the lead (`top`), a slim browser-first nudge after question 4
+  (`mid-questions`), the "You've seen 10 of N" card after the questions (`after-questions`).
+- **After-questions and closing cards** (`.aq`, `.cta`) are dark brand bands: the moment a visitor has tried questions.
+- **Home order:** hero (benefit headline, the proof line: question count, real-format timed mocks, Amendment 4; the two
+  buttons; "Free to try · No account · Nothing to install in the browser"; the home screenshot) → "Which exam are you
+  sitting?" tiles (to each exam's page: the browser app cannot open on one exam by link, it always starts with onboarding)
+  → How it works (3 steps, screenshots) → Prices (four cards, each with a button and a Play link; All exams marked "Best
+  value per exam", true at £24.99 for 12 exams; the terms line, seller, terms of sale and refunds under the cards; the
+  full free and unlock lists in a details block) → features → the 12 exams → 18th Edition vs ECS table → Who makes
+  Sparkwise → guides → what is new → common questions → closing card → legal.
+- **New positions** (Play referrer and browser tags): home `plan-free`, `plan-18th-ecs`, `plan-one`, `plan-all`,
+  `how-it-works`; practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
+  `after-questions`, `home-screens`, `new-exams` and the rest are unchanged.
+- **Never:** reviews, ratings, user counts, pass rates, guarantees, countdowns, popups or anything a script would need.
+  Titles and meta descriptions were not changed by this design (the 12/12 to 14/12 CTR tests run on).
 
 ## Sparkwise free pages and price wording (owner decisions 05/12/2026)
 

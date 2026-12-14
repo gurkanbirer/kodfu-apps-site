@@ -996,7 +996,92 @@ SW_ROUTES_CSS = (
     ".sticky .get,.sticky .btn{flex:none}\n.sticky .btn{padding:0 12px}\n"
     "@media (max-width:480px){.sticky img{display:none}.sticky .wrap{gap:8px}.sticky .btn{padding:0 10px;font-size:.875rem}}\n"
 )
-SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS
+# Conversion design (owner 14/12/2026: "siteyi de adam et conversiona odaklansın"; docs/seo-strategy.md, "Sparkwise page
+# pattern"). One clear next step per screen: the browser button is the primary action (works for every visitor, nothing to
+# install), Google Play the secondary one (outlined, a play mark); "ghost" buttons become plain links; the top of every page
+# (crumb, h1, lead, buttons, price line) is one panel; the "after the questions" and closing cards are dark brand bands;
+# the independence notice is a calm note after the first screen, not a yellow warning on top. Phone first (390 px).
+SW_DESIGN_CSS = (
+    "body{font-size:1.0625rem}\n"
+    ".btn{min-height:50px;border-radius:12px;gap:8px}\n"
+    ".btn.web{background:var(--play);color:var(--on-play);box-shadow:inset 0 -2px 0 rgba(0,0,0,.16);font-size:1.0625rem}\n"
+    ".btn.web::after{content:'\\2192';font-weight:800}\n"
+    ".btn.play{background:transparent;color:var(--fg);border:1.5px solid var(--muted);font-weight:700}\n"
+    ".btn.play::before{content:'';width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}\n"
+    ".band .btn.play,.sticky .btn.play,.aq .btn.play,.cta .btn.play{background:transparent;color:var(--on-band);border:1.5px solid rgba(255,255,255,.5)}\n"
+    ".band .btn.web,.sticky .btn.web{background:var(--play);color:var(--on-play)}\n"
+    ".btn.web:hover{filter:brightness(1.05)}.btn.play:hover{border-color:currentColor}\n"
+    ".get{display:flex;flex-wrap:wrap;gap:10px;align-items:center}\n"
+    ".actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}\n"
+    ".actions .get{flex:1 1 100%;margin-bottom:6px}\n"
+    ".actions .btn.ghost{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}\n"
+    ".band .actions .btn.ghost{color:var(--on-band)}\n"
+    ".intro{background:var(--chip);border:1px solid var(--line);border-radius:20px;padding:16px 18px 6px;margin:0 0 24px}\n"
+    ".intro h1{margin-top:4px}.intro .crumb{margin-bottom:4px}\n"
+    ".intro .lead{font-size:1.125rem}\n"
+    ".intro .facts,.hero .micro{font-size:.9375rem;color:var(--muted);margin:6px 0 12px}\n"
+    ".micro{font-size:.9375rem;font-weight:600;margin:4px 0 8px}\n"
+    ".hero .micro{color:var(--band-muted)}\n"
+    ".notice{background:transparent;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;color:var(--muted);font-size:.875rem;line-height:1.5;padding:10px 14px;margin:20px 0}\n"
+    ".notice strong{color:var(--fg)}\n"
+    ".aq,.cta{background:linear-gradient(180deg,var(--band),var(--band2));color:var(--on-band);border:1px solid var(--band-line);border-radius:20px;padding:20px}\n"
+    ".aq a,.cta a{color:var(--on-band)}.aq .muted,.cta .muted,.aq .ios,.cta .ios{color:var(--band-muted)}\n"
+    ".aq h2,.cta h2{color:var(--on-band)}.cta .shot{border-color:var(--band-line)}\n"
+    ".appcta{border-radius:16px}\n"
+    ".nudge{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}\n"
+    ".nudge p{margin:0;flex:1 1 260px;font-weight:600}\n"
+    # home: exam chooser, how it works, plans
+    ".tiles{list-style:none;margin:14px 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}\n"
+    ".tiles li{margin:0;max-width:none}\n"
+    ".tiles a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:84px;height:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);text-decoration:none}\n"
+    ".tiles a:hover{border-color:var(--accent)}\n"
+    ".tiles strong{font-size:1.0625rem;line-height:1.25}.tiles span{font-size:.8125rem;line-height:1.35;color:var(--muted)}\n"
+    ".tiles .main a{border-color:var(--accent)}\n"
+    ".steps{list-style:none;counter-reset:st;margin:14px 0;padding:0;display:grid;gap:12px}\n"
+    ".steps li{counter-increment:st;position:relative;margin:0;padding:2px 0 2px 52px;max-width:none}\n"
+    ".steps li::before{content:counter(st);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--play);color:var(--on-play);font-weight:800;display:flex;align-items:center;justify-content:center}\n"
+    ".plans{gap:12px}\n"
+    ".plan{position:relative;display:flex;flex-direction:column}\n"
+    ".plan .price{font-size:1.75rem;line-height:1.1;margin:2px 0 10px}.plan .price small{font-size:.9375rem;font-weight:600;color:var(--muted)}\n"
+    ".plan ul{flex:1}.go{margin:0}.go .btn{width:100%}.go .small{display:block;margin-top:6px;text-align:center}\n"
+    ".nudge .go{flex:1 1 260px}\n"
+    ".plan.pro{border:2px solid var(--play);box-shadow:0 6px 24px rgba(0,0,0,.08)}\n"
+    ".plan.pro h3{margin-top:12px}\n"
+    ".badge{position:absolute;top:-12px;left:16px;background:var(--play);color:var(--on-play);font-size:.8125rem;font-weight:800;padding:3px 10px;border-radius:999px}\n"
+    ".terms-line{font-size:.9375rem}\n"
+    ".hero .lead{font-size:1.1875rem;color:var(--on-band)}\n"
+    ".hero .actions{margin:18px 0 4px}\n"
+    ".hero .get .btn{min-height:54px}\n"
+    # phones: a compact header, full-width buttons, the panel instead of the header pitch
+    "@media (max-width:759px){header.site{margin-bottom:16px}.brand{margin:8px 0 6px;gap:10px}.brand svg,.brand .mark{width:36px;height:36px;border-radius:9px}"
+    ".brand strong{font-size:1.125rem}.brand small{font-size:.8125rem}nav.main ul{padding-bottom:8px}nav.main a{min-height:40px;padding:0 12px;font-size:.875rem}"
+    "body:has(.intro) .pitch{display:none}.get .btn{flex:1 1 100%}.sticky .get .btn{flex:none}"
+    ".hero{padding:4px 0 24px;gap:12px}.hero h1{font-size:1.75rem;margin:6px 0 10px}.hero .lead{font-size:1.0625rem}.hero .shot{width:min(210px,56vw)}"
+    ".intro{margin-left:-6px;margin-right:-6px;padding:14px 14px 4px}.intro h1{font-size:1.5rem}.intro .lead{font-size:1.0625rem}.intro .facts{font-size:.875rem}"
+    ".btn.web{font-size:1rem;padding:0 16px}"
+    ".sticky .s-txt{display:none}.sticky .btn{flex:1 1 auto;padding:0 10px;font-size:.9375rem}.sticky .btn.web{flex:1.4 1 auto}}\n"
+    "@media (min-width:640px){.tiles{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:1fr 1fr}}\n"
+    "@media (min-width:900px){.home .tiles{grid-template-columns:repeat(5,1fr)}}\n"
+    "@media (min-width:760px){.hero{grid-template-columns:1fr 280px}.hero .shot{width:280px}.hero h1{font-size:2.5rem;line-height:1.12}.actions .get{flex:0 1 auto}}\n"
+    "@media (prefers-color-scheme:dark){.plan.pro{box-shadow:none}.btn.web{box-shadow:none}}\n"
+)
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS
+
+
+def sw_layout(body, notice):
+    """Sparkwise page layout (conversion design 14/12/2026). The top of a page, from the start up to the first button row
+    (`<p class="actions">`) and the price line after it (`<p class="facts">`), becomes one panel (`.intro`) if it comes before
+    the first section; the independence notice follows the panel (or sits where the page puts `<!--notice-->`), so the first
+    thing a visitor sees is the offer for this exam, and the notice is still on every page."""
+    if "<!--notice-->" in body:
+        return body.replace("<!--notice-->", notice), ""
+    m = re.match(r'(\s*.*?<p class="actions">.*?</p>(?:\s*<p class="facts">.*?</p>)*)', body, re.S)
+    if m and not re.search(r'<h2|<div class="toc"|<ol class="qs"', m.group(1)):
+        return f'<div class="intro">\n{m.group(1).strip()}\n</div>\n{notice}' + body[m.end():], ""
+    h = re.search(r'<h2|<div class="toc"|<section', body)
+    if h and h.start() > 0 and not body[:h.start()].strip().startswith("<h2"):
+        return body[:h.start()] + notice + body[h.start():], ""
+    return body.rstrip() + "\n" + notice, ""
 
 
 CSS = """:root{color-scheme:light dark;%(light)s;%(band)s}
@@ -1636,6 +1721,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         f'<li><a href="{relink_href(href, path)}"{cur if key == nav_key else ""}>{E(label)}</a></li>'
         for key, label, href in cfg["nav"])
     notice = f'<p class="notice">{cfg["notice"]}</p>\n'
+    if app == "sparkwise":   # conversion design (owner 14/12/2026): see sw_layout()
+        body, notice = sw_layout(body, notice)
     footer_date = "" if "Last updated" in body else f" · Last updated {ddmmyyyy(updated)}"
     home = pre
     top = ""
@@ -1658,7 +1745,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
         sticky = (f'<div class="sticky" role="complementary" aria-label="Get {E(cfg["name"])}"><div class="wrap">'
                   f'<img src="{pre}favicon.svg" width="36" height="36" alt="">'
                   f'<span class="s-txt"><strong>{E(cfg["name"])}</strong><small>{meta.get("sticky") or cfg["sticky_sub"]}</small></span>'
-                  + (f'<a class="btn web" href="{E(web_link(cfg, path, "sticky"))}" rel="nofollow noopener">Use in browser</a>'
+                  + (f'<a class="btn web" href="{E(web_link(cfg, path, "sticky"))}" rel="nofollow noopener">Start in browser</a>'
                      if cfg.get("web_url") else "")
                   + f'<a class="btn play" href="{E(play_link(cfg, path, "sticky"))}">'
                   + ('Google Play' if cfg.get("web_url") else 'Get it on Google Play') + '</a></div></div>\n')
@@ -1735,9 +1822,9 @@ def hint(q):
     return "Choose one answer"
 
 
-def render_questions(qs, source_label="Source"):
+def render_questions(qs, source_label="Source", start=1):
     out = ['<ol class="qs">']
-    for i, q in enumerate(qs, 1):
+    for i, q in enumerate(qs, start):
         letters = "ABCDEFGH"
         opts = "".join(f"<li>{E(o)}</li>" for o in q["options"])
         correct = sorted(q["correct"])
@@ -1866,6 +1953,15 @@ SW_PRACTICE_SEO = {
 }
 
 
+NUDGE_AT = 4   # practice pages: a slim browser-first nudge after the 4th question (conversion design 14/12/2026)
+
+
+def sw_nudge(text, pos):
+    """A slim call to action between questions: the browser button with a Google Play text link beside it."""
+    return (f'<div class="nudge"><p>{text}</p><p class="go"><a class="btn web" href="~web:{pos}">Keep practising in your browser</a>'
+            f' <span class="small">or <a href="~play:{pos}">get it on Google Play</a></span></p></div>')
+
+
 def sparkwise_practice(cfg, out):
     files = load_bundle("sparkwise")
     PER = 10
@@ -1890,8 +1986,11 @@ def sparkwise_practice(cfg, out):
             body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › <a href="~/practice/#{slug}">{E(short)}</a></p>
 <h1>{seo.get('h1') or E(t['title']) + ': free ' + E(short) + ' practice questions'}</h1>
 <p class="lead">{E(t['summary'])}</p>
-<p class="muted">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}</p>
-{render_questions(qs, label)}
+<p class="actions"><a class="btn play" href="~play:top">Practise all {{{{count:{exam_id}/{t['id']}}}}} questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#q1">Try {len(qs)} free questions below</a></p>
+<p class="facts">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}</p>
+{render_questions(qs[:NUDGE_AT], label)}
+{sw_nudge(f"Getting the hang of it? Sparkwise has all {{{{count:{exam_id}/{t['id']}}}}} questions in this topic, plus timed mock exams.", "mid-questions") if len(qs) > NUDGE_AT else ""}
+{render_questions(qs[NUDGE_AT:], label, NUDGE_AT + 1) if len(qs) > NUDGE_AT else ""}
 <!--after-questions:{exam_id}/{t['id']} shown={len(qs)}-->
 {notes_html(tf.get('notes'))}
 <h2 id="more">More {E(short)} topics</h2>
@@ -1916,7 +2015,8 @@ def sparkwise_practice(cfg, out):
     bs, ecs = files["manifest.bs7671.json"], files["manifest.ecs-hse.json"]
     body = f"""<h1>Free 18th Edition and ECS HS&amp;E practice questions</h1>
 <p class="lead">{total} free practice questions by topic for the 18th Edition (City &amp; Guilds 2382-26, BS 7671:2018+A4:2026) and the ECS Health, Safety and Environmental assessment, each with the answer and an explanation.</p>
-<p class="muted">Free, with no sign-up and nothing saved. Every question is original and comes from the Sparkwise app, which has all {{{{count:bs7671+ecs-hse}}}}; only questions we have checked are published. No app or website can show you the real exam questions.</p>
+<p class="actions"><a class="btn play" href="~play:top">Practise every exam: Sparkwise on Google Play</a> <a class="btn ghost" href="#18th-edition">18th Edition topics</a> <a class="btn ghost" href="#ecs-hse">ECS HS&amp;E topics</a> <a class="btn ghost" href="#more-exams">Other exams</a></p>
+<p class="facts">Free, with no sign-up and nothing saved. Every question is original and comes from the Sparkwise app, which has all {{{{count:bs7671+ecs-hse}}}}; only questions we have checked are published. No app or website can show you the real exam questions.</p>
 <div class="toc"><a href="#18th-edition">18th Edition topics</a> · <a href="#ecs-hse">ECS HS&amp;E topics</a> · <a href="#more-exams">2391, AM2, EWA, PAT, EV, ESU, solar PV</a></div>
 <h2 id="18th-edition">18th Edition practice (BS 7671:2018+A4:2026)</h2>
 <p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book.</p>
