@@ -47,7 +47,7 @@ Fragment placeholders (all optional):
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
   Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
                              gives price-free chrome and a lint that stops the build on "pay once" wording, "official" or dashes;
-                             <!--minimock:<exam>[/<topic>] n=10 [min=20] [kind=lookup] [ids=..] [title="..."]--> a script-free
+                             <!--minimock:<exam>[/<topic>] n=10 [min=20] [kind=lookup] [ids=..] [title="..."] [books="..."]--> a script-free
                              timed mini mock; <!--sources\nTitle | Publisher | https://… | DD/MM/YYYY\n--> dated sources card;
                              <!--byline--> who wrote the page; <!--shortmock-->…<!--/shortmock--> app copy gated on SW_SHORT_MOCK_LIVE
 FAQ items `<h3 class="faq-q">…</h3><div class="faq-a">…</div>` become FAQPage JSON-LD.
@@ -905,7 +905,7 @@ def minimock(cfg, path, spec, args, used, seq):
             if lookup else
             (f"The real-format mock in the app is {qc} questions in {duration(mock['minutes'])}; this is the same pace on {n}."
              if minutes == same_pace else f"You have {minutes} minutes for {n} questions.")
-            + " " + MM_BOOK_RULE.get(exam_id, MM_BOOK_RULE["open"] if mock.get("openBook") else MM_BOOK_RULE["closed"]))
+            + " " + (args.get("books") or MM_BOOK_RULE.get(exam_id, MM_BOOK_RULE["open"] if mock.get("openBook") else MM_BOOK_RULE["closed"])))
     pos = "after-drill" if lookup else "after-mock"
     checked_line = f" Checked against {E(checked['against'])} on {ddmmyyyy(checked['date'])}." if checked.get("date") else ""
     return f"""<form class="mm mm-t{minutes}" id="{mid}" aria-labelledby="{mid}-h">
