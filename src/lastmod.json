@@ -143,6 +143,10 @@
   "date": "2026-12-09",
   "hash": "d8c10afa228ec86b"
  },
+ "https://hivis.kodfu.com/book-citb-hse-test/": {
+  "date": "2026-12-19",
+  "hash": "cfaa4c175daaafcf"
+ },
  "https://hivis.kodfu.com/citb-mock-test/": {
   "date": "2026-12-09",
   "hash": "e7b2118c0d3b0186"
@@ -152,12 +156,12 @@
   "hash": "41e573850790d4fe"
  },
  "https://hivis.kodfu.com/guide/": {
-  "date": "2026-12-09",
-  "hash": "761807d7af848713"
+  "date": "2026-12-19",
+  "hash": "815c9ffc94dfd0b8"
  },
  "https://hivis.kodfu.com/health-and-safety-touch-screen-test/": {
-  "date": "2026-12-09",
-  "hash": "8df1843d8364f5a3"
+  "date": "2026-12-19",
+  "hash": "c5b943f681ef79a8"
  },
  "https://hivis.kodfu.com/practice/": {
   "date": "2026-12-09",
