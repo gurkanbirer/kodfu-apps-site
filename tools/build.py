@@ -238,8 +238,55 @@ def web_link(cfg, path, pos):
     camp = campaign_slug(path)
     if UTM_POSITION_IN_CAMPAIGN:
         camp = f"{camp}--{pos}"
-    return cfg["web_url"] + "?" + urllib.parse.urlencode(
-        {"utm_source": cfg["host"], "utm_medium": "site", "utm_campaign": camp, "utm_content": pos})
+    q = {"utm_source": cfg["host"], "utm_medium": "site", "utm_campaign": camp, "utm_content": pos}
+    if cfg.get("app_exam"):   # the exam travels with the visitor (owner 20/12/2026, sw_page_exam())
+        q["exam"] = sw_check_exam(cfg["app_exam"], path)
+    return cfg["web_url"] + "?" + urllib.parse.urlencode(q)
+
+
+# The exam travels with the visitor (owner decision 20/12/2026 evening, "Smooth web"): every browser link on a page about one
+# exam carries `exam=<the app's own exam id>`, so the browser version does not ask again which exam. The ids are the app's,
+# read from its content manifests (~/Code/sparkwise/content/sparkwise/manifest.<id>.json); an id the manifests do not have
+# stops the build. Which exam a page is about: meta `app-exam: <id>` (or `none`), else derived in sw_page_exam().
+_SW_EXAM_IDS = None
+
+
+def sw_exam_ids():
+    global _SW_EXAM_IDS
+    if _SW_EXAM_IDS is None:
+        ids = set()
+        for f in glob.glob(os.path.join(SPARKWISE, "content", "sparkwise", "manifest.*.json")):
+            d = json.load(open(f))
+            if isinstance(d, dict) and d.get("id"):
+                ids.add(d["id"])
+        if not ids:
+            raise SystemExit(f"sparkwise: no exam manifests under {SPARKWISE}/content/sparkwise (needed for exam= links)")
+        _SW_EXAM_IDS = ids
+    return _SW_EXAM_IDS
+
+
+def sw_check_exam(exam, path):
+    if exam not in sw_exam_ids():
+        raise SystemExit(f"sparkwise/{path}: exam id '{exam}' is not in the app's content manifests: {sorted(sw_exam_ids())}")
+    return exam
+
+
+SW_NAV_EXAM = {"exam": "bs7671", "a4": "bs7671", "ecs": "ecs-hse"}   # 18th Edition and ECS HS&E pages (meta `nav`)
+
+
+def sw_page_exam(path, meta):
+    """The app exam id a Sparkwise page is about, or None for pages about no single exam (home, chooser, guide, legal).
+    Order: meta `app-exam` (an id or `none`), the free page's `exam`, the pack's first exam, the 18th Edition and ECS nav."""
+    v = (meta.get("app-exam") or "").strip()
+    if v:
+        return None if v == "none" else v
+    if meta.get("nav") == "guide" or path in ("", "exams/", "faq/", "privacy/", "terms/", "practice/"):
+        return None
+    if meta.get("exam"):
+        return meta["exam"]
+    if meta.get("pack"):
+        return PACKS[meta["pack"]]["exams"][0]
+    return SW_NAV_EXAM.get(meta.get("nav", ""))
 
 
 # Two routes on Sparkwise (owner decision 14/12/2026: "the site must sell through the web too"): wherever a page offers the
@@ -822,11 +869,12 @@ def lint_open(path, doc):
 
 
 # Every Sparkwise page (05/12/2026, 1.3.0 on Google Play): price wording is "1 year of access ... it does not renew". The old
-# lifetime wording stops the build anywhere; "lifetime" and "for life" may appear only where the terms and FAQ explain what
-# earlier lifetime buyers keep (SW_LIFETIME_OK).
+# lifetime wording stops the build anywhere; "lifetime" and "for life" may appear only in the terms, which say what earlier
+# lifetime buyers keep (SW_LIFETIME_OK; since 20/12/2026 the one FAQ answer on it says it without those words, and the home
+# page, /exams/ and every selling page carry neither).
 SW_OLD_PRICE = re.compile(r"pay once|paid once|one-off|subscription|no time limit|£\s?\d+(?:\.\d\d)?\s+once|"
                           r"\{\{price:[\w|-]+\}\}\s+once|any exam (?:we add|added) later|every exam we add", re.I)
-SW_LIFETIME_OK = {"", "faq/", "exams/", "terms/"}
+SW_LIFETIME_OK = {"terms/"}
 
 
 def lint_sw_price(path, doc):
@@ -1656,7 +1704,14 @@ def expand(app, cfg, path, body, meta):
         qs = sample_questions(cfg["bundle"], m.group(1).split("|"), int(m.group(2) or 8), ids)
         shown[m.group(1)] = len(qs)
         used.update(q["id"] for q in qs)
-        return render_questions(qs)
+        if app != "sparkwise":
+            return render_questions(qs)
+        if len(qs) <= NUDGE_AT or nudged:   # Sparkwise page pattern: the slim nudge after question 4, once a page
+            return render_questions(qs, pick=True)
+        nudged.append(1)
+        return (render_questions(qs[:NUDGE_AT], pick=True) + "\n" + sw_nudge(sw_sample_nudge(m.group(1)), "mid-questions")
+                + "\n" + render_questions(qs[NUDGE_AT:], start=NUDGE_AT + 1, pick=True))
+    nudged = [1] if 'class="nudge"' in body else []
     body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?-->", sample, body)
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
     body = re.sub(r"<!--qa:(.*?)-->", lambda m: qa_block(cfg["bundle"], m.group(1), used), body, flags=re.S)
@@ -1733,6 +1788,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
     elif meta.get("pack"):
         cfg = pack_cfg(cfg, meta["pack"])
         crumbs = crumbs or [("All exams", f"https://{host}/exams/")]
+    if app == "sparkwise":   # exam= on every browser link of a page about one exam (owner 20/12/2026)
+        cfg = dict(cfg, app_exam=sw_page_exam(path, meta))
     body = expand(app, cfg, path, body, meta)
     body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack")))
     hero = ""
@@ -1907,7 +1964,9 @@ def hint(q):
     return "Choose one answer"
 
 
-def render_questions(qs, source_label="Source", start=1):
+def render_questions(qs, source_label="Source", start=1, pick=False):
+    if pick:
+        return render_pick_questions(qs, source_label, start)
     out = ['<ol class="qs">']
     for i, q in enumerate(qs, start):
         letters = "ABCDEFGH"
@@ -1929,6 +1988,85 @@ def render_questions(qs, source_label="Source", start=1):
             f'<p>{E(q.get("explanation", ""))}</p>{worked}{src}</details></li>')
     out.append("</ol>")
     return "\n".join(out)
+
+
+def render_pick_questions(qs, source_label="Source", start=1):
+    """Sparkwise sample questions that react (owner 20/12/2026, "Smooth web"): the options are real radio buttons (check
+    boxes for "Select TWO"), so a visitor can choose one with a tap or the keyboard and see at once whether it is right,
+    with the answer, the explanation and where to look. "Show the answer" (a check box) opens the same part without
+    choosing. No script: CSS :has() shows it (SW_PICK_CSS); a browser without :has() shows the answer open, as before.
+    Right and wrong are said in words, never by colour alone. The counter sends `question_reveal` once per question when
+    its answer is shown either way (tools/vantage-site.js)."""
+    letters = "ABCDEFGH"
+    out = ['<ol class="qs">']
+    for i, q in enumerate(qs, start):
+        correct = sorted(q["correct"])
+        n = len(correct)
+        multi = q["type"] == "multi" and n > 1
+        name = f"q{i}-{re.sub(r'[^A-Za-z0-9-]', '', q['id'])}"
+        typ = "checkbox" if multi else "radio"
+        key = ' class="k"'
+        opts = "".join(
+            f'<input type="{typ}" name="{name}" id="{name}-{j}"{key if j in correct else ""}>'
+            f'<label for="{name}-{j}"><b>{letters[j]}</b><span>{E(o)}</span></label>' for j, o in enumerate(q["options"]))
+        ans = ", ".join(f"{letters[c]}: {E(q['options'][c])}" for c in correct)
+        scen = f'<p class="scenario">{E(q["scenario"])}</p>' if q.get("scenario") else ""
+        worked = ""
+        w = q.get("worked")
+        if w:
+            steps = "".join(f"<li><strong>{E(s.get('title', ''))}:</strong> {E(s.get('body', ''))}</li>" for s in w.get("steps", []))
+            worked = (f'<div class="worked"><p><strong>Worked solution.</strong> Formula: {E(w.get("formula", ""))}</p>'
+                      f'<ol>{steps}</ol>' + (f'<p>Common mistake: {E(w["mistake"])}</p>' if w.get("mistake") else "") + "</div>")
+        src = f'<p class="src">{source_label}: {E(q["source"])}</p>' if q.get("source") else ""
+        out.append(
+            f'<li class="q pick n{n if multi else 1}" id="q{i}"><fieldset><legend class="hint">Question {i} · {hint(q)}</legend>'
+            f'{scen}<h3>{E(q["stem"])}</h3><div class="mo">{opts}</div>'
+            f'<p class="show"><input type="checkbox" id="{name}-show"><label for="{name}-show">'
+            f'<span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p>'
+            f'<div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p>'
+            f'<p class="ans"><strong>Answer</strong> {ans}</p><p>{E(q.get("explanation", ""))}</p>{worked}{src}</div>'
+            f'</fieldset></li>')
+    out.append("</ol>")
+    return "\n".join(out)
+
+
+def _pick_done(n):
+    """CSS selector part: n options chosen in one question (a radio question is answered by 1, "Select TWO" by 2)."""
+    return " ~ ".join(["input:checked"] * n)
+
+
+SW_PICK_CSS = (
+    "li.q.pick fieldset{border:0;margin:0;padding:0;min-width:0}\n"
+    "li.q.pick legend{padding:0;float:none}\n"
+    ".q.pick .show{margin:4px 0 0}\n"
+    ".q.pick .show input{position:absolute;opacity:0;width:1px;height:1px;margin:0}\n"
+    ".q.pick .show label{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent);"
+    "text-decoration:underline;text-underline-offset:3px;cursor:pointer}\n"
+    ".q.pick .show input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}\n"
+    ".q.pick .s-off,.q.pick .show input:checked+label .s-on{display:none}.q.pick .show input:checked+label .s-off{display:inline}\n"
+    ".q.pick .reveal{display:none;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}\n"
+    ".q.pick .m-ok,.q.pick .m-no{display:none;font-weight:700;margin:4px 0}.q.pick .m-ok{color:var(--ok)}.q.pick .m-no{color:var(--bad)}\n"
+    ".q.pick:has(.show input:checked) .reveal{display:block}\n"
+    + "".join(
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}) .reveal{{display:block}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}) .show{{display:none}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}):not(:has(.mo input:not(.k):checked)) .m-ok{{display:block}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}):has(.mo input:not(.k):checked) .m-no{{display:block}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}) .mo input.k+label{{border:2px solid var(--ok);background:var(--okbg)}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}) .mo input.k+label::after{{content:'Correct answer';color:var(--ok)}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}) .mo input.k:checked+label::after{{content:'Your answer: correct'}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}) .mo input:not(.k):checked+label{{border:2px solid var(--bad);background:var(--badbg)}}"
+        f".q.pick.n{n}:has(.mo {_pick_done(n)}) .mo input:not(.k):checked+label::after{{content:'Your answer: not right';color:var(--bad)}}\n"
+        for n in (1, 2, 3))
+    + ".q.pick .mo input:checked+label{border-color:var(--accent)}\n"
+    # an old browser without :has(): the answer stays open, as it was before the options could be chosen
+    + "@supports not selector(:has(a)){.q.pick .reveal{display:block}.q.pick .show{display:none}}\n"
+    # phones (smoothness pass 20/12/2026): the verdict under the option, not squeezing it; nav pills 44 px high; a focused
+    # option or button is never scrolled under the sticky bar
+    "@media (max-width:759px){.mo label{flex-wrap:wrap}.mo input+label::after{flex:0 0 100%;padding-left:calc(1.5em + 10px);align-self:auto}"
+    "nav.main a{min-height:44px}html{scroll-padding-bottom:84px}}\n"
+)
+SITES["sparkwise"]["css_extra"] += SW_PICK_CSS
 
 
 def qa_block(brand, spec, used):
@@ -2077,6 +2215,13 @@ def sw_nudge(text, pos):
             f' <span class="small">or <a href="~play:{pos}">get it on Google Play</a></span></p></div>')
 
 
+def sw_sample_nudge(spec):
+    """The nudge line after question 4 of a sample (<!--sample:...-->) on an exam page."""
+    exams = spec.split("|")
+    label = OPEN_SCOPES[exams[0]]["label"] if len(exams) > 1 else E(facts("sparkwise")["exams"][exams[0]]["short"])
+    return f"Getting the hang of it? Sparkwise has all {{{{count:{spec}}}}} {label} questions, plus timed mock exams."
+
+
 def sparkwise_practice(cfg, out):
     files = load_bundle("sparkwise")
     PER = 10
@@ -2103,9 +2248,9 @@ def sparkwise_practice(cfg, out):
 <p class="lead">{E(t['summary'])}</p>
 <p class="actions"><a class="btn play" href="~play:top">Practise all {{{{count:{exam_id}/{t['id']}}}}} questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#q1">Try {len(qs)} free questions below</a></p>
 <p class="facts">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}</p>
-{render_questions(qs[:NUDGE_AT], label)}
+{render_questions(qs[:NUDGE_AT], label, pick=True)}
 {sw_nudge(f"Getting the hang of it? Sparkwise has all {{{{count:{exam_id}/{t['id']}}}}} questions in this topic, plus timed mock exams.", "mid-questions") if len(qs) > NUDGE_AT else ""}
-{render_questions(qs[NUDGE_AT:], label, NUDGE_AT + 1) if len(qs) > NUDGE_AT else ""}
+{render_questions(qs[NUDGE_AT:], label, NUDGE_AT + 1, pick=True) if len(qs) > NUDGE_AT else ""}
 <!--after-questions:{exam_id}/{t['id']} shown={len(qs)}-->
 {notes_html(tf.get('notes'))}
 <h2 id="more">More {E(short)} topics</h2>
@@ -2117,7 +2262,7 @@ def sparkwise_practice(cfg, out):
             meta = {"title": seo.get("title") or short_title(t['title'], short, "Sparkwise"),
                     "description": seo.get("description") or f"Free {short} practice questions on {t['title'].lower()}, with answers and explanations. "
                                    + ("BS 7671:2018+A4:2026, C&G 2382-26." if slug == "18th-edition" else "ECS Health, Safety & Environmental assessment."),
-                    "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY),
+                    "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY), "app-exam": exam_id,
                     "pitch": topic_pitch(cfg, "sparkwise", exam_id, t["id"], short),
                     "shots": ("05-worked,06-max-zs,04-question" if t["id"] == "design-calcs" else
                               "07-a4,04-question,03-mock" if t["id"] == "amendment-4" else

@@ -124,6 +124,15 @@ The other brand sites have no tracking: Play Console's referrer and Search Conso
 
 Recorded in `~/Code/sparkwise/AGENTS.md`, "Owner decisions", 14/12/2026; replaces, for Sparkwise, the 27/11/2026 rule that
 pages send visitors only to the Play listing. What it means on the site (built 14/12/2026, `docs/seo-log.md`):
+- **The exam travels with the visitor (owner 20/12/2026, "Smooth web").** Every browser link on a page about one exam carries
+  `exam=<the app's exam id>` after its `utm_*` tags (`web_link()`), so the browser version does not ask again which exam;
+  Google Play links stay as they are. Ids are the app's own, read from `~/Code/sparkwise/content/sparkwise/manifest.<id>.json`;
+  an unknown id stops the build (`sw_check_exam()`). Which exam: meta `app-exam: <id>` (or `none`), else the free page's
+  `exam`, else the pack's first exam, else `nav: exam`/`a4` = `bs7671`, `nav: ecs` = `ecs-hse` (`sw_page_exam()`). No exam:
+  home, `/exams/`, `/faq/`, `/practice/`, privacy, terms, the guide (`nav: guide`), `/free-mock-tests/`,
+  `/ecs-hse-vs-electrical-safety-unit/`. Pinned by meta: `/2391-51-exam/` and `/eicr-codes/` `cg2391-51`; the BS 7671 topic
+  guides (`nav: -`) `bs7671`. Two-exam products use the exam the page is about, else the first (2391 page `cg2391`, solar and
+  battery `cg2922`). A new exam page: check its `exam=` in the built links.
 - **Buttons:** "Start in your browser" then "Get it on Google Play" (a button labelled "<lead>: Sparkwise on Google Play"
   becomes "<lead> in your browser" and "Get it on Google Play"); sticky bar "Start in browser" and "Google Play" (since the 14/12 conversion design). Both links
   carry the page and position (`web_link()`, `play_link()`). No script changes the page, so the order is the same on Android.
@@ -133,7 +142,8 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   `PRO_PRICE`, `ALL_EXAMS_PRICE` and `PACKS` in `tools/build.py` and any price typed in `src/sparkwise/*.html` (grep `£`);
   `sw_price_guard()` stops the build until the site matches both. Free pages (`offer: open`) stay price-free.
 - **Facts the copy may use** (from `~/Code/sparkwise/docs/web-sales.md` and the terms of sale): sold by Granta Intella Ltd,
-  paid on Stripe's page by card, Apple Pay or Google Pay; 1 year of access, does not renew; a licence code (SW-XXXX-XXXX-XXXX)
+  paid on Stripe's page by card, or by Apple Pay or Google Pay where the visitor's device offers them (wallets depend on the
+  device and browser: the live test of 20/12/2026 saw only card on a computer, so never promise the wallets flatly); 1 year of access, does not renew; a licence code (SW-XXXX-XXXX-XXXX)
   shown after paying and on Stripe's receipt restores access in any browser or device ("Enter a licence code"); lost code:
   hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
   kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
@@ -161,7 +171,14 @@ conversiona odaklansın" (the design must be conversion focused). Built in the s
   before the first section, or at the end of a page with neither), never a yellow box above the offer. The home page
   places it in "Who makes Sparkwise" with `<!--notice-->`. The footer disclaimer stays.
 - **Practice topic pages:** button row under the lead (`top`), a slim browser-first nudge after question 4
-  (`mid-questions`), the "You've seen 10 of N" card after the questions (`after-questions`).
+  (`mid-questions`), the "You've seen 10 of N" card after the questions (`after-questions`). Since 20/12/2026 every page
+  whose `<!--sample:-->` shows more than four questions gets the same nudge after question 4 (once a page, built in).
+- **Questions react (20/12/2026).** Sample and practice questions are real radio buttons ("Select TWO": check boxes): a tap
+  or the keyboard shows at once "Correct." or "Not this one.", the option marked in words ("Your answer: correct",
+  "Correct answer", "Your answer: not right") as well as colour, then the answer, explanation and where to look. "Show the
+  answer" still opens it without choosing. No script: CSS `:has()` (`render_pick_questions()`, `SW_PICK_CSS`); without
+  `:has()` the answer is simply open. The counter sends `question_reveal` once per question when its answer appears,
+  either way. Other brands keep the old cards.
 - **After-questions and closing cards** (`.aq`, `.cta`) are dark brand bands: the moment a visitor has tried questions.
 - **Home order:** hero (benefit headline, the proof line: question count, real-format timed mocks, Amendment 4; the two
   buttons; "Free to try · No account · Nothing to install in the browser"; the home screenshot) → "Which exam are you
@@ -169,7 +186,8 @@ conversiona odaklansın" (the design must be conversion focused). Built in the s
   → How it works (3 steps, screenshots) → Prices (four cards, each with a button and a Play link; All exams marked "Best
   value per exam", true at £24.99 for 12 exams; the terms line, seller, terms of sale and refunds under the cards; the
   full free and unlock lists in a details block) → features → the 12 exams → 18th Edition vs ECS table → Who makes
-  Sparkwise → guides → what is new → common questions → closing card → legal.
+  Sparkwise → guides → common questions → closing card → legal. (The "What is new in 1.3.0" block left the home page on
+  20/12/2026: release notes do not help a visitor decide; its features sit in "Also in the app".)
 - **New positions** (Play referrer and browser tags): home `plan-free`, `plan-18th-ecs`, `plan-one`, `plan-all`,
   `how-it-works`; practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
   `after-questions`, `home-screens`, `new-exams` and the rest are unchanged.
@@ -188,8 +206,9 @@ same day, so the earlier "no app price, details open" rule is replaced:
   the app's own: "One payment. Access for 12 months from the day you buy. It does not renew." Prices: 18th Edition + ECS
   HS&E £12.99, 2391 £9.99, AM2 £9.99, every other exam £7.99, All exams £24.99 (any exam added during the year
   included). Never "pay once", "one-off", "£X once", "no subscription", "subscription", "monthly", "no time limit" or
-  "every exam we add later". "Lifetime" / "for life" only where the home page, `/exams/`, `/faq/` and `/terms/` explain that
-  earlier lifetime buyers keep their unlocks. `lint_sw_price()` in `tools/build.py` stops the build on any of these.
+  "every exam we add later". "Lifetime" / "for life" only in `/terms/` (owner 20/12/2026): the one FAQ answer for earlier buyers
+  (`/faq/#app-earlier-unlocks`) says it plainly without those words; the home page, `/exams/` and every selling page carry
+  neither. `lint_sw_price()` in `tools/build.py` stops the build on any of these.
   Do not call the £12.99 unlock "Pro" in new copy (the app names it "ECS HS&E + 18th Edition").
 - **Free pages (`offer: open`)** stay price-free ("free to try", "see Google Play or the browser version for the current price"; `lint_open()`), as
   before; they may name the terms where a visitor would ask, but do not need to.

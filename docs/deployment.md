@@ -135,7 +135,10 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   `/v/e`, so an outbound press is counted. Pages work fully without it (deferred, changes nothing on the page).
   Events: `pageview` (`entry`, `ref` host, `utm_*`), `cta_click` (`route` web or play, `pos` and `camp` read from the
   link's own tags: `utm_content`/`utm_campaign` of a browser link or of a Play link's `referrer`), `question_reveal` and
-  `mock_answer` (`q`, never the option), `nudge_view`.
+  `mock_answer` (`q`, never the option), `nudge_view`. Since 20/12/2026 sample questions react to a chosen option
+  (`render_pick_questions()`): `question_reveal` is sent once per question when its answer appears, by "Show the answer"
+  or by choosing an option, with the same `q` and nothing else. Browser links on exam pages also carry `exam=<app exam id>`
+  (not read by the counter; the browser version reads it).
 - **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js;
   connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
   `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access

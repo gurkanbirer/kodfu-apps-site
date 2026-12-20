@@ -59,6 +59,13 @@
   document.addEventListener('change', function (ev) {
     var i = ev.target;
     if (i && i.type === 'radio' && i.closest('form.mm')) once('mock_answer', i.closest('li.mq'));
+    // Sample questions that react (20/12/2026): the answer is shown by choosing an option or by "Show the answer" (both
+    // inputs); counted as question_reveal once, when the answer part is actually on screen.
+    var li = i && i.closest && i.closest('li.q');
+    if (li) {
+      var r = li.querySelector('.reveal');
+      if (r && getComputedStyle(r).display !== 'none') once('question_reveal', li);
+    }
   }, true);
   var nudge = document.querySelector('.nudge');
   if (nudge && w.IntersectionObserver) {
