@@ -81,7 +81,8 @@ The other brand sites have no tracking: Play Console's referrer and Search Conso
    301 the other (`docs/deployment.md`, "Moved Sparkwise pages"; done for the ECS practice pages on 12/12/2026); the 301
    is an nginx change, so the routine records the proposal in its log row and a site session makes it.
 4. **CTR fixes** from Search Console data: titles and meta descriptions that promise the practice
-   (free questions, mock exams, worked answers) to the query the page actually gets.
+   (free questions, mock exams, worked answers) to the query the page actually gets. For Sparkwise the weekly lists in
+   "Sparkwise Search Console: the routine and the passes" say which page is next.
 5. **Bluebell, HiVis, FareBack** content in that order, same rules: high-intent first.
 
 ## Hard rules (owner conventions; breaking one is a failed run)
@@ -200,31 +201,69 @@ Play production, rebuild and deploy (counts change); while a newer bundle is com
 `SPARKWISE=<export of the released commit>` (see the plan, section 1). Totals count `questions` plus `richQuestions` (order,
 type-the-number and picture items, as the app shows them); samples and mini mocks draw only from `questions`.
 
-## Sparkwise Search Console pass (owner 12/12/2026, "do all recommendations")
+## Sparkwise Search Console: the routine and the passes (owner 12/12/2026 and 20/12/2026)
 
-Findings (GSC data to 09/12/2026): impressions growing, clicks tiny, average position about 30; only niche pages convert
-(`/ewa-entry-test/` on page 1 at 10.9% CTR, `/pme-vs-pnb/` the best start); broad targets on pages 4 to 8;
-`/18th-edition-exam-questions/` "crawled, currently not indexed"; sitemap `lastmod` only ever 27/11 or 05/12; Play shows
-no install tagged with a site UTM yet. What changed (logged in `docs/seo-log.md`, 12/12/2026):
-- `/18th-edition-exam-questions/`: linked from the home hero and guide list, the top of `/18th-edition-exam/`, the mock
-  test, Amendment 4, resit, exam-only and look-up pages, the practice hub and all 16 18th Edition topic pages (it had two
-  links before); new section of 20 questions and answers by Part of BS 7671, none repeating the sample, printable.
-- `/ewa-entry-test/`: 22 printable EWA questions and answers (two per topic, both parts) for "ewa entry test questions
-  and answers pdf", ending in a Play box (`ewa-entry-test--inline-qa`); title and description unchanged (page 1, 10.9%).
-- CTR: titles and descriptions promise the free questions with the count on `/practice/ecs-hse/work-at-height/`,
-  `/practice/ecs-hse/manual-handling/` (`SW_PRACTICE_SEO` in `tools/build.py`), `/ev-charging-course-2921/` and
-  `/pme-vs-pnb/`.
-- ECS: `/ecs-health-and-safety-test-questions/` (two timed sets) merged into `/ecs-hse-mock-test/` (one page for "ecs mock
-  test / practice test / test questions"), nginx 301 from the old URL. `/which-ecs-test/`, `/is-the-ecs-test-hard/`,
-  `/ecs-test-online-at-home/` and `/ecs-hse-vs-electrical-safety-unit/` answer other questions and stay.
-- Sitemap `lastmod` per page from a content hash (`src/lastmod.json`).
-- Privacy page: in-app feedback section and the daily reminder line.
+Owner 20/12/2026 (recorded in `~/Code/sparkwise/AGENTS.md`): "SEO konsol optimizasyonunu da yap bu da önemli bizim için".
+Search Console is part of every Sparkwise run, for conversion: it says which searches show a page, Vantage (see
+"Measuring conversion") says whether the people who land press a button. Judge a page with both.
 
-Compare on or after 26/12/2026: is `/18th-edition-exam-questions/` indexed, with impressions; CTR of the four retitled
-pages against their 0 clicks; position of `/ecs-hse-mock-test/` for "ecs mock test", "ecs practice test", "ecs test
-questions" (was 50 to 60); `/ewa-entry-test/` CTR and queries containing "pdf"; then Play referrer rows
-`ewa-entry-test--inline-qa` and `18th-edition-exam-questions--*`. If a retitled page loses impressions at the same
-position, restore its old title only.
+**How to read it.** Claude in Chrome, a new tab of your own (never the owner's tabs), account `info.kodfu@gmail.com`,
+usually `https://search.google.com/u/1/search-console?resource_id=sc-domain%3Asparkwiseapp.co.uk` (try `/u/0/`, `/u/2/` if
+not). The interface is in Turkish. The performance tables hold every row in the page: read them with a script over
+`tr`/`td` (filters go in the URL: `&num_of_months=3`, `&breakdown=query|page|country|device`, `&page=!<full URL>` for one
+page, `&country=gbr`); a script result longer than 1,000 characters is cut and one that looks like a query string is
+blocked, so return it in chunks and never print `location.search`. Never use Removals or Disavow, never change owners,
+users or verification.
+
+**What to do and how often.**
+- Every run (a few minutes): the Pages report (a new "not indexed" reason or a jump in the count comes first), the last
+  7 days against the 7 before, and URL inspection plus "request indexing" for the page the run changed (and for any new
+  page the same day). The quota is about 10 requests a day: spend it by value.
+- Once a week (the first run of the week): the full query and page tables for the whole period and the last 28 days, all
+  countries and UK, phone and desktop. Rebuild three lists in the log row: **quick wins** (a page and query at position
+  4 to 20 with 10 or more impressions in 28 days and a CTR under 3%: fix the title and description in the searcher's
+  words, the title 50 to 60 characters, the description 140 to 155, saying what is free and the next step); **close**
+  (position 20 to 50 with 20 or more impressions: the page lacks the words in the title or H1, a direct answer at the top,
+  a question in its FAQ, or links in; fix one of those); **gaps** (impressions with no page that answers: a new niche page
+  only under "What to work on" item 3, honest about what we offer). Each run works the top item of one list.
+- Once a month (with the monthly review): sitemaps (status, last read, discovered count against the live page count;
+  resubmit after a large change), Core Web Vitals, HTTPS, Enhancements (breadcrumbs), Manual actions, Security issues,
+  Links (external and internal; pages with traction but few links in `<main>` get links with the searcher's words as
+  anchor text), Crawl stats (response codes; the 404s that are fine: `/app-ads.txt`, `apple-app-site-association`,
+  `/cdn-cgi/l/email-protection`), the brand searches "sparkwise", "sparkwise app", "sparkwise electrical" on Google UK.
+- Rules: one title change per page per 14 days, judged after 14 days and at least 50 impressions; if impressions fall at
+  the same position, restore the old title only. Do not touch a winner (`/ewa-entry-test/`: position about 6, CTR 15%).
+  The build drops " | Sparkwise" from titles longer than 60 characters, so write the title without counting on it.
+
+**Pass 12/12/2026** (data to 09/12): `/18th-edition-exam-questions/` given 25 links and a printable Q&A section;
+`/ewa-entry-test/` 22 printable questions and answers; CTR titles on `/practice/ecs-hse/work-at-height/`,
+`/practice/ecs-hse/manual-handling/` (`SW_PRACTICE_SEO`), `/ev-charging-course-2921/`, `/pme-vs-pnb/`; ECS question pages
+merged into `/ecs-hse-mock-test/` (301); sitemap `lastmod` from a content hash (`src/lastmod.json`).
+
+**Pass 20/12/2026** (data 26/11 to 18/12: 62 clicks, 4,110 impressions, CTR 1.5%, position 30.1; phone 17.9, desktop 41.3;
+only two sites link to us, the Play listing and kodfu.com; details in `docs/seo-log.md`): title suffix rule; `favicon.ico`,
+48 px PNG and apple-touch icon (`ICON_FILES`); home title and alternateName for the brand searches; 18th Edition topic
+titles "<topic>: 10 Free 18th Edition Questions" (`SW_18TH_TOPIC_NAMES`); new titles on `/ecs-test-online-at-home/`,
+`/which-ecs-test/`, `/ecs-hse-assessment/`, `/18th-edition-mock-test/`, the solar and PAT course pages; FAQs on
+`/amendment-4/`, `/rcd-protection/`, `/bathroom-zones/`; links to `/pme-vs-pnb/`, `/rcd-protection/` and others.
+
+**Compare** on or after 26/12/2026 (12/12 pass): is `/18th-edition-exam-questions/` indexed (validation of "crawled,
+not indexed" started 21/12/2026), CTR of the four 12/12 titles, `/ecs-hse-mock-test/` position for "ecs mock test",
+"ecs practice test", "ecs test questions" (was 50 to 60), `/ewa-entry-test/` queries with "pdf", Play rows
+`ewa-entry-test--inline-qa` and `18th-edition-exam-questions--*`. On or after 03/01/2027 (20/12 pass): CTR of the 16
+18th Edition topic pages (positions 5 to 9, 0 clicks before), "ecs exam" on `/ecs-test-online-at-home/` (was 7.0),
+`/which-ecs-test/` CTR and position for "ecs card" queries (was 39), "bs 7671 amendment 4" (was 26.6), the brand searches
+(we were 3rd for "sparkwise" and not in the top 8 for "sparkwise electrical"), and Vantage landings and presses for the
+same pages.
+
+**Left for the routine** (from the 20/12 pass, in this order): descriptions over 160 characters on
+`/18th-edition-exam-only/`, `/2391-51-exam/`, `/2391-52-assessment/`, `/ecs-hse-vs-electrical-safety-unit/`,
+`/eicr-codes/`, the six `/electrician-exams-guide/` pages, `/exams/`, `/experienced-worker-assessment/` (after its 16/12
+title is judged), `/is-the-ecs-test-hard/`; an RCD socket-outlet section on `/rcd-protection/` (BS 7288, only with a
+primary source; "rcd socket bs number" 5@11); a "which AM2 do I take: AM2, AM2S, AM2E" section on `/am2-knowledge-test/`
+(am2s 8@84, am2e 3@64); an honest "18th Edition course online: what is free" page (18th edition course online free
+14@79); the max Zs table near the top of `/max-zs/` ("max zs values table" at 55 to 70); whether 2377-22 was the earlier
+PAT qualification, with a source ("2377-22" 5@24).
 
 ## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
 
