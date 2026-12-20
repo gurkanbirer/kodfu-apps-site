@@ -1,13 +1,13 @@
 <!--meta
 title: Bathroom Zones 0, 1 and 2: IP Ratings and Sockets (701) | Sparkwise
 description: Bathroom zones under BS 7671 Section 701: zone 0, 1 and 2 sizes, IPX4 and IPX7, the 2.5 m socket rule, 30 mA RCDs, bonding and a worked example.
-updated: 2026-12-05
+updated: 2026-12-20
 nav: -
 pitch: Practise bathroom zones in Sparkwise: {{count:bs7671/special-wet-heat}} questions on bathrooms, pools, saunas and heating, each with an explanation and where to look in BS 7671.
 shots: 04-question,05-worked,03-mock
 -->
 <h1>Bathroom zones explained: zones 0, 1 and 2, IP ratings and sockets</h1>
-<p class="lead">Section 701 of BS 7671 splits a room with a bath or shower into zone 0 (inside the bath or shower tray), zone 1 (above it, normally up to 2.25 m from the floor) and zone 2 (a further 0.6 m out). Zone 0 equipment needs at least IPX7, zones 1 and 2 at least IPX4, every circuit of the room needs 30 mA RCD protection, and an ordinary socket-outlet must be at least 2.5 m horizontally from the edge of zone 1. Below: what may go where, bonding, and a worked "can I fit this here?" example.</p>
+<p class="lead">Section 701 of BS 7671 splits a room with a bath or shower into zone 0 (inside the bath or shower tray), zone 1 (above it, normally up to 2.25 m from the floor) and zone 2 (a further 0.6 m out). Zone 0 equipment needs at least IPX7, zones 1 and 2 at least IPX4, every circuit of the room needs 30 mA RCD protection, and an ordinary socket-outlet must be at least 2.5 m horizontally from the edge of zone 1, so a 13 A socket can never go in zone 2. Below: what may go where, bonding, and a worked "can I fit this here?" example.</p>
 
 <p class="actions"><a class="btn play" href="~play:top-topic">Practise bathroom zones: Sparkwise on Google Play</a> <a class="btn ghost" href="#sample">Try 4 free zone questions</a></p>
 <p class="facts">Free in the app: {{free:bs7671}} 18th Edition questions and one full 60-question mock. 18th Edition + ECS HS&amp;E unlock, {{price:pro}} for 1 year: all {{count:bs7671}} questions, including {{count:bs7671/special-wet-heat}} on bathrooms, pools, saunas and heating, every mock, plus the ECS health and safety test. It does not renew. <!--ios--></p>
@@ -101,6 +101,9 @@ pos: inline-bathroom-zones
 </div>
 
 <h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-zone2-socket">Can you have a plug socket in zone 2?</h3>
+<div class="faq-a"><p>Not an ordinary 230 V socket-outlet. In zone 2 only SELV socket-outlets (with the source outside the zones) and shaver supply units to BS EN 61558-2-5, where direct spray is unlikely, are allowed. A 13 A socket must be at least 2.5 m horizontally from the boundary of zone 1, which puts it well outside zone 2.</p></div>
+
 <h3 class="faq-q" id="faq-socket">Can you have a socket in a bathroom?</h3>
 <div class="faq-a"><p>Yes, if it is at least 2.5 m horizontally from the boundary of zone 1 and on a 30 mA RCD protected circuit. Older guides say 3 m: that was the figure before Amendment 2 (2022). A shaver supply unit to BS EN 61558-2-5, or a SELV socket-outlet, may go closer.</p></div>
 

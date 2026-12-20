@@ -338,7 +338,7 @@ SITES = {
     "sparkwise": dict(
         host="sparkwiseapp.co.uk", name="Sparkwise", tagline="UK electrician exam practice",
         pkg="com.kodfu.sparkwise", category="EducationalApplication", bundle="sparkwise", promote=True, og_image="assets/og.png",
-        alt_names=["Sparkwise app", "Sparkwise: UK electrician exam practice"],
+        alt_names=["Sparkwise app", "Sparkwise: UK electrician exam practice", "Sparkwise electrical exam app"],
         light="--bg:#FFFFFF;--fg:#14171C;--muted:#4A5260;--line:#E3E6EB;--card:#F6F7F9;--accent:#1D4ED8;--on-accent:#FFFFFF;--chip:#EEF2FF;--ok:#17733A;--okbg:#E7F4EC;--warnbg:#FFF3D6",
         dark="--bg:#0D1119;--fg:#ECEEF2;--muted:#B4BAC4;--line:#262D3A;--card:#161B26;--accent:#93C5FD;--on-accent:#0B1220;--chip:#1B2546;--ok:#4ADE80;--okbg:#10301C;--warnbg:#3A2A08",
         band="--band:#111827;--band2:#18233A;--on-band:#FFFFFF;--band-muted:#C9D1DE;--band-chip:rgba(255,255,255,.09);--band-hl:#FFC21A;--band-line:rgba(255,255,255,.12);--play:#FFC21A;--on-play:#111827",
@@ -1365,6 +1365,21 @@ def favicon(app, cfg):
             f'<text x="32" y="44" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">{cfg["name"][0]}</text></svg>')
 
 
+# Raster icons (Search Console pass 20/12/2026: Googlebot asked for /favicon.ico and got 404; search results on phones show a
+# site icon). Optional files in src/<app>/: favicon.ico (16/32/48), icon-48.png, apple-touch-icon.png (180).
+ICON_FILES = ("favicon.ico", "icon-48.png", "apple-touch-icon.png")
+
+
+def icon_tags(app, pre):
+    src = os.path.join(ROOT, "src", app)
+    tags = ""
+    if os.path.exists(os.path.join(src, "icon-48.png")):
+        tags += f'<link rel="icon" href="{pre}icon-48.png" sizes="48x48" type="image/png">\n'
+    if os.path.exists(os.path.join(src, "apple-touch-icon.png")):
+        tags += f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">\n'
+    return tags
+
+
 def ddmmyyyy(iso):
     y, m, d = iso.split("-")
     return f"{d}/{m}/{y}"
@@ -1728,6 +1743,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
     hero = relink(hero, path)
     body = re.sub(r'\s+style="[^"]*"', "", body)   # CSP: style-src 'self' (no inline styles)
     title = fill_counts(meta["title"], cfg.get("bundle"))
+    if app == "sparkwise" and title.endswith(" | Sparkwise") and len(title) > 60:
+        # Search Console pass 20/12/2026: Google cuts titles at about 60 characters, so the brand suffix goes only where it fits
+        # (Google shows the site name above the result anyway).
+        title = title[:-len(" | Sparkwise")]
     desc = fill_counts(meta.get("description", ""), cfg.get("bundle"))
     if app == "fareback":   # the same counts the body gets (the /routes/ description showed a raw {{routes}})
         for k, v in (("{{routes}}", len(fb_routes()["routes"])), ("{{operators}}", len(fb_ops()["operators"]))):
@@ -1835,7 +1854,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
+{icon_tags(app, pre)}<link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
 {track_tag(cfg, pre)}{ld}
 </head>
 <body{body_class}>
@@ -2019,6 +2038,36 @@ SW_PRACTICE_SEO = {
 }
 
 
+# Search Console pass 20/12/2026: the 18th Edition topic pages sat on Google's first page (positions 5 to 9) with no clicks and
+# a title that promised nothing ("<Topic> | 18th Edition"). Same idea as SW_PRACTICE_SEO: the searcher's topic words first,
+# then the free questions. Short names keep the title near 60 characters.
+SW_18TH_TOPIC_NAMES = {
+    "amendment-4": "Amendment 4 (A4:2026)", "definitions": "BS 7671 Definitions", "design-calcs": "Cable and Zs Calculations",
+    "devices-earthing": "Earthing and Bonding", "disturbances-isolation": "Isolation and Switching",
+    "general-characteristics": "General Characteristics", "inspection-testing": "Inspection and Testing",
+    "other-equipment": "Batteries and Safety Services", "part8-appendices": "Part 8 and Appendices",
+    "scope-principles": "Scope and Principles", "shock-protection": "Electric Shock Protection",
+    "special-energy": "Solar PV, PoE and EV Charging", "special-sites": "Farms, Caravans and Marinas",
+    "special-wet-heat": "Bathrooms, Pools and Saunas", "thermal-overcurrent": "Overcurrent Protection",
+    "wiring-systems": "Wiring Systems",
+}
+
+
+def sw_18th_topic_seo(t, n):
+    name = SW_18TH_TOPIC_NAMES.get(t["id"])
+    if not name:
+        return {}
+    return dict(title=f"{name}: {n} Free 18th Edition Questions",
+                description=f"{n} free 18th Edition questions on {sw_lower_name(name)}, with answers explained (2382-26, BS 7671 A4:2026). "
+                            f"Then all {{{{count:bs7671/{t['id']}}}}} in your browser or on Android.")
+
+
+def sw_lower_name(name):
+    """'Isolation and Switching' -> 'isolation and switching'; keeps BS, PV, PoE, EV, Zs, Part 8, Amendment 4 (A4:2026)."""
+    keep = lambda w: w in ("Zs", "Part", "Amendment", "BS") or any(c.isdigit() for c in w) or any(c.isupper() for c in w[1:])
+    return " ".join(w if keep(w) else w.lower() for w in name.split())
+
+
 NUDGE_AT = 4   # practice pages: a slim browser-first nudge after the 4th question (conversion design 14/12/2026)
 
 
@@ -2043,7 +2092,7 @@ def sparkwise_practice(cfg, out):
             path = f"practice/{slug}/{t['id']}/"
             nxt = topics[(i + 1) % len(topics)]
             prv = topics[i - 1]
-            seo = SW_PRACTICE_SEO.get((slug, t["id"]), {})
+            seo = SW_PRACTICE_SEO.get((slug, t["id"])) or (sw_18th_topic_seo(t, len(qs)) if slug == "18th-edition" else {})
             exam_line = ("Open book: have your copy of BS 7671:2018+A4:2026 ready and look each answer up, as you would in the exam."
                          if slug == "18th-edition" else
                          "Closed book, like the real assessment: answer first, then open the explanation.")
@@ -3667,6 +3716,9 @@ def build(app):
     elif os.path.exists(os.path.join(out, "assets", "v.js")):
         os.remove(os.path.join(out, "assets", "v.js"))
     open(os.path.join(out, "favicon.svg"), "w").write(favicon(app, cfg) + "\n")
+    for f in ICON_FILES:
+        if os.path.exists(os.path.join(src, f)):
+            shutil.copy(os.path.join(src, f), os.path.join(out, f))
     if cfg.get("og_image"):   # src/<app>/og.png (the Play feature graphic) -> the share card
         shutil.copy(os.path.join(src, "og.png"), os.path.join(out, cfg["og_image"]))
     # 404 page: root-absolute links (served by nginx for any depth on the app's own host)

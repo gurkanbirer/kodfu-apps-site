@@ -1,13 +1,13 @@
 <!--meta
 title: TN-S, TN-C-S (PME or PNB) and TT Earthing Systems Explained | Sparkwise
 description: PME or PNB, TN-S or TT? How to tell which earthing system you have, typical Ze (0.8, 0.35, 21 ohms), a worked TT example and free practice questions.
-updated: 2026-12-18
+updated: 2026-12-20
 nav: -
 pitch: Practise earthing and fault protection in Sparkwise: {{count:bs7671/devices-earthing}} earthing and bonding questions and a free maximum Zs calculator.
 shots: 06-max-zs,05-worked,04-question
 -->
 <h1>Earthing systems explained: TN-S, TN-C-S and TT</h1>
-<p class="lead">You will meet three earthing systems in UK installations. <strong>TN-S:</strong> the earth comes back to the source on a separate conductor, in older underground supplies usually the cable sheath (typical declared Ze 0.8&nbsp;&Omega;). <strong>TN-C-S:</strong> neutral and earth share one PEN conductor in the supply, usually as PME, and since Amendment 4 also as PNB (typical Ze 0.35&nbsp;&Omega;). <strong>TT:</strong> the installation has its own earth electrode and relies on RCDs (typical 21&nbsp;&Omega;, not counting your electrode). Below: what the letters mean, how each works, how to tell them apart on site, and a worked TT example.</p>
+<p class="lead">You will meet three earthing systems in UK installations. <strong>TN-S:</strong> the earth comes back to the source on a separate conductor, in older underground supplies usually the cable sheath (typical declared Ze 0.8&nbsp;&Omega;). <strong>TN-C-S:</strong> neutral and earth share one PEN conductor in the supply, usually as PME, and since Amendment 4 also as PNB (typical Ze 0.35&nbsp;&Omega;; see the <a href="~/pme-vs-pnb/">difference between PME and PNB</a>). <strong>TT:</strong> the installation has its own earth electrode and relies on RCDs (typical 21&nbsp;&Omega;, not counting your electrode). Below: what the letters mean, how each works, how to tell them apart on site, and a worked TT example.</p>
 <p class="actions"><a class="btn play" href="~play:top-topic">Practise earthing questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#compare">See the side-by-side table</a></p>
 <p class="facts">Free in the app: the maximum Z<sub>s</sub> calculator, {{free:bs7671}} 18th Edition questions, one full mock and one short mock. 18th Edition + ECS HS&amp;E unlock, {{price:pro}} for 1 year: all {{count:bs7671}} questions, including {{count:bs7671/devices-earthing}} on earthing and bonding, every mock, plus the ECS health and safety test. It does not renew. <!--ios--></p>
 <p class="muted">This page is our own explanation, not the text of BS 7671. Check the detail, figures and diagrams in your own copy of BS 7671:2018+A4:2026.</p>
@@ -123,7 +123,7 @@ pos: inline-earthing
 <div class="faq-a"><p>For new and many existing domestic supplies it is TN-C-S, usually in its PME form. TN-S is common on older underground supplies, and TT is typical for overhead rural supplies or where a PME earth is not allowed. Always confirm on site and with the distributor.</p></div>
 
 <h3 class="faq-q" id="faq-pme-pnb">What is the difference between PME and PNB?</h3>
-<div class="faq-a"><p>Both are forms of TN-C-S. In PME the distributor earths the combined neutral and protective conductor at several points along the network. In PNB, recognised by Amendment 4, there is a single connection point for a small number of consumers, with the PEN conductor earthed by an electrode close to their supply terminals. The A4 certificates and reports record them as separate options.</p></div>
+<div class="faq-a"><p>Both are forms of TN-C-S. In PME the distributor earths the combined neutral and protective conductor at several points along the network. In PNB, recognised by Amendment 4, there is a single connection point for a small number of consumers, with the PEN conductor earthed by an electrode close to their supply terminals. The A4 certificates and reports record them as separate options. Full comparison: <a href="~/pme-vs-pnb/">PME vs PNB</a>.</p></div>
 
 <h3 class="faq-q" id="faq-tt-rcd">Why do TT systems need RCDs?</h3>
 <div class="faq-a"><p>The earth fault path in a TT system goes through the ground, so its impedance is high and the fault current is usually too low for a fuse or circuit-breaker to disconnect quickly enough. An RCD detects a small residual current, typically 30 mA or 100 mA, and disconnects even when the fault current is low.</p></div>

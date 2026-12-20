@@ -1,7 +1,7 @@
 <!--meta
 title: 30mA RCD Rules: Which Sockets, Type A or AC, Trip Times | Sparkwise
-description: When a 30mA RCD is required (sockets up to 32 A, outdoor equipment, home lighting, cables under 50 mm deep), Type A vs AC, F and B, the 300 ms trip time and a worked test result.
-updated: 2026-12-13
+description: When a 30mA RCD is required (sockets up to 32 A, outdoor equipment, home lighting, cables under 50 mm deep), Type A or AC, and the 300 ms trip time.
+updated: 2026-12-20
 nav: -
 pitch: Practise RCD and shock protection in Sparkwise: {{count:bs7671/shock-protection}} questions on protection against electric shock, with explanations.
 shots: 04-question,05-worked,03-mock
@@ -130,6 +130,12 @@ pos: inline-rcd
 <h2 id="faq">FAQ</h2>
 <h3 class="faq-q" id="faq-all-sockets">Do all socket-outlets need a 30 mA RCD?</h3>
 <div class="faq-a"><p>Socket-outlets rated up to 32 A need 30 mA additional protection under Regulation 411.3.3. The only exception is for socket-outlets in "other locations" (not those used by ordinary persons or children), and only with a documented risk assessment made with a skilled person and attached to the certificate. Sockets above 32 A are outside this regulation, though other rules may apply.</p></div>
+
+<h3 class="faq-q" id="faq-30a">Is it a 30 amp RCD or a 30 mA RCD?</h3>
+<div class="faq-a"><p>An RCD carries two ratings. The rated current in amps (for example 40 A or 63 A) is the load it can carry. The rated residual operating current, I&Delta;n, is the leakage at which it trips, and for additional protection that is 30 mA (0.03 A). A "30 amp RCD" in a question or a conversation almost always means a 30 mA one.</p></div>
+
+<h3 class="faq-q" id="faq-bathroom">Do bathroom circuits need a 30 mA RCD?</h3>
+<div class="faq-a"><p>Yes: every low voltage circuit serving a room with a bath or shower, and any circuit passing through zone 1 or 2, needs 30 mA additional protection. See <a href="~/bathroom-zones/">bathroom zones</a> for where sockets may go.</p></div>
 
 <h3 class="faq-q" id="faq-type-ac">Can I still fit Type AC RCDs?</h3>
 <div class="faq-a"><p>Only to serve fixed equipment where the load current is known to contain no DC components, which has been the rule since A2:2022. For general socket-outlet and lighting circuits with electronic loads, Type A is the usual minimum, with Type F or B where the equipment needs it.</p></div>
