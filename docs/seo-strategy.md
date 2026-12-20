@@ -27,7 +27,7 @@ Search Console (account `info.kodfu@gmail.com`): `sc-domain:sparkwiseapp.co.uk` 
 properties for the `*.kodfu.com` hosts (`https://burnerwise.kodfu.com/` added 03/12/2026, verified by the HTML file, sitemap submitted). Keyword research and competitor notes from the store
 side: `~/Code/sparkwise/store/sparkwise/aso.md` (Sparkwise, own repo since 03/12/2026; its prices and decisions are in `~/Code/sparkwise/AGENTS.md`), `~/Code/exam-apps/store/<brand>/aso.md` (Bluebell, HiVis), `~/Code/fareback/store/aso.md`.
 
-## Measuring conversion (no trackers on the sites)
+## Measuring conversion
 
 Every Play link on the sites carries an install referrer
 `&referrer=utm_source=<site>&utm_medium=site&utm_campaign=<page-slug>&utm_content=<position>`
@@ -36,12 +36,19 @@ Statistics / Store listing acquisition (filter by UTM source and campaign) shows
 installers and the conversion rate per page and per button; Play Console orders / financial reports
 show Pro purchases. Search Console shows how many people reach each page. The funnel per page is:
 GSC clicks → listing visitors (UTM) → installers → Pro. The weakest step is where the work goes.
-Never add analytics, cookies or scripts to measure more: the apps declare "Data not collected".
-Sparkwise browser links carry the same names as query tags (`?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`),
-but **nothing reads them yet** (14/12/2026): the web app ignores the tags and its server keeps no visitor logs. Until the app
-side records them, web conversions are read only in total: Stripe payments (Granta Intella Ltd dashboard, or
-`~/Code/sparkwise/docs/web-sales.md`, "Check a purchase") and Vantage `purchase_success` events from the web build. A run can
-compare web sales before and after a change, never per page or button.
+
+**Sparkwise is measured on the site itself (owner decision 20/12/2026; numbers from 20/12/2026).** Read
+https://vantage.kodfu.com/app/sparkwise-site (Vantage, signed in; login details on the Mac in
+`~/.config/vantage/owner-login.txt`, never in chat): visitors and page views per day, landing pages, sources (search
+engine, domain, direct), UTM tags on arrival, devices, button presses by route (browser or Play), page and position, free
+practice use (answers opened, mini mock answers, the nudge after question 4 seen and pressed) and **site press → browser
+start → web sale per `utm_campaign`** (`<page>--<position>`; the browser version sends the link's tags with its Vantage
+events). **Sparkwise pages are now judged with these numbers:** a page's landings, its press rate, and its browser starts
+and web sales per page and position, next to GSC clicks and Play Console installers per campaign. Change one thing per
+run and read the same page 7 days later; the log row says which numbers moved. Never write sales or install numbers into
+a repo file (log "up", "down", "no change" or a rate). Our own visits and robots are already left out. Stripe and
+Vantage `purchase_success` from the web build stay the total check. How it is built: `docs/deployment.md`, "Site tracking".
+The other brand sites have no tracking: Play Console's referrer and Search Console only.
 
 ## What to work on (priority order, until a monthly review says otherwise)
 
@@ -96,7 +103,10 @@ compare web sales before and after a change, never per page or button.
   from a primary or clearly authoritative public source, linked or recorded in the commit message.
   Uncertain facts are worded cautiously or left out. Never promise a pass.
 - Brand disclaimer on every page (the build adds it); en-GB, UK spelling, dates DD/MM/YYYY.
-- No cookies, analytics, trackers or third-party scripts (the apps declare "Data not collected").
+- No cookies and no third-party scripts, analytics or trackers on any site. The one script allowed is the Sparkwise site's
+  own counter (`assets/v.js` from `tools/vantage-site.js`, owner decision 20/12/2026, sending to Vantage); never add another
+  script, change what it sends, or put it on another brand without the owner. `tools/build.py` (`script_guard()`) and the
+  vhost CSP stop anything else. Copy never claims "no tracking" or "no analytics" on Sparkwise; its privacy page says what is counted.
 - Privacy and terms pages: change only to fix a factual error, and move "Last updated".
 - Keep `googleea66026b8981bf38.html` (Search Console verification) and FareBack's `id="delete"`.
 - Do not change DNS, Cloudflare settings, nginx vhosts, the server, the apps, store listings or the
@@ -115,7 +125,7 @@ Recorded in `~/Code/sparkwise/AGENTS.md`, "Owner decisions", 14/12/2026; replace
 pages send visitors only to the Play listing. What it means on the site (built 14/12/2026, `docs/seo-log.md`):
 - **Buttons:** "Start in your browser" then "Get it on Google Play" (a button labelled "<lead>: Sparkwise on Google Play"
   becomes "<lead> in your browser" and "Get it on Google Play"); sticky bar "Start in browser" and "Google Play" (since the 14/12 conversion design). Both links
-  carry the page and position (`web_link()`, `play_link()`). No scripts, so the order is the same on Android.
+  carry the page and position (`web_link()`, `play_link()`). No script changes the page, so the order is the same on Android.
 - **Prices:** one price per unlock for both routes. Source of truth: `~/Code/sparkwise/config/sparkwise.json` (`PRODUCTS`,
   Play `1y`) and `~/Code/sparkwise/web/shop/shop.json` (the shop; its deploy refuses a price that differs from the config).
   **When a price changes**, the app repo changes first (config, stores, `shop.json`, terms of sale), then on this site
@@ -127,7 +137,7 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
   kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
   offline use of the browser version, an iPhone app.
-- **Measuring:** Play as before; browser: totals only (see "Measuring conversion").
+- **Measuring:** per page and position on Vantage's site page, browser starts and web sales by `utm_campaign` (see "Measuring conversion").
 - **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
   node for the browser version (free offer, no ratings).
 
@@ -162,7 +172,7 @@ conversiona odaklansın" (the design must be conversion focused). Built in the s
 - **New positions** (Play referrer and browser tags): home `plan-free`, `plan-18th-ecs`, `plan-one`, `plan-all`,
   `how-it-works`; practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
   `after-questions`, `home-screens`, `new-exams` and the rest are unchanged.
-- **Never:** reviews, ratings, user counts, pass rates, guarantees, countdowns, popups or anything a script would need.
+- **Never:** reviews, ratings, user counts, pass rates, guarantees, countdowns, popups or anything that needs a script to work.
   Titles and meta descriptions were not changed by this design (the 12/12 to 14/12 CTR tests run on).
 
 ## Sparkwise free pages and price wording (owner decisions 05/12/2026)

@@ -150,6 +150,67 @@ FB_PRO_PAYS = (": a few delayed journeys can cover a whole year of Pro." if FARE
 E = html.escape
 
 
+# ---------- site tracking (owner decision 20/12/2026, Sparkwise only; docs/deployment.md "Site tracking") ----------
+# One small script of our own (tools/vantage-site.js), served from the site's own host as assets/v.js, sends page views,
+# button presses and practice use to Vantage through the site's own /v/e (nginx proxy on the same server). No cookie,
+# nothing stored in the browser, no IP address kept, no third party. A site opts in with `track=True` in SITES.
+TRACK_JS = os.path.join(ROOT, "tools", "vantage-site.js")
+TRACK_VERSION = hashlib.sha1(open(TRACK_JS, "rb").read()).hexdigest()[:8]
+MM_SAVED = "Nothing is saved and nothing is sent: the page forgets your answers when you leave."
+MM_SAVED_TRACKED = ("Nothing is saved on your device and your answers are never sent: the page forgets them when you leave "
+                    "(the site only counts that a question was answered, see the privacy policy).")
+
+
+def track_tag(cfg, pre):
+    if not cfg.get("track"):
+        return ""
+    web = urllib.parse.urlparse(cfg.get("web_url", "")).hostname or ""
+    return (f'<script defer src="{pre}assets/v.js?v={TRACK_VERSION}" data-host="{cfg["host"]}" data-web="{web}"></script>\n')
+
+
+def track_footer(cfg, pre):
+    if not cfg.get("track"):
+        return "This site has no cookies, analytics or trackers."
+    return (f'This site sets no cookies. It counts visits and button presses with Kodfu\'s own analytics and keeps no IP address '
+            f'(<a href="{pre}privacy/#website">how</a>).')
+
+
+SCRIPT_TAG = re.compile(r"<script\b[^>]*>", re.I)
+
+
+def script_guard(app, cfg, out):
+    """The no-scripts rule, enforced: a page may carry JSON-LD and, only on a site with track=True, exactly one tag for
+    its own counter (assets/v.js). Anything else stops the build. The vhost must match: a tracked site's CSP allows
+    exactly that file and connections to itself and proxies /v/; an untracked site's CSP allows no script at all."""
+    bad = []
+    for f in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):
+        if os.path.basename(f).startswith("google"):   # Search Console verification file, not a page
+            continue
+        doc = open(f, encoding="utf-8").read()
+        tags = [t for t in SCRIPT_TAG.findall(doc) if 'type="application/ld+json"' not in t]
+        if "http-equiv=\"refresh\"" in doc and not tags:   # moved-page stubs
+            continue
+        own = [t for t in tags if re.fullmatch(r'<script defer src="[./]*assets/v\.js\?v=[0-9a-f]{8}" data-host="[a-z0-9.-]+" data-web="[a-z0-9.-]*">', t)]
+        want = 1 if cfg.get("track") else 0
+        if len(tags) != want or len(own) != want:
+            bad.append(f"{os.path.relpath(f, ROOT)}: {len(tags)} script tag(s)")
+    host = cfg["host"] if app != "fareback" else FAREBACK_HOST
+    conf = os.path.join(ROOT, "deploy", "nginx", f"{host}.conf")
+    if os.path.exists(conf):
+        csp = re.findall(r'Content-Security-Policy "([^"]*)"', open(conf).read())
+        vh = open(conf).read()
+        for c in csp:
+            if cfg.get("track"):
+                if f"script-src https://{host}/assets/v.js;" not in c or "connect-src 'self';" not in c:
+                    bad.append(f"{conf}: CSP must allow exactly https://{host}/assets/v.js and connect-src 'self'")
+            elif "script-src" in c or "connect-src" in c:
+                bad.append(f"{conf}: an untracked site's CSP allows scripts or connections")
+        if cfg.get("track") and "location = /v/e" not in vh:
+            bad.append(f"{conf}: no /v/e proxy for the counter")
+    if bad:
+        sys.exit("script_guard: the no-scripts rule is broken (docs/seo-strategy.md):\n  " + "\n  ".join(bad[:20]))
+
+
 def play(pkg):
     """Plain store URL (JSON-LD downloadUrl, never a visible link)."""
     return f"https://play.google.com/store/apps/details?id={pkg}"
@@ -183,7 +244,8 @@ def web_link(cfg, path, pos):
 
 # Two routes on Sparkwise (owner decision 14/12/2026: "the site must sell through the web too"): wherever a page offers the
 # Google Play app it offers the browser version first, because the browser works for every visitor (iPhone, iPad, computer,
-# Android) and Play only for Android. The sites carry no scripts (CSP), so the order cannot change per device.
+# Android) and Play only for Android. No script changes the page (the CSP allows none, beyond Sparkwise's counter), so the order
+# cannot change per device.
 WEB_BTN = "Start in your browser"
 _PLAY_TEXT_GENERIC = {"get it on google play", "get sparkwise on google play"}
 
@@ -296,6 +358,10 @@ SITES = {
         web_url="https://app.sparkwiseapp.co.uk/",
         ios_line="The browser version needs no download: use it on an iPhone, iPad or computer.",
         footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
+        # Site tracking (owner decision 20/12/2026, ~/Code/sparkwise/AGENTS.md): the one switch. True puts the site's own
+        # counter (tools/vantage-site.js -> assets/v.js) on every page and the honest footer line; the vhost needs the
+        # matching CSP and /v/ proxy (script_guard() checks both). The other brands stay without it until the owner says so.
+        track=True,
         screens={
             "01-home": ("Prepare for the 18th Edition", "Sparkwise home screen with a readiness score, the days left to the exam and today's practice"),
             "02-exams": ("ECS test and 18th Edition", "Choosing the ECS HS&E assessment, the 18th Edition exam or both in Sparkwise"),
@@ -911,7 +977,7 @@ def minimock(cfg, path, spec, args, used, seq):
     return f"""<form class="mm mm-t{minutes}" id="{mid}" aria-labelledby="{mid}-h">
 <div class="mm-head">
 <h2 id="{mid}-h">{E(title)}</h2>
-<p>{pace} Tap an answer to see straight away whether it is right, with the explanation and {"where to look" if mock.get("openBook") else "the source"}. Nothing is saved and nothing is sent: the page forgets your answers when you leave.</p>
+<p>{pace} Tap an answer to see straight away whether it is right, with the explanation and {"where to look" if mock.get("openBook") else "the source"}. {MM_SAVED_TRACKED if cfg.get('track') else MM_SAVED}</p>
 <p><input type="checkbox" class="mm-go" id="{mid}-go"><label class="btn mm-start" for="{mid}-go">Start the {minutes}-minute timer</label> <span class="muted small">or just answer without it.</span></p>
 </div>
 <ol class="mm-list">
@@ -1770,7 +1836,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <meta name="twitter:description" content="{E(desc)}">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
-{ld}
+{track_tag(cfg, pre)}{ld}
 </head>
 <body{body_class}>
 <!--email_off-->
@@ -1786,7 +1852,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <footer class="site"><div class="wrap">
 <p>{cfg['disclaimer']}</p>
 <p><a href="{home}">{'Home' if cfg['nav'][0][1] == 'Home' else 'Support'}</a> · {relink(cfg.get('footer_links', ''), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · {cfg.get('footer_legal', '')}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
-<p>This site has no cookies, analytics or trackers. © 2026 Kodfu Bilisim{footer_date}</p>
+<p>{track_footer(cfg, pre)} © 2026 Kodfu Bilisim{footer_date}</p>
 </div></footer>
 {sticky}<!--/email_off-->
 </body>
@@ -3596,6 +3662,10 @@ def build(app):
         write_redirect(out, cfg, rel + "/", (up + "/") if up else "")
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
+    if cfg.get("track"):
+        shutil.copy(TRACK_JS, os.path.join(out, "assets", "v.js"))
+    elif os.path.exists(os.path.join(out, "assets", "v.js")):
+        os.remove(os.path.join(out, "assets", "v.js"))
     open(os.path.join(out, "favicon.svg"), "w").write(favicon(app, cfg) + "\n")
     if cfg.get("og_image"):   # src/<app>/og.png (the Play feature graphic) -> the share card
         shutil.copy(os.path.join(src, "og.png"), os.path.join(out, cfg["og_image"]))
@@ -3620,6 +3690,7 @@ def build(app):
     for name in os.listdir(ROOT):
         if name.startswith("google") and name.endswith(".html"):
             shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
+    script_guard(app, cfg, out)
     print(f"{app}: {len(pages)} pages -> https://{cfg['host']}/" + (f" ({extra} {'train company, route and appeal pages' if app == 'fareback' else 'practice questions'})" if extra else ""))
 
 

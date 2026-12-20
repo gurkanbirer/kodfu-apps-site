@@ -19,7 +19,8 @@ The same generated files are also served by GitHub Pages at
 Edit `src/<app>/` and run `python3 tools/build.py`; never edit the generated `<app>/` folders by hand.
 `python3 tools/linkcheck.py <app>` checks every internal link and anchor (`--live` also every sitemap URL on the host).
 Hosting, DNS, certificates and how to deploy: `docs/deployment.md`.
-Plain static HTML/CSS, en-GB, light/dark, no scripts, cookies, analytics or trackers.
+Plain static HTML/CSS, en-GB, light/dark, no cookies. No scripts, analytics or trackers, except one: the Sparkwise site carries
+its own counter for Kodfu's Vantage (owner decision 20/12/2026; `docs/deployment.md`, "Site tracking").
 Goal: Google Play installs and Pro purchases (owner decision 27/11/2026); for Sparkwise since 14/12/2026 also the
 browser version and its web shop (two routes, browser button first; `docs/seo-strategy.md`). Every Play and browser link
 names the page and the button; the scheme and where to read it: `docs/deployment.md`.

@@ -20,7 +20,7 @@ domain, the other four apps get `kodfu.com` subdomains, and these sites replace 
 | Source | `src/<app>/` page fragments (+ `*.questions.json`, `mark.svg`) and `tools/build.py` (layout, CSS, nav, footer, practice pages, sitemap, robots, 404, JSON-LD). Practice questions for Sparkwise, HiVis and Burnerwise come from the shipped bundles `~/Code/sparkwise/app/assets/content/sparkwise.json` and `~/Code/exam-apps/app/assets/content/{hivis,burnerwise}.json`; ids marked `verify: true` in those repos' `content/` are dropped again by the build. |
 | Output | `<app>/` folders (generated, committed). Never edit them by hand: `python3 tools/build.py` deletes and rewrites every `index.html` in them. |
 | Server | `kodfu-box` (Hetzner 65.108.102.251, SSH alias, port 2244, root). Files in `/srv/kodfu-apps-site/<app>/releases/<utc>-<sha>`, `/srv/kodfu-apps-site/<app>/current` → latest; last 5 releases kept. Nothing is built on the server. |
-| nginx | `/etc/nginx/sites-available/{sparkwiseapp.co.uk,bluebell.kodfu.com,hivis.kodfu.com,tickover.kodfu.com,fareback.kodfu.com,burnerwise.kodfu.com}` (+ `sites-enabled` links) ← `deploy/nginx/*.conf`. Static files only, `error_page 404 /404.html`, `access_log off` (the sites promise no tracking), error logs `/var/log/nginx/kodfu-apps-<app>.error.log`. Security headers incl. a CSP with no scripts (`default-src 'none'; style-src 'self'`): the pages must stay script-free (JSON-LD data blocks are fine). Shared nginx (~30 sites): only `nginx -t && nginx -s reload`, never restart, never touch another vhost. |
+| nginx | `/etc/nginx/sites-available/{sparkwiseapp.co.uk,bluebell.kodfu.com,hivis.kodfu.com,tickover.kodfu.com,fareback.kodfu.com,burnerwise.kodfu.com}` (+ `sites-enabled` links) ← `deploy/nginx/*.conf`. Static files only, `error_page 404 /404.html`, `access_log off` (no visitor logs on any site; Sparkwise's visits are counted by Vantage instead), error logs `/var/log/nginx/kodfu-apps-<app>.error.log`. Security headers incl. a CSP with no scripts (`default-src 'none'; style-src 'self'`): the pages must stay script-free (JSON-LD data blocks are fine), except Sparkwise's own counter, which its CSP allows by exact path ("Site tracking" below); `script_guard()` in `tools/build.py` stops the build on any other script tag or a CSP that does not match. Shared nginx (~30 sites): only `nginx -t && nginx -s reload`, never restart, never touch another vhost. |
 | Origin cert (Sparkwise) | `/etc/nginx/sparkwiseapp/cf-origin.{pem,key}` + `cf-origin-pull-ca.pem` (root 0600, dir 0700). Mac copy `~/.config/sparkwiseapp/origin/` (0600). Made by `deploy/cloudflare.py origin-cert`. |
 | Cloudflare settings | SSL Full (Strict), Always Use HTTPS, min TLS 1.2, Authenticated Origin Pulls (`tls_client_auth` on), Network Error Logging off, dynamic redirect `www` → apex 301 (path + query kept). All by `deploy/cloudflare.py`; token `~/.cf-registrar-token`, account `dcb9230736f5416b025beb759bd5eebb`. |
 | GoDaddy | API key on the box (`/root/.secrets/godaddy.ini`); `deploy/godaddy-a.sh` runs there. The `*.kodfu.com` wildcard points at another server (159.69.203.206, answers 200 for any name), so **never delete these A records**; to retire a host, replace its A with a TXT (see cambridgecitytaxi in `~/Code/cambridge-city-taxi/docs/deployment.md`). |
@@ -89,7 +89,7 @@ button second, and puts the browser route beside every Play text link; the heade
 sticky bar ("Use in browser", "Google Play") carry both. The browser link is made by `web_link()` (`~web:<position>` in
 fragments) with the same page and position names as the Play referrer:
 `?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`. The order is
-the same on every device (no scripts). `<!--ios[:<position>]-->` is now a plain line under the pair ("The browser version
+the same on every device (no script changes the page). `<!--ios[:<position>]-->` is now a plain line under the pair ("The browser version
 needs no download ..."). Prices: one price per unlock for both routes; `sw_price_guard()` stops the build if
 `PRO_PRICE`, `ALL_EXAMS_PRICE` or `PACKS` differ from `~/Code/sparkwise/config/sparkwise.json` (Play `1y`) or
 `~/Code/sparkwise/web/shop/shop.json` (the shop). Never claim the App Store until Sparkwise is live there.
@@ -115,8 +115,41 @@ installers and conversion rate per site and page. Play Console shows source and 
 `utm_content`, so `UTM_POSITION_IN_CAMPAIGN = True` in `tools/build.py` (since 27/11/2026) makes the
 campaign `<page>--<position>` (e.g. `home--hero`); add up the rows with the same `<page>` prefix for
 a page total. Play does not report Pro
-purchases per source; compare installers per page with total Pro sales. The sites still have no
-analytics, cookies or trackers.
+purchases per source; compare installers per page with total Pro sales. On Sparkwise the same position names are also
+read by the site's own counter ("Site tracking" below); the other sites have no analytics, cookies or trackers.
+
+## Site tracking (owner decision 20/12/2026, Sparkwise only)
+
+Recorded in `~/Code/sparkwise/AGENTS.md` (2026-12-20 rows). The Sparkwise site counts page views, landing pages,
+referrers, UTM tags on arrival, device class, button presses (route, page, position) and free practice use in Vantage,
+Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs/events.md` "Sites" there).
+
+- **Switch:** `track=True` in `SITES` in `tools/build.py`. It puts `<script defer src="assets/v.js?v=<hash>"
+  data-host=<host> data-web=<browser version host>>` in every page head, copies `tools/vantage-site.js` to
+  `<app>/assets/v.js` and changes the footer line. Another brand later: set its `track`, give its vhost the same CSP and
+  `/v/` block (and its own Vantage app id in `X-Vantage-Site`, plus a `site` block in Vantage's `apps.json`), update its
+  privacy page in the same release. `script_guard()` refuses any other script tag and checks each vhost's CSP: a tracked
+  site must allow exactly `https://<host>/assets/v.js` and `connect-src 'self'`; an untracked one no script at all.
+- **The script** (`tools/vantage-site.js`): no cookie, nothing in local or session storage; sends nothing on another host
+  (the GitHub Pages copy) or with Global Privacy Control or Do Not Track; `sendBeacon` (else `fetch` keepalive) to
+  `/v/e`, so an outbound press is counted. Pages work fully without it (deferred, changes nothing on the page).
+  Events: `pageview` (`entry`, `ref` host, `utm_*`), `cta_click` (`route` web or play, `pos` and `camp` read from the
+  link's own tags: `utm_content`/`utm_campaign` of a browser link or of a Play link's `referrer`), `question_reveal` and
+  `mock_answer` (`q`, never the option), `nudge_view`.
+- **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js;
+  connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
+  `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access
+  logs stay off. Install with `deploy/deploy.sh nginx sparkwise`.
+- **Visitors, bots, our own visits:** Vantage counts a visitor per UTC day as a salted hash (salt in memory, never
+  stored; no IP kept), refuses robots by user agent, marks crawlers (over 40 pages a day) and our own visits as test
+  installs. Mark this Mac: `cd ~/Code/vantage && node collector/own.js` (the daily store collector run renews it);
+  automation browsers add `KodfuQA` to their user agent (`~/Code/vantage/docs/deployment.md`, "Own visits").
+- **Where to read it:** https://vantage.kodfu.com/app/sparkwise-site (signed in; 1, 7, 30 or 90 days): visitors and
+  page views per day, landing pages, sources, UTM on arrival, presses by route, page and position, devices, practice use,
+  and site press to browser start to web sale by `utm_campaign` (the browser version sends the link's `utm_*` tags with its
+  events). Numbers start 20/12/2026.
+- **Cloudflare** injects its own Web Analytics beacon (`static.cloudflareinsights.com`) into the pages; the CSP blocks it
+  and must keep blocking it (no third party). Switching it off in Cloudflare is the owner's call.
 
 ## From nothing (order matters)
 
@@ -142,7 +175,8 @@ deploy/deploy.sh check
   bodies the 1.2.0 paywall names). Tickover must not promise plate lookup or MOT history (plate lookup is
   unavailable, `~/Code/tickover/docs/api-access.md`). FareBack's `/#delete` section is linked from
   Google Play's data-deletion field: keep the id.
-- No cookies, analytics or trackers; support email gurkancaner@kodfu.com everywhere.
+- No cookies anywhere. No analytics or trackers, except the Sparkwise site's own counter ("Site tracking", owner decision
+  20/12/2026); support email gurkancaner@kodfu.com everywhere.
 
 ## Search Console
 
