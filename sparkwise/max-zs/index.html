@@ -25,7 +25,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=aa2b0784">
+<link rel="stylesheet" href="../assets/site.css?v=5498bdaa">
 <script defer src="../assets/v.js?v=8fb85aea" data-host="sparkwiseapp.co.uk" data-web="app.sparkwiseapp.co.uk"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the max Zs for a B32?", "acceptedAnswer": {"@type": "Answer", "text": "230 × 0.95 ÷ (5 × 32) = 1.37 Ω. For a room-temperature reading the 80% rule gives about 1.09 Ω. A 32 A Type C is half: 0.68 Ω. Check against Table 41.3 in your own copy of BS 7671."}}, {"@type": "Question", "name": "Why are 18th Edition max Zs values lower than older tables?", "acceptedAnswer": {"@type": "Answer", "text": "Because of C min , the 0.95 voltage factor added by Amendment 3 in 2015 and kept in the 18th Edition: every maximum is 5% lower, so a 32 A Type B went from 1.44 Ω to 1.37 Ω. Do not use pre-2015 tables."}}, {"@type": "Question", "name": "Is the 80% rule a requirement?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is a rule of thumb in an informative appendix. The requirement is that Z s at operating temperature does not exceed the maximum; the 0.8 factor is a quick, cautious check of a cold reading."}}, {"@type": "Question", "name": "Do I need to know max Zs for the 18th Edition exam?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Questions ask you to read a maximum from the Chapter 41 tables, add Z e and R 1 +R 2 , or use the formula, and they appear in the 2391 exams too. The exam is open book, so practise finding the right table fast. More in our 18th Edition exam questions ."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sparkwise", "item": "https://sparkwiseapp.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Max Zs values: table, calculation and the 0.8 rule", "item": "https://sparkwiseapp.co.uk/max-zs/"}]}</script>
@@ -50,12 +50,33 @@
 
 <p class="muted">This page is our own explanation, not the text of BS 7671. The values below are worked out from the published formula; check them against the tables in Chapter 41 of your own copy of BS 7671:2018+A4:2026 before relying on them.</p>
 
+<h2 id="table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</h2>
+<p>The table first, the working after it: <a href="#formula">how the maximum is worked out</a>. Our own figures, from U<sub>0</sub> 230 V and C<sub>min</sub> 0.95 (so the top line is always 218.5 V), rounded to two decimal places. The 80% column is worked from the unrounded maximum.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rating I<sub>n</sub></th><th>Type B I<sub>a</sub> (5 × I<sub>n</sub>)</th><th>Type B max Z<sub>s</sub></th><th>Type B at 80%</th><th>Type C I<sub>a</sub> (10 × I<sub>n</sub>)</th><th>Type C max Z<sub>s</sub></th><th>Type C at 80%</th></tr></thead>
+<tbody>
+<tr><td>6 A</td><td>30 A</td><td>7.28&nbsp;&Omega;</td><td>5.83&nbsp;&Omega;</td><td>60 A</td><td>3.64&nbsp;&Omega;</td><td>2.91&nbsp;&Omega;</td></tr>
+<tr><td>10 A</td><td>50 A</td><td>4.37&nbsp;&Omega;</td><td>3.50&nbsp;&Omega;</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td></tr>
+<tr><td>16 A</td><td>80 A</td><td>2.73&nbsp;&Omega;</td><td>2.19&nbsp;&Omega;</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td></tr>
+<tr><td>20 A</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td></tr>
+<tr><td>32 A</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td><td>320 A</td><td>0.68&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td></tr>
+<tr><td>40 A</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td><td>400 A</td><td>0.55&nbsp;&Omega;</td><td>0.44&nbsp;&Omega;</td></tr>
+<tr><td>50 A</td><td>250 A</td><td>0.87&nbsp;&Omega;</td><td>0.70&nbsp;&Omega;</td><td>500 A</td><td>0.44&nbsp;&Omega;</td><td>0.35&nbsp;&Omega;</td></tr>
+<tr><td>63 A</td><td>315 A</td><td>0.69&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td><td>630 A</td><td>0.35&nbsp;&Omega;</td><td>0.28&nbsp;&Omega;</td></tr>
+</tbody>
+</table>
+</div>
+<p>Patterns worth knowing: a Type C has half the maximum of the same-rated Type B, and a Type D half again (32 A Type D: 0.34&nbsp;&Omega;); doubling the rating also halves it. The same figures apply to the overcurrent part of an RCBO of the same type and rating. Rounding first, 1.37 × 0.8 gives 1.10&nbsp;&Omega; instead of 1.09&nbsp;&Omega;; either works as a rule of thumb.</p>
+
+<p class="next"><strong>Other ratings or Type D?</strong> The maximum Z<sub>s</sub> calculator in Sparkwise is free: pick the type and rating and it shows the maximum and the 80% figure. <a href="https://app.sparkwiseapp.co.uk/?utm_source=sparkwiseapp.co.uk&amp;utm_medium=site&amp;utm_campaign=max-zs--inline-table&amp;utm_content=inline-table&amp;exam=bs7671" rel="nofollow noopener">Start in your browser</a> or <a href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--inline-table%26utm_content%3Dinline-table" rel="nofollow noopener">get it on Google Play</a></p>
+
 <div class="toc">
 <p><strong>On this page</strong></p>
 <ul>
+<li><a href="#table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</a></li>
 <li><a href="#what">What Z<sub>s</sub> is</a></li>
 <li><a href="#formula">How the maximum is worked out</a></li>
-<li><a href="#table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</a></li>
 <li><a href="#rule">The 0.8 (80%) rule and why it exists</a></li>
 <li><a href="#example">Worked example</a></li>
 <li><a href="#high">What to do if Z<sub>s</sub> is too high</a></li>
@@ -78,25 +99,6 @@
 <li><strong>I<sub>a</sub></strong> is the current that makes the device operate within the required disconnection time. For a circuit-breaker it is the top of its instantaneous (magnetic) trip band: 5 × I<sub>n</sub> for Type B, 10 × I<sub>n</sub> for Type C and 20 × I<sub>n</sub> for Type D.</li>
 </ul>
 <p>Breakers to BS EN 60898 trip in under 0.1 s in that band, inside both the 0.4 s Table 41.1 sets for most TN final circuits at 230 V and the 5 s allowed for distribution circuits. So a circuit-breaker has one maximum for both times, while fuses have separate 0.4 s and 5 s values. Check which time applies to your circuit in Regulation 411.3.2 of your copy.</p>
-
-<h2 id="table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</h2>
-<p>Our own figures, from U<sub>0</sub> 230 V and C<sub>min</sub> 0.95 (so the top line is always 218.5 V), rounded to two decimal places. The 80% column is worked from the unrounded maximum.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Rating I<sub>n</sub></th><th>Type B I<sub>a</sub> (5 × I<sub>n</sub>)</th><th>Type B max Z<sub>s</sub></th><th>Type B at 80%</th><th>Type C I<sub>a</sub> (10 × I<sub>n</sub>)</th><th>Type C max Z<sub>s</sub></th><th>Type C at 80%</th></tr></thead>
-<tbody>
-<tr><td>6 A</td><td>30 A</td><td>7.28&nbsp;&Omega;</td><td>5.83&nbsp;&Omega;</td><td>60 A</td><td>3.64&nbsp;&Omega;</td><td>2.91&nbsp;&Omega;</td></tr>
-<tr><td>10 A</td><td>50 A</td><td>4.37&nbsp;&Omega;</td><td>3.50&nbsp;&Omega;</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td></tr>
-<tr><td>16 A</td><td>80 A</td><td>2.73&nbsp;&Omega;</td><td>2.19&nbsp;&Omega;</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td></tr>
-<tr><td>20 A</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td></tr>
-<tr><td>32 A</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td><td>320 A</td><td>0.68&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td></tr>
-<tr><td>40 A</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td><td>400 A</td><td>0.55&nbsp;&Omega;</td><td>0.44&nbsp;&Omega;</td></tr>
-<tr><td>50 A</td><td>250 A</td><td>0.87&nbsp;&Omega;</td><td>0.70&nbsp;&Omega;</td><td>500 A</td><td>0.44&nbsp;&Omega;</td><td>0.35&nbsp;&Omega;</td></tr>
-<tr><td>63 A</td><td>315 A</td><td>0.69&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td><td>630 A</td><td>0.35&nbsp;&Omega;</td><td>0.28&nbsp;&Omega;</td></tr>
-</tbody>
-</table>
-</div>
-<p>Patterns worth knowing: a Type C has half the maximum of the same-rated Type B, and a Type D half again (32 A Type D: 0.34&nbsp;&Omega;); doubling the rating also halves it. The same figures apply to the overcurrent part of an RCBO of the same type and rating. Rounding first, 1.37 × 0.8 gives 1.10&nbsp;&Omega; instead of 1.09&nbsp;&Omega;; either works as a rule of thumb.</p>
 
 <img class="shot" src="../assets/screens/06-max-zs.webp" width="480" height="853" alt="Max Zs in one tap: The Sparkwise maximum Zs calculator for Type B, C and D circuit-breakers with the 80% rule" loading="lazy" decoding="async">
 
@@ -199,7 +201,7 @@
 </main>
 <footer class="site"><div class="wrap">
 <p>Sparkwise is an independent study app made by Kodfu Bilisim. Not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. Practice questions are original; always check real installations against your own copy of BS 7671.</p>
-<p><a href="../">Home</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms of use</a> · <a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · <a href="mailto:gurkancaner@kodfu.com">gurkancaner@kodfu.com</a></p>
+<p><a href="../">Home</a> · <a href="../about/">About Sparkwise</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms of use</a> · <a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · <a href="mailto:gurkancaner@kodfu.com">gurkancaner@kodfu.com</a></p>
 <p>This site sets no cookies. It counts visits and button presses with Kodfu's own analytics and keeps no IP address (<a href="../privacy/#website">how</a>). © 2026 Kodfu Bilisim · Last updated 20/12/2026</p>
 </div></footer>
 <div class="sticky" role="complementary" aria-label="Get Sparkwise"><div class="wrap"><img src="../favicon.svg" width="36" height="36" alt=""><span class="s-txt"><strong>Sparkwise</strong><small>Free to try · 1 year from £7.99</small></span><a class="btn web" href="https://app.sparkwiseapp.co.uk/?utm_source=sparkwiseapp.co.uk&amp;utm_medium=site&amp;utm_campaign=max-zs--sticky&amp;utm_content=sticky&amp;exam=bs7671" rel="nofollow noopener">Start in browser</a><a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dmax-zs--sticky%26utm_content%3Dsticky" rel="nofollow noopener">Google Play</a></div></div>

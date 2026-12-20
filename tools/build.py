@@ -24,7 +24,8 @@ Sources (edit these, never the generated <app>/ files):
 Fragment placeholders (all optional):
   ~/path/                    link inside the site (href or src), made relative here
   ~play:<position>           a Google Play link with the install referrer for this page + position
-  ~web:<position>            Sparkwise only: the browser version, tagged like the Play referrer (web_link())
+  ~web:<position>            Sparkwise only: the browser version, tagged like the Play referrer (web_link());
+                             ~web:<position>@<exam id> sends that exam with the link (exam=)
   <!--cta-->                 closing app card (Play button, free vs Pro, screenshot strip)
   <!--appcta\nkey: value\n-->  inline app box; keys: title, text, pos (default inline)
   <!--after-questions:<exam>[/<topic>|/group:<n>]-->   "You've seen 10 of N" card
@@ -70,6 +71,7 @@ import glob
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import shutil
@@ -301,13 +303,15 @@ def sw_two_routes(body):
     """Every `btn play` button becomes a pair (browser button first); every Play text link gets the browser route beside
     it, unless its paragraph already offers one (a `~web:` link). Same position tag on both."""
     def btn(m):
-        pos, play_btn, web = m.group(1), m.group(0), WEB_BTN
-        lead = re.fullmatch(r"(.+?): (?:get )?Sparkwise on Google Play", m.group(2).strip())
+        pos, exam, play_btn, web = m.group(1), m.group(2), m.group(0), WEB_BTN
+        if exam:   # `~play:<pos>@<exam>`: the browser button carries that exam (a mini mock of another exam on the page)
+            play_btn = play_btn.replace(f"~play:{pos}@{exam}", f"~play:{pos}")
+        lead = re.fullmatch(r"(.+?): (?:get )?Sparkwise on Google Play", m.group(3).strip())
         if lead:   # "Practise for it: Sparkwise on Google Play" -> "Practise for it in your browser" + "Get it on Google Play"
             web = f"{lead.group(1)} in your browser"
             play_btn = f'<a class="btn play" href="~play:{pos}">Get it on Google Play</a>'
-        return f'<span class="get"><a class="btn web" href="~web:{pos}">{web}</a> {play_btn}</span>'
-    body = re.sub(r'<a class="btn play" href="~play:([\w-]+)"[^>]*>(.*?)</a>', btn, body, flags=re.S)
+        return f'<span class="get"><a class="btn web" href="~web:{pos}{"@" + exam if exam else ""}">{web}</a> {play_btn}</span>'
+    body = re.sub(r'<a class="btn play" href="~play:([\w-]+)(?:@([\w-]+))?"[^>]*>(.*?)</a>', btn, body, flags=re.S)
 
     def txt(m):
         start, end = body.rfind("<p", 0, m.start()), body.find("</p>", m.end())
@@ -405,6 +409,9 @@ SITES = {
         web_url="https://app.sparkwiseapp.co.uk/",
         ios_line="The browser version needs no download: use it on an iPhone, iPad or computer.",
         footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
+        footer_links='<a href="~/about/">About Sparkwise</a> · ',
+        # IndexNow (SEO pass 2, 20/12/2026; docs/deployment.md "IndexNow"): a public key by design, served as /<key>.txt. Sparkwise only.
+        indexnow_key="6f51ea3a4535434bbd82078c357b31bd",   # SEO pass 2 (20/12/2026): who makes it, on every page
         # Site tracking (owner decision 20/12/2026, ~/Code/sparkwise/AGENTS.md): the one switch. True puts the site's own
         # counter (tools/vantage-site.js -> assets/v.js) on every page and the honest footer line; the vhost needs the
         # matching CSP and /v/ proxy (script_guard() checks both). The other brands stay without it until the owner says so.
@@ -971,19 +978,167 @@ def mock_questions(brand, spec, n, ids=None, kind="mock", exclude=()):
     return out[:n]
 
 
+# The app's free numbered mock on a page (SEO pass 2, 20/12/2026). Free tier guard (coordinator, 20/12/2026): a long mock
+# on the site shows only questions of the app's own free Mock 1 for that exam, never a new selection of paid questions.
+# This is a port of the app's engine as committed (~/Code/sparkwise app/lib/engine/prng.dart, mock_assembler.dart
+# `numbered`, mock_controller.dart `start`, providers.dart `mockPools`): FNV-1a 32 seed, Mulberry32, largest-remainder
+# allocation by mockWeight, a seeded slice per topic, book order where the exam asks for it. It reads the shipped bundle as
+# the app does (held-back `verify` items included, as the app ships them); the page then leaves out what it cannot show
+# (held-back, picture and "Select TWO" items) and says how many of the 60 are on the page. Checked against the app's own
+# Dart code on 20/12/2026 for all 12 exams (same ids, same order). If the app changes its mock engine, port it again.
+_M32 = 0xFFFFFFFF
+
+
+def _fnv1a32(s):
+    """Dart's fnv1a32 over UTF-16 code units, low byte then high byte."""
+    h = 0x811C9DC5
+    data = s.encode("utf-16-le")
+    for i in range(0, len(data), 2):
+        for byte in (data[i], data[i + 1]):
+            h ^= byte
+            h = (h * 0x01000193) & _M32
+    return h
+
+
+def _imul(a, b):
+    a_hi, a_lo, b_hi, b_lo = (a >> 16) & 0xFFFF, a & 0xFFFF, (b >> 16) & 0xFFFF, b & 0xFFFF
+    return ((a_lo * b_lo) + ((((a_hi * b_lo) + (a_lo * b_hi)) << 16) & _M32)) & _M32
+
+
+class _SeededRandom:
+    def __init__(self, seed):
+        self.state = (_fnv1a32(seed) if isinstance(seed, str) else seed) & _M32
+
+    def next_uint32(self):
+        self.state = (self.state + 0x6D2B79F5) & _M32
+        t = self.state
+        t = _imul(t ^ (t >> 15), t | 1)
+        t ^= (t + _imul(t ^ (t >> 7), t | 61)) & _M32
+        return (t ^ (t >> 14)) & _M32
+
+    def shuffled(self, items):
+        out = list(items)
+        for i in range(len(out) - 1, 0, -1):
+            j = self.next_uint32() % (i + 1)
+            out[i], out[j] = out[j], out[i]
+        return out
+
+
+def _allocate(total, pools):
+    """MockAssembler.allocate: pools are (topic_id, weight, ids)."""
+    result = {p[0]: 0 for p in pools}
+    if not pools or total <= 0:
+        return result
+    target = min(total, sum(len(p[2]) for p in pools))
+    wsum = sum(p[1] for p in pools)
+    weights = [1.0 / len(pools)] * len(pools) if wsum <= 0 else [p[1] / wsum for p in pools]
+    rem, assigned = [], 0
+    for i, p in enumerate(pools):
+        exact = weights[i] * target
+        base = min(math.floor(exact), len(p[2]))
+        result[p[0]] = base
+        assigned += base
+        rem.append((i, exact - math.floor(exact)))
+    rem.sort(key=lambda r: (-r[1], r[0]))
+
+    def give(i):
+        nonlocal assigned
+        tid = pools[i][0]
+        if result[tid] >= len(pools[i][2]):
+            return False
+        result[tid] += 1
+        assigned += 1
+        return True
+    for i, _ in rem:
+        if assigned >= target:
+            break
+        give(i)
+    by_weight = sorted(range(len(pools)), key=lambda i: (-weights[i], i))
+    progressed = True
+    while assigned < target and progressed:
+        progressed = False
+        for i in by_weight:
+            if assigned >= target:
+                break
+            if give(i):
+                progressed = True
+    return result
+
+
+def app_mock1_ids(exam_id):
+    """The ids of the app's numbered Mock 1 for an exam, in the app's order (see the block comment above)."""
+    raw = json.load(open(os.path.join(SPARKWISE, "app", "assets", "content", "sparkwise.json")))["files"]
+    m = raw.get(f"manifest.{exam_id}.json")
+    if not m:
+        raise SystemExit(f"sparkwise: no manifest for '{exam_id}' (app Mock 1)")
+    pools, group_of = [], {}
+    for t in m["topics"]:
+        f = raw.get(t["file"])
+        if not isinstance(f, dict):
+            continue
+        rich = [q for q in f.get("richQuestions", []) if isinstance(q, dict)
+                and not (isinstance(q.get("minEngine"), (int, float)) and q["minEngine"] > 2)
+                and q.get("type", "single") not in ("order", "numeric") and q.get("options") and q.get("correct")]
+        qs = list(f.get("questions", [])) + rich
+        ids = [q["id"] for q in qs if "findItFast" not in q.get("tags", []) and q.get("type") not in ("order", "numeric")
+               and q.get("options")]
+        pools.append((t["id"], float(t.get("mockWeight") or 0), ids))
+        group_of[t["id"]] = t.get("group") or t.get("chapter") or t.get("area") or t.get("part") or f"#{t['id']}"
+    mock = m["mock"]
+    key = f"sparkwise/{exam_id}/v1"
+    counts = _allocate(mock["questionCount"], pools)
+    picked = []
+    for tid, _, ids in pools:
+        k = counts.get(tid, 0)
+        if k:
+            picked += _SeededRandom(f"{key}/{tid}").shuffled(ids)[:k]
+    rng = _SeededRandom(f"{key}/mock/1")
+    if not mock.get("bookOrder"):
+        return rng.shuffled(picked)
+    chosen, out, block, current = set(picked), [], [], None
+    for tid, _, ids in pools:
+        g = group_of[tid]
+        if g != current and block:
+            out += rng.shuffled(block)
+            block = []
+        current = g
+        for i in ids:
+            if i in chosen:
+                chosen.discard(i)
+                block.append(i)
+    if block:
+        out += rng.shuffled(block)
+    return out
+
+
+MM_MAX_MIN = 120
+
+
 def minimock(cfg, path, spec, args, used, seq):
-    """A timed mini mock that works without scripts (see the block comment above OPEN_SCOPES)."""
+    """A timed mini mock that works without scripts (see the block comment above OPEN_SCOPES). `appmock=1` shows the
+    app's free Mock 1 for the exam (only what the page can render; `<!--mm-left-->` in the title says how many are left out)."""
     kind = args.get("kind", "mock")
     n = int(args.get("n", 10))
     ids = [i.strip() for i in args["ids"].split(",")] if args.get("ids") else None
+    left_out = 0
+    if args.get("appmock") == "1":
+        exam_id = spec.partition("/")[0].split("|")[0]
+        shown_ok = {q["id"] for f in load_bundle(cfg["bundle"]).values() if isinstance(f, dict)
+                    for q in f.get("questions", []) if q["type"] in MM_KINDS and len(q.get("correct", [])) == 1}
+        full = app_mock1_ids(exam_id)
+        ids = [i for i in full if i in shown_ok]
+        left_out = len(full) - len(ids)
     qs = mock_questions(cfg["bundle"], spec, n, ids, kind, used)
     used.update(q["id"] for q in qs)
     n = len(qs)
     exam0 = facts("sparkwise")["exams"][spec.partition("/")[0].split("|")[0]]["mock"]
     same_pace = max(1, round(n * exam0["minutes"] / exam0["questionCount"]))
     minutes = int(args.get("min", n * 2 if kind == "lookup" else same_pace))
-    if not 1 <= minutes <= 60:
-        raise SystemExit(f"<!--minimock:{spec}--> min must be 1 to 60")
+    if not 1 <= minutes <= MM_MAX_MIN or (minutes > 60 and minutes % 5):
+        raise SystemExit(f"<!--minimock:{spec}--> min must be 1 to 60, or a multiple of 5 up to {MM_MAX_MIN}")
+    if "title" in args:
+        args = dict(args, title=args["title"].replace("{n}", str(n)).replace("{min}", duration(minutes)).replace("{left}", str(left_out))
+                    .replace("{of}", str(n + left_out)))
     mid = f"mm{seq}"   # ids are per page: the first mini mock on a page is #mm1
     exam_id = spec.partition("/")[0].split("|")[0]
     F = facts("sparkwise")
@@ -1037,7 +1192,7 @@ def minimock(cfg, path, spec, args, used, seq):
 <h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
 <p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
-<p class="mm-actions">{PLAY_BTN.format(pos=pos)} <button type="reset" class="btn ghost">Start again</button></p>
+<p class="mm-actions">{PLAY_BTN.format(pos=pos + ("@" + exam_id if cfg.get("app_exam") not in (None, "none", exam_id) and "/" not in spec and "|" not in spec and not lookup else ""))} <button type="reset" class="btn ghost">Start again</button></p>
 <p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios:{pos}--></p>
 </section>
 </form>"""
@@ -1066,7 +1221,7 @@ SW_OPEN_CSS = (
     ".mm:has(.mm-go:checked) .mm-clock{animation:mm-count calc(var(--mm-total) * 1s) linear forwards}\n"
     ".mm:has(.mm-go:checked) .mm-prog i{animation:mm-shrink calc(var(--mm-total) * 1s) linear forwards}\n"
     ".mm:has(.mm-go:checked) .mm-up{animation:mm-show 1ms linear calc(var(--mm-total) * 1s) forwards}\n"
-    + "".join(f".mm-t{m}{{--mm-total:{m * 60}}}" for m in range(1, 61)) + "\n"
+    + "".join(f".mm-t{m}{{--mm-total:{m * 60}}}" for m in [*range(1, 61), *range(65, MM_MAX_MIN + 1, 5)]) + "\n"
     ".mm-list{list-style:none;margin:12px 0 0;padding:0}\n"
     ".mq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px;max-width:none}\n"
     ".mq fieldset{border:0;margin:0;padding:0;min-width:0}\n"
@@ -1117,6 +1272,8 @@ SW_ROUTES_CSS = (
 # the independence notice is a calm note after the first screen, not a yellow warning on top. Phone first (390 px).
 SW_DESIGN_CSS = (
     "body{font-size:1.0625rem}\n"
+    ".exam-go{list-style:none;margin:12px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.exam-go a{display:inline-block;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;background:var(--bg)}.exam-go a:hover{border-color:var(--accent)}\n"
+    ".diagram{margin:20px 0}.diagram svg{display:block;width:100%;max-width:640px;height:auto}\n"
     ".btn{min-height:50px;border-radius:12px;gap:8px}\n"
     ".btn.web{background:var(--play);color:var(--on-play);box-shadow:inset 0 -2px 0 rgba(0,0,0,.16);font-size:1.0625rem}\n"
     ".btn.web::after{content:'\\2192';font-weight:800}\n"
@@ -1757,7 +1914,8 @@ def expand(app, cfg, path, body, meta):
         body = sw_two_routes(body)
     body = re.sub(r"<!--ios(?::([\w-]+))?-->", lambda m: cfg.get("ios_line", IOS_LINE).replace("{pos}", m.group(1) or "top"), body)
     if cfg.get("web_url"):   # Sparkwise in the browser; rel as on Play links (play_rel): tracked URLs are not for crawlers
-        body = re.sub(r'href="~web:([\w-]+)"', lambda m: f'href="{E(web_link(cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
+        # `~web:<position>@<exam id>` names the exam for that one link (the /exams/ chooser and pages about two exams)
+        body = re.sub(r'href="~web:([\w-]+)(?:@([\w-]+))?"', lambda m: f'href="{E(web_link(dict(cfg, app_exam=m.group(2)) if m.group(2) else cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
     body = fill_counts(body, cfg.get("bundle"))
     # old hard-coded store links get a referrer too
     plain = re.escape(play(cfg["pkg"]))
@@ -1850,6 +2008,11 @@ def page(app, cfg, path, meta, body, crumbs=None):
                     "url": url, "inLanguage": "en-GB", "publisher": {"@id": url + "#org"}, "about": {"@id": url + "#app"}})
         lds.append({"@context": "https://schema.org", **org, "url": url, "logo": url + "favicon.svg",
                     "brand": {"@type": "Brand", "name": cfg["name"]}, **({"sameAs": same} if same else {})})
+    if meta.get("schema") == "AboutPage":   # SEO pass 2 (20/12/2026): the brand's About page names the app and its maker
+        home_url = f"https://{host}/"
+        lds.append({"@context": "https://schema.org", "@type": "AboutPage", "@id": url + "#about", "url": url, "name": meta["title"],
+                    "inLanguage": "en-GB", "about": {"@id": home_url + "#app"}, "publisher": {"@id": home_url + "#org"},
+                    "isPartOf": {"@id": home_url + "#site"}})
     faqs = faq_items(body)
     if faqs:
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs})
@@ -2206,6 +2369,28 @@ def sw_lower_name(name):
     return " ".join(w if keep(w) else w.lower() for w in name.split())
 
 
+# SEO pass 2 (20/12/2026): each 18th Edition topic page links to the guides on its subject, with the searcher's words.
+SW_TOPIC_GUIDES = {
+    "shock-protection": [("rcd-protection", "30mA RCD rules", "Which circuits need a 30 mA RCD, Type A or AC, and RCD test times"),
+                         ("max-zs", "Max Zs table", "Maximum Zs for Type B and C breakers and the 80% rule")],
+    "devices-earthing": [("pme-vs-pnb", "PME vs PNB", "The two forms of TN-C-S earthing and how to tell them apart"),
+                         ("rcd-protection", "RCD protection", "RCD types, BS numbers and where 30 mA protection is required")],
+    "general-characteristics": [("earthing-systems", "TN-S, TN-C-S and TT earthing systems", "How to tell which earthing system you have")],
+    "special-wet-heat": [("bathroom-zones", "Bathroom zones", "Zones 0, 1 and 2, sockets, IP ratings and RCDs")],
+    "amendment-4": [("amendment-4", "BS 7671 Amendment 4 changes", "What A4:2026 changed, at a glance")],
+    "design-calcs": [("cable-sizing-voltage-drop", "Cable sizing and voltage drop", "Worked cable sizing and volt drop sums"),
+                     ("max-zs", "Max Zs table", "Maximum Zs values and the 0.8 rule")],
+    "inspection-testing": [("eicr-codes", "EICR codes C1, C2, C3 and FI", "What each code means, with examples")],
+    "disturbances-isolation": [("surge-protection-spd", "Surge protection (SPDs)", "When an SPD is needed and which type")],
+}
+
+
+def sw_topic_guides(slug, topic_id):
+    if slug != "18th-edition":
+        return ""
+    return "".join(f'<li><a href="~/{u}/">{E(a)}<span>{E(d)}</span></a></li>' for u, a, d in SW_TOPIC_GUIDES.get(topic_id, []))
+
+
 NUDGE_AT = 4   # practice pages: a slim browser-first nudge after the 4th question (conversion design 14/12/2026)
 
 
@@ -2243,11 +2428,15 @@ def sparkwise_practice(cfg, out):
                          "Closed book, like the real assessment: answer first, then open the explanation.")
             not_real = ("These are not the real assessment questions; the ECS prints its own bank, with answers, in its free revision guide."
                         if slug == "ecs-hse" else "These are not the real exam questions: no app or website can show you those.")
+            # SEO pass 2 (20/12/2026): the topic pages are children of the questions hub, said near the top with its words
+            hub = ('</p>\n<p class="muted">One of 16 topics in our <a href="~/18th-edition-exam-questions/#topics">18th Edition exam questions '
+                   'and answers</a>; for a full paper, try the <a href="~/18th-edition-mock-test/">18th Edition mock exam</a>.'
+                   if slug == "18th-edition" else "")
             body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › <a href="~/practice/#{slug}">{E(short)}</a></p>
 <h1>{seo.get('h1') or E(t['title']) + ': free ' + E(short) + ' practice questions'}</h1>
 <p class="lead">{E(t['summary'])}</p>
 <p class="actions"><a class="btn play" href="~play:top">Practise all {{{{count:{exam_id}/{t['id']}}}}} questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#q1">Try {len(qs)} free questions below</a></p>
-<p class="facts">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}</p>
+<p class="facts">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}{hub}</p>
 {render_questions(qs[:NUDGE_AT], label, pick=True)}
 {sw_nudge(f"Getting the hang of it? Sparkwise has all {{{{count:{exam_id}/{t['id']}}}}} questions in this topic, plus timed mock exams.", "mid-questions") if len(qs) > NUDGE_AT else ""}
 {render_questions(qs[NUDGE_AT:], label, NUDGE_AT + 1, pick=True) if len(qs) > NUDGE_AT else ""}
@@ -2257,7 +2446,7 @@ def sparkwise_practice(cfg, out):
 <ul class="links"><li><a href="~/practice/{slug}/{prv['id']}/">Previous: {E(prv['title'])}<span>{E(prv['summary'])}</span></a></li>
 <li><a href="~/practice/{slug}/{nxt['id']}/">Next: {E(nxt['title'])}<span>{E(nxt['summary'])}</span></a></li>
 <li><a href="~/{'18th-edition-exam-questions' if slug == '18th-edition' else 'ecs-hse-mock-test'}/">{'18th Edition exam questions and answers' if slug == '18th-edition' else 'ECS mock test'}<span>{'Questions from every Part of BS 7671 with answers and explanations, to try or print' if slug == '18th-edition' else 'Two free timed sets of 17 questions, the real format and a timing plan'}</span></a></li>
-<li><a href="~/{'18th-edition-exam' if slug == '18th-edition' else 'ecs-hse-assessment'}/">{'18th Edition exam guide' if slug == '18th-edition' else 'ECS HS&amp;E assessment guide'}<span>Format, rules, booking and how to prepare</span></a></li></ul>
+{sw_topic_guides(slug, t['id'])}<li><a href="~/{'18th-edition-exam' if slug == '18th-edition' else 'ecs-hse-assessment'}/">{'18th Edition exam guide' if slug == '18th-edition' else 'ECS HS&amp;E assessment guide'}<span>Format, rules, booking and how to prepare</span></a></li></ul>
 <!--cta-->"""
             meta = {"title": seo.get("title") or short_title(t['title'], short, "Sparkwise"),
                     "description": seo.get("description") or f"Free {short} practice questions on {t['title'].lower()}, with answers and explanations. "
@@ -2279,7 +2468,7 @@ def sparkwise_practice(cfg, out):
 <p class="facts">Free, with no sign-up and nothing saved. Every question is original and comes from the Sparkwise app, which has all {{{{count:bs7671+ecs-hse}}}}; only questions we have checked are published. No app or website can show you the real exam questions.</p>
 <div class="toc"><a href="#18th-edition">18th Edition topics</a> · <a href="#ecs-hse">ECS HS&amp;E topics</a> · <a href="#more-exams">2391, AM2, EWA, PAT, EV, ESU, solar PV</a></div>
 <h2 id="18th-edition">18th Edition practice (BS 7671:2018+A4:2026)</h2>
-<p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book.</p>
+<p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book. Looking for an 18th Edition course online for free? See <a href="~/18th-edition-course-online/">what is free and what you pay for</a>.</p>
 {topic_links('practice/18th-edition/', bs, files, PER)}
 <p class="muted">Sitting the 2391, AM2, EWA entry test, PAT, EV charging, the ECS Electrical Safety Unit or solar PV? <a href="#more-exams">Jump to those exams</a>.</p>
 <!--appcta
@@ -3882,6 +4071,8 @@ def build(app):
     open(os.path.join(out, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     open(os.path.join(out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: https://{cfg['host']}/sitemap.xml\n")
+    if cfg.get("indexnow_key"):   # IndexNow key file (SEO pass 2, 20/12/2026): deploy/deploy.sh sends changed URLs (tools/indexnow.py)
+        open(os.path.join(out, f"{cfg['indexnow_key']}.txt"), "w").write(cfg["indexnow_key"])
     # Google Search Console HTML-file verification (account info.kodfu@gmail.com): the repo-root
     # google*.html files are copied to every host's root so URL-prefix properties verify.
     for name in os.listdir(ROOT):

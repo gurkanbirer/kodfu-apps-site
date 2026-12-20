@@ -32,6 +32,7 @@ domain, the other four apps get `kodfu.com` subdomains, and these sites replace 
 python3 tools/build.py            # regenerate the <app>/ folders from src/
 git add -A && git commit -m "..." # a release ships the committed HEAD, never the working tree
 deploy/deploy.sh                  # all five (or: deploy/deploy.sh sparkwise hivis)
+                                  # sparkwise also sends its changed pages to IndexNow (see "IndexNow")
 deploy/deploy.sh check            # 200 + ssl_verify=0 for /, /privacy/, /terms/, sitemap, robots; www 301;
                                   # FareBack /guide/ 301 and every FareBack sitemap URL (tools/linkcheck.py --live)
 git push                          # GitHub Pages copy (and backup)
@@ -187,6 +188,22 @@ Sparkwise: Domain property `sparkwiseapp.co.uk`, verified by a DNS TXT record on
 (`python3 deploy/cloudflare.py txt 'google-site-verification=…'`). The kodfu.com subdomains: URL-prefix
 properties (or the `kodfu.com` Domain property, verified by a GoDaddy TXT). The token comes from the
 Search Console UI (owner's Google account). Submit each `https://<host>/sitemap.xml`.
+
+## IndexNow (Sparkwise only, SEO pass 2, 20/12/2026)
+
+IndexNow tells Bing (and Yandex, Seznam and the other engines that share it; Google does not use it) which pages
+changed, without a Bing account. How it works here:
+- **Key:** `indexnow_key` in the Sparkwise config in `tools/build.py` (32 hex characters, public by design). The build
+  writes it as `sparkwise/<key>.txt`, served at `https://sparkwiseapp.co.uk/<key>.txt`. Changing the key: new value,
+  build, commit, deploy; the old file disappears with the release.
+- **Send:** `deploy/deploy.sh sparkwise` reads the release it replaces (the `current` link on kodfu-box names its commit),
+  then runs `python3 tools/indexnow.py <previous commit> HEAD`: every Sparkwise URL whose content hash in
+  `src/lastmod.json` changed or is new, and is in the sitemap, at most 100, in one POST to `https://api.indexnow.org/indexnow`.
+  HTTP 200 or 202 is success; 403 means the key file was not reachable. The step never fails or holds up a deploy (10 s
+  timeout, every error printed and ignored) and never runs for the other brands.
+- **Try it without sending:** `python3 tools/indexnow.py <old commit> HEAD --dry-run`.
+- Bing Webmaster Tools itself (site registration, import from Search Console) is not set up: it needs a Microsoft or
+  Google sign-in and access to Search Console data, which waits for the owner's word (asked 20/12/2026).
 
 ## History
 

@@ -31,10 +31,18 @@ release() {
     echo "warning: uncommitted changes in $app/, src/ or tools/ are NOT shipped (release = committed HEAD)"
   fi
   rel="$(date -u +%Y%m%d-%H%M%S)-$(git rev-parse --short=12 HEAD)"
-  git archive HEAD "$app" | ssh "$TARGET" "set -e; d=$BASE/$app; mkdir -p \$d/releases/$rel; tar -x -C \$d/releases/$rel --strip-components=1; \
+  out="$(git archive HEAD "$app" | ssh "$TARGET" "set -e; d=$BASE/$app; p=\$(readlink \$d/current || true); mkdir -p \$d/releases/$rel; tar -x -C \$d/releases/$rel --strip-components=1; \
     rm -f \$d/releases/$rel/README.md; chown -R root:root \$d/releases/$rel; chmod -R a+rX $BASE; \
     ln -sfn \$d/releases/$rel \$d/current.new; mv -Tf \$d/current.new \$d/current; \
-    ls -1dt \$d/releases/* | tail -n +6 | xargs -r rm -rf; echo \"$app: released $rel\""
+    ls -1dt \$d/releases/* | tail -n +6 | xargs -r rm -rf; echo \"previous \$p\"; echo \"$app: released $rel\"")"
+  echo "$out" | grep -v '^previous '
+  # IndexNow (Sparkwise only; docs/deployment.md "IndexNow"): send the pages whose content changed since the previous
+  # release. Never fails or holds up a deploy: one request with a 10 s timeout, every error printed and ignored.
+  if [ "$app" = sparkwise ]; then
+    prevsha="$(echo "$out" | sed -n 's/^previous .*-\([0-9a-f]\{12\}\)$/\1/p')"
+    git cat-file -e "${prevsha:-none}^{commit}" 2>/dev/null || prevsha=""
+    python3 tools/indexnow.py "$prevsha" HEAD || true
+  fi
 }
 
 case "${1:-all}" in

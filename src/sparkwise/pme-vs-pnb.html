@@ -37,6 +37,32 @@ app-exam: bs7671
 <p>PNB is a TN-C-S variant for a network where <strong>only one point</strong> connects consumers' installations to a single source of voltage, typically one or a few consumers on their own supply, such as a farm, a site or a small group of buildings fed from one transformer. Instead of earthing the PEN conductor at the transformer and along the network, it is connected to an earth electrode at a point remote from the transformer, between the transformer and the consumer's supply terminals, and as close as practicable to those terminals. Keeping that connection close to the installation limits the voltage rise if the PEN conductor breaks.</p>
 <p>PNB is not new on the network. What is new is that BS 7671 now shows it: Amendment 4 adds Figure 3.9B and informative notes under Regulation 312.2.1.1, and defines protective neutral bonding in Part 2. The A4 notes also say that where a PNB arrangement is connected to a public distribution network, PME conditions can apply, and they point you to the Electricity Safety, Quality and Continuity Regulations (ESQCR) and to ENA Engineering Recommendation G12.</p>
 
+<figure class="diagram">
+<svg viewBox="0 0 640 300" width="100%" role="img" aria-labelledby="pp-t pp-d">
+<title id="pp-t">Where the PEN conductor is earthed: PME and PNB</title>
+<desc id="pp-d">Top: PME. A transformer feeds several houses on one PEN conductor, and the distributor earths the PEN at the transformer and at several points along the network. Bottom: PNB. A transformer feeds one installation, and the PEN is earthed once, through an electrode close to the consumer's supply terminals and away from the transformer.</desc>
+<g fill="none" stroke="currentColor" stroke-width="2" font-family="inherit" font-size="13">
+<text x="10" y="22" fill="currentColor" stroke="none" font-weight="700">PME: PEN earthed at the transformer and at several points</text>
+<rect x="20" y="40" width="94" height="40" rx="6"/><text x="29" y="65" fill="currentColor" stroke="none">Transformer</text>
+<line x1="114" y1="60" x2="610" y2="60"/><text x="300" y="52" fill="currentColor" stroke="none">PEN (neutral and earth combined)</text>
+<rect x="250" y="85" width="60" height="30" rx="4"/><text x="257" y="105" fill="currentColor" stroke="none">House</text><line x1="280" y1="60" x2="280" y2="85"/>
+<rect x="400" y="85" width="60" height="30" rx="4"/><text x="407" y="105" fill="currentColor" stroke="none">House</text><line x1="430" y1="60" x2="430" y2="85"/>
+<rect x="540" y="85" width="60" height="30" rx="4"/><text x="547" y="105" fill="currentColor" stroke="none">House</text><line x1="570" y1="60" x2="570" y2="85"/>
+<g stroke-width="2.5"><line x1="67" y1="80" x2="67" y2="120"/><line x1="57" y1="120" x2="77" y2="120"/><line x1="61" y1="126" x2="73" y2="126"/>
+<line x1="350" y1="60" x2="350" y2="120"/><line x1="340" y1="120" x2="360" y2="120"/><line x1="344" y1="126" x2="356" y2="126"/>
+<line x1="610" y1="60" x2="610" y2="120"/><line x1="600" y1="120" x2="620" y2="120"/><line x1="604" y1="126" x2="616" y2="126"/></g>
+<text x="20" y="145" fill="currentColor" stroke="none" font-size="12">Earth symbols: the distributor connects the PEN to earth at several places along the network.</text>
+<text x="10" y="185" fill="currentColor" stroke="none" font-weight="700">PNB: one supply point, PEN earthed once near the installation</text>
+<rect x="20" y="200" width="94" height="40" rx="6"/><text x="29" y="225" fill="currentColor" stroke="none">Transformer</text>
+<line x1="114" y1="220" x2="470" y2="220"/><text x="200" y="212" fill="currentColor" stroke="none">PEN</text>
+<rect x="470" y="200" width="140" height="40" rx="4"/><text x="480" y="225" fill="currentColor" stroke="none">The installation</text>
+<g stroke-width="2.5"><line x1="430" y1="220" x2="430" y2="262"/><line x1="420" y1="262" x2="440" y2="262"/><line x1="424" y1="268" x2="436" y2="268"/></g>
+<text x="20" y="292" fill="currentColor" stroke="none" font-size="12">One earth electrode, away from the transformer and as close as practicable to the supply terminals.</text>
+</g>
+</svg>
+<figcaption class="muted small">Simplified drawing of what the text above says; it is not Figure 3.9B of BS 7671 and leaves out the consumer's own wiring.</figcaption>
+</figure>
+
 <h2 id="compare">PME vs PNB at a glance</h2>
 <div class="table-wrap">
 <table>
@@ -115,6 +141,9 @@ pos: inline-earthing
 
 <h3 class="faq-q" id="faq-diff">What is the difference between PME and PNB?</h3>
 <div class="faq-a"><p>Both are TN-C-S. PME earths the PEN conductor at several points along a public network serving many consumers. PNB earths it at one point near the consumer's intake, where only one connection point is fed from the source. BS 7671 A4 shows PNB in Figure 3.9B and the model forms record them separately.</p></div>
+
+<h3 class="faq-q" id="faq-tncs">Is PME the same as TN-C-S?</h3>
+<div class="faq-a"><p>Not quite. TN-C-S is the type of earthing system: neutral and earth share a PEN conductor in the supply and are separate in the installation. PME is the usual way UK distributors run a TN-C-S supply, earthing the PEN at several points. PNB is the other form, with the PEN earthed once near the consumer. Since Amendment 4 the model forms ask which of the two you have: TN-C-S (PME) or TN-C-S (PNB).</p></div>
 
 <h3 class="faq-q" id="faq-tns">Is PNB the same as TN-S?</h3>
 <div class="faq-a"><p>No. In TN-S the neutral and protective conductors are separate all the way from the source. In PNB the supply uses a combined PEN conductor up to the earthing point near the intake, which is why BS 7671 treats it as a variant of TN-C-S.</p></div>
