@@ -266,6 +266,25 @@ titles "<topic>: 10 Free 18th Edition Questions" (`SW_18TH_TOPIC_NAMES`); new ti
 `/which-ecs-test/`, `/ecs-hse-assessment/`, `/18th-edition-mock-test/`, the solar and PAT course pages; FAQs on
 `/amendment-4/`, `/rcd-protection/`, `/bathroom-zones/`; links to `/pme-vs-pnb/`, `/rcd-protection/` and others.
 
+**Pass 2, 20/12/2026 evening** (depth on the topics with reachable UK demand; commit `0c121a8`, release
+`20261220-213830-0c121a856dfa`, row in `docs/seo-log.md`): `/18th-edition-exam-questions/` made its own page (no question
+repeated elsewhere, sample pinned, hub of the 16 topics, format first; topic pages link back and to their guides); the app's
+free **Mock 1 on the page** on `/18th-edition-mock-test/` and `/2391-52-mock-exam/` (`<!--minimock:<exam> appmock=1-->`:
+only questions of the app's own free numbered mock, the free tier guard; port in `app_mock1_ids()`, check it again if the
+app's mock engine changes); ECS card types and colours on `/which-ecs-test/`; A4 key changes table; RCD BS numbers; PME vs
+PNB diagram; AM2, AM2S or AM2E section; 2377-22; max Zs table first; new `/18th-edition-course-online/` and `/about/`
+(footer link on every page, AboutPage JSON-LD); per-exam browser starts on `/exams/`; **IndexNow** on every Sparkwise
+deploy (docs/deployment.md). Titles changed in this pass (judge on or after 03/01/2027, 14-day rule): `/2391-52-mock-exam/`
+"2391-52 Mock Exam 2026: Free Full Timed Test with Answers", `/am2-knowledge-test/` "AM2, AM2S and AM2E Knowledge Test
+Questions (Section E)". No indexing requests were possible on 20/12 (quota used by the first pass); the sitemap was
+resubmitted. Pinned question ids must never be held back (`verify: true`) in the app repo's committed state or working
+tree: the build drops them silently, so check pins against both when the app's content changes.
+
+**Request indexing first** (next runs, by value, about 10 a day): `/18th-edition-exam-questions/`,
+`/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`, `/rcd-protection/`,
+`/amendment-4/`, `/2391-52-mock-exam/`, `/am2-knowledge-test/`, `/pme-vs-pnb/`, then `/max-zs/`, `/exams/`,
+`/pat-testing-course-2377/`. Bing gets them through IndexNow already.
+
 **Compare** on or after 26/12/2026 (12/12 pass): is `/18th-edition-exam-questions/` indexed (validation of "crawled,
 not indexed" started 21/12/2026), CTR of the four 12/12 titles, `/ecs-hse-mock-test/` position for "ecs mock test",
 "ecs practice test", "ecs test questions" (was 50 to 60), `/ewa-entry-test/` queries with "pdf", Play rows
@@ -273,16 +292,25 @@ not indexed" started 21/12/2026), CTR of the four 12/12 titles, `/ecs-hse-mock-t
 18th Edition topic pages (positions 5 to 9, 0 clicks before), "ecs exam" on `/ecs-test-online-at-home/` (was 7.0),
 `/which-ecs-test/` CTR and position for "ecs card" queries (was 39), "bs 7671 amendment 4" (was 26.6), the brand searches
 (we were 3rd for "sparkwise" and not in the top 8 for "sparkwise electrical"), and Vantage landings and presses for the
-same pages.
+same pages. On or after 03/01/2027 (pass 2): `/18th-edition-exam-questions/` indexed or not (if still "crawled, not
+indexed" after a recrawl, merge the 16 topic pages' titles away from "Free 18th Edition Questions" before anything else);
+"18th edition mock exam", "18th edition practice exam" on `/18th-edition-mock-test/` (were 68 and 76) and Vantage
+`mock_answer` counts there; "2391 52 mock exam" (66); "ecs card", "types of ecs cards", "ecs managers card" on
+`/which-ecs-test/` (55, 80, 24); "rcd socket bs number" (11); "difference between pme and pnb" (11); "am2s", "am2e" (84,
+64); "2377", "2377-22" (39, 24); "max zs values" (75); "18th edition course online free" (79, then on the new page);
+"sparkwise electrical" and "sparkwise electrician app" (about page and home lead).
 
-**Left for the routine** (from the 20/12 pass, in this order): descriptions over 160 characters on
-`/18th-edition-exam-only/`, `/2391-51-exam/`, `/2391-52-assessment/`, `/ecs-hse-vs-electrical-safety-unit/`,
+**Left for the routine** (after pass 2, in this order): the indexing requests above; descriptions over 160 characters
+on `/18th-edition-exam-only/`, `/2391-51-exam/`, `/2391-52-assessment/`, `/ecs-hse-vs-electrical-safety-unit/`,
 `/eicr-codes/`, the six `/electrician-exams-guide/` pages, `/exams/`, `/experienced-worker-assessment/` (after its 16/12
-title is judged), `/is-the-ecs-test-hard/`; an RCD socket-outlet section on `/rcd-protection/` (BS 7288, only with a
-primary source; "rcd socket bs number" 5@11); a "which AM2 do I take: AM2, AM2S, AM2E" section on `/am2-knowledge-test/`
-(am2s 8@84, am2e 3@64); an honest "18th Edition course online: what is free" page (18th edition course online free
-14@79); the max Zs table near the top of `/max-zs/` ("max zs values table" at 55 to 70); whether 2377-22 was the earlier
-PAT qualification, with a source ("2377-22" 5@24).
+title is judged), `/is-the-ecs-test-hard/`; the ECS mock cluster read on 26/12 before touching `/ecs-hse-mock-test/`; an
+"Is RCD protection a legal requirement?" FAQ on `/rcd-protection/` only with a primary source (HSE's standards page does
+not say; try the HSR25 memorandum); Bing Webmaster Tools once the owner agrees (sign in with info.kodfu@gmail.com, import
+sparkwiseapp.co.uk from Search Console, submit the sitemap). Done in pass 2 and no longer on this list: the RCD socket
+section, the AM2 versions section, the course online page, the max Zs table first, 2377-22. **Link opportunities for after
+the iPhone release** (outreach waits, owner 12/12/2026): training centres' revision resources pages, college electrical
+departments, the ECS "Preparation and Revision" page, apprenticeship providers, Electrical Safety First's resources, trade
+forums and the IET EngX community where their rules allow a link.
 
 ## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
 
