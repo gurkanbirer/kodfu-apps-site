@@ -6,6 +6,7 @@
 (function () {
   var s = document.currentScript, n = navigator, w = window;
   if (!s || location.hostname !== s.getAttribute('data-host')) return;
+  warm(s.getAttribute('data-web'));
   if (n.globalPrivacyControl || n.doNotTrack === '1' || w.doNotTrack === '1') return;
   var url = '/v/e';
   function send(e, p) {
@@ -73,5 +74,47 @@
       if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); send('nudge_view', {}); }
     }, { threshold: 0.5 });
     io.observe(nudge);
+  }
+
+  // Instant start (owner 20/12/2026: the browser version must come up at once). Not counting: nothing is sent, nothing is
+  // stored but the browser's own cache. Once a visitor shows interest, a hidden frame opens the browser version's
+  // warm.html (~/Code/sparkwise/app/web/warm.html), which downloads that version's first-screen files (about 4 MB)
+  // from its own host, so "Start in your browser" then opens it like a repeat visit. Only on pages with a browser
+  // button, after the page has loaded, never when the browser asks to save data or the connection is slow (2G, 3G), and
+  // only while the page is on screen. Interest: 3 s on screen and half a screen scrolled or a question answered, or 12 s
+  // on screen. Not on a press of the button itself: the press leaves the page, which stops any download that has not
+  // finished, so starting then would cost data and save nothing. docs/deployment.md "Site tracking", "Instant start".
+  function warm(web) {
+    if (!web || !document.querySelector('a[href^="https://' + web + '/"]')) return;
+    var c = n.connection;
+    if (c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''))) return;
+    var shown = 0, keen = false, done = false, tick;
+    function go() {
+      if (done) return;
+      done = true;
+      clearInterval(tick);
+      removeEventListener('scroll', onScroll);
+      var f = document.createElement('iframe');
+      f.hidden = true;
+      f.tabIndex = -1;
+      f.title = 'Sparkwise';
+      f.setAttribute('aria-hidden', 'true');
+      f.src = 'https://' + web + '/warm.html';
+      document.body.appendChild(f);
+    }
+    function onScroll() { if (w.scrollY > w.innerHeight / 2) keen = true; }
+    function start() {
+      addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('change', function (ev) {
+        var i = ev.target;
+        if (i && i.closest && i.closest('li.q, form.mm')) keen = true;
+      }, true);
+      tick = setInterval(function () {
+        if (document.visibilityState !== 'visible') return;
+        shown += 1;
+        if ((shown >= 3 && keen) || shown >= 12) go();
+      }, 1000);
+    }
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
   }
 })();

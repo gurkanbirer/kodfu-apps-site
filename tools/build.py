@@ -201,12 +201,18 @@ def script_guard(app, cfg, out):
     if os.path.exists(conf):
         csp = re.findall(r'Content-Security-Policy "([^"]*)"', open(conf).read())
         vh = open(conf).read()
+        # Instant start (20/12/2026): a tracked site with a browser version may frame exactly that version's warm.html
+        # (the counter opens it once a visitor shows interest); no other site may frame anything.
+        web = urllib.parse.urlparse(cfg.get("web_url", "")).hostname if cfg.get("track") else None
         for c in csp:
             if cfg.get("track"):
                 if f"script-src https://{host}/assets/v.js;" not in c or "connect-src 'self';" not in c:
                     bad.append(f"{conf}: CSP must allow exactly https://{host}/assets/v.js and connect-src 'self'")
             elif "script-src" in c or "connect-src" in c:
                 bad.append(f"{conf}: an untracked site's CSP allows scripts or connections")
+            frames = re.findall(r"frame-src ([^;]*);", c)
+            if frames != ([f"https://{web}/warm.html"] if web else []) or "child-src" in c:
+                bad.append(f"{conf}: frame-src must be " + (f"exactly https://{web}/warm.html" if web else "absent"))
         if cfg.get("track") and "location = /v/e" not in vh:
             bad.append(f"{conf}: no /v/e proxy for the counter")
     if bad:

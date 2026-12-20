@@ -108,6 +108,10 @@ The other brand sites have no tracking: Play Console's referrer and Search Conso
   own counter (`assets/v.js` from `tools/vantage-site.js`, owner decision 20/12/2026, sending to Vantage); never add another
   script, change what it sends, or put it on another brand without the owner. `tools/build.py` (`script_guard()`) and the
   vhost CSP stop anything else. Copy never claims "no tracking" or "no analytics" on Sparkwise; its privacy page says what is counted.
+  Since 20/12/2026 the same script also warms the browser version's files ("Instant start", owner: the browser version must
+  come up at once): after interest it opens `https://app.sparkwiseapp.co.uk/warm.html` in a hidden frame, the one frame the
+  CSP allows (`frame-src` exactly that page, checked by `script_guard()`). Never on the page's load, never with Save-Data
+  or on 2G/3G; it adds nothing to the page's first paint. Details: `docs/deployment.md`, "Instant start".
 - Privacy and terms pages: change only to fix a factual error, and move "Last updated".
 - Keep `googleea66026b8981bf38.html` (Search Console verification) and FareBack's `id="delete"`.
 - Do not change DNS, Cloudflare settings, nginx vhosts, the server, the apps, store listings or the
