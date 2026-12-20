@@ -155,6 +155,57 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
 - **Cloudflare** injects its own Web Analytics beacon (`static.cloudflareinsights.com`) into the pages; the CSP blocks it
   and must keep blocking it (no third party). Switching it off in Cloudflare is the owner's call.
 
+## Instant start (Sparkwise, owner 20/12/2026: the browser version must come up at once)
+
+Most first visits to the browser version start from a page of this site. While the visitor reads, the counter
+(`tools/vantage-site.js`, function `warm`) gets the browser version's files into the browser's cache, so "Start in your
+browser" opens it like a repeat visit. It counts nothing and sends nothing; it runs even with GPC or Do Not Track (it is
+not tracking), but only on this host (not on the GitHub Pages copy).
+
+- **How:** a hidden frame with `https://app.sparkwiseapp.co.uk/warm.html` (the app repo: `app/web/warm.html` and
+  `warm.js`, made by its `tool/web/build.sh`, runbook `~/Code/sparkwise/docs/web-sales.md` "Speed"). That page always
+  names the current release's files, so an app release never needs a site rebuild. Its script fetches them from its own
+  host, which the browser caches exactly as the app's own requests (same site, same request type); a frame is used
+  because a prefetch or fetch made by this page itself did not warm WebKit (measured, see below).
+- **When:** only on a page with a browser button, after the page's load event, while the page is on screen: 3 s on screen
+  and half a screen scrolled or a sample question answered or revealed, or 12 s on screen. Never with Save-Data (the
+  script checks `navigator.connection.saveData`, and the app host answers `warm.html` with an empty 204 to a `Save-Data:
+  on` request, for browsers without the connection API) and never on 2G or 3G (`effectiveType`). Not on a press of
+  the button itself: the press leaves the page and stops any unfinished download, so it would cost data and save nothing.
+- **Cost:** a visitor who triggers it downloads about 3.9 MB (Chrome, Edge) or 4.5 MB (Safari, CanvasKit's full build) once;
+  a visitor who leaves within 3 s, or does not scroll or answer and leaves within 12 s, downloads nothing extra. The page
+  itself is unchanged (about 30 KB; the script grew by about 0.5 KB compressed, deferred, after the first paint).
+- **CSP:** `frame-src https://app.sparkwiseapp.co.uk/warm.html` (nothing else may be framed); `script_guard()` refuses any
+  other `frame-src`, and any `frame-src` on the other brands. The app host lets only this site frame that one page
+  (`frame-ancestors https://sparkwiseapp.co.uk`).
+- **Privacy page:** says so under "This website" ("A faster start for the browser version").
+- **Turn it off:** remove the `warm(...)` call in `tools/vantage-site.js` (and the `frame-src`), build, commit, deploy;
+  or, with no site release, delete `warm.html` from the app's build (the frame then gets a 404 and downloads nothing).
+
+Measured 20/12/2026 from the UK, from a cold browser profile: open `/pat-testing-exam-2377/`, read about 10 s (scroll,
+answer one sample question), press "Start in your browser". Times from the press; bytes over the wire after it.
+Phone = 9 Mbit/s down, 150 ms; Chromium also 4x slower CPU (WebKit: network shaped by a local proxy, CPU not slowed).
+Usable = the app's first screen drawn with the question pack (`sparkwise-ready`). Before: 2 to 3 runs; after: 3 runs.
+
+| | before: boot screen / first frame / usable / bytes | after |
+|---|---|---|
+| Chromium, phone | 0.28-0.37 s / 4.0-4.1 s / 4.6-4.7 s / 3.9 MB | 0.19-0.25 s / 1.15-1.33 s / 1.7-1.95 s / 3 KB |
+| Chromium, fast | 0.29-0.38 s / 0.74-0.82 s / 1.0-1.1 s / 3.9 MB | 0.11-0.14 s / 0.39-0.42 s / 0.68-0.72 s / 3 KB |
+| WebKit, phone network | 0.53-0.70 s / 4.2-4.3 s / 5.0-5.2 s / 4.6 MB | 0.25-0.27 s / 0.52-0.57 s / 0.62-0.68 s / 4 KB |
+| WebKit, fast | 0.21-0.41 s / 0.88-1.05 s / 1.0-1.15 s / 4.6 MB | 0.10-0.14 s / 0.39-0.42 s / 0.48-0.52 s / 4 KB |
+
+The storefront page itself: load 0.55-0.66 s (Chromium phone) and 0.31-0.52 s (fast), 29 to 31 KB, before and after.
+The frame opened 3.0 s after the load in every run. With Save-Data (Chromium) no frame, nothing extra; with the
+`Save-Data` header only (WebKit) the frame got the empty answer, about 6 KB extra (one connection); on a 3G-like
+connection (Chromium, `effectiveType` 3g) no frame. The counter's events were the same (`pageview`,
+`question_reveal`, `cta_click`, at the same moments), nothing reached Vantage from the frame, and the browser version
+sent `app_open` (with the link's `utm_*` tags) only after the press. Tried and dropped: `<link rel=prefetch>` and
+`fetch(no-cors)` from this page itself. Chromium reused both, but WebKit downloaded nothing with either (no prefetch;
+the fetch did not go out in the test), and both would need the release's file names on this site (a rebuild per app
+release) and, for fetch, `connect-src` to the app host.
+Harness (not in the repo): a local proxy counting every byte, Playwright persistent profiles (a throwaway WebKit
+context has no disk cache and reuses nothing, which would hide the effect).
+
 ## From nothing (order matters)
 
 ```bash

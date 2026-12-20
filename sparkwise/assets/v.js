@@ -76,14 +76,8 @@
     io.observe(nudge);
   }
 
-  // Instant start (owner 20/12/2026: the browser version must come up at once). Not counting: nothing is sent, nothing is
-  // stored but the browser's own cache. Once a visitor shows interest, a hidden frame opens the browser version's
-  // warm.html (~/Code/sparkwise/app/web/warm.html), which downloads that version's first-screen files (about 4 MB)
-  // from its own host, so "Start in your browser" then opens it like a repeat visit. Only on pages with a browser
-  // button, after the page has loaded, never when the browser asks to save data or the connection is slow (2G, 3G), and
-  // only while the page is on screen. Interest: 3 s on screen and half a screen scrolled or a question answered, or 12 s
-  // on screen. Not on a press of the button itself: the press leaves the page, which stops any download that has not
-  // finished, so starting then would cost data and save nothing. docs/deployment.md "Site tracking", "Instant start".
+  // Instant start (owner 20/12/2026), not counting: after interest a hidden frame opens the browser version's warm.html,
+  // which fills the browser's cache with its first-screen files. Rules: docs/deployment.md "Instant start".
   function warm(web) {
     if (!web || !document.querySelector('a[href^="https://' + web + '/"]')) return;
     var c = n.connection;
