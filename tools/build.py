@@ -1136,10 +1136,13 @@ def mock_questions(brand, spec, n, ids=None, kind="mock", exclude=()):
 # on the site shows only questions of the app's own free Mock 1 for that exam, never a new selection of paid questions.
 # This is a port of the app's engine as committed (~/Code/sparkwise app/lib/engine/prng.dart, mock_assembler.dart
 # `numbered`, mock_controller.dart `start`, providers.dart `mockPools`): FNV-1a 32 seed, Mulberry32, largest-remainder
-# allocation by mockWeight, a seeded slice per topic, book order where the exam asks for it. It reads the shipped bundle as
-# the app does (held-back `verify` items included, as the app ships them); the page then leaves out what it cannot show
-# (held-back, picture and "Select TWO" items) and says how many of the 60 are on the page. Checked against the app's own
-# Dart code on 20/12/2026 for all 12 exams (same ids, same order). If the app changes its mock engine, port it again.
+# allocation by mockWeight, a seeded slice per topic, book order where the exam asks for it; since content v17/v18 also
+# `mock.oneFromFour` (four options and one key only), `mockTopicId` (an item drawn under another topic) and at most one
+# member of a linked set (`setId`) per mock. It reads the shipped bundle as the app does (held-back `verify` items
+# included, as the app ships them); the page then leaves out what it cannot show (held-back, picture and "Select TWO"
+# items) and says how many of the 60 are on the page. Checked against the app's own Dart code of commit 9c1d447 (content
+# v18) on 22/12/2026 for all 12 exams (same ids, same order). If the app changes its mock engine, port it again
+# (docs/deployment.md, "The app's Mock 1 on a page", says how to check).
 _M32 = 0xFFFFFFFF
 
 
@@ -1219,33 +1222,74 @@ def _allocate(total, pools):
     return result
 
 
+def _slice1(key, ids, k, set_of):
+    """MockAssembler._slice for Mock 1: the first k of a topic's seeded order, at most one member of a linked set."""
+    left = _SeededRandom(key).shuffled(ids)
+    seen = set()
+    for i in range(min(k, len(left))):   # _oneMemberPerSet: a second member swaps with a later question of no set in the mock
+        s = set_of.get(left[i])
+        if s is None or s not in seen:
+            seen.add(s)
+            continue
+        for j in range(k, len(left)):
+            t = set_of.get(left[j])
+            if t is None or t not in seen:
+                left[i], left[j] = left[j], left[i]
+                seen.add(t)
+                break
+    mine, kept = [], set()
+    for i in left[:k]:   # no swap left: the second member waits and the slice fills from the next round
+        s = set_of.get(i)
+        if s is None or s not in kept:
+            kept.add(s)
+            mine.append(i)
+    if len(mine) < k:
+        add, rest, extra = [], [], k - len(mine)
+        for i in _SeededRandom(f"{key}/round/2").shuffled(ids):
+            if i in mine:
+                continue
+            s = set_of.get(i)
+            if len(add) < extra and (s is None or s not in kept):
+                kept.add(s)
+                add.append(i)
+            else:
+                rest.append(i)
+        mine += add + rest[:extra - len(add)]
+    return mine
+
+
 def app_mock1_ids(exam_id):
     """The ids of the app's numbered Mock 1 for an exam, in the app's order (see the block comment above)."""
     raw = json.load(open(os.path.join(SPARKWISE, "app", "assets", "content", "sparkwise.json")))["files"]
     m = raw.get(f"manifest.{exam_id}.json")
     if not m:
         raise SystemExit(f"sparkwise: no manifest for '{exam_id}' (app Mock 1)")
-    pools, group_of = [], {}
-    for t in m["topics"]:
-        f = raw.get(t["file"])
-        if not isinstance(f, dict):
-            continue
+    mock = m["mock"]
+    topics = [t for t in m["topics"] if isinstance(raw.get(t["file"]), dict)]
+    weight = {t["id"]: float(t.get("mockWeight") or 0) for t in topics}
+    drawn, set_of, group_of = {t["id"]: [] for t in topics}, {}, {}
+    for t in topics:
+        f = raw[t["file"]]
         rich = [q for q in f.get("richQuestions", []) if isinstance(q, dict)
                 and not (isinstance(q.get("minEngine"), (int, float)) and q["minEngine"] > 2)
                 and q.get("type", "single") not in ("order", "numeric") and q.get("options") and q.get("correct")]
-        qs = list(f.get("questions", [])) + rich
-        ids = [q["id"] for q in qs if "findItFast" not in q.get("tags", []) and q.get("type") not in ("order", "numeric")
-               and q.get("options")]
-        pools.append((t["id"], float(t.get("mockWeight") or 0), ids))
+        for q in list(f.get("questions", [])) + rich:   # mockEligible
+            if ("findItFast" in q.get("tags", []) or q.get("type") in ("order", "numeric") or not q.get("options")
+                    or (mock.get("oneFromFour") and not (len(q["options"]) == 4 and len(q.get("correct", [])) == 1))):
+                continue
+            own = q.get("mockTopicId")   # mockTopicOf: only a topic of this exam with a mock share, else its own
+            drawn[own if weight.get(own, 0) > 0 else t["id"]].append(q["id"])
+            if q.get("setId"):
+                set_of[q["id"]] = q["setId"]
         group_of[t["id"]] = t.get("group") or t.get("chapter") or t.get("area") or t.get("part") or f"#{t['id']}"
-    mock = m["mock"]
+    pools = [(t["id"], weight[t["id"]], drawn[t["id"]]) for t in topics]
     key = f"sparkwise/{exam_id}/v1"
     counts = _allocate(mock["questionCount"], pools)
     picked = []
     for tid, _, ids in pools:
         k = counts.get(tid, 0)
         if k:
-            picked += _SeededRandom(f"{key}/{tid}").shuffled(ids)[:k]
+            picked += _slice1(f"{key}/{tid}", ids, k, set_of)
     rng = _SeededRandom(f"{key}/mock/1")
     if not mock.get("bookOrder"):
         return rng.shuffled(picked)

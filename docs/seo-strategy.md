@@ -244,7 +244,8 @@ same day, so the earlier "no app price, details open" rule is replaced:
 which was then the app repo's committed bundle. **Build from an export of that repo's committed state, never from its working tree while a
 session is editing content** (22/12/2026): `git -C ~/Code/sparkwise archive <commit> app/assets/content content config web/shop | tar -x -C <dir>`,
 then `SPARKWISE=<dir> python3 tools/build.py sparkwise`; first check that the export reproduces the committed site with no difference.
-The site has shown content v17 since the build of 21/12/2026 (app commit `7f9dfb3`, live in the browser version). After every Sparkwise release reaches
+The site has shown content v18 since 22/12/2026 (app commit `9c1d447`, the content of Sparkwise 1.5.0; built on the day 1.5.0 went out,
+so this once a little before Play production): build from an export of `9c1d447` or later, never again from `7f9dfb3` (v17). After every Sparkwise release reaches
 Play production, rebuild and deploy (counts change); while a newer bundle is committed but not yet on Play, build with
 `SPARKWISE=<export of the released commit>` (see the plan, section 1). Totals count `questions` plus `richQuestions` (order,
 type-the-number and picture items, as the app shows them); samples and mini mocks draw only from `questions`.

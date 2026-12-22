@@ -75,6 +75,18 @@ keeps what each PDF was made from: **if a sheet or its styles change, the build 
 PDF carries `utm_source=sheet-pdf`, so visits from it can be told apart in Vantage. Never hard-code a question count in a sheet:
 it would make the PDF stale at every content release. PDFs are not in the sitemap; the page is what we want found.
 
+**The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/` and `/2391-52-mock-exam/` show
+the app's own free Mock 1 (`appmock=1`), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
+copies the app's mock rules, and on 22/12/2026 it had drifted: the app's rules had changed on 20/12 (`7f9dfb3`) and 22/12 (`9c1d447`),
+and 20 of the 60 18th Edition questions were no longer the app's. Check: put the app's own `content/models*.dart`,
+`content/content_pack.dart`, `content/content_loader.dart`, `engine/mock_assembler.dart` and `engine/prng.dart` (from the commit you
+build from) in a small Dart package, copy `mockPools`, `mockTopicOf`, `mockEligible` (`state/providers.dart`) and `bookGroups`
+(`mock_controller.dart`) into its `main`, print `MockAssembler.numbered(seedKey: 'sparkwise/<exam>/v1', mockNumber: 1, ...)` for every
+exam, and compare with `app_mock1_ids()`: same ids, same order, all 12 exams. Then look at the two pages: the title counts itself, but
+`min=` is typed (2 minutes a question, to the nearest 5). The ten sample questions of `/18th-edition-exam-questions/` promise to be on
+no other page: after a new content version check them against Mock 1 and the topic pages, whose ten questions move when a topic
+gains or loses one.
+
 **Moved Sparkwise pages (301).** A merged page keeps a `redirect: <new>/` fragment (noindex stub for the GitHub Pages
 copy) and gets a `location` line with `return 301` in `deploy/nginx/sparkwiseapp.co.uk.conf`, installed with
 `deploy/deploy.sh nginx sparkwise` (nginx -t, reload, restore on failure; touches only that vhost). Since 12/12/2026:
@@ -198,7 +210,7 @@ keep their publisher facts: Sparkwise itself is Kodfu's app in the stores.
   Build from an export of the Sparkwise content that is live, never from `~/Code/sparkwise` as it stands, or the question counts of
   newer, unreleased content reach every page: `d=$(mktemp -d) && git -C ~/Code/sparkwise archive <commit> content app/assets/content
   config web/shop store | tar -x -C "$d" && SPARKWISE="$d" python3 tools/build.py sparkwise`. `<commit>`: see `docs/seo-strategy.md`,
-  "Build Sparkwise against the bundle" (`7f9dfb3` on 22/12/2026). Run it once before your change: `git status` must stay clean.
+  "Build Sparkwise against the bundle" (`9c1d447`, content v18, since 22/12/2026). Run it once before your change: `git status` must stay clean.
 - `AM2_TERMS_OF_SALE`: the address of the browser version's terms of sale; empty until its shop is open. Set it together with
   `AM2_WEB_LIVE` if the browser version sells.
 - **Numbers and price** (`AM2_FACTS`, written `{{am2:<fact>}}`) come from the app's own files; every build compares them with
