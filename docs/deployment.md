@@ -63,7 +63,17 @@ content (from git history). Commit `src/lastmod.json` with the generated folders
 pinned shipped questions grouped under headings and one answer key (answer, explanation, where to look). Wrap it in
 `<section class="qa-print">`: on Sparkwise, printing such a page (or "Save as PDF" in the browser) prints only that
 section and the footer disclaimer (`@media print` in `SW_OPEN_CSS`). Used on `/ewa-entry-test/` and
-`/18th-edition-exam-questions/`. Never promise a downloadable PDF: the page offers the browser's print.
+`/18th-edition-exam-questions/`. These two pages never promise a downloadable PDF: they offer the browser's print.
+
+**Printable sheets (22/12/2026, link earning).** `/safe-isolation-sheet/`, `/ecs-test-day-checklist/` and
+`/am2-preparation-checklist/` each hold one `<section class="qa-print sheet">` (styles `SW_SHEET_CSS`; `large` = bigger type):
+on screen a white page, printed it is the only thing on one A4 page, with the address and the sources in its foot. The same sheet is
+a PDF at `/assets/sheets/<page>.pdf`, made by `tools/sheets_pdf.py` (Playwright's headless Chromium, no network, no person's
+browser) into `src/sparkwise/sheets/`, committed, and copied by the build. The site build needs no Playwright. `sheets.json`
+keeps what each PDF was made from: **if a sheet or its styles change, the build stops until
+`SPARKWISE=<export> python3 tools/sheets_pdf.py` has run** (it also refuses a sheet longer than one page). The address in a
+PDF carries `utm_source=sheet-pdf`, so visits from it can be told apart in Vantage. Never hard-code a question count in a sheet:
+it would make the PDF stale at every content release. PDFs are not in the sitemap; the page is what we want found.
 
 **Moved Sparkwise pages (301).** A merged page keeps a `redirect: <new>/` fragment (noindex stub for the GitHub Pages
 copy) and gets a `location` line with `return 301` in `deploy/nginx/sparkwiseapp.co.uk.conf`, installed with

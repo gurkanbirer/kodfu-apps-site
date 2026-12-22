@@ -45,6 +45,9 @@ Fragment placeholders (all optional):
   meta `pack: <key>`         exam page of a Sparkwise 1.2.0 pack (PACKS): its own sticky bar, app boxes,
                              closing card, after-sample line and sources; meta `sticky:` overrides the bar
   <!--sources-->             official sources card (on pack pages: "Where the exam facts come from")
+  <!--tutors-->              Sparkwise: one quiet line to /for-training-centres/ on pages tutors land on (22/12/2026)
+  <section class="qa-print sheet">   Sparkwise: a printable one-page sheet, also offered as assets/sheets/<page>.pdf (sw_sheets(),
+                             tools/sheets_pdf.py; docs/deployment.md "Printable sheets")
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
   Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
                              gives price-free chrome and a lint that stops the build on "pay once" wording, "official" or dashes;
@@ -415,7 +418,8 @@ SITES = {
         web_url="https://app.sparkwiseapp.co.uk/",
         ios_line="The browser version needs no download: use it on an iPhone, iPad or computer.",
         footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
-        footer_links='<a href="~/about/">About Sparkwise</a> · ',
+        # "For training centres" (link earning, owner 22/12/2026): the page made for other sites to link to, quiet, on every page.
+        footer_links='<a href="~/about/">About Sparkwise</a> · <a href="~/for-training-centres/">For training centres</a> · ',
         # IndexNow (SEO pass 2, 20/12/2026; docs/deployment.md "IndexNow"): a public key by design, served as /<key>.txt. Sparkwise only.
         indexnow_key="6f51ea3a4535434bbd82078c357b31bd",   # SEO pass 2 (20/12/2026): who makes it, on every page
         # Site tracking (owner decision 20/12/2026, ~/Code/sparkwise/AGENTS.md): the one switch. True puts the site's own
@@ -1342,7 +1346,31 @@ SW_DESIGN_CSS = (
     "@media (min-width:760px){.hero{grid-template-columns:1fr 280px}.hero .shot{width:280px}.hero h1{font-size:2.5rem;line-height:1.12}.actions .get{flex:0 1 auto}}\n"
     "@media (prefers-color-scheme:dark){.plan.pro{box-shadow:none}.btn.web{box-shadow:none}}\n"
 )
-SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS
+# Printable sheets (link earning, owner 22/12/2026; docs/deployment.md "Printable sheets"): one `<section class="qa-print sheet">`
+# per page is the sheet. On screen it is a white page in both colour schemes; printed, it is the only thing on the paper
+# (the .qa-print rules above) and must fit one A4 page. No script: the browser prints it, and the same sheet is offered as
+# a PDF (tools/sheets_pdf.py). `.copy` is the text a centre can select and paste on its own page.
+SW_SHEET_CSS = (
+    ".sheet{--fg:#14171C;--muted:#4A5260;--line:#C4CAD4;--accent:#1D4ED8;color-scheme:light;background:#fff;color:#14171C;border:1px solid var(--line);border-radius:8px;"
+    "box-shadow:0 6px 24px rgba(0,0,0,.12);padding:20px;margin:24px 0;font-size:.9375rem;line-height:1.45}\n"
+    ".sheet p,.sheet li{max-width:none}.sheet p{margin:6px 0}.sheet h2{font-size:1.375rem;margin:4px 0 6px}.sheet h3{font-size:1rem;margin:14px 0 4px}\n"
+    ".sheet-top{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--muted);border-bottom:2px solid #FFC21A;padding-bottom:6px}.sheet-top img{width:22px;height:22px}.sheet-top strong{color:var(--fg)}\n"
+    ".ticks{list-style:none;margin:4px 0;padding:0}.ticks li{position:relative;margin:5px 0;padding-left:24px}\n"
+    ".ticks li::before{content:'';position:absolute;left:0;top:.14em;width:13px;height:13px;border:1.5px solid #14171C;border-radius:3px}\n"
+    "ol.ticks{counter-reset:tk}ol.ticks li{counter-increment:tk;padding-left:48px}ol.ticks li::after{content:counter(tk) '.';position:absolute;left:22px;top:0;font-weight:700}\n"
+    "ol.ticks.on{counter-reset:none}.sheet .box{border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;margin:8px 0}\n"
+    ".sheet table{font-size:.875rem}.sheet th,.sheet td{padding:4px 6px}.sheet-foot{border-top:1px solid var(--line);margin-top:12px;padding-top:6px;font-size:.8125rem;color:var(--muted)}\n"
+    ".copy{border:1.5px dashed var(--muted);border-radius:10px;padding:10px 14px;background:var(--card);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}\n"
+    "code.copy{display:block;font-size:.875rem;line-height:1.5}.tutors{border-top:1px solid var(--line);padding-top:12px;margin-top:20px}\n"
+    "@media (min-width:640px){.sheet{padding:28px 32px}.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}\n"
+    "@media (max-width:639px){.sheet table.wide{min-width:600px}}\n"
+    "@page sheet{size:A4 portrait;margin:11mm 13mm}\n"
+    "@media print{.sheet{page:sheet;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;font:400 10pt/1.36 Arial,Helvetica,sans-serif}.sheet.large{font-size:10.7pt}"
+    ".sheet h2{font-size:15pt}.sheet h3{font-size:10.5pt;margin:8px 0 2px}.sheet p{margin:4px 0}.sheet .ticks li{margin:3px 0}.sheet table{font-size:8.8pt;margin:4px 0}.sheet.large table{font-size:10pt}.sheet th,.sheet td{padding:2.5px 5px}"
+    ".sheet .table-wrap{margin:4px 0;overflow:visible}.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.sheet-foot{font-size:8pt;margin-top:8px}.sheet-foot a{text-decoration:none}"
+    "main:has(.sheet){max-width:none;padding:0;margin:0}body:has(.sheet) footer.site{display:none}}\n"
+)
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS
 
 
 def sw_layout(body, notice):
@@ -1843,8 +1871,45 @@ def appcta(cfg, block):
             f'<p>{PLAY_BTN.format(pos=pos)}</p><p class="sub">{cfg.get("appcta_sub", "")} · <!--ios:{pos}--></p></div></aside>')
 
 
+# <!--tutors-->: one quiet line for tutors on the pages they land on (link earning, owner 22/12/2026).
+SW_TUTORS = ('<p class="muted small tutors">Teaching this, or running a training centre? See the <a href="~/for-training-centres/">free revision '
+             'resources for training centres</a>: what your learners can use, sheets to print and a line to link from your own page.</p>')
+SHEET_RE = re.compile(r'<section class="[^"]*\bsheet\b[^"]*".*?</section>', re.S)
+SHEETS_SRC = os.path.join(ROOT, "src", "sparkwise", "sheets")
+
+
+def sheet_key(doc):
+    """What a printable sheet's PDF was made from: the sheet's own HTML and the sheet stylesheet."""
+    m = SHEET_RE.search(doc)
+    return hashlib.sha1((m.group(0) + SW_SHEET_CSS).encode()).hexdigest()[:16] if m else None
+
+
+def sw_sheets(out):
+    """Every page with a `.sheet` section offers the same sheet as a PDF: src/sparkwise/sheets/<page>.pdf, made by
+    tools/sheets_pdf.py (headless Chromium), copied to assets/sheets/. sheets.json keeps what each PDF was made from; a sheet that
+    changed without a new PDF stops the build, so the paper and the page never disagree. SHEETS_PDF=making skips the check
+    (only tools/sheets_pdf.py sets it)."""
+    made = json.load(open(os.path.join(SHEETS_SRC, "sheets.json"))) if os.path.exists(os.path.join(SHEETS_SRC, "sheets.json")) else {}
+    dest = os.path.join(out, "assets", "sheets")
+    shutil.rmtree(dest, ignore_errors=True)
+    pages = {}
+    for f in glob.glob(os.path.join(out, "*", "index.html")):
+        key = sheet_key(open(f, encoding="utf-8").read())
+        if key:
+            pages[os.path.basename(os.path.dirname(f))] = key
+    if os.environ.get("SHEETS_PDF") != "making":
+        stale = [p for p, k in sorted(pages.items()) if made.get(p) != k or not os.path.exists(os.path.join(SHEETS_SRC, p + ".pdf"))]
+        if stale:
+            raise SystemExit(f"sparkwise: the PDF of {', '.join(stale)} is missing or older than the sheet: run python3 tools/sheets_pdf.py")
+    for p in pages:
+        if os.path.exists(os.path.join(SHEETS_SRC, p + ".pdf")):
+            os.makedirs(dest, exist_ok=True)
+            shutil.copy(os.path.join(SHEETS_SRC, p + ".pdf"), os.path.join(dest, p + ".pdf"))
+
+
 def expand(app, cfg, path, body, meta):
     """All conversion placeholders -> HTML (before relinking)."""
+    body = body.replace("<!--tutors-->", SW_TUTORS if app == "sparkwise" else "")
     is_home = path == ""
     shots = meta.get("shots")
     names = [s.strip() for s in shots.split(",")] if shots else cfg.get("shots", [])
@@ -4051,6 +4116,8 @@ def build(app):
         write_redirect(out, cfg, rel + "/", (up + "/") if up else "")
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
+    if app == "sparkwise":
+        sw_sheets(out)
     if cfg.get("track"):
         shutil.copy(TRACK_JS, os.path.join(out, "assets", "v.js"))
     elif os.path.exists(os.path.join(out, "assets", "v.js")):

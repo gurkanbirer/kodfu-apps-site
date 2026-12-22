@@ -80,8 +80,8 @@
   "hash": "9d38a365ff76cc20"
  },
  "https://burnerwise.kodfu.com/faq/": {
-  "date": "2026-12-10",
-  "hash": "d1bf8c88e90ff22e"
+  "date": "2026-12-22",
+  "hash": "5aa6ffbbd0dc0b2b"
  },
  "https://burnerwise.kodfu.com/gas-safety-regulations-1998/": {
   "date": "2026-12-10",
@@ -160,8 +160,8 @@
   "hash": "41e573850790d4fe"
  },
  "https://hivis.kodfu.com/guide/": {
-  "date": "2026-12-19",
-  "hash": "815c9ffc94dfd0b8"
+  "date": "2026-12-22",
+  "hash": "68251b2e55b1ab6e"
  },
  "https://hivis.kodfu.com/health-and-safety-touch-screen-test/": {
   "date": "2026-12-19",
@@ -272,8 +272,8 @@
   "hash": "5a93e85fc2b98703"
  },
  "https://sparkwiseapp.co.uk/18th-edition-exam/": {
-  "date": "2026-12-21",
-  "hash": "b7b80faedd8fddfa"
+  "date": "2026-12-22",
+  "hash": "62c026cc6f0898f6"
  },
  "https://sparkwiseapp.co.uk/18th-edition-mock-test/": {
   "date": "2026-12-21",
@@ -296,20 +296,24 @@
   "hash": "089a776f8f85235e"
  },
  "https://sparkwiseapp.co.uk/about/": {
-  "date": "2026-12-21",
-  "hash": "9faf9e706049073c"
+  "date": "2026-12-22",
+  "hash": "eb2193bef0590b1b"
  },
  "https://sparkwiseapp.co.uk/am2-knowledge-test/": {
-  "date": "2026-12-21",
-  "hash": "0f39bac3f0a57fe2"
+  "date": "2026-12-22",
+  "hash": "b82be545ed2d76fc"
  },
  "https://sparkwiseapp.co.uk/am2-mock-exam/": {
   "date": "2026-12-21",
   "hash": "d71ea7c2b2ce33ec"
  },
  "https://sparkwiseapp.co.uk/am2-online-test/": {
-  "date": "2026-12-21",
-  "hash": "221c93e7307e5cf0"
+  "date": "2026-12-22",
+  "hash": "9e6cbb176c98615d"
+ },
+ "https://sparkwiseapp.co.uk/am2-preparation-checklist/": {
+  "date": "2026-12-22",
+  "hash": "d745842405d5f0d1"
  },
  "https://sparkwiseapp.co.uk/amendment-4-resit/": {
   "date": "2026-12-21",
@@ -332,12 +336,12 @@
   "hash": "f45af084953dd7d6"
  },
  "https://sparkwiseapp.co.uk/ecs-electrical-safety-unit/": {
-  "date": "2026-12-21",
-  "hash": "109e0723a16a2bcc"
+  "date": "2026-12-22",
+  "hash": "8ffd35ecdfb2090b"
  },
  "https://sparkwiseapp.co.uk/ecs-hse-assessment/": {
-  "date": "2026-12-21",
-  "hash": "7a9ecbdb6ee405c8"
+  "date": "2026-12-22",
+  "hash": "e9354759d9fc9829"
  },
  "https://sparkwiseapp.co.uk/ecs-hse-mock-test/": {
   "date": "2026-12-21",
@@ -347,17 +351,21 @@
   "date": "2026-12-21",
   "hash": "e328f1be2d4aad92"
  },
+ "https://sparkwiseapp.co.uk/ecs-test-day-checklist/": {
+  "date": "2026-12-22",
+  "hash": "ad77a3d1e1d446b0"
+ },
  "https://sparkwiseapp.co.uk/ecs-test-online-at-home/": {
-  "date": "2026-12-21",
-  "hash": "c8ea87dd44fb02fc"
+  "date": "2026-12-22",
+  "hash": "60f6e4f7cfa2b8ac"
  },
  "https://sparkwiseapp.co.uk/eicr-codes/": {
   "date": "2026-12-21",
   "hash": "3ad011ec7ab0c7a9"
  },
  "https://sparkwiseapp.co.uk/electrician-exams-guide/": {
-  "date": "2026-12-21",
-  "hash": "a67f760416ac7826"
+  "date": "2026-12-22",
+  "hash": "0871bcbfb38c9ef6"
  },
  "https://sparkwiseapp.co.uk/electrician-exams-guide/all-exams/": {
   "date": "2026-12-21",
@@ -384,16 +392,16 @@
   "hash": "96452aba64b4fb6f"
  },
  "https://sparkwiseapp.co.uk/ev-charging-exam-2921/": {
-  "date": "2026-12-21",
-  "hash": "59e9539e5f153a91"
+  "date": "2026-12-22",
+  "hash": "1be44c375c9ae5c2"
  },
  "https://sparkwiseapp.co.uk/ewa-entry-test/": {
   "date": "2026-12-21",
   "hash": "1db42c8b0046a7ba"
  },
  "https://sparkwiseapp.co.uk/exams/": {
-  "date": "2026-12-21",
-  "hash": "cfed349d772f5586"
+  "date": "2026-12-22",
+  "hash": "838b79b91cbf019d"
  },
  "https://sparkwiseapp.co.uk/experienced-worker-assessment/": {
   "date": "2026-12-21",
@@ -407,13 +415,17 @@
   "date": "2026-12-21",
   "hash": "b40464c650d3a5cf"
  },
+ "https://sparkwiseapp.co.uk/for-training-centres/": {
+  "date": "2026-12-22",
+  "hash": "05aacc870f55e0b5"
+ },
  "https://sparkwiseapp.co.uk/free-mock-tests/": {
-  "date": "2026-12-21",
-  "hash": "5d208bd3a17e2f32"
+  "date": "2026-12-22",
+  "hash": "f89ea136f5fe6f03"
  },
  "https://sparkwiseapp.co.uk/inspection-testing-exam-2391/": {
-  "date": "2026-12-21",
-  "hash": "4bc815a0327333b8"
+  "date": "2026-12-22",
+  "hash": "1b2949a9ba5f5b4a"
  },
  "https://sparkwiseapp.co.uk/is-the-ecs-test-hard/": {
   "date": "2026-12-21",
@@ -428,8 +440,8 @@
   "hash": "d01634b8ec40a4ee"
  },
  "https://sparkwiseapp.co.uk/pat-testing-exam-2377/": {
-  "date": "2026-12-21",
-  "hash": "fdb06f6794f1c8ae"
+  "date": "2026-12-22",
+  "hash": "16beed36ec334e99"
  },
  "https://sparkwiseapp.co.uk/pme-vs-pnb/": {
   "date": "2026-12-21",
@@ -556,16 +568,20 @@
   "hash": "f5c9f0925aaf061f"
  },
  "https://sparkwiseapp.co.uk/safe-isolation-procedure/": {
-  "date": "2026-12-21",
-  "hash": "e0ad20e4d4029220"
+  "date": "2026-12-22",
+  "hash": "a7a2d309a4b90d23"
+ },
+ "https://sparkwiseapp.co.uk/safe-isolation-sheet/": {
+  "date": "2026-12-22",
+  "hash": "23b6b35e93fb2c85"
  },
  "https://sparkwiseapp.co.uk/solar-pv-battery-course-2922-2923/": {
   "date": "2026-12-21",
   "hash": "006ea5bda78b3401"
  },
  "https://sparkwiseapp.co.uk/solar-pv-battery-exam-2922-2923/": {
-  "date": "2026-12-21",
-  "hash": "b68ba6edb9149c33"
+  "date": "2026-12-22",
+  "hash": "2efe91764d8f7b55"
  },
  "https://sparkwiseapp.co.uk/surge-protection-spd/": {
   "date": "2026-12-21",

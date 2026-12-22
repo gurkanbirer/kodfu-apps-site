@@ -238,7 +238,10 @@ same day, so the earlier "no app price, details open" rule is replaced:
 - Paywall screenshots (`PRICE_SHOTS`) show the old lifetime paywall and are retired from every Sparkwise page.
 
 **Build Sparkwise against the bundle of the version on Google Play production.** Since 05/12/2026 that is 1.3.0 = content v16,
-which is the app repo's committed bundle, so a plain `python3 tools/build.py` is right. After every Sparkwise release reaches
+which was then the app repo's committed bundle. **Build from an export of that repo's committed state, never from its working tree while a
+session is editing content** (22/12/2026): `git -C ~/Code/sparkwise archive <commit> app/assets/content content config web/shop | tar -x -C <dir>`,
+then `SPARKWISE=<dir> python3 tools/build.py sparkwise`; first check that the export reproduces the committed site with no difference.
+The site has shown content v17 since the build of 21/12/2026 (app commit `7f9dfb3`, live in the browser version). After every Sparkwise release reaches
 Play production, rebuild and deploy (counts change); while a newer bundle is committed but not yet on Play, build with
 `SPARKWISE=<export of the released commit>` (see the plan, section 1). Totals count `questions` plus `richQuestions` (order,
 type-the-number and picture items, as the app shows them); samples and mini mocks draw only from `questions`.
@@ -270,7 +273,7 @@ users or verification.
   only under "What to work on" item 3, honest about what we offer). Each run works the top item of one list.
 - Once a month (with the monthly review): sitemaps (status, last read, discovered count against the live page count;
   resubmit after a large change), Core Web Vitals, HTTPS, Enhancements (breadcrumbs), Manual actions, Security issues,
-  Links (external and internal; pages with traction but few links in `<main>` get links with the searcher's words as
+  Links (internal; external links weekly, see "Link earning"; pages with traction but few links in `<main>` get links with the searcher's words as
   anchor text), Crawl stats (response codes; the 404s that are fine: `/app-ads.txt`, `apple-app-site-association`,
   `/cdn-cgi/l/email-protection`), the brand searches "sparkwise", "sparkwise app", "sparkwise electrical" on Google UK.
 - Rules: one title change per page per 14 days, judged after 14 days and at least 50 impressions; if impressions fall at
@@ -307,6 +310,8 @@ tree: the build drops them silently, so check pins against both when the app's c
 `/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`, `/rcd-protection/`,
 `/amendment-4/`, `/2391-52-mock-exam/`, `/am2-knowledge-test/`, `/pme-vs-pnb/`, then `/max-zs/`, `/exams/`,
 `/pat-testing-course-2377/`. Bing gets them through IndexNow already.
+New on 22/12/2026, next in the queue: `/for-training-centres/`, `/safe-isolation-sheet/`, `/am2-preparation-checklist/`,
+`/ecs-test-day-checklist/`.
 
 **Bing Webmaster Tools** (owner 22/12/2026, "Bing masterı hallet"). Account: "Sign in with Google" as
 `info.kodfu@gmail.com` at `https://www.bing.com/webmasters/` (the account already existed and holds other sites, such as
@@ -345,10 +350,34 @@ on `/18th-edition-exam-only/`, `/2391-51-exam/`, `/2391-52-assessment/`, `/ecs-h
 title is judged), `/is-the-ecs-test-hard/`; the ECS mock cluster read on 26/12 before touching `/ecs-hse-mock-test/`; an
 "Is RCD protection a legal requirement?" FAQ on `/rcd-protection/` only with a primary source (HSE's standards page does
 not say; try the HSR25 memorandum). Done in pass 2 and no longer on this list: the RCD socket
-section, the AM2 versions section, the course online page, the max Zs table first, 2377-22. **Link opportunities for after
-the iPhone release** (outreach waits, owner 12/12/2026): training centres' revision resources pages, college electrical
-departments, the ECS "Preparation and Revision" page, apprenticeship providers, Electrical Safety First's resources, trade
-forums and the IET EngX community where their rules allow a link.
+section, the AM2 versions section, the course online page, the max Zs table first, 2377-22.
+
+**Link earning for sparkwiseapp.co.uk (open since 22/12/2026).** Owner: "aç abi link kazanma işini makul ve mantıklı şekilde
+yapabildiklerini yap" (`~/Code/sparkwise/AGENTS.md`, first Owner decisions row; replaces "outreach waits for the iPhone
+release" for links only). On 20/12/2026 two sites linked to us; the pages are good, links are what is missing.
+- **The page made for it: `https://sparkwiseapp.co.uk/for-training-centres/`** (training centres, colleges, apprenticeship
+  providers, employers): the free resources exam by exam, sheets to print, what is free and what is paid, a line to copy,
+  who makes it, learners' data, how to report a mistake. Every message to another site points here. In the footer of every
+  page, and by one quiet line (`<!--tutors-->`) on the exam pages, `/exams/`, the exams guide and the free mock tests.
+- **Things worth linking to and printing:** `/safe-isolation-sheet/`, `/ecs-test-day-checklist/`,
+  `/am2-preparation-checklist/`: one A4 page each, web page and PDF ("Printable sheets" in `docs/deployment.md`). Facts only
+  from the primary sources named on the sheet; the safe isolation sheet names both positions of the first proving (rule in
+  `~/Code/sparkwise/AGENTS.md`, 2026-12-05 content rules). A new sheet only when learners search for it, tutors would print
+  it and every line has a primary source. When a source changes, change the sheet, its "Read" date and the PDF together.
+- **Our own sites:** one link each, where it helps the reader, never sitewide: HiVis `/guide/#who` (electricians cannot use
+  the CITB test), Burnerwise `/faq/#not-covered`, kodfu.com home ("Our apps"). Bluebell and FareBack readers have no use for
+  it, so no link. No link rings.
+- **What we do outside:** free listings on real, relevant sites under Kodfu's name, and polite one-to-one requests to training
+  centres, colleges and trade resource pages. A message is a draft; it goes out only on the owner's explicit yes.
+- **What we never do:** buy or exchange links, link networks, comment or forum spam, fake people or reviews, offers of codes,
+  discounts, commission or partnership (not decided), any hint that an awarding body approves us. Always say who makes the
+  app. Still waiting for the owner: paid ads, codes for training centres, Reddit or forum posts, sponsorships.
+- **Never in this repo** (it is public): names or addresses of people or organisations we plan to contact, or who answered.
+- **What the routine watches, once a week with the weekly tables:** Search Console "Links" (top linking sites and top linked
+  pages; new domains since the last log row), Bing Webmaster Tools "Backlinks", and in Vantage's site view the visits whose
+  source is another website (referrer) or `utm_source=sheet-pdf` (someone pressed the address in a PDF): where they land and
+  whether they press a button. Log the number of linking sites and new domains that are public anyway; a spammy domain is
+  noted and left alone (no Disavow). First read on or after 05/01/2027; links take weeks to show.
 
 ## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
 
