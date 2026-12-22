@@ -17,8 +17,9 @@ Protection Regulation (UK GDPR) and the Data Protection Act 2018. Contact: <a hr
 <h2>Data stored only on your phone</h2>
 <p>To work, Sparkwise saves the following in its private storage on your phone:</p>
 <ul><li>the exam or exams you chose and your exam date</li><li>your answers, scores, mock test results and readiness score</li><li>bookmarks, mistakes to review and your study streak</li><li>which Amendment 4 changes you have read</li><li>your settings (reminder time, daily goal, the usage data switch)</li><li>what you have unlocked, and when the store says you bought it</li></ul>
-<p>This stored data is never uploaded to us or to anyone else. (The anonymous usage data below does mention single answers
-and mock scores as they happen, tied only to a random install id.) It is included in your phone's own backups (iCloud or Google) if you have backups turned on; those backups
+<p>This stored data is never uploaded to us or to anyone else. (The anonymous usage data below does mention some of it as
+it happens, tied only to a random install id: single answers, mock scores, the length of your streak, your daily goal and the
+hour of your reminder.) It is included in your phone's own backups (iCloud or Google) if you have backups turned on; those backups
 are handled by Apple or Google under their privacy policies. You can delete it at any time in Settings, under Your data,
 with <strong>Reset progress</strong>, or by deleting the app.</p>
 <h2>Anonymous usage data (from version 1.3.0)</h2>
@@ -30,23 +31,38 @@ on your phone may be sent once, together with a note that you switched it off; a
 waiting list on your phone is cleared. Versions before 1.3.0 send no usage data at all.</p>
 <p><strong>What each record contains:</strong></p>
 <ul>
-<li>what happened: the app was opened, a screen was opened (its address inside the app, which holds exam, topic or tool
-ids), you finished the welcome steps (how many exams you picked), set a study plan (whether you set a date, and your daily
-goal, never the date itself), turned reminders or a bookmark on or off, started or finished practice, answered a question,
-started, finished or left a mock test, used Find it fast, ticked a checklist item, reported a question, said you passed,
-opened the unlock screen, started, completed or restored a purchase, a purchase failed, your access to an exam ended,
-the app asked the store to show its rating prompt (and at which moment: a passed mock, a 7-day streak, "I passed!"), a
-feedback invitation card was shown or closed, an unlock offer was shown after a practice session or mock test or you
-closed it with "Keep practising free" (from version 1.5.0), you opened the feedback form or sent feedback (its topic, where you opened
-it, and whether it went to our server straight away or was saved to send later; never its text), or you changed the usage
-data switch</li>
+<li>what happened, one of these:
+<ul>
+<li>getting around: the app was opened, a screen was opened (its address inside the app, which holds exam, topic or tool
+ids), you finished the welcome steps (which exam, and how many, you picked), or you changed the usage data switch</li>
+<li>studying: you started or finished practice, answered a question, turned a bookmark on or off, started, finished or left
+a mock test, used Find it fast, ticked a checklist item, reported a question, or said you passed</li>
+<li>your plan, streak and reminders: you set a study plan (for which exams, whether you set a date, and your daily goal,
+never the date itself) or turned reminders on or off; from version 1.4.0 also the hour you chose for your reminder, how many
+days your study streak has reached (at most once a day), that the app offered to remind you, and that you opened the app
+from one of its notifications (and which kind: the daily one, one after a break, or one about your test date)</li>
+<li>from version 1.4.0, the exam guide, motivation lines and sharing: you opened the exam guide ("About this exam") or a link
+to one of its sources, the home screen showed one of our motivation lines (which line), or you pressed "Send to a mate" (only where in
+the app you pressed it, never the message, a score or who it goes to)</li>
+<li>free and full access: you opened the unlock screen, started, completed or restored a purchase, a purchase failed, or
+your access to an exam ended; from version 1.4.0 also that you finished the free questions of a topic or an exam, or were
+shown locked questions from the full set; from version 1.5.0 also that an unlock offer was shown after a practice session
+or mock test, or that you closed it with "Keep practising free"</li>
+<li>feedback and ratings: the app asked the store to show its rating prompt (and at which moment: a passed mock, a 7-day
+streak, "I passed!"), a feedback invitation card was shown or closed, or you opened the feedback form or sent feedback (its
+topic, where you opened it, and whether it went to our server straight away or was saved and sent later; never its text)</li>
+</ul></li>
 <li>ids and counts: the exam, topic and question ids involved, whether an answer was right, which option you picked
-(as a number), the question's type and difficulty, how many you answered and got right, your mock score as a
-percentage and whether it passed, the average time per item in Find it fast, and the reason you chose when you
-reported a question (one of five fixed reasons)</li>
-<li>for purchases: the store's product id, the length of access it gives, and whether you had it before; from version
-1.5.0 also the price and currency the store showed, and whether the purchase was cancelled</li>
-<li>with every record: a random install id made by the app on your phone, the time, the app version, the platform
+(as a number), the question's type and difficulty and whether it has a picture, the kind of practice (for example Quick 10
+or your bookmarks), which mock it was (its number, full or short, in book order or mixed), how many you answered and got
+right, your mock score as a percentage and whether it passed, how many minutes in and how you left a mock you did not
+finish, the part of the book and the average time per item in Find it fast, how many free or locked questions a card was
+about, where in the app you were (for example what led you to the unlock screen), how often a card or prompt has been shown
+to you, and the reason you chose when you reported a question (one of five fixed reasons)</li>
+<li>for purchases: the store's product id (after a restore, the ids of what you own), the length of access it gives, and
+whether you had it before; from version 1.5.0 also the price and currency the store showed, whether the purchase was
+cancelled, and whether a payment went through only later</li>
+<li>with every record: a random install id made by the app on your phone, the time, the app's name and version, the platform
 (Android or iOS), the exam you are studying, whether you have unlocked any or all exams and, from version 1.5.0, the
 number of the question set in the app</li>
 </ul>
@@ -156,11 +172,11 @@ request with nothing in it: no identifier, no details about you and no cookies. 
 Like any web request, it shows Google your IP address; Google handles that under its own privacy policy, and we never
 receive it. The app makes this request only at that moment, never at other times.</p>
 <h2>Reminders</h2>
-<p>Study and test-day reminders are scheduled on your phone. They are not sent from a server and we do not know when
-or whether you receive them. You can turn them off in the app or in your phone's settings.</p>
+<p>Study and test-day reminders are scheduled on your phone. They are not sent from a server. We do not know when
+or whether you receive them, only (in the anonymous usage data above, from version 1.4.0) that you opened the app from one. You can turn them off in the app or in your phone's settings.</p>
 <p>The optional daily study reminder works the same way: it is a notification your phone makes and shows at the time you
 choose, and the reminder itself is never sent to us (the anonymous usage data above records only that reminders were
-switched on or off).</p>
+switched on or off, the hour you chose, and that the app offered them or was opened from one).</p>
 <h2>Questions and content</h2>
 <p>The questions and explanations come inside the app and change only when you update the app from the store. Sparkwise
 does not download question packs from a server.</p>
