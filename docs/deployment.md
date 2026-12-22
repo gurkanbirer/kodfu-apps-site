@@ -195,9 +195,10 @@ keep their publisher facts: Sparkwise itself is Kodfu's app in the stores.
   With both off the page says "Coming soon" and carries no link; the copy, the FAQ answer, the structured data, the phone bar and
   the "coming soon" words on the other pages all follow the switches (`<!--am2:none-->` and its kind, `am2_expand()`). Try a
   state without changing the file: `AM2_WEB_LIVE=1 python3 tools/build.py sparkwise` (build again without it before you commit).
-  If `~/Code/sparkwise` has uncommitted content work, build from its committed state so no count moves: `d=$(mktemp -d) && git -C
-  ~/Code/sparkwise archive HEAD content app/assets/content config web/shop store | tar -x -C "$d" && SPARKWISE="$d" python3 tools/build.py sparkwise`
-  (first without a change: `git status` must stay clean).
+  Build from an export of the Sparkwise content that is live, never from `~/Code/sparkwise` as it stands, or the question counts of
+  newer, unreleased content reach every page: `d=$(mktemp -d) && git -C ~/Code/sparkwise archive <commit> content app/assets/content
+  config web/shop store | tar -x -C "$d" && SPARKWISE="$d" python3 tools/build.py sparkwise`. `<commit>`: see `docs/seo-strategy.md`,
+  "Build Sparkwise against the bundle" (`7f9dfb3` on 22/12/2026). Run it once before your change: `git status` must stay clean.
 - `AM2_TERMS_OF_SALE`: the address of the browser version's terms of sale; empty until its shop is open. Set it together with
   `AM2_WEB_LIVE` if the browser version sells.
 - **Numbers and price** (`AM2_FACTS`, written `{{am2:<fact>}}`) come from the app's own files; every build compares them with
