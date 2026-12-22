@@ -48,6 +48,18 @@ and web sales per page and position, next to GSC clicks and Play Console install
 run and read the same page 7 days later; the log row says which numbers moved. Never write sales or install numbers into
 a repo file (log "up", "down", "no change" or a rate). Our own visits and robots are already left out. Stripe and
 Vantage `purchase_success` from the web build stay the total check. How it is built: `docs/deployment.md`, "Site tracking".
+**Since 22/12/2026 (owner: "nerelere tıklıyor ne yapıyor bunu görmem lazım", anonymous) the same page also shows** what
+visitors click (every link, button and folded section, by page and by area: menu, footer, exam chooser, body text,
+price card, FAQ, breadcrumb and so on), how far they read (scroll depth in quarters and engaged seconds per page), the
+visits themselves as lines of steps (source, device, pages, clicks, questions, the button pressed and, through the
+one-time `hop` link id, what that visit did in the browser version: questions answered, offer, paywall, purchase), the
+most common paths, a funnel from landing to purchase across site and app, and visits with no human signal kept apart as
+"probably robots". **Use it in every Sparkwise run:** before changing a page, read its row in "Okuma" (do people reach
+the buttons? a page read to a quarter by most visitors needs its offer higher, not more text), its list in "Nereye
+tıklıyorlar: sayfa sayfa" (a link that takes many visitors away from a selling page, or a menu item nobody uses, is a
+finding) and the visits that landed on it ("Ne yapıyorlar", filters "Hiç tıklamadan çıkan" and "Uygulamaya geçen"); log
+what you read as rates or "up/down", never counts of sales or installs. Opted-out browsers (Global Privacy Control, Do
+Not Track) are not counted at all.
 The other brand sites have no tracking: Play Console's referrer and Search Console only.
 
 ## What to work on (priority order, until a monthly review says otherwise)
@@ -152,7 +164,8 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
   kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
   offline use of the browser version, an iPhone app.
-- **Measuring:** per page and position on Vantage's site page, browser starts and web sales by `utm_campaign` (see "Measuring conversion").
+- **Measuring:** per page and position on Vantage's site page, browser starts and web sales by `utm_campaign`, and since
+  22/12/2026 clicks by page and area, reading depth and time, and each visit's steps into the app (see "Measuring conversion").
 - **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
   node for the browser version (free offer, no ratings).
 
@@ -195,6 +208,12 @@ conversiona odaklansın" (the design must be conversion focused). Built in the s
 - **New positions** (Play referrer and browser tags): home `plan-free`, `plan-18th-ecs`, `plan-one`, `plan-all`,
   `how-it-works`; practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
   `after-questions`, `home-screens`, `new-exams` and the rest are unchanged.
+- **Measured without work (22/12/2026).** The counter names the area of every click from the page structure (`nav.main`
+  menu, `.crumb` breadcrumb, `.toc` contents, `.tiles` and `.exam-go` exam chooser, `.plan` price card, `.sticky`,
+  `.appcta`, `.cta` closing card, `.nudge`, `.links`, `.faq-q`/`.faq-a`, `details`, `table`, `footer`, the header
+  `hero`, anything else in `main` is `body`). A new page built from these templates is covered; a new kind of block
+  that should be read on its own gets a class and a line in `AREAS` in `tools/vantage-site.js`. Browser buttons must
+  link to the browser version's start page (`web_link()`): only those count as route presses and carry the `hop`.
 - **Never:** reviews, ratings, user counts, pass rates, guarantees, countdowns, popups or anything that needs a script to work.
   Titles and meta descriptions were not changed by this design (the 12/12 to 14/12 CTR tests run on).
 

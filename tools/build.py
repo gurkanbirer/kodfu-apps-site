@@ -173,7 +173,7 @@ def track_tag(cfg, pre):
 def track_footer(cfg, pre):
     if not cfg.get("track"):
         return "This site has no cookies, analytics or trackers."
-    return (f'This site sets no cookies. It counts visits and button presses with Kodfu\'s own analytics and keeps no IP address '
+    return (f'This site sets no cookies. It counts visits, clicks and scrolling with Kodfu\'s own analytics and keeps no IP address '
             f'(<a href="{pre}privacy/#website">how</a>).')
 
 

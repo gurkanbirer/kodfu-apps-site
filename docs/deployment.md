@@ -140,6 +140,16 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   (`render_pick_questions()`): `question_reveal` is sent once per question when its answer appears, by "Show the answer"
   or by choosing an option, with the same `q` and nothing else. Browser links on exam pages also carry `exam=<app exam id>`
   (not read by the counter; the browser version reads it).
+  Since 22/12/2026 (owner: see where visitors click and what they do, anonymously): `click` for every other link or
+  button press and every details block opened (`area` from the page structure: the `AREAS` list in the script, first
+  match wins, so a new page needs no work; `to` = path, `#anchor`, outside host or `mailto`; `label` = the visible
+  words; `kind` link, button or open; nothing inside a sample question or mini mock except links), `read` once per page
+  view when it is hidden or left (`depth` in quarters, engaged `secs`, `act` when a person scrolled, pointed, touched or
+  typed at all; at most three per view), and `hop` on a browser press: 16 random hex characters added to that one link
+  address for that press only (the `href` is put back at once, nothing kept) and sent on the `cta_click`; the browser
+  version sends it back, so Vantage follows the visit into the app. `cta_click` now means links to the browser
+  version's start page only (its legal pages are a `click`). Size of the shipped file: 5.7 KB (2.4 KB gzip) before,
+  10.5 KB (4.2 KB gzip) after; it still loads with `defer`, after the page is drawn.
 - **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js;
   connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
   `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access
@@ -151,7 +161,9 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
 - **Where to read it:** https://vantage.kodfu.com/app/sparkwise-site (signed in; 1, 7, 30 or 90 days): visitors and
   page views per day, landing pages, sources, UTM on arrival, presses by route, page and position, devices, practice use,
   and site press to browser start to web sale by `utm_campaign` (the browser version sends the link's `utm_*` tags with its
-  events). Numbers start 20/12/2026.
+  events). Numbers start 20/12/2026. Since 22/12/2026 on top: three answers for today, yesterday and 7 days, a funnel
+  from landing to purchase, every click by page and area, recent visits as lines of steps with what followed in the
+  app (filters: reached the app, browser, Play, no click, probably robots), common paths, reading per page.
 - **Cloudflare** injects its own Web Analytics beacon (`static.cloudflareinsights.com`) into the pages; the CSP blocks it
   and must keep blocking it (no third party). Switching it off in Cloudflare is the owner's call.
 
