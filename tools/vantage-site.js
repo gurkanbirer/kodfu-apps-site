@@ -65,6 +65,8 @@
     }
     var u, t, route, to;
     try { u = new URL(el.href, location.href); } catch (x) { return; }
+    // A link that leaves this page: the reading summary goes now, as the page may not get to say it while unloading.
+    if (!(u.pathname === location.pathname && u.hostname === location.hostname && u.hash)) report();
     if (u.hostname === web && u.pathname === '/') { route = 'web'; t = u.searchParams; }
     else if (u.hostname === 'play.google.com') { route = 'play'; t = new URLSearchParams(u.searchParams.get('referrer') || ''); }
     if (route) {

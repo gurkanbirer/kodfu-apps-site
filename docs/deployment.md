@@ -149,7 +149,7 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   address for that press only (the `href` is put back at once, nothing kept) and sent on the `cta_click`; the browser
   version sends it back, so Vantage follows the visit into the app. `cta_click` now means links to the browser
   version's start page only (its legal pages are a `click`). Size of the shipped file: 5.7 KB (2.4 KB gzip) before,
-  10.5 KB (4.2 KB gzip) after; it still loads with `defer`, after the page is drawn.
+  10.7 KB (4.3 KB gzip) after; it still loads with `defer`, after the page is drawn.
 - **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js;
   connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
   `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access
