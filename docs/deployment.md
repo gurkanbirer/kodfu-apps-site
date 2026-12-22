@@ -199,24 +199,29 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
 **Kodfu's name must not appear on it** (owner: "kodfu geçmesin"); `am2_guard()` stops the build if it does. The other pages
 keep their publisher facts: Sparkwise itself is Kodfu's app in the stores.
 
-- **One switch per button**, at the top of the "Sparkwise AM2" block in `tools/build.py`, both off on 22/12/2026:
-  - `AM2_WEB_LIVE`: "Start in your browser" (`https://am2.sparkwiseapp.co.uk/`)
-  - `AM2_PLAY_LIVE`: "Get it on Google Play" (`uk.co.sparkwiseapp.am2`)
+- **Three switches**, at the top of the "Sparkwise AM2" block in `tools/build.py` (default `"0"` off, `"1"` on):
 
-  Turn one on only when its target answers 200 (`curl -sI <address>`): change its default `"0"` to `"1"`, then
-  `python3 tools/build.py sparkwise`, commit, `deploy/deploy.sh sparkwise`, `deploy/deploy.sh check` (it asks every button's target).
-  With both off the page says "Coming soon" and carries no link; the copy, the FAQ answer, the structured data, the phone bar and
-  the "coming soon" words on the other pages all follow the switches (`<!--am2:none-->` and its kind, `am2_expand()`). Try a
-  state without changing the file: `AM2_WEB_LIVE=1 python3 tools/build.py sparkwise` (build again without it before you commit).
+  | Switch | On means | 22/12/2026 |
+  |---|---|---|
+  | `AM2_WEB_LIVE` | button "Start in your browser" to `https://am2.sparkwiseapp.co.uk/` | **on** |
+  | `AM2_WEB_SALE` | the browser version sells: prices, "One payment ...", the link to the terms of sale (`AM2_TERMS_OF_SALE`, already filled in) | off: `/api/shop` there says `"sale_enabled": false` |
+  | `AM2_PLAY_LIVE` | button "Get it on Google Play" to `uk.co.sparkwiseapp.am2` (before: "Coming soon to Google Play") | off |
+
+  Turn a button on only when its target answers 200, and the sale only when `/api/shop` says `"sale_enabled": true`: change the
+  default, then `python3 tools/build.py sparkwise`, commit, `deploy/deploy.sh sparkwise`, `deploy/deploy.sh check` (it asks every
+  button's target and compares the page with the shop). **While neither the browser nor Google Play sells, no sentence may read as if
+  full access can be bought today**: the page says "Full access cannot be bought yet" and `am2_guard()` stops a build that says otherwise. The copy,
+  answers, structured data, phone bar and the lines on the other pages all follow the switches (`<!--am2:nobuy-->` and its kind,
+  `am2_expand()`). Try a state without changing the file: `AM2_WEB_SALE=1 python3 tools/build.py sparkwise` (build again without it
+  before you commit).
   Build from an export of the Sparkwise content that is live, never from `~/Code/sparkwise` as it stands, or the question counts of
   newer, unreleased content reach every page: `d=$(mktemp -d) && git -C ~/Code/sparkwise archive <commit> content app/assets/content
   config web/shop store | tar -x -C "$d" && SPARKWISE="$d" python3 tools/build.py sparkwise`. `<commit>`: see `docs/seo-strategy.md`,
   "Build Sparkwise against the bundle" (`9c1d447`, content v18, since 22/12/2026). Run it once before your change: `git status` must stay clean.
-- `AM2_TERMS_OF_SALE`: the address of the browser version's terms of sale; empty until its shop is open. Set it together with
-  `AM2_WEB_LIVE` if the browser version sells.
 - **Numbers and price** (`AM2_FACTS`, written `{{am2:<fact>}}`) come from the app's own files; every build compares them with
-  `~/Code/sparkwise-am2` and prints a warning if they differ. Pictures: the app's `docs/screens/` and store images, resized into
-  `src/sparkwise/screens/6?-am2p-*.webp` and `src/sparkwise/am2/`.
+  `~/Code/sparkwise-am2` and prints a warning if they differ. Pictures (final app, 22/12/2026): the screens inside the
+  Google Play pictures (`store/play/screenshots/en-GB/`, cut at 119,411 to 961,2069 of 1080 x 2160, 480 x 945 here) as `src/sparkwise/screens/6?-am2p-*.webp`;
+  `docs/screens/web-desktop-home.png` as `src/sparkwise/am2/browser.webp`; the Play feature graphic as `am2/og.png`.
 - **Links to it:** the home page (box under the exam chooser, guide list, one answer), the AM2 knowledge, mock, online test and
   checklist pages, safe isolation, `/exams/`, `/faq/`, the experienced worker page, and the footer of every page. The box is
   `<!--am2box-->`: the knowledge pack is for Section E, the practical app is a separate app, sold on its own.

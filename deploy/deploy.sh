@@ -77,6 +77,7 @@ case "${1:-all}" in
     for u in https://am2.sparkwiseapp.co.uk/ "https://play.google.com/store/apps/details?id=uk.co.sparkwiseapp.am2"; do
       if echo "$am2" | grep -qF "href=\"$u"; then echo "$(curl -sS -o /dev/null -w '%{http_code}' "$u" || true) $u (a button on the page, must be 200)"; else echo "  - $u (no button on the page)"; fi
     done
+    echo "AM2 browser shop $(curl -sS https://am2.sparkwiseapp.co.uk/api/shop | grep -o '"sale_enabled":[a-z]*' || true); the page says \"cannot be bought yet\": $(echo "$am2" | grep -c 'Full access cannot be bought yet' || true) (true goes with 0, false with 1 until Google Play sells)"
     curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://$FAREBACK_HOST/guide/\n" "https://$FAREBACK_HOST/guide/"
     if [ "$FAREBACK_HOST" != fareback.kodfu.com ]; then
       curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://www.$FAREBACK_HOST/\n" "https://www.$FAREBACK_HOST/"

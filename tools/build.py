@@ -454,14 +454,15 @@ SITES = {
             "42-ewa-result": ("Scored by Part", "An EWA entry test mock result with the score for Part 1 and Part 2 (sample data)", (480, 1067)),
             "43-ewa-paywall": ("EWA entry test: £7.99 once", "The Sparkwise unlock screen: EWA entry test for £7.99 or All exams for £24.99, both one-off", (480, 1067)),
             "50-2391-paywall": ("Three 2391 exams, one unlock", "The Sparkwise unlock screen in dark mode and large text: 2391-52, 2391-50 and 2391-51 for £9.99, or All exams for £24.99", (480, 1067)),
-            # Sparkwise AM2, the 3D app (22/12/2026): its own screens, from ~/Code/sparkwise-am2/docs/screens/, only on /am2-practical/
-            "60-am2p-prove-dead": ("Prove dead", "Sparkwise AM2: two hands hold a voltage indicator on the L1 and L3 terminals of the motor isolator; the indicator shows no voltage and lists the pairs of points still to test", (480, 919)),
-            "61-am2p-insulation": ("Insulation resistance", "Sparkwise AM2: a probe on the terminals of the open consumer unit, with a tester reading of 491 megohms at 500 V", (480, 919)),
-            "62-am2p-fault": ("Find the fault", "Sparkwise AM2: a tester reads 0.04 ohms between line and earth at a socket while the learner looks for the short circuit that trips the breaker", (480, 919)),
-            "63-am2p-mock-report": ("Mock report", "Sparkwise AM2: a passed mini mock with a verdict for Sections A1, B and D and the time taken for each task (sample run)", (480, 919)),
-            "64-am2p-marking-sheet": ("The marking sheet", "Sparkwise AM2: the marking sheet of a finished practice run, every step listed and the critical steps named (sample run)", (480, 919)),
-            "65-am2p-schedule": ("Write it down", "Sparkwise AM2: a number pad for writing the measured Zs of 0.34 ohms on the schedule of test results", (480, 919)),
-            "66-am2p-kit": ("Meet the kit", "Sparkwise AM2: the bench with the multifunction tester, a padlock, a breaker lock-off and a warning notice, explained in the from-zero track", (480, 919)),
+            # Sparkwise AM2, the 3D app (22/12/2026): the screens inside its Google Play pictures, ~/Code/sparkwise-am2/store/play/screenshots/, only on /am2-practical/
+            "60-am2p-safe-isolation": ("Prove dead", "Sparkwise AM2: the three-phase isolator locked off with a red padlock and a danger notice, two hands testing for voltage at its terminals; the indicator shows no voltage and six of ten pairs are done", (480, 945)),
+            "61-am2p-tester": ("Read the tester", "Sparkwise AM2: two probes in the open consumer unit during the insulation resistance test, the tester reading 684 megohms at 500 V", (480, 945)),
+            "62-am2p-ring-fault": ("Find the fault", "Sparkwise AM2: in a timed mock the tester reads OL, an open circuit, at socket RS4 of the ring", (480, 945)),
+            "63-am2p-mocks": ("Mocks", "Sparkwise AM2: the list of mocks, the full mock of 3 h 44 min with 23 tasks and one mock for each of Sections A1, B, C and D", (480, 945)),
+            "64-am2p-critical-step": ("The marking sheet", "Sparkwise AM2: a mock task not passed because of one critical step, named at the top with the reason, and the marking sheet below (sample run)", (480, 945)),
+            "65-am2p-lock-off": ("Lock it off", "Sparkwise AM2: a padlock and lock-off on one breaker of the consumer unit, above the circuit chart", (480, 945)),
+            "66-am2p-from-zero": ("From zero", "Sparkwise AM2: the from-zero track with its first stages, each two or three minutes long", (480, 945)),
+            "67-am2p-marked-mock": ("Marked mock", "Sparkwise AM2: a passed mock task with every step of the marking sheet ticked (sample run)", (480, 945)),
         },
         shots=["03-mock", "04-question", "05-worked"],
         notice='<strong>Not a government app.</strong> Sparkwise is an independent study app made by Kodfu Bilisim. It is not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. It does not contain the real exam questions and never reproduces BS 7671 text.',
@@ -770,19 +771,23 @@ def sw_price_guard():
 
 # ---------- Sparkwise AM2, the 3D app for the AM2 practical (owner 22/12/2026; docs/deployment.md "Sparkwise AM2") ----------
 # A separate app from Granta Intella Ltd (repo ~/Code/sparkwise-am2) with one page here, /am2-practical/. Two switches, one per
-# button: a button is built only when its target is live, so no dead link is ever public. After a change: build, commit, deploy.
-# The environment overrides them for a test build (AM2_WEB_LIVE=1 AM2_PLAY_LIVE=1 python3 tools/build.py sparkwise).
-AM2_WEB_LIVE = os.environ.get("AM2_WEB_LIVE", "0") == "1"     # https://am2.sparkwiseapp.co.uk/ answers and starts the app
+# button: a button is built only when its target is live, so no dead link is ever public. A third says whether the browser version
+# sells: until it does (and until Google Play sells) no sentence may read as if full access can be bought today. After a change: build,
+# commit, deploy. The environment overrides them for a test build (AM2_WEB_SALE=1 AM2_PLAY_LIVE=1 python3 tools/build.py sparkwise).
+AM2_WEB_LIVE = os.environ.get("AM2_WEB_LIVE", "1") == "1"     # https://am2.sparkwiseapp.co.uk/ answers and starts the app (since 22/12/2026)
+AM2_WEB_SALE = os.environ.get("AM2_WEB_SALE", "0") == "1"     # https://am2.sparkwiseapp.co.uk/api/shop says "sale_enabled": true
 AM2_PLAY_LIVE = os.environ.get("AM2_PLAY_LIVE", "0") == "1"   # the Google Play listing is public
 AM2_WEB_URL = "https://am2.sparkwiseapp.co.uk/"
 AM2_PKG = "uk.co.sparkwiseapp.am2"
-AM2_TERMS_OF_SALE = ""   # address of the browser version's terms of sale, once its shop is open (shown by the price and in the footer)
+AM2_BUY = AM2_PLAY_LIVE or (AM2_WEB_LIVE and AM2_WEB_SALE)   # full access can be bought somewhere today
+AM2_TERMS_OF_SALE = "https://am2.sparkwiseapp.co.uk/legal/terms-of-sale/"   # linked (by the price, in the footer) only while the browser sells
+AM2_WEB_PRIVACY = "https://am2.sparkwiseapp.co.uk/legal/privacy/"
 AM2_SUPPORT = "https://grantaintella.com/sparkwise-am2"
 AM2_PRIVACY = "https://grantaintella.com/sparkwise-am2/privacy"
 # Every number on the page, as {{am2:<key>}}. am2_facts_check() compares them with the app repo at each build and prints a line
 # when they differ (a warning, not a stop: the app repo is worked on by others).
 AM2_FACTS = {"price": "£24.99", "tasks": 26, "a1": 2, "b": 15, "c": 3, "d": 5, "faults": 48, "mock_tasks": 23,
-             "mock_time": "3 h 44 min", "stages": 8, "free_tasks": 4, "mini_time": "40 minute"}
+             "mock_time": "3 h 44 min", "stages": 8, "free_tasks": 4, "mini_time": "40 minute", "mini_tasks": 3}
 
 
 def am2_facts_check():
@@ -800,7 +805,7 @@ def am2_facts_check():
     mini = round(sum(skills[t].get("mock_time_s", 0) for t in pack["mock"] if t in pack["free"]) / 60)
     real = {"tasks": len(pack["skills"]), **{k: sections.get(k) for k in ("a1", "b", "c", "d")}, "mock_tasks": len(pack["mock"]),
             "faults": sum(len(((skills[t].get("setting") or {}).get("fault") or {}).get("variants", [])) for t in skills if t.startswith("find_")),
-            "mock_time": f"{minutes // 60} h {minutes % 60} min", "mini_time": f"{mini} minute", "stages": len(stages),
+            "mock_time": f"{minutes // 60} h {minutes % 60} min", "mini_time": f"{mini} minute", "mini_tasks": sum(t in pack["free"] for t in pack["mock"]), "stages": len(stages),
             "free_tasks": len(pack["free"])}
     m = re.search(r"\| Default price \| \*\*(£[\d.]+)\*\*", listing)
     real["price"] = m.group(1) if m else None
@@ -818,14 +823,14 @@ def am2_link(route, pos):
 
 
 def am2_buttons(pos, web="Start in your browser"):
-    """The browser button first, Google Play second, each only while its switch is on; before that one honest label."""
+    """The browser button first, Google Play second, each only while its switch is on; Google Play is a "coming soon" label before."""
     btns = []
     if AM2_WEB_LIVE:
         btns.append(f'<a class="btn web" href="{E(am2_link("web", pos))}" rel="nofollow noopener">{web}</a>')
     if AM2_PLAY_LIVE:
         btns.append(f'<a class="btn play" href="{E(am2_link("play", pos))}">Get it on Google Play</a>')
-    if not btns:
-        btns.append('<span class="btn soon">Coming soon to Google Play and to your browser</span>')
+    else:
+        btns.append(SOON if AM2_WEB_LIVE else '<span class="btn soon">Coming soon to Google Play and to your browser</span>')
     return '<span class="get">' + " ".join(btns) + "</span>"
 
 
@@ -833,41 +838,44 @@ def am2_buttons(pos, web="Start in your browser"):
 AM2_BOX = ('<aside class="appcta" aria-label="Sparkwise AM2"><img src="~/assets/am2/icon.webp" width="44" height="44" alt="">'
            '<div><p><strong>Sitting the AM2 practical too?</strong></p>'
            '<p>The AM2 questions in Sparkwise are for Section E, the knowledge test. For the practical sections there is a separate app, Sparkwise AM2, '
-           'from Granta Intella Ltd: safe isolation, testing and fault finding in a 3D bay, with timed mocks that are marked. It is sold on its own.</p>'
+           'from Granta Intella Ltd: safe isolation, testing and fault finding in a 3D bay, with timed mocks that are marked.<!--am2:buy--> It is sold on its own.<!--/am2:buy--><!--am2:nobuy--><!--am2:web--> Its free part runs in your browser now.<!--/am2:web--><!--/am2:nobuy--></p>'
            '<p><a href="~/am2-practical/">See the AM2 practical in 3D</a><!--am2:none--> <span class="muted">(coming soon)</span><!--/am2:none--></p></div></aside>')
 
 
 def am2_expand(body):
     """Sparkwise AM2 copy on any Sparkwise page: numbers {{am2:<key>}}, buttons <!--am2get:<position>-->, and copy that is shown only
-    while a switch is on or off: <!--am2:web-->, noweb, play, noplay, any (one route is live), none, each closed with <!--/am2:x-->."""
+    while a switch is on or off: <!--am2:web-->, noweb, play, noplay, any (one route is live), none, sale (the browser version sells),
+    nosale, buy (full access can be bought somewhere), nobuy; each closed with <!--/am2:x-->, nested if needed."""
     on = {"web": AM2_WEB_LIVE, "noweb": not AM2_WEB_LIVE, "play": AM2_PLAY_LIVE, "noplay": not AM2_PLAY_LIVE,
-          "any": AM2_WEB_LIVE or AM2_PLAY_LIVE, "none": not (AM2_WEB_LIVE or AM2_PLAY_LIVE), "terms": bool(AM2_TERMS_OF_SALE)}
+          "any": AM2_WEB_LIVE or AM2_PLAY_LIVE, "none": not (AM2_WEB_LIVE or AM2_PLAY_LIVE),
+          "sale": AM2_WEB_LIVE and AM2_WEB_SALE, "nosale": not (AM2_WEB_LIVE and AM2_WEB_SALE), "buy": AM2_BUY, "nobuy": not AM2_BUY}
     body = body.replace("<!--am2box-->", AM2_BOX)
     while "<!--am2:" in body:   # they may be nested, so until none is left
         body, n = re.subn(r"<!--am2:(\w+)-->(.*?)<!--/am2:\1-->", lambda m: m.group(2) if on[m.group(1)] else "", body, flags=re.S)
         if not n:
             raise SystemExit(f"sparkwise: a <!--am2:...--> tag is not closed: {body[body.index('<!--am2:'):][:80]!r}")
     body = re.sub(r"<!--am2get:([\w-]+)-->", lambda m: am2_buttons(m.group(1)), body)
-    body = body.replace("{{am2:terms}}", E(AM2_TERMS_OF_SALE)).replace("{{am2:support}}", AM2_SUPPORT).replace("{{am2:privacy}}", AM2_PRIVACY)
+    body = body.replace("{{am2:terms}}", E(AM2_TERMS_OF_SALE)).replace("{{am2:support}}", AM2_SUPPORT).replace("{{am2:privacy}}", AM2_PRIVACY).replace("{{am2:webprivacy}}", AM2_WEB_PRIVACY)
     return re.sub(r"\{\{am2:(\w+)\}\}", lambda m: str(AM2_FACTS[m.group(1)]).replace(" h ", "&nbsp;h&nbsp;").replace(" min", "&nbsp;min"), body)
 
 
 def am2_chrome(cfg):
     """/am2-practical/ keeps the site's header and look, but it is another company's app: its own notice, footer, share card, structured
     data and phone bar, and nothing on it names the maker of Sparkwise (owner 22/12/2026: "kodfu geçmesin"; am2_guard() checks)."""
-    legal = f'<a href="{E(AM2_TERMS_OF_SALE)}" rel="noopener">Browser terms of sale</a> · ' if AM2_TERMS_OF_SALE else ""
+    legal = f'<a href="{E(AM2_TERMS_OF_SALE)}" rel="noopener">Browser terms of sale</a> · ' if AM2_WEB_LIVE and AM2_WEB_SALE else ""
+    maker = "made and sold by" if AM2_BUY else "made by"
     sticky = ""
     if AM2_WEB_LIVE or AM2_PLAY_LIVE:
         sticky = ('<div class="sticky" role="complementary" aria-label="Get Sparkwise AM2"><div class="wrap">'
                   '<img src="{pre}assets/am2/icon.webp" width="36" height="36" alt="">'
-                  f'<span class="s-txt"><strong>Sparkwise AM2</strong><small>Free to start · 1 year {AM2_FACTS["price"]}</small></span>'
+                  f'<span class="s-txt"><strong>Sparkwise AM2</strong><small>Free to start{" · 1 year " + AM2_FACTS["price"] if AM2_BUY else ""}</small></span>'
                   + (f'<a class="btn web" href="{E(am2_link("web", "sticky"))}" rel="nofollow noopener">Start in browser</a>' if AM2_WEB_LIVE else "")
                   + (f'<a class="btn play" href="{E(am2_link("play", "sticky"))}">Google Play</a>' if AM2_PLAY_LIVE else "")
                   + "</div></div>\n")
     return dict(
         web_url=None, promote=False, og_image="assets/am2/og.png", og_alt="Sparkwise AM2: AM2 practical rehearsal in 3D", own_sticky=sticky,
-        notice="<strong>Independent app.</strong> Sparkwise AM2 is made and sold by Granta Intella Ltd. It is not affiliated with or endorsed by NET (National Electrotechnical Training) or any awarding body. The steps are written in our own words from public guidance, and the critical steps are our practice rules: the marking scheme of the assessment is not published.",
-        disclaimer="Sparkwise AM2 is an independent practice app made and sold by Granta Intella Ltd. Not affiliated with or endorsed by NET (National Electrotechnical Training) or any awarding body. It is practice for an assessment, never a guide for working on a real installation. Your assessment centre&#8217;s candidate information and your tutor have the final word.",
+        notice=f"<strong>Independent app.</strong> Sparkwise AM2 is {maker} Granta Intella Ltd. It is not affiliated with or endorsed by NET (National Electrotechnical Training) or any awarding body. The steps are written in our own words from public guidance, and the critical steps are our practice rules: the marking scheme of the assessment is not published.",
+        disclaimer=f"Sparkwise AM2 is an independent practice app {maker} Granta Intella Ltd. Not affiliated with or endorsed by NET (National Electrotechnical Training) or any awarding body. It is practice for an assessment, never a guide for working on a real installation. Your assessment centre&#8217;s candidate information and your tutor have the final word.",
         foot_links=(f'<a href="{AM2_SUPPORT}" rel="noopener">Support</a> · <a href="{AM2_PRIVACY}" rel="noopener">Privacy policy</a> · '
                     f'<a href="https://grantaintella.com/terms" rel="noopener">Terms of use</a> · {legal}<a href="mailto:info@grantaintella.com">info@grantaintella.com</a>'),
         foot_close=(f'This page sets no cookies. It counts visits, clicks and scrolling anonymously and keeps no IP address (<a href="{AM2_PRIVACY}#website" rel="noopener">how</a>). '
@@ -885,8 +893,8 @@ def am2_ld(url, desc):
             "image": url.replace("am2-practical/", "assets/am2/og.png"), "publisher": org, "author": {"@id": org["@id"]},
             "softwareHelp": {"@type": "CreativeWork", "url": AM2_SUPPORT},
             **({"installUrl": play(AM2_PKG), "sameAs": [play(AM2_PKG)]} if AM2_PLAY_LIVE else {}),
-            **({"offers": [{"@type": "Offer", "name": "Free part", "price": "0", "priceCurrency": "GBP"},
-                           {"@type": "Offer", "name": "One year of full access", "price": AM2_FACTS["price"].lstrip("£"), "priceCurrency": "GBP"}]} if live else {}),
+            **({"offers": [{"@type": "Offer", "name": "Free part", "price": "0", "priceCurrency": "GBP"}]
+                          + ([{"@type": "Offer", "name": "One year of full access", "price": AM2_FACTS["price"].lstrip("£"), "priceCurrency": "GBP"}] if AM2_BUY else [])} if live else {}),
             "featureList": [f"{AM2_FACTS['tasks']} tasks in a 3D assessment bay", f"{AM2_FACTS['faults']} fault versions in fault diagnosis",
                             "Practice with hints", "Timed, marked mocks", f"A from-zero track of {AM2_FACTS['stages']} short stages"]}
 
@@ -897,6 +905,12 @@ def am2_guard(out):
     doc = open(f, encoding="utf-8").read()
     bad = [w for w in ("kodfu",) if w in doc.lower()]
     bad += [n for n, on, u in (("AM2_WEB_LIVE", AM2_WEB_LIVE, AM2_WEB_URL), ("AM2_PLAY_LIVE", AM2_PLAY_LIVE, AM2_PKG)) if (u in doc) != on]
+    if AM2_WEB_SALE and not AM2_WEB_LIVE:
+        bad.append("AM2_WEB_SALE needs AM2_WEB_LIVE")
+    text = strip_tags(re.sub(r"<script.*?</script>", "", doc, flags=re.S))
+    said = "Full access cannot be bought yet." in text   # the one plain sentence, and none of the selling ones
+    if said == AM2_BUY or (not AM2_BUY and re.search(r"from the day you buy|sold by|terms of sale", doc, re.I)):
+        bad.append("the page must say today's truth about buying (AM2_BUY)")
     if bad:
         sys.exit(f"am2_guard: {os.path.relpath(f, ROOT)}: {bad} (docs/deployment.md, \"Sparkwise AM2\")")
 
@@ -1560,7 +1574,10 @@ SW_SHEET_CSS = (
 )
 # /am2-practical/ (22/12/2026): the app's name row, the wide picture of the bay, the four sections, and the label before launch.
 SW_AM2_CSS = (
-    ".btn.soon{background:var(--band-chip);color:var(--on-band);border:1.5px dashed var(--band-hl);cursor:default;padding:10px 18px}\n"
+    ".btn.soon{background:transparent;color:var(--muted);border:1.5px dashed var(--muted);cursor:default;padding:10px 18px;font-weight:600}\n"
+    ".band .btn.soon,.cta .btn.soon{background:var(--band-chip);color:var(--on-band);border-color:var(--band-hl)}\n"
+    # the screens are cut from the app's store pictures, with a phone's own round corners
+    ".shot[src*='am2p-']{border-radius:6.6%/3.4%;border:0}.duo .shot,.shots .shot[src*='am2p-']{box-shadow:0 0 0 1px var(--line)}\n"
     ".am2-id{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-weight:700;color:var(--on-band)}.am2-id img{width:52px;height:52px;border-radius:12px;flex:none}"
     ".am2-id small{display:block;font-weight:600;font-size:.875rem;color:var(--band-hl)}\n"
     ".bay{margin:4px 0 28px}.bay img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}.bay figcaption{font-size:.9375rem;color:var(--muted);margin-top:8px}\n"
