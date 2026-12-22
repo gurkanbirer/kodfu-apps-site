@@ -177,6 +177,35 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
 - **Cloudflare** injects its own Web Analytics beacon (`static.cloudflareinsights.com`) into the pages; the CSP blocks it
   and must keep blocking it (no third party). Switching it off in Cloudflare is the owner's call.
 
+## Sparkwise AM2: the 3D practical app's page (owner 22/12/2026)
+
+`/am2-practical/` (`src/sparkwise/am2-practical.html`) presents **Sparkwise AM2**, a separate app sold by **Granta Intella Ltd**
+(repo `~/Code/sparkwise-am2`; support `https://grantaintella.com/sparkwise-am2`, privacy
+`https://grantaintella.com/sparkwise-am2/privacy`, both in the `granta-intella-website` repo). It keeps this site's header and look, but meta
+`chrome: am2` gives it its own notice, footer, share card, structured data (publisher Granta Intella Ltd) and phone bar.
+**Kodfu's name must not appear on it** (owner: "kodfu geçmesin"); `am2_guard()` stops the build if it does. The other pages
+keep their publisher facts: Sparkwise itself is Kodfu's app in the stores.
+
+- **One switch per button**, at the top of the "Sparkwise AM2" block in `tools/build.py`, both off on 22/12/2026:
+  - `AM2_WEB_LIVE`: "Start in your browser" (`https://am2.sparkwiseapp.co.uk/`)
+  - `AM2_PLAY_LIVE`: "Get it on Google Play" (`uk.co.sparkwiseapp.am2`)
+
+  Turn one on only when its target answers 200 (`curl -sI <address>`): change its default `"0"` to `"1"`, then
+  `python3 tools/build.py sparkwise`, commit, `deploy/deploy.sh sparkwise`, `deploy/deploy.sh check` (it asks every button's target).
+  With both off the page says "Coming soon" and carries no link; the copy, the FAQ answer, the structured data, the phone bar and
+  the "coming soon" words on the other pages all follow the switches (`<!--am2:none-->` and its kind, `am2_expand()`). Try a
+  state without changing the file: `AM2_WEB_LIVE=1 python3 tools/build.py sparkwise` (build again without it before you commit).
+- `AM2_TERMS_OF_SALE`: the address of the browser version's terms of sale; empty until its shop is open. Set it together with
+  `AM2_WEB_LIVE` if the browser version sells.
+- **Numbers and price** (`AM2_FACTS`, written `{{am2:<fact>}}`) come from the app's own files; every build compares them with
+  `~/Code/sparkwise-am2` and prints a warning if they differ. Pictures: the app's `docs/screens/` and store images, resized into
+  `src/sparkwise/screens/6?-am2p-*.webp` and `src/sparkwise/am2/`.
+- **Links to it:** the home page (box under the exam chooser, guide list, one answer), the AM2 knowledge, mock, online test and
+  checklist pages, safe isolation, `/exams/`, `/faq/`, the experienced worker page, and the footer of every page. The box is
+  `<!--am2box-->`: the knowledge pack is for Section E, the practical app is a separate app, sold on its own.
+- **Counting:** the page carries the site's own counter like every page. A press on its Play button is a `cta_click` (route play,
+  campaign `am2-practical--<position>`), on its browser button a `click` to `am2.sparkwiseapp.co.uk`. No App Store words until it is live there.
+
 ## Instant start (Sparkwise, owner 20/12/2026: the browser version must come up at once)
 
 Most first visits to the browser version start from a page of this site. While the visitor reads, the counter

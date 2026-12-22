@@ -48,6 +48,9 @@ Fragment placeholders (all optional):
   <!--tutors-->              Sparkwise: one quiet line to /for-training-centres/ on pages tutors land on (22/12/2026)
   <section class="qa-print sheet">   Sparkwise: a printable one-page sheet, also offered as assets/sheets/<page>.pdf (sw_sheets(),
                              tools/sheets_pdf.py; docs/deployment.md "Printable sheets")
+  <!--am2get:<position>-->, <!--am2box-->, {{am2:<fact>}}, <!--am2:none-->…<!--/am2:none-->   Sparkwise AM2, the 3D practical app (22/12/2026): its buttons,
+                             numbers and copy that follows the switches AM2_WEB_LIVE / AM2_PLAY_LIVE (am2_expand()); meta `chrome: am2`
+                             is its page's own notice, footer and structured data (Granta Intella Ltd)
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
   Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
                              gives price-free chrome and a lint that stops the build on "pay once" wording, "official" or dashes;
@@ -419,7 +422,7 @@ SITES = {
         ios_line="The browser version needs no download: use it on an iPhone, iPad or computer.",
         footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
         # "For training centres" (link earning, owner 22/12/2026): the page made for other sites to link to, quiet, on every page.
-        footer_links='<a href="~/about/">About Sparkwise</a> · <a href="~/for-training-centres/">For training centres</a> · ',
+        footer_links='<a href="~/about/">About Sparkwise</a> · <a href="~/for-training-centres/">For training centres</a> · <a href="~/am2-practical/">AM2 practical in 3D</a> · ',
         # IndexNow (SEO pass 2, 20/12/2026; docs/deployment.md "IndexNow"): a public key by design, served as /<key>.txt. Sparkwise only.
         indexnow_key="6f51ea3a4535434bbd82078c357b31bd",   # SEO pass 2 (20/12/2026): who makes it, on every page
         # Site tracking (owner decision 20/12/2026, ~/Code/sparkwise/AGENTS.md): the one switch. True puts the site's own
@@ -451,6 +454,14 @@ SITES = {
             "42-ewa-result": ("Scored by Part", "An EWA entry test mock result with the score for Part 1 and Part 2 (sample data)", (480, 1067)),
             "43-ewa-paywall": ("EWA entry test: £7.99 once", "The Sparkwise unlock screen: EWA entry test for £7.99 or All exams for £24.99, both one-off", (480, 1067)),
             "50-2391-paywall": ("Three 2391 exams, one unlock", "The Sparkwise unlock screen in dark mode and large text: 2391-52, 2391-50 and 2391-51 for £9.99, or All exams for £24.99", (480, 1067)),
+            # Sparkwise AM2, the 3D app (22/12/2026): its own screens, from ~/Code/sparkwise-am2/docs/screens/, only on /am2-practical/
+            "60-am2p-prove-dead": ("Prove dead", "Sparkwise AM2: two hands hold a voltage indicator on the L1 and L3 terminals of the motor isolator; the indicator shows no voltage and lists the pairs of points still to test", (480, 919)),
+            "61-am2p-insulation": ("Insulation resistance", "Sparkwise AM2: a probe on the terminals of the open consumer unit, with a tester reading of 491 megohms at 500 V", (480, 919)),
+            "62-am2p-fault": ("Find the fault", "Sparkwise AM2: a tester reads 0.04 ohms between line and earth at a socket while the learner looks for the short circuit that trips the breaker", (480, 919)),
+            "63-am2p-mock-report": ("Mock report", "Sparkwise AM2: a passed mini mock with a verdict for Sections A1, B and D and the time taken for each task (sample run)", (480, 919)),
+            "64-am2p-marking-sheet": ("The marking sheet", "Sparkwise AM2: the marking sheet of a finished practice run, every step listed and the critical steps named (sample run)", (480, 919)),
+            "65-am2p-schedule": ("Write it down", "Sparkwise AM2: a number pad for writing the measured Zs of 0.34 ohms on the schedule of test results", (480, 919)),
+            "66-am2p-kit": ("Meet the kit", "Sparkwise AM2: the bench with the multifunction tester, a padlock, a breaker lock-off and a warning notice, explained in the from-zero track", (480, 919)),
         },
         shots=["03-mock", "04-question", "05-worked"],
         notice='<strong>Not a government app.</strong> Sparkwise is an independent study app made by Kodfu Bilisim. It is not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. It does not contain the real exam questions and never reproduces BS 7671 text.',
@@ -755,6 +766,139 @@ def sw_price_guard():
         for where, got in (("Google Play (config/sparkwise.json)", play_prices), ("the browser shop (web/shop/shop.json)", web_prices)):
             if got.get(exams) != gbp:
                 raise SystemExit(f"sparkwise: site price {gbp} for {sorted(exams)} differs from {where}: {got.get(exams)}")
+
+
+# ---------- Sparkwise AM2, the 3D app for the AM2 practical (owner 22/12/2026; docs/deployment.md "Sparkwise AM2") ----------
+# A separate app from Granta Intella Ltd (repo ~/Code/sparkwise-am2) with one page here, /am2-practical/. Two switches, one per
+# button: a button is built only when its target is live, so no dead link is ever public. After a change: build, commit, deploy.
+# The environment overrides them for a test build (AM2_WEB_LIVE=1 AM2_PLAY_LIVE=1 python3 tools/build.py sparkwise).
+AM2_WEB_LIVE = os.environ.get("AM2_WEB_LIVE", "0") == "1"     # https://am2.sparkwiseapp.co.uk/ answers and starts the app
+AM2_PLAY_LIVE = os.environ.get("AM2_PLAY_LIVE", "0") == "1"   # the Google Play listing is public
+AM2_WEB_URL = "https://am2.sparkwiseapp.co.uk/"
+AM2_PKG = "uk.co.sparkwiseapp.am2"
+AM2_TERMS_OF_SALE = ""   # address of the browser version's terms of sale, once its shop is open (shown by the price and in the footer)
+AM2_SUPPORT = "https://grantaintella.com/sparkwise-am2"
+AM2_PRIVACY = "https://grantaintella.com/sparkwise-am2/privacy"
+# Every number on the page, as {{am2:<key>}}. am2_facts_check() compares them with the app repo at each build and prints a line
+# when they differ (a warning, not a stop: the app repo is worked on by others).
+AM2_FACTS = {"price": "£24.99", "tasks": 26, "a1": 2, "b": 15, "c": 3, "d": 5, "faults": 48, "mock_tasks": 23,
+             "mock_time": "3 h 44 min", "stages": 8, "free_tasks": 4, "mini_time": "40 minute"}
+
+
+def am2_facts_check():
+    repo = os.environ.get("SPARKWISE_AM2", os.path.expanduser("~/Code/sparkwise-am2"))
+    try:
+        pack = json.load(open(os.path.join(repo, "app/content/packs/core.json")))
+        skills = {t["id"]: json.load(open(os.path.join(repo, "app/content/skills", t["id"] + ".json"))) for t in pack["skills"]}
+        stages = json.load(open(os.path.join(repo, "app/content/track.json")))["stages"]
+        listing = open(os.path.join(repo, "store/play/listing-en-GB.md"), encoding="utf-8").read()
+        sections = {x["id"]: len(x["skills"]) for x in pack["sections"]}
+    except (OSError, KeyError, TypeError, ValueError) as e:
+        print(f"sparkwise: Sparkwise AM2 facts not checked ({type(e).__name__}: {e})")
+        return
+    minutes = round(sum(skills[t].get("mock_time_s", 0) for t in pack["mock"]) / 60)
+    mini = round(sum(skills[t].get("mock_time_s", 0) for t in pack["mock"] if t in pack["free"]) / 60)
+    real = {"tasks": len(pack["skills"]), **{k: sections.get(k) for k in ("a1", "b", "c", "d")}, "mock_tasks": len(pack["mock"]),
+            "faults": sum(len(((skills[t].get("setting") or {}).get("fault") or {}).get("variants", [])) for t in skills if t.startswith("find_")),
+            "mock_time": f"{minutes // 60} h {minutes % 60} min", "mini_time": f"{mini} minute", "stages": len(stages),
+            "free_tasks": len(pack["free"])}
+    m = re.search(r"\| Default price \| \*\*(£[\d.]+)\*\*", listing)
+    real["price"] = m.group(1) if m else None
+    off = {k: (AM2_FACTS[k], v) for k, v in real.items() if AM2_FACTS[k] != v}
+    if off:
+        print(f"sparkwise: WARNING, AM2_FACTS differ from the app repo (page, app): {off}")
+
+
+def am2_link(route, pos):
+    """The one place the AM2 page's own links to the browser version and to Google Play are made, tagged like play_link()."""
+    tags = {"utm_source": "sparkwiseapp.co.uk", "utm_medium": "site", "utm_campaign": f"am2-practical--{pos}", "utm_content": pos}
+    if route == "web":
+        return AM2_WEB_URL + "?" + urllib.parse.urlencode(tags)
+    return play(AM2_PKG) + "&referrer=" + urllib.parse.quote("&".join(f"{k}={v}" for k, v in tags.items()), safe="")
+
+
+def am2_buttons(pos, web="Start in your browser"):
+    """The browser button first, Google Play second, each only while its switch is on; before that one honest label."""
+    btns = []
+    if AM2_WEB_LIVE:
+        btns.append(f'<a class="btn web" href="{E(am2_link("web", pos))}" rel="nofollow noopener">{web}</a>')
+    if AM2_PLAY_LIVE:
+        btns.append(f'<a class="btn play" href="{E(am2_link("play", pos))}">Get it on Google Play</a>')
+    if not btns:
+        btns.append('<span class="btn soon">Coming soon to Google Play and to your browser</span>')
+    return '<span class="get">' + " ".join(btns) + "</span>"
+
+
+# <!--am2box-->: the same short line on the home page and the AM2 pages; how the knowledge pack and the practical app differ.
+AM2_BOX = ('<aside class="appcta" aria-label="Sparkwise AM2"><img src="~/assets/am2/icon.webp" width="44" height="44" alt="">'
+           '<div><p><strong>Sitting the AM2 practical too?</strong></p>'
+           '<p>The AM2 questions in Sparkwise are for Section E, the knowledge test. For the practical sections there is a separate app, Sparkwise AM2, '
+           'from Granta Intella Ltd: safe isolation, testing and fault finding in a 3D bay, with timed mocks that are marked. It is sold on its own.</p>'
+           '<p><a href="~/am2-practical/">See the AM2 practical in 3D</a><!--am2:none--> <span class="muted">(coming soon)</span><!--/am2:none--></p></div></aside>')
+
+
+def am2_expand(body):
+    """Sparkwise AM2 copy on any Sparkwise page: numbers {{am2:<key>}}, buttons <!--am2get:<position>-->, and copy that is shown only
+    while a switch is on or off: <!--am2:web-->, noweb, play, noplay, any (one route is live), none, each closed with <!--/am2:x-->."""
+    on = {"web": AM2_WEB_LIVE, "noweb": not AM2_WEB_LIVE, "play": AM2_PLAY_LIVE, "noplay": not AM2_PLAY_LIVE,
+          "any": AM2_WEB_LIVE or AM2_PLAY_LIVE, "none": not (AM2_WEB_LIVE or AM2_PLAY_LIVE), "terms": bool(AM2_TERMS_OF_SALE)}
+    body = body.replace("<!--am2box-->", AM2_BOX)
+    while "<!--am2:" in body:   # they may be nested, so until none is left
+        body, n = re.subn(r"<!--am2:(\w+)-->(.*?)<!--/am2:\1-->", lambda m: m.group(2) if on[m.group(1)] else "", body, flags=re.S)
+        if not n:
+            raise SystemExit(f"sparkwise: a <!--am2:...--> tag is not closed: {body[body.index('<!--am2:'):][:80]!r}")
+    body = re.sub(r"<!--am2get:([\w-]+)-->", lambda m: am2_buttons(m.group(1)), body)
+    body = body.replace("{{am2:terms}}", E(AM2_TERMS_OF_SALE)).replace("{{am2:support}}", AM2_SUPPORT).replace("{{am2:privacy}}", AM2_PRIVACY)
+    return re.sub(r"\{\{am2:(\w+)\}\}", lambda m: str(AM2_FACTS[m.group(1)]).replace(" h ", "&nbsp;h&nbsp;").replace(" min", "&nbsp;min"), body)
+
+
+def am2_chrome(cfg):
+    """/am2-practical/ keeps the site's header and look, but it is another company's app: its own notice, footer, share card, structured
+    data and phone bar, and nothing on it names the maker of Sparkwise (owner 22/12/2026: "kodfu geçmesin"; am2_guard() checks)."""
+    legal = f'<a href="{E(AM2_TERMS_OF_SALE)}" rel="noopener">Browser terms of sale</a> · ' if AM2_TERMS_OF_SALE else ""
+    sticky = ""
+    if AM2_WEB_LIVE or AM2_PLAY_LIVE:
+        sticky = ('<div class="sticky" role="complementary" aria-label="Get Sparkwise AM2"><div class="wrap">'
+                  '<img src="{pre}assets/am2/icon.webp" width="36" height="36" alt="">'
+                  f'<span class="s-txt"><strong>Sparkwise AM2</strong><small>Free to start · 1 year {AM2_FACTS["price"]}</small></span>'
+                  + (f'<a class="btn web" href="{E(am2_link("web", "sticky"))}" rel="nofollow noopener">Start in browser</a>' if AM2_WEB_LIVE else "")
+                  + (f'<a class="btn play" href="{E(am2_link("play", "sticky"))}">Google Play</a>' if AM2_PLAY_LIVE else "")
+                  + "</div></div>\n")
+    return dict(
+        web_url=None, promote=False, og_image="assets/am2/og.png", og_alt="Sparkwise AM2: AM2 practical rehearsal in 3D", own_sticky=sticky,
+        notice="<strong>Independent app.</strong> Sparkwise AM2 is made and sold by Granta Intella Ltd. It is not affiliated with or endorsed by NET (National Electrotechnical Training) or any awarding body. The steps are written in our own words from public guidance, and the critical steps are our practice rules: the marking scheme of the assessment is not published.",
+        disclaimer="Sparkwise AM2 is an independent practice app made and sold by Granta Intella Ltd. Not affiliated with or endorsed by NET (National Electrotechnical Training) or any awarding body. It is practice for an assessment, never a guide for working on a real installation. Your assessment centre&#8217;s candidate information and your tutor have the final word.",
+        foot_links=(f'<a href="{AM2_SUPPORT}" rel="noopener">Support</a> · <a href="{AM2_PRIVACY}" rel="noopener">Privacy policy</a> · '
+                    f'<a href="https://grantaintella.com/terms" rel="noopener">Terms of use</a> · {legal}<a href="mailto:info@grantaintella.com">info@grantaintella.com</a>'),
+        foot_close=(f'This page sets no cookies. It counts visits, clicks and scrolling anonymously and keeps no IP address (<a href="{AM2_PRIVACY}#website" rel="noopener">how</a>). '
+                    "© 2026 Granta Intella Ltd, registered in England and Wales, company number 17611385"))
+
+
+def am2_ld(url, desc):
+    """Structured data of the app: Granta Intella Ltd as the publisher; store and browser addresses only once they are live."""
+    org = {"@type": "Organization", "@id": "https://grantaintella.com/#org", "name": "Granta Intella Ltd", "url": "https://grantaintella.com/",
+           "email": "info@grantaintella.com"}
+    live = AM2_WEB_LIVE or AM2_PLAY_LIVE
+    systems = [n for n, on in (("Android", AM2_PLAY_LIVE), ("Web browser", AM2_WEB_LIVE)) if on]
+    return {"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": url + "#app", "name": "Sparkwise AM2", "description": desc,
+            "applicationCategory": "EducationalApplication", "operatingSystem": ", ".join(systems) or "Android, Web browser", "url": url, "inLanguage": "en-GB",
+            "image": url.replace("am2-practical/", "assets/am2/og.png"), "publisher": org, "author": {"@id": org["@id"]},
+            "softwareHelp": {"@type": "CreativeWork", "url": AM2_SUPPORT},
+            **({"installUrl": play(AM2_PKG), "sameAs": [play(AM2_PKG)]} if AM2_PLAY_LIVE else {}),
+            **({"offers": [{"@type": "Offer", "name": "Free part", "price": "0", "priceCurrency": "GBP"},
+                           {"@type": "Offer", "name": "One year of full access", "price": AM2_FACTS["price"].lstrip("£"), "priceCurrency": "GBP"}]} if live else {}),
+            "featureList": [f"{AM2_FACTS['tasks']} tasks in a 3D assessment bay", f"{AM2_FACTS['faults']} fault versions in fault diagnosis",
+                            "Practice with hints", "Timed, marked mocks", f"A from-zero track of {AM2_FACTS['stages']} short stages"]}
+
+
+def am2_guard(out):
+    """The page never names the maker of Sparkwise, and never links a target whose switch is off."""
+    f = os.path.join(out, "am2-practical", "index.html")
+    doc = open(f, encoding="utf-8").read()
+    bad = [w for w in ("kodfu",) if w in doc.lower()]
+    bad += [n for n, on, u in (("AM2_WEB_LIVE", AM2_WEB_LIVE, AM2_WEB_URL), ("AM2_PLAY_LIVE", AM2_PLAY_LIVE, AM2_PKG)) if (u in doc) != on]
+    if bad:
+        sys.exit(f"am2_guard: {os.path.relpath(f, ROOT)}: {bad} (docs/deployment.md, \"Sparkwise AM2\")")
 
 
 def price(key):
@@ -1370,7 +1514,20 @@ SW_SHEET_CSS = (
     ".sheet .table-wrap{margin:4px 0;overflow:visible}.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.sheet-foot{font-size:8pt;margin-top:8px}.sheet-foot a{text-decoration:none}"
     "main:has(.sheet){max-width:none;padding:0;margin:0}body:has(.sheet) footer.site{display:none}}\n"
 )
-SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS
+# /am2-practical/ (22/12/2026): the app's name row, the wide picture of the bay, the four sections, and the label before launch.
+SW_AM2_CSS = (
+    ".btn.soon{background:var(--band-chip);color:var(--on-band);border:1.5px dashed var(--band-hl);cursor:default;padding:10px 18px}\n"
+    ".am2-id{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-weight:700;color:var(--on-band)}.am2-id img{width:52px;height:52px;border-radius:12px;flex:none}"
+    ".am2-id small{display:block;font-weight:600;font-size:.875rem;color:var(--band-hl)}\n"
+    ".bay{margin:4px 0 28px}.bay img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}.bay figcaption{font-size:.9375rem;color:var(--muted);margin-top:8px}\n"
+    ".secs{list-style:none;margin:16px 0;padding:0;display:grid;gap:12px}\n"
+    ".secs li{margin:0;max-width:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto 1fr;gap:4px 14px;align-items:start}\n"
+    ".secs b{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--chip);color:var(--accent);font-size:1.375rem;font-weight:800}\n"
+    ".secs h3{margin:0;font-size:1.125rem}.secs h3 small{display:block;font-size:.875rem;font-weight:600;color:var(--muted)}.secs p{margin:4px 0 0;font-size:1rem}\n"
+    "@media (min-width:760px){.secs{grid-template-columns:1fr 1fr}.bay{margin:0 0 36px}}\n"
+    "@media (min-width:900px){.features.duo{max-width:none;grid-template-columns:1fr 1fr;gap:28px 36px}.duo .feature{grid-template-columns:190px 1fr;gap:22px;align-items:start;margin:8px 0}.duo .feature .shot{width:190px}.duo .feature h3{margin-top:14px}}\n"
+)
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS
 
 
 def sw_layout(body, notice):
@@ -1954,6 +2111,7 @@ def expand(app, cfg, path, body, meta):
         body = re.sub(r"<!--sources\n(.*?)-->", lambda m: open_sources(m.group(1)), body, flags=re.S)
         body = body.replace("<!--byline-->", byline(meta))
         body = sw_gate(body)
+        body = am2_expand(body)
     if app == "fareback":
         body = fb_version_gate(body)
         body = body.replace("<!--operator-list-->", fb_operator_links())
@@ -2019,6 +2177,9 @@ def page(app, cfg, path, meta, body, crumbs=None):
         crumbs = crumbs or [("All exams", f"https://{host}/exams/")]
     if app == "sparkwise":   # exam= on every browser link of a page about one exam (owner 20/12/2026)
         cfg = dict(cfg, app_exam=sw_page_exam(path, meta))
+        if meta.get("chrome") == "am2":   # Sparkwise AM2, another company's app (am2_chrome)
+            cfg = dict(cfg, **am2_chrome(cfg))
+        meta = dict(meta, description=am2_expand(meta.get("description", "")))
     body = expand(app, cfg, path, body, meta)
     body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack")))
     hero = ""
@@ -2041,7 +2202,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     og_img = ""
     if cfg.get("og_image"):   # share card: the Play feature graphic (1024x500)
         img = f"https://{host}/{cfg['og_image']}"
-        alt = f"{E(cfg['name'])}: {E(cfg['tagline'])}"
+        alt = E(cfg["og_alt"]) if cfg.get("og_alt") else f"{E(cfg['name'])}: {E(cfg['tagline'])}"
         og_img = (f'<meta property="og:image" content="{img}">\n'
                   f'<meta property="og:image:width" content="1024">\n<meta property="og:image:height" content="500">\n'
                   f'<meta property="og:image:alt" content="{alt}">\n'
@@ -2084,6 +2245,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         lds.append({"@context": "https://schema.org", "@type": "AboutPage", "@id": url + "#about", "url": url, "name": meta["title"],
                     "inLanguage": "en-GB", "about": {"@id": home_url + "#app"}, "publisher": {"@id": home_url + "#org"},
                     "isPartOf": {"@id": home_url + "#site"}})
+    if meta.get("chrome") == "am2":
+        lds.append(am2_ld(url, desc))
     faqs = faq_items(body)
     if faqs:
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs})
@@ -2117,7 +2280,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
             top = (f'<div class="pitch"><p>{pitch} <strong>Android app coming soon to Google Play.</strong></p>'
                    f'<a class="btn play" href="{relink_href("practice/", path)}">Try free questions</a></div>')
     sticky = ""
-    if promote and live:
+    if promote and live and cfg.get("promote"):   # (Sparkwise AM2's page has its own bar, am2_chrome)
         sticky = (f'<div class="sticky" role="complementary" aria-label="Get {E(cfg["name"])}"><div class="wrap">'
                   f'<img src="{pre}favicon.svg" width="36" height="36" alt="">'
                   f'<span class="s-txt"><strong>{E(cfg["name"])}</strong><small>{meta.get("sticky") or cfg["sticky_sub"]}</small></span>'
@@ -2125,6 +2288,11 @@ def page(app, cfg, path, meta, body, crumbs=None):
                      if cfg.get("web_url") else "")
                   + f'<a class="btn play" href="{E(play_link(cfg, path, "sticky"))}">'
                   + ('Google Play' if cfg.get("web_url") else 'Get it on Google Play') + '</a></div></div>\n')
+    if cfg.get("own_sticky"):
+        sticky = cfg["own_sticky"].replace("{pre}", pre)
+    foot_links = cfg.get("foot_links") or (f'{relink(cfg.get("footer_links", ""), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · '
+                                           f'{cfg.get("footer_legal", "")}<a href="mailto:{EMAIL}">{EMAIL}</a>')
+    foot_close = cfg.get("foot_close") or f"{track_footer(cfg, pre)} © 2026 Kodfu Bilisim"
     body_class = ' class="home"' if hero else ""
     doc = play_rel(f"""<!doctype html>
 <html lang="en-GB">
@@ -2161,8 +2329,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
 </main>
 <footer class="site"><div class="wrap">
 <p>{cfg['disclaimer']}</p>
-<p><a href="{home}">{'Home' if cfg['nav'][0][1] == 'Home' else 'Support'}</a> · {relink(cfg.get('footer_links', ''), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · {cfg.get('footer_legal', '')}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
-<p>{track_footer(cfg, pre)} © 2026 Kodfu Bilisim{footer_date}</p>
+<p><a href="{home}">{'Home' if cfg['nav'][0][1] == 'Home' else 'Support'}</a> · {foot_links}</p>
+<p>{foot_close}{footer_date}</p>
 </div></footer>
 {sticky}<!--/email_off-->
 </body>
@@ -4118,6 +4286,9 @@ def build(app):
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     if app == "sparkwise":
         sw_sheets(out)
+        shutil.copytree(os.path.join(src, "am2"), os.path.join(out, "assets", "am2"), dirs_exist_ok=True)   # /am2-practical/ pictures
+        am2_facts_check()
+        am2_guard(out)
     if cfg.get("track"):
         shutil.copy(TRACK_JS, os.path.join(out, "assets", "v.js"))
     elif os.path.exists(os.path.join(out, "assets", "v.js")):

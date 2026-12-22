@@ -107,6 +107,9 @@ The other brand sites have no tracking: Play Console's referrer and Search Conso
   lead with the browser version. A purchase unlocks only the version it is made in (browser or Play) and progress does not
   move between them; never say otherwise. No App Store or iPhone app claim until Sparkwise is live there.
 
+- **`/am2-practical/` is another company's app** (Sparkwise AM2, Granta Intella Ltd, owner 22/12/2026): never put Kodfu's name on it, and
+  switch its buttons only as `docs/deployment.md`, "Sparkwise AM2", says. It may be tuned like any other page; its price and numbers
+  come from `AM2_FACTS`.
 - Never imply official status; no logos; never copy BS 7671, the Life in the UK handbook, CITB/ECS/City &
   Guilds question banks or official text. Questions shown on the sites come only from the apps' shipped
   bundles (`~/Code/sparkwise/app/assets/content/sparkwise.json`, `~/Code/exam-apps/app/assets/content/<brand>.json`); ids marked `verify: true` in

@@ -16,6 +16,9 @@ rail passenger-rights site (one page per train company and per right, built from
 The same generated files are also served by GitHub Pages at
 `https://gurkanbirer.github.io/kodfu-apps-site/<app>/` (temporary; canonical links point to the new hosts).
 
+One page of the Sparkwise site, `/am2-practical/`, presents Sparkwise AM2, a separate 3D app of Granta Intella Ltd (22/12/2026;
+`docs/deployment.md`, "Sparkwise AM2").
+
 Edit `src/<app>/` and run `python3 tools/build.py`; never edit the generated `<app>/` folders by hand.
 `python3 tools/linkcheck.py <app>` checks every internal link and anchor (`--live` also every sitemap URL on the host).
 Hosting, DNS, certificates and how to deploy: `docs/deployment.md`.

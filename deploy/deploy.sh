@@ -71,6 +71,12 @@ case "${1:-all}" in
     done
     curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://www.sparkwiseapp.co.uk/\n" https://www.sparkwiseapp.co.uk/
     curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://sparkwiseapp.co.uk/ecs-health-and-safety-test-questions/\n" https://sparkwiseapp.co.uk/ecs-health-and-safety-test-questions/
+    # Sparkwise AM2 (docs/deployment.md "Sparkwise AM2"): its page never names Kodfu, and every button on it leads somewhere that answers 200
+    am2="$(curl -sS https://sparkwiseapp.co.uk/am2-practical/)"
+    echo "$(curl -sS -o /dev/null -w '%{http_code}' https://sparkwiseapp.co.uk/am2-practical/) https://sparkwiseapp.co.uk/am2-practical/ (names Kodfu: $(echo "$am2" | grep -ci kodfu || true) lines, must be 0)"
+    for u in https://am2.sparkwiseapp.co.uk/ "https://play.google.com/store/apps/details?id=uk.co.sparkwiseapp.am2"; do
+      if echo "$am2" | grep -qF "href=\"$u"; then echo "$(curl -sS -o /dev/null -w '%{http_code}' "$u" || true) $u (a button on the page, must be 200)"; else echo "  - $u (no button on the page)"; fi
+    done
     curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://$FAREBACK_HOST/guide/\n" "https://$FAREBACK_HOST/guide/"
     if [ "$FAREBACK_HOST" != fareback.kodfu.com ]; then
       curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}  https://www.$FAREBACK_HOST/\n" "https://www.$FAREBACK_HOST/"

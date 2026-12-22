@@ -1,4 +1,4 @@
-/* Site counter for Kodfu's own analytics (Vantage). Copied by tools/build.py to <site>/assets/v.js for sites with
+/* Site counter for our own analytics (Vantage). Copied by tools/build.py to <site>/assets/v.js for sites with
    track=True (only Sparkwise since 20/12/2026). No cookie, nothing stored in the browser, no third party: one beacon per
    event to this site's own /v/e, which its nginx passes to Vantage on the same server (page views, presses on links and
    buttons, details opened, practice use, and one reading summary per page view). Sends nothing on other hosts
