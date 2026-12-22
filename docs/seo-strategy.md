@@ -289,6 +289,22 @@ tree: the build drops them silently, so check pins against both when the app's c
 `/amendment-4/`, `/2391-52-mock-exam/`, `/am2-knowledge-test/`, `/pme-vs-pnb/`, then `/max-zs/`, `/exams/`,
 `/pat-testing-course-2377/`. Bing gets them through IndexNow already.
 
+**Bing Webmaster Tools** (owner 22/12/2026, "Bing masterı hallet"). Account: "Sign in with Google" as
+`info.kodfu@gmail.com` at `https://www.bing.com/webmasters/` (the account already existed and holds other sites, such as
+golbasim.com; leave them alone). `https://sparkwiseapp.co.uk/` was added on 22/12/2026 by **Import from Google Search
+Console** (Google consent: read-only Search Console access), so it is verified through Search Console; no file, meta tag
+or DNS record was added and none is needed. Only Sparkwise was imported; the other Kodfu properties in that Search Console
+were left unselected. The same day: sitemap `https://sparkwiseapp.co.uk/sitemap.xml` submitted (status "Processing"),
+and 12 pages sent through URL Submission (quota 100 a day). Links take `?siteUrl=https://sparkwiseapp.co.uk/`, for
+example `https://www.bing.com/webmasters/sitemaps?siteUrl=https://sparkwiseapp.co.uk/`. What the routine reads there:
+- Once a week (with the weekly Search Console tables): Search Performance (clicks, impressions, top queries and pages;
+  Bing's UK share is small, so read it for queries Google misses), Sitemaps (status, URLs discovered against the live
+  page count), Site Explorer (indexed URLs, crawl errors), Recommendations, and IndexNow (submissions received from our
+  deploys; on 22/12 the page still showed only its intro, so check that our deploy pings appear there).
+- When a run adds or changes a page: URL Submission for it too (in addition to IndexNow), by the same value order as
+  "Request indexing first".
+- Never change settings, users, verification or connected products there (Microsoft Advertising, Clarity and so on).
+
 **Compare** on or after 26/12/2026 (12/12 pass): is `/18th-edition-exam-questions/` indexed (validation of "crawled,
 not indexed" started 21/12/2026), CTR of the four 12/12 titles, `/ecs-hse-mock-test/` position for "ecs mock test",
 "ecs practice test", "ecs test questions" (was 50 to 60), `/ewa-entry-test/` queries with "pdf", Play rows
@@ -309,8 +325,7 @@ on `/18th-edition-exam-only/`, `/2391-51-exam/`, `/2391-52-assessment/`, `/ecs-h
 `/eicr-codes/`, the six `/electrician-exams-guide/` pages, `/exams/`, `/experienced-worker-assessment/` (after its 16/12
 title is judged), `/is-the-ecs-test-hard/`; the ECS mock cluster read on 26/12 before touching `/ecs-hse-mock-test/`; an
 "Is RCD protection a legal requirement?" FAQ on `/rcd-protection/` only with a primary source (HSE's standards page does
-not say; try the HSR25 memorandum); Bing Webmaster Tools once the owner agrees (sign in with info.kodfu@gmail.com, import
-sparkwiseapp.co.uk from Search Console, submit the sitemap). Done in pass 2 and no longer on this list: the RCD socket
+not say; try the HSR25 memorandum). Done in pass 2 and no longer on this list: the RCD socket
 section, the AM2 versions section, the course online page, the max Zs table first, 2377-22. **Link opportunities for after
 the iPhone release** (outreach waits, owner 12/12/2026): training centres' revision resources pages, college electrical
 departments, the ECS "Preparation and Revision" page, apprenticeship providers, Electrical Safety First's resources, trade
