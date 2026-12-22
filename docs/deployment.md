@@ -78,7 +78,8 @@ it would make the PDF stale at every content release. PDFs are not in the sitema
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/` and `/2391-52-mock-exam/` show
 the app's own free Mock 1 (`appmock=1`), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
 copies the app's mock rules, and on 22/12/2026 it had drifted: the app's rules had changed on 20/12 (`7f9dfb3`) and 22/12 (`9c1d447`),
-and 20 of the 60 18th Edition questions were no longer the app's. Check: put the app's own `content/models*.dart`,
+so one 2391-52 question on the site was not in the app's free mock, and with content v18 it would have been 20 of the 60 18th
+Edition questions too. Check: put the app's own `content/models*.dart`,
 `content/content_pack.dart`, `content/content_loader.dart`, `engine/mock_assembler.dart` and `engine/prng.dart` (from the commit you
 build from) in a small Dart package, copy `mockPools`, `mockTopicOf`, `mockEligible` (`state/providers.dart`) and `bookGroups`
 (`mock_controller.dart`) into its `main`, print `MockAssembler.numbered(seedKey: 'sparkwise/<exam>/v1', mockNumber: 1, ...)` for every
