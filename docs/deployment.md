@@ -75,16 +75,18 @@ keeps what each PDF was made from: **if a sheet or its styles change, the build 
 PDF carries `utm_source=sheet-pdf`, so visits from it can be told apart in Vantage. Never hard-code a question count in a sheet:
 it would make the PDF stale at every content release. PDFs are not in the sitemap; the page is what we want found.
 
-**The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/` and `/2391-52-mock-exam/` show
-the app's own free Mock 1 (`appmock=1`), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
+**The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
+`/am2-mock-exam/`, `/ev-charging-exam-2921/` and `/2391-51-exam/` (the last three since 23/12/2026) show the app's own free Mock 1
+(`appmock=1`), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
 copies the app's mock rules, and on 22/12/2026 it had drifted: the app's rules had changed on 20/12 (`7f9dfb3`) and 22/12 (`9c1d447`),
 so one 2391-52 question on the site was not in the app's free mock, and with content v18 it would have been 20 of the 60 18th
 Edition questions too. Check: put the app's own `content/models*.dart`,
 `content/content_pack.dart`, `content/content_loader.dart`, `engine/mock_assembler.dart` and `engine/prng.dart` (from the commit you
 build from) in a small Dart package, copy `mockPools`, `mockTopicOf`, `mockEligible` (`state/providers.dart`) and `bookGroups`
 (`mock_controller.dart`) into its `main`, print `MockAssembler.numbered(seedKey: 'sparkwise/<exam>/v1', mockNumber: 1, ...)` for every
-exam, and compare with `app_mock1_ids()`: same ids, same order, all 12 exams. Then look at the two pages: the title counts itself, but
-`min=` is typed (2 minutes a question, to the nearest 5). The ten sample questions of `/18th-edition-exam-questions/` promise to be on
+exam, and compare with `app_mock1_ids()`: same ids, same order, all 12 exams. Then look at the five pages: the title counts itself, but
+`min=` is typed (the exam's own pace, over 60 minutes to the nearest 5; the EV page needs none).
+The ten sample questions of `/18th-edition-exam-questions/` promise to be on
 no other page: after a new content version check them against Mock 1 and the topic pages, whose ten questions move when a topic
 gains or loses one.
 
@@ -326,8 +328,7 @@ changed, without a Bing account. How it works here:
   HTTP 200 or 202 is success; 403 means the key file was not reachable. The step never fails or holds up a deploy (10 s
   timeout, every error printed and ignored) and never runs for the other brands.
 - **Try it without sending:** `python3 tools/indexnow.py <old commit> HEAD --dry-run`.
-- Bing Webmaster Tools itself (site registration, import from Search Console) is not set up: it needs a Microsoft or
-  Google sign-in and access to Search Console data, which waits for the owner's word (asked 20/12/2026).
+- Bing Webmaster Tools: set up 22/12/2026 (`docs/seo-strategy.md`, "Bing Webmaster Tools").
 
 ## History
 

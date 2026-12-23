@@ -9,8 +9,9 @@ satışına yönelik yapmamız lazım, onun için siteyi baştan sona düzenle")
 `https://app.sparkwiseapp.co.uk/` (browser starts and web purchases through Stripe) and the Play listing (Play installs
 and purchases); see "Sparkwise: two routes" below. A daily scheduled task
 (`kodfu-apps-seo-gunluk`) works on this with full authority and never asks the owner. This file is what
-that routine reads first on every run. Newer monthly reviews in `docs/seo-reviews/` override the
-priorities below; the run log is `docs/seo-log.md`.
+that routine reads first on every run. The order of work is "What to work on" and "Backlog" below; a monthly review in
+`docs/seo-reviews/` replaces that order only if it is dated later than it (the review of 02/12/2026 is not). The run log is
+`docs/seo-log.md`.
 
 ## Sites and goals
 
@@ -31,71 +32,113 @@ side: `~/Code/sparkwise/store/sparkwise/aso.md` (Sparkwise, own repo since 03/12
 
 Every Play link on the sites carries an install referrer
 `&referrer=utm_source=<site>&utm_medium=site&utm_campaign=<page-slug>&utm_content=<position>`
-(built by one helper in `tools/build.py`; scheme in `docs/deployment.md`). Play Console →
-Statistics / Store listing acquisition (filter by UTM source and campaign) shows store-listing visitors,
-installers and the conversion rate per page and per button; Play Console orders / financial reports
-show Pro purchases. Search Console shows how many people reach each page. The funnel per page is:
-GSC clicks → listing visitors (UTM) → installers → Pro. The weakest step is where the work goes.
+(built by one helper in `tools/build.py`; scheme in `docs/deployment.md`). **What Play really shows** (read 14/12 to
+22/12/2026): Statistics has a UTM view, but it puts all our campaigns together as "Other", so no page or button can be read
+there; it gives a site total only (listing visitors, installers). Orders and financial reports show purchases. Search
+Console shows how many people reach each page. The weakest step is where the work goes.
 
-**Sparkwise is measured on the site itself (owner decision 20/12/2026; numbers from 20/12/2026).** Read
-https://vantage.kodfu.com/app/sparkwise-site (Vantage, signed in; login details on the Mac in
-`~/.config/vantage/owner-login.txt`, never in chat): visitors and page views per day, landing pages, sources (search
-engine, domain, direct), UTM tags on arrival, devices, button presses by route (browser or Play), page and position, free
-practice use (answers opened, mini mock answers, the nudge after question 4 seen and pressed) and **site press → browser
-start → web sale per `utm_campaign`** (`<page>--<position>`; the browser version sends the link's tags with its Vantage
-events). **Sparkwise pages are now judged with these numbers:** a page's landings, its press rate, and its browser starts
-and web sales per page and position, next to GSC clicks and Play Console installers per campaign. Change one thing per
-run and read the same page 7 days later; the log row says which numbers moved. Never write sales or install numbers into
-a repo file (log "up", "down", "no change" or a rate). Our own visits and robots are already left out. Stripe and
-Vantage `purchase_success` from the web build stay the total check. How it is built: `docs/deployment.md`, "Site tracking".
-**Since 22/12/2026 (owner: "nerelere tıklıyor ne yapıyor bunu görmem lazım", anonymous) the same page also shows** what
-visitors click (every link, button and folded section, by page and by area: menu, footer, exam chooser, body text,
-price card, FAQ, breadcrumb and so on), how far they read (scroll depth in quarters and engaged seconds per page), the
-visits themselves as lines of steps (source, device, pages, clicks, questions, the button pressed and, through the
-one-time `hop` link id, what that visit did in the browser version: questions answered, offer, paywall, purchase), the
-most common paths, a funnel from landing to purchase across site and app, and visits with no human signal kept apart as
-"probably robots". **Use it in every Sparkwise run:** before changing a page, read its row in "Okuma" (do people reach
-the buttons? a page read to a quarter by most visitors needs its offer higher, not more text), its list in "Nereye
-tıklıyorlar: sayfa sayfa" (a link that takes many visitors away from a selling page, or a menu item nobody uses, is a
-finding) and the visits that landed on it ("Ne yapıyorlar", filters "Hiç tıklamadan çıkan" and "Uygulamaya geçen"); log
-what you read as rates or "up/down", never counts of sales or installs. Opted-out browsers (Global Privacy Control, Do
-Not Track) are not counted at all.
+**Sparkwise is measured on the site itself (owner decisions 20/12 and 22/12/2026: anonymous, but "nerelere tıklıyor ne
+yapıyor bunu görmem lazım"; numbers from 20/12/2026, clicks and reading from 22/12/2026).** Read
+https://vantage.kodfu.com/app/sparkwise-site. The owner signs in once in the browser the routine uses and the session does
+not expire; **if a sign-in page shows, never type a password: log "Vantage not readable" and go on with Search Console.** It shows
+visits per day, landing pages, sources, devices, every click by page and area, button presses by route (browser or
+Play), page and position, free practice use, how far people read, each visit as a line of steps (through the one-time `hop` link id
+also in the browser version), and **site press → browser start → web sale per `utm_campaign`** (`<page>--<position>`).
+**Every Sparkwise run reads it before choosing the job, and before changing a page reads that page's row** in "Okuma" (do
+people reach the buttons? a page read to a quarter by most visitors needs its offer higher, not more text), its list in
+"Nereye tıklıyorlar: sayfa sayfa" (a link that takes many visitors away from a selling page, or a menu item nobody uses,
+is a finding) and the visits that landed on it ("Ne yapıyorlar", filters "Hiç tıklamadan çıkan" and "Uygulamaya geçen").
+Read the same page again when its reading is due. **Never write sales or install numbers into a repo file** (this repo is
+public): log "up", "down", "no change" or a rate. Our own visits, robots and opted-out browsers (Global Privacy Control, Do
+Not Track) are not in the numbers. Stripe and Vantage `purchase_success` stay the total check. How it is built:
+`docs/deployment.md`, "Site tracking".
 The other brand sites have no tracking: Play Console's referrer and Search Console only.
 
-## What to work on (priority order, until a monthly review says otherwise)
+## What to work on (order since 23/12/2026, until a later monthly review)
 
-1. **Conversion leaks on pages that already get visitors.** A page with GSC clicks but few Play
-   listing visitors from its UTM campaign needs a better offer, not more words: clearer value line and
-   button above the fold, a CTA tied to what the searcher wanted (the topic's questions in the app, the
-   max Zs calculator), the real question count, free vs Pro stated plainly, the right screenshot.
-   Change one thing per run so the effect can be read.
-2. **High-intent pages before informational ones.** Searches from people about to sit the exam and
-   looking for a tool convert best: "18th Edition mock test", "18th Edition exam questions / practice
-   app", "2382-26 practice questions", "ECS HS&E test practice / mock", "18th Edition open book exam
-   tips", "how to pass the 18th Edition" (never promise a pass), "2382-26 vs 2382-22"; for Bluebell and
-   HiVis the equivalent "mock test / practice questions / app" searches. These pages lead with the
-   practice offer. Since 1.2.0 each new Sparkwise exam has its own page aimed at its searches
-   (`~/Code/sparkwise/docs/electrician-exams-research-2026-11-27.md` §3): "PAT testing exam questions",
-   "2377 practice test", "2921-34 / EV charging exam", "2391 exam questions / revision", "ecs electrical
-   safety unit questions / mock test", "am2 knowledge test / am2s / am2e mock exam", "ewa entry test
-   questions (and answers pdf)", "solar pv / battery storage course exam 2922 2923". Once they have GSC
-   data, work their CTR and UTM conversion like the 18th Edition pages; a next page per exam (mock test,
-   topic explainer such as EICR codes for 2391-51) is a good use of a run.
-3. **Niche, high-intent exam pages, never broad topic guides** (owner 12/12/2026; replaces the 27/11 item "Sparkwise
-   topic depth that feeds a buyer path"). Search Console to 09/12: only niche pages win clicks (`/ewa-entry-test/` on page
-   1 at 10.9% CTR, `/pme-vs-pnb/` the best start), while the broad regulation guides (RCD protection, earthing systems,
-   cable sizing, Amendment 4, bathroom zones, SPDs) sit on pages 4 to 8 with almost no clicks. So the routine **adds no
-   more broad topic guides**. A new page answers one narrow search a candidate types close to the test: an exam or a
-   named part of it, its questions and answers, its mock test, a format or rule question (models: `/ewa-entry-test/`,
-   `/pme-vs-pnb/`, `/2391-51-exam/`). It leads with free questions and ends in the Play CTA. The existing broad guides
-   stay; they get only CTR work and links to the niche pages. One URL per search intent: before adding a page, check
-   that no page already targets that search. When two pages compete, the fix is to merge them into the stronger one and
-   301 the other (`docs/deployment.md`, "Moved Sparkwise pages"; done for the ECS practice pages on 12/12/2026); the 301
-   is an nginx change, so the routine records the proposal in its log row and a site session makes it.
-4. **CTR fixes** from Search Console data: titles and meta descriptions that promise the practice
-   (free questions, mock exams, worked answers) to the query the page actually gets. For Sparkwise the weekly lists in
-   "Sparkwise Search Console: the routine and the passes" say which page is next.
-5. **Bluebell, HiVis, FareBack** content in that order, same rules: high-intent first.
+**Where Sparkwise is stuck (Search Console 27/11 to 20/12/2026, read 22/12/2026).** Not indexing: every important page is
+indexed. Not click-through: on page 1 people click (`/ewa-entry-test/` 15%, home 10%). It is **ranking**: the searches with
+exam intent sit mostly between 40 and 90 (page averages: "ecs ..." about 400 impressions at 35 to 69, "18th edition ..." 36
+to 77, 2391 52 to 73, 2377 35 to 44), on a four-week-old domain with one linking site besides Google Play (Links report: 31
+external links, 30 from google.com, 1 from kodfu.com). Two clusters win: the EWA entry test family (24 of 66 clicks) and the
+home page (18). Three facts every run must know:
+- **A new page's first 5 to 9 days prove nothing.** Google shows it for about a week, then many go silent while still
+  indexed: 12 of the 21 pages published on 05/12 had no impression at all from 17 to 20/12. Never judge or retitle on that week.
+- **A change counts from the day Google crawls it.** `/2391-52-mock-exam/`, `/pat-testing-course-2377/` and
+  `/ev-charging-course-2921/` were last crawled on 06/12, so titles changed on 12 and 20/12 have never been shown.
+- **Most impressions of the topic guides cannot be won by a title.** `/rcd-protection/`: 582 impressions, only about 110 from
+  searches Google names, at 52 on average; the rest are rare searches it does not name, most likely pasted exam questions.
+
+**Choosing the day's job, in this order:**
+1. **Something broken:** a failed build, a page not 200, a new "not indexed" reason, a sentence on a page that is no longer true.
+2. **A reading that is due** ("Readings due" below): keep, revert or set a new date, and write the verdict in the log. If the
+   verdict needs a change on the page, that change is the day's job; if not, go on to 3.
+3. **The top open item of the Backlog** whose page is not frozen. Conversion leaks that Vantage shows (many landings, few
+   presses, or most readers gone before the offer) go to the top of it.
+4. **Nothing fits: change nothing.** Log what was read and stop. A quiet run is a good run.
+
+**Never the day's job on its own:** trimming a description, swapping words in a title, a new `updated` date, one more link. Do
+them together with real work on that page. **A title is the job only if** the page's average position over 28 days is 10 or
+better, it has 100+ impressions, and named searches it really answers sit in the top 10 with a CTR under 2%.
+
+**What counts as real work on a page**, best first:
+- the thing the searcher came for, on the page itself. For "mock exam", "mock test" and "exam questions" every page that ranks
+  on Google UK is a mock you can sit there (read 20 and 22/12/2026), so the app's free Mock 1 goes on the page
+  (`<!--minimock:<exam> appmock=1-->`, near the top, title and h1 say "mock exam"; never more than the app gives free);
+- the missing part of an answer for a page at 8 to 30 on a named search, from a primary source;
+- one owner per search: say on each page what its job is and link to the owner with the searcher's words. Merging and a 301
+  are proposals for a site session (`docs/deployment.md`, "Moved Sparkwise pages");
+- **a new page only for one narrow search a candidate types close to the test** (an exam or a named part of it, its questions,
+  its mock, a format or rule question; models `/ewa-entry-test/`, `/2346-04-experienced-worker-entrance-test/`) **and only when
+  Search Console shows the search with 10 or more impressions and no page of ours answers it.** No more broad topic guides
+  (owner 12/12/2026); the existing ones stay and link to the niche pages.
+High-intent searches come before informational ones; pages lead with the practice and end in the two buttons. The words
+candidates use per exam: `~/Code/sparkwise/docs/electrician-exams-research-2026-11-27.md` §3 and the `aso.md` files above.
+
+**Which brand, by week** (agent's guess 23/12/2026 inside the owner's weights: Sparkwise most runs, FareBack raised 08/12/2026):
+five days Sparkwise (Monday starts with the weekly tables), one day FareBack (about 19,000 impressions in 28 days at position
+18.7 and only 36 clicks: the largest unused demand of all the sites), one day HiVis and Bluebell in turn (HiVis 1,320
+impressions and no click at 38.6; Bluebell 131). Once a month that day is Burnerwise. A due reading of any brand comes first.
+
+### Backlog (one list, top first; the routine removes what is done and adds what the weekly tables show, with its evidence)
+
+| # | From | Page and job | Evidence | Expected |
+| --- | --- | --- | --- | --- |
+| 1 | now | `/ecs-electrical-safety-unit/`: the app's Mock 1 on the page (30 questions, 30 minutes) in place of the 10-question set; "mock test" in title and h1 | Google UK 22/12: the first result practises the wrong format (50 questions, 86%); our page 2 clicks from 78 impressions, "ecs electrical safety unit assessment mock test" 55, "esu test" 63; sells its own unlock | Good: thin competition |
+| 2 | now (FareBack day) | FareBack reading of 22/12, never done: the calculator, 15-minute and how-long pages and the pages under "Compare on or after 22/12/2026"; then the GWR title with "calculator" | largest demand of all sites; `/split-tickets/` and the company pages at 9 to 15 | Good: page 1 is close |
+| 3 | 26/12, after its reading | `/ecs-hse-mock-test/`: the app's Mock 1 (50 questions, 30 minutes) in place of the two 17-question sets. Then one owner per search: mock and practice test = this page, "ecs test / exam / assessment" = `/ecs-hse-assessment/`, card types = `/which-ecs-test/` | "ecs ..." searches: about 400 impressions spread over 15 of our pages, this page 81 at 69 | Largest demand, hard competition |
+| 4 | 30/12, after its reading | `/experienced-worker-assessment/`: a short "Is there a test?" part that sends people to the entry test page | "experience worker test" 9 at 29; this family brings a third of all clicks | Good: we already rank first for "ewa entry test questions and answers" |
+| 5 | 03/01, after its reading | `/pat-testing-exam-2377/`: the app's Mock 1 (50 questions) in place of the 17; the course page keeps "do you need it" | "test2377", "2377", "2377-77": 41 impressions at 43; Google UK shows only playable mocks | Fair |
+| 6 | 26/12 | `/ev-charging-course-2921/`: title without "Exam Format and 10 Free Questions", so the course page stops competing with the exam page | both pages promised the exam; the exam page has never been shown | Fair, helps the 23/12 change |
+| 7 | after the readings of 13/01 | Mock 1 of 2922 and 2923 on the solar exam page, of 2391-50 on `/inspection-testing-exam-2391/` | solar exam page 3 impressions ever; "2391 mock exam" 69 | Only if the 23/12 pages moved |
+| 8 | when a primary source is found | "Is RCD protection a legal requirement?" on `/rcd-protection/` (HSE's standards page does not say; try the HSR25 memorandum) | asked in searches | Small |
+
+Descriptions over 160 characters, to fix only while working on the page: `/18th-edition-exam-only/`,
+`/ecs-hse-vs-electrical-safety-unit/`, `/eicr-codes/`, the `/electrician-exams-guide/` sub-pages, `/exams/`,
+`/experienced-worker-assessment/`, `/is-the-ecs-test-hard/`. A skills scan page (EWA) only if Search Console shows the search
+10 times: TESP holds the top three results.
+
+### Readings due (a page here is frozen until its date; do not change it before unless it is broken)
+
+First look at "Last crawl" in URL inspection: if Google has not crawled the page since the change, request indexing and set the
+date 14 days after the crawl. No verdict under 50 impressions: write "too little data" and a new date, once; after the second
+time keep the change and close the line. Verdicts: **keep** (clicks or position better, or no clear difference), **revert the
+title only** (impressions or CTR fell at the same position).
+
+| Due | Page or pass | Read |
+| --- | --- | --- |
+| overdue (22/12) | FareBack, "Compare on or after 22/12/2026" in its section | as written there; backlog 2 |
+| 26/12 | 12/12 pass | `/ecs-hse-mock-test/` for "ecs mock test", "ecs practice test", "ecs test questions" (was 50 to 60); CTR of `/practice/ecs-hse/work-at-height/`, `/practice/ecs-hse/manual-handling/`, `/pme-vs-pnb/`; `/ewa-entry-test/` searches with "pdf". `/18th-edition-exam-questions/`: indexed since 22/12, done |
+| 27/12 | `/rcd-protection/` title 13/12 | clicks only (see the third fact above); no further title work |
+| 28/12 | `/amendment-4/` title and questions 14/12 | "bs 7671 amendment 4" (was 26.6) |
+| 29/12 | `/am2-practical/` (new 22/12) | indexed? presses on its box without fewer browser starts on the AM2 pages |
+| 30/12 | `/experienced-worker-assessment/` title 16/12 | "experienced worker route" (was 43) |
+| 03/01 | both 20/12 passes | the 16 topic pages (5 to 9, no clicks), `/ecs-test-online-at-home/` "ecs exam" (7.0), `/which-ecs-test/` "ecs card" 55, "types of ecs cards" 80, "ecs managers card" 24, `/18th-edition-mock-test/` "18th edition mock exam" 68 and "practice exam" 76, "2391 52 mock exam" 66, "rcd socket bs number" 11, "difference between pme and pnb" 11, "am2s" 84, "am2e" 64, "2377" 39, "2377-22" 24, "max zs values" 75, "18th edition course online free" 79, brand: 3rd for "sparkwise", not in the top 8 for "sparkwise electrical"; Vantage `mock_answer` and presses on the mock pages |
+| 04/01 | `/electrician-exams-guide/` title 21/12 | "electrician tests" (was 64) |
+| 05/01 | `/2346-04-experienced-worker-entrance-test/` (new 15/12), HiVis `/book-citb-hse-test/`, Bluebell `/book-life-in-the-uk-test/`, `/2391-52-assessment/` description 22/12, first links reading | under 10 for "2346-04"? first clicks? new linking sites? |
+| early January | FareBack six company titles of 06/12, `/split-tickets/` title 17/12 (07/01) | CTR over 1% at the same position |
+| 08/01 | `/earthing-systems/` title 18/12 | it stood at 10 to 15 on 14 to 16/12, fell to 29 the day before the change and to 36 to 77 on 18 to 20/12: if it has not recovered, restore the old title |
+| 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
 ## Hard rules (owner conventions; breaking one is a failed run)
 
@@ -167,8 +210,6 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
   kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
   offline use of the browser version, an iPhone app.
-- **Measuring:** per page and position on Vantage's site page, browser starts and web sales by `utm_campaign`, and since
-  22/12/2026 clicks by page and area, reading depth and time, and each visit's steps into the app (see "Measuring conversion").
 - **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
   node for the browser version (free offer, no ratings).
 
@@ -266,95 +307,50 @@ users or verification.
 
 **What to do and how often.**
 - Every run (a few minutes): the Pages report (a new "not indexed" reason or a jump in the count comes first), the last
-  7 days against the 7 before, and URL inspection plus "request indexing" for the page the run changed (and for any new
-  page the same day). The quota is about 10 requests a day: spend it by value.
-- Once a week (the first run of the week): the full query and page tables for the whole period and the last 28 days, all
-  countries and UK, phone and desktop. Rebuild three lists in the log row: **quick wins** (a page and query at position
-  4 to 20 with 10 or more impressions in 28 days and a CTR under 3%: fix the title and description in the searcher's
-  words, the title 50 to 60 characters, the description 140 to 155, saying what is free and the next step); **close**
-  (position 20 to 50 with 20 or more impressions: the page lacks the words in the title or H1, a direct answer at the top,
-  a question in its FAQ, or links in; fix one of those); **gaps** (impressions with no page that answers: a new niche page
-  only under "What to work on" item 3, honest about what we offer). Each run works the top item of one list.
+  7 days against the 7 before, and URL inspection plus "request indexing" for what the run changed: at most 3 a run (the
+  quota is about 10 a day for the whole account), new pages first, then pages Google has not crawled since their last change.
+- Once a week (Monday's run): the full query and page tables for the whole period and the last 28 days, UK, phone and
+  desktop; Links; Bing. Update the Backlog from them: a search with exam intent at 8 to 30 with 10 or more
+  impressions; two of our pages sharing one search; a search with 10 or more impressions and no page of ours; a page that went silent though indexed.
 - Once a month (with the monthly review): sitemaps (status, last read, discovered count against the live page count;
   resubmit after a large change), Core Web Vitals, HTTPS, Enhancements (breadcrumbs), Manual actions, Security issues,
-  Links (internal; external links weekly, see "Link earning"; pages with traction but few links in `<main>` get links with the searcher's words as
+  internal links (pages with traction but few links in `<main>` get links with the searcher's words as
   anchor text), Crawl stats (response codes; the 404s that are fine: `/app-ads.txt`, `apple-app-site-association`,
   `/cdn-cgi/l/email-protection`), the brand searches "sparkwise", "sparkwise app", "sparkwise electrical" on Google UK.
-- Rules: one title change per page per 14 days, judged after 14 days and at least 50 impressions; if impressions fall at
-  the same position, restore the old title only. Do not touch a winner (`/ewa-entry-test/`: position about 6, CTR 15%).
-  The build drops " | Sparkwise" from titles longer than 60 characters, so write the title without counting on it.
+- Rules: one title change per page per 14 days; how to judge one: "Readings due". Titles 50 to 60 characters, descriptions
+  140 to 155, in the searcher's words, saying what is free. Do not touch a winner (`/ewa-entry-test/`: position about 6, CTR
+  15%). The build drops " | Sparkwise" from titles longer than 60 characters, so write the title without counting on it.
 
-**Pass 12/12/2026** (data to 09/12): `/18th-edition-exam-questions/` given 25 links and a printable Q&A section;
-`/ewa-entry-test/` 22 printable questions and answers; CTR titles on `/practice/ecs-hse/work-at-height/`,
-`/practice/ecs-hse/manual-handling/` (`SW_PRACTICE_SEO`), `/ev-charging-course-2921/`, `/pme-vs-pnb/`; ECS question pages
-merged into `/ecs-hse-mock-test/` (301); sitemap `lastmod` from a content hash (`src/lastmod.json`).
+**What the passes built** (details in `docs/seo-log.md`, rows of 12, 20 and 23/12/2026). 12/12: `/ewa-entry-test/` 22 printable
+questions and answers, the ECS question pages merged into `/ecs-hse-mock-test/` (301), titles by `SW_PRACTICE_SEO`, sitemap
+`lastmod` from a content hash. 20/12: title suffix rule, favicons (`ICON_FILES`), topic titles (`SW_18TH_TOPIC_NAMES`), new
+titles on the ECS, mock, solar and PAT pages. 20/12 evening (`0c121a8`): `/18th-edition-exam-questions/` is the hub of the 16 topic
+pages and repeats no question of any other page; `/18th-edition-course-online/`, `/about/`; per-exam browser starts on
+`/exams/`; IndexNow on every deploy. **The app's free Mock 1 on the page** (`appmock=1`, the free tier guard: only questions of the
+app's own free numbered mock): `/18th-edition-mock-test/`, `/2391-52-mock-exam/` (20/12), `/am2-mock-exam/`,
+`/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12). It must match the app at every new content version (`docs/deployment.md`, "The
+app's Mock 1 on a page"). Say on other pages "the app's full Mock 1", never a question count: counts typed there were wrong for two days.
+Pinned question ids must never be held back (`verify: true`) in the app repo's committed state: the build drops them
+silently, so check pins when the app's content changes.
 
-**Pass 20/12/2026** (data 26/11 to 18/12: 62 clicks, 4,110 impressions, CTR 1.5%, position 30.1; phone 17.9, desktop 41.3;
-only two sites link to us, the Play listing and kodfu.com; details in `docs/seo-log.md`): title suffix rule; `favicon.ico`,
-48 px PNG and apple-touch icon (`ICON_FILES`); home title and alternateName for the brand searches; 18th Edition topic
-titles "<topic>: 10 Free 18th Edition Questions" (`SW_18TH_TOPIC_NAMES`); new titles on `/ecs-test-online-at-home/`,
-`/which-ecs-test/`, `/ecs-hse-assessment/`, `/18th-edition-mock-test/`, the solar and PAT course pages; FAQs on
-`/amendment-4/`, `/rcd-protection/`, `/bathroom-zones/`; links to `/pme-vs-pnb/`, `/rcd-protection/` and others.
+**Still to be crawled** (22/12/2026; request by value, 3 a run): `/2391-52-mock-exam/`, `/pat-testing-course-2377/`,
+`/ev-charging-course-2921/` (last crawled 06/12), `/am2-knowledge-test/` (17/12), `/for-training-centres/`,
+`/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 23/12, nothing to do:
+`/18th-edition-exam-questions/`, `/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`,
+`/rcd-protection/`, `/amendment-4/`, `/pme-vs-pnb/`, `/exams/`.
 
-**Pass 2, 20/12/2026 evening** (depth on the topics with reachable UK demand; commit `0c121a8`, release
-`20261220-213830-0c121a856dfa`, row in `docs/seo-log.md`): `/18th-edition-exam-questions/` made its own page (no question
-repeated elsewhere, sample pinned, hub of the 16 topics, format first; topic pages link back and to their guides); the app's
-free **Mock 1 on the page** on `/18th-edition-mock-test/` and `/2391-52-mock-exam/` (`<!--minimock:<exam> appmock=1-->`:
-only questions of the app's own free numbered mock, the free tier guard; port in `app_mock1_ids()`, check it again if the
-app's mock engine changes); ECS card types and colours on `/which-ecs-test/`; A4 key changes table; RCD BS numbers; PME vs
-PNB diagram; AM2, AM2S or AM2E section; 2377-22; max Zs table first; new `/18th-edition-course-online/` and `/about/`
-(footer link on every page, AboutPage JSON-LD); per-exam browser starts on `/exams/`; **IndexNow** on every Sparkwise
-deploy (docs/deployment.md). Titles changed in this pass (judge on or after 03/01/2027, 14-day rule): `/2391-52-mock-exam/`
-"2391-52 Mock Exam 2026: Free Full Timed Test with Answers", `/am2-knowledge-test/` "AM2, AM2S and AM2E Knowledge Test
-Questions (Section E)". No indexing requests were possible on 20/12 (quota used by the first pass); the sitemap was
-resubmitted. Pinned question ids must never be held back (`verify: true`) in the app repo's committed state or working
-tree: the build drops them silently, so check pins against both when the app's content changes.
-
-**Request indexing first** (next runs, by value, about 10 a day): `/18th-edition-exam-questions/`,
-`/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`, `/rcd-protection/`,
-`/amendment-4/`, `/2391-52-mock-exam/`, `/am2-knowledge-test/`, `/pme-vs-pnb/`, then `/max-zs/`, `/exams/`,
-`/pat-testing-course-2377/`. Bing gets them through IndexNow already.
-New on 22/12/2026, next in the queue: `/for-training-centres/`, `/safe-isolation-sheet/`, `/am2-preparation-checklist/`,
-`/ecs-test-day-checklist/`.
-
-**Bing Webmaster Tools** (owner 22/12/2026, "Bing masterı hallet"). Account: "Sign in with Google" as
-`info.kodfu@gmail.com` at `https://www.bing.com/webmasters/` (the account already existed and holds other sites, such as
-golbasim.com; leave them alone). `https://sparkwiseapp.co.uk/` was added on 22/12/2026 by **Import from Google Search
-Console** (Google consent: read-only Search Console access), so it is verified through Search Console; no file, meta tag
-or DNS record was added and none is needed. Only Sparkwise was imported; the other Kodfu properties in that Search Console
-were left unselected. The same day: sitemap `https://sparkwiseapp.co.uk/sitemap.xml` submitted (status "Processing"),
-and 12 pages sent through URL Submission (quota 100 a day). Links take `?siteUrl=https://sparkwiseapp.co.uk/`, for
-example `https://www.bing.com/webmasters/sitemaps?siteUrl=https://sparkwiseapp.co.uk/`. What the routine reads there:
+**Bing Webmaster Tools** (owner 22/12/2026, "Bing masterı hallet"). "Sign in with Google" as `info.kodfu@gmail.com` at
+`https://www.bing.com/webmasters/` (the account holds other sites too, such as golbasim.com; leave them alone).
+`https://sparkwiseapp.co.uk/` came in by import from Search Console, so it needs no file, tag or DNS record. Links take
+`?siteUrl=https://sparkwiseapp.co.uk/`. URL Submission quota: 100 a day. What the routine reads there:
 - Once a week (with the weekly Search Console tables): Search Performance (clicks, impressions, top queries and pages;
   Bing's UK share is small, so read it for queries Google misses), Sitemaps (status, URLs discovered against the live
   page count), Site Explorer (indexed URLs, crawl errors), Recommendations, and IndexNow (submissions received from our
   deploys; on 22/12 the page still showed only its intro, so check that our deploy pings appear there).
 - When a run adds or changes a page: URL Submission for it too (in addition to IndexNow), by the same value order as
-  "Request indexing first".
+  "Still to be crawled".
+- If a sign-in page shows (it did on the evening of 22/12/2026), log it and go on; never type a password.
 - Never change settings, users, verification or connected products there (Microsoft Advertising, Clarity and so on).
-
-**Compare** on or after 26/12/2026 (12/12 pass): is `/18th-edition-exam-questions/` indexed (validation of "crawled,
-not indexed" started 21/12/2026), CTR of the four 12/12 titles, `/ecs-hse-mock-test/` position for "ecs mock test",
-"ecs practice test", "ecs test questions" (was 50 to 60), `/ewa-entry-test/` queries with "pdf", Play rows
-`ewa-entry-test--inline-qa` and `18th-edition-exam-questions--*`. On or after 03/01/2027 (20/12 pass): CTR of the 16
-18th Edition topic pages (positions 5 to 9, 0 clicks before), "ecs exam" on `/ecs-test-online-at-home/` (was 7.0),
-`/which-ecs-test/` CTR and position for "ecs card" queries (was 39), "bs 7671 amendment 4" (was 26.6), the brand searches
-(we were 3rd for "sparkwise" and not in the top 8 for "sparkwise electrical"), and Vantage landings and presses for the
-same pages. On or after 03/01/2027 (pass 2): `/18th-edition-exam-questions/` indexed or not (if still "crawled, not
-indexed" after a recrawl, merge the 16 topic pages' titles away from "Free 18th Edition Questions" before anything else);
-"18th edition mock exam", "18th edition practice exam" on `/18th-edition-mock-test/` (were 68 and 76) and Vantage
-`mock_answer` counts there; "2391 52 mock exam" (66); "ecs card", "types of ecs cards", "ecs managers card" on
-`/which-ecs-test/` (55, 80, 24); "rcd socket bs number" (11); "difference between pme and pnb" (11); "am2s", "am2e" (84,
-64); "2377", "2377-22" (39, 24); "max zs values" (75); "18th edition course online free" (79, then on the new page);
-"sparkwise electrical" and "sparkwise electrician app" (about page and home lead).
-
-**Left for the routine** (after pass 2, in this order): the indexing requests above; descriptions over 160 characters
-on `/18th-edition-exam-only/`, `/2391-51-exam/`, `/2391-52-assessment/`, `/ecs-hse-vs-electrical-safety-unit/`,
-`/eicr-codes/`, the six `/electrician-exams-guide/` pages, `/exams/`, `/experienced-worker-assessment/` (after its 16/12
-title is judged), `/is-the-ecs-test-hard/`; the ECS mock cluster read on 26/12 before touching `/ecs-hse-mock-test/`; an
-"Is RCD protection a legal requirement?" FAQ on `/rcd-protection/` only with a primary source (HSE's standards page does
-not say; try the HSR25 memorandum). Done in pass 2 and no longer on this list: the RCD socket
-section, the AM2 versions section, the course online page, the max Zs table first, 2377-22.
 
 **Link earning for sparkwiseapp.co.uk (open since 22/12/2026).** Owner: "aç abi link kazanma işini makul ve mantıklı şekilde
 yapabildiklerini yap" (`~/Code/sparkwise/AGENTS.md`, first Owner decisions row; replaces "outreach waits for the iPhone
@@ -497,12 +493,6 @@ Manchester to London; Leeds to Manchester; Manchester to Liverpool; Oxford and B
 `src/fareback/routes.json`. Season amounts are given per £1,000 of an annual and per £100 of a monthly season, because
 published season fares could not be sourced for every route; never type a fare without a source.
 
-Strengthening pass 01/12/2026 (owner: "FareBack uygulamasıyla ilgili SEO sayfasını da güçlendirelim"): meta descriptions of the 26
-train company pages are now unique and complete (threshold, deadline, automatic scheme; `fb_operator_desc`), route
-descriptions no longer cut mid-word (`fb_fit`), the `/routes/` description shows the number instead of a raw `{{routes}}`,
-every page has a share card (`og:image` = the Play feature graphic, `src/fareback/og.png`) and the FareBack sitemap
-`lastmod` is each page's own `updated` date. New page `/automatic-delay-repay/` (table above).
-
 Next runs (FareBack): add routes when GSC shows queries for them; per-operator long tail ("<operator> delay repay
 rejected", "<operator> delay repay season ticket") as sections on the operator pages first, separate pages only if GSC
 shows demand; ASO copy matches these terms (coordinator / app agent).
@@ -604,17 +594,7 @@ which flight queries arrive before writing more.
 
 Owner 03/12/2026: "bu değişikliklere göre SEO sayfasını düzenleyelim ve güçlendirelim" (rework and strengthen FareBack's
 SEO around what the app now does: 1.2.2 on Play, the rejection reader live, reason-based replies, Before you send,
-ticket reader, delay evidence, challenge path). This section replaces the rejection-page table of 01/12 where they differ.
-
-**Search Console baseline** (`sc-domain:fareback.co.uk`, read 03/12/2026): 58 pages indexed, 3 not indexed (2
-"page with redirect": the `/guide/` stub and the old host; 1 "crawled, currently not indexed"). Performance 28/11 to
-01/12/2026: 5 clicks, about 1,800 impressions, average position 14.9, 239 queries. Top queries by impressions: "back
-rail" 17, "delay repay tpe" 12, "gatwick express delay repay" 10, "delay repay calculator" 10, "heathrow express delay
-repay" 9, "transpennine complaints" 9, "delay repay" 9, "emr delay repay check status" 8, "lnr & wmr delay repay" 8, "lnr
-delay repay" 8. Pages: Northern 202 impressions, TPE 131, Avanti 121 (1 click), GWR 113, split tickets 98 (1 click),
-CrossCountry 96, EMR 92, Rail Ombudsman 57 (1 click), home 29 (1 click), /rejected-claim/ 21 (1 click). Reading: the
-operator pages are the traffic, and complaints/status queries ("transpennine complaints", "check status") already
-appear, which the appeal pages answer. Old property fareback.kodfu.com: Change of Address running since 29/11/2026.
+ticket reader, delay evidence, challenge path). This section replaces the rejection-page table of 01/12 where they differ. Baselines: 06/12 and 08/12 below.
 
 **SERPs** (research 03/12/2026, US index; recheck on UK Google): "delay repay appeal letter / template / complaint
 letter": no result has a letter (a paid template site and an unrelated GOV.UK letter lead). "<operator> delay repay
@@ -693,7 +673,6 @@ pages are searched for, beyond "<company> delay repay": the name people type ("n
 - "Other delays and tickets on <company>" links: calculator, cancelled trains, split tickets, missed connections, prove
   your train was late (these pages sit at 15 to 27 and get links from all 26 company pages now).
 - Sitemap `lastmod` of the company pages is 06/12/2026 (`FB_OP_PAGE_UPDATED`); the facts keep their 28/11 checked date.
-Live 06/12/2026 13:13 UTC (release `20261206-131326-158c788d09a6`, 148/148 sitemap URLs 200). Indexing requested in Search Console (URL inspection) for Northern, TPE, Avanti, GWR, TfW, Greater Anglia, EMR and WMR; sitemap resubmitted and read the same day (148 URLs).
 No new facts: everything comes from `src/fareback/operators.json` (company pages read 28/11/2026 and the ORR table 4410).
 
 **Compare on or after 20/12/2026** (two weeks of data after the change): clicks, CTR and position for the 14 pages above
