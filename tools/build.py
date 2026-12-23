@@ -25,9 +25,10 @@ Fragment placeholders (all optional):
   ~/path/                    link inside the site (href or src), made relative here
   ~play:<position>           a Google Play link with the install referrer for this page + position
   ~web:<position>            Sparkwise only: the browser version, tagged like the Play referrer (web_link());
-                             ~web:<position>@<exam id> sends that exam with the link (exam=)
+                             ~web:<position>@<exam id> sends that exam with the link (exam=); ~play:<position>@<exam id>
+                             does the same for the browser link the build puts beside a Play button or text link
   <!--cta-->                 closing app card (Play button, free vs Pro, screenshot strip)
-  <!--appcta\nkey: value\n-->  inline app box; keys: title, text, pos (default inline)
+  <!--appcta\nkey: value\n-->  inline app box; keys: title, text, pos (default inline), exam (Sparkwise: exam= on its browser button)
   <!--after-questions:<exam>[/<topic>|/group:<n>]-->   "You've seen 10 of N" card
   <!--shots:a,b,c-->         screenshot strip; <!--shot:name[:eager]--> one screenshot
   <!--ios[:<position>]-->    the honest iPhone line (Sparkwise: the link to the browser version; position default `top`)
@@ -316,7 +317,7 @@ def sw_two_routes(body):
     it, unless its paragraph already offers one (a `~web:` link). Same position tag on both."""
     def btn(m):
         pos, exam, play_btn, web = m.group(1), m.group(2), m.group(0), WEB_BTN
-        if exam:   # `~play:<pos>@<exam>`: the browser button carries that exam (a mini mock of another exam on the page)
+        if exam:   # `~play:<pos>@<exam>`: the browser button carries that exam (a button about one exam on another page)
             play_btn = play_btn.replace(f"~play:{pos}@{exam}", f"~play:{pos}")
         lead = re.fullmatch(r"(.+?): (?:get )?Sparkwise on Google Play", m.group(3).strip())
         if lead:   # "Practise for it: Sparkwise on Google Play" -> "Practise for it in your browser" + "Get it on Google Play"
@@ -325,15 +326,17 @@ def sw_two_routes(body):
         return f'<span class="get"><a class="btn web" href="~web:{pos}{"@" + exam if exam else ""}">{web}</a> {play_btn}</span>'
     body = re.sub(r'<a class="btn play" href="~play:([\w-]+)(?:@([\w-]+))?"[^>]*>(.*?)</a>', btn, body, flags=re.S)
 
-    def txt(m):
+    def txt(m):   # `~play:<pos>@<exam>` as above: the browser link carries that exam, the Play link stays as it is
+        pos, exam, label = m.group(1), m.group(2), m.group(3)
+        play = m.group(0).replace(f"~play:{pos}@{exam}", f"~play:{pos}") if exam else m.group(0)
         start, end = body.rfind("<p", 0, m.start()), body.find("</p>", m.end())
         if "~web:" in body[max(start, 0):end if end > 0 else m.end()]:   # the paragraph already offers the browser
-            return m.group(0)
-        pos, label = m.group(1), m.group(2)
+            return play
+        web = f"~web:{pos}{'@' + exam if exam else ''}"
         if strip_tags(label).strip().lower() in _PLAY_TEXT_GENERIC:
-            return f'<a href="~web:{pos}">{WEB_BTN}</a> or <a href="~play:{pos}">get it on Google Play</a>'
-        return f'{m.group(0)} (or <a href="~web:{pos}">in your browser</a>)'
-    return re.sub(r'<a href="~play:([\w-]+)"(?: rel="[^"]*")?>(.*?)</a>', txt, body, flags=re.S)
+            return f'<a href="{web}">{WEB_BTN}</a> or <a href="~play:{pos}">get it on Google Play</a>'
+        return f'{play} (or <a href="{web}">in your browser</a>)'
+    return re.sub(r'<a href="~play:([\w-]+)(?:@([\w-]+))?"(?: rel="[^"]*")?>(.*?)</a>', txt, body, flags=re.S)
 
 
 SOURCES = {
@@ -1388,6 +1391,12 @@ def minimock(cfg, path, spec, args, used, seq):
              if minutes == same_pace else f"You have {minutes} minutes for {n} questions.")
             + " " + (args.get("books") or MM_BOOK_RULE.get(exam_id, MM_BOOK_RULE["open"] if mock.get("openBook") else MM_BOOK_RULE["closed"])))
     pos = "after-drill" if lookup else "after-mock"
+    # Sparkwise: the browser button after the questions opens their exam when the page has no exam of its own (guide, chooser,
+    # comparison) or this is a whole mock of another exam; a topic drill or look-up drill keeps the page's exam.
+    at = ""
+    if "app_exam" in cfg and "|" not in spec and (
+            cfg["app_exam"] is None or (cfg["app_exam"] != exam_id and "/" not in spec and not lookup)):
+        at = "@" + exam_id
     checked_line = f" Checked against {E(checked['against'])} on {ddmmyyyy(checked['date'])}." if checked.get("date") else ""
     return f"""<form class="mm mm-t{minutes}" id="{mid}" aria-labelledby="{mid}-h">
 <div class="mm-head">
@@ -1404,7 +1413,7 @@ def minimock(cfg, path, spec, args, used, seq):
 <h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
 <p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
-<p class="mm-actions">{PLAY_BTN.format(pos=pos + ("@" + exam_id if cfg.get("app_exam") not in (None, "none", exam_id) and "/" not in spec and "|" not in spec and not lookup else ""))} <button type="reset" class="btn ghost">Start again</button></p>
+<p class="mm-actions">{PLAY_BTN.format(pos=pos + at)} <button type="reset" class="btn ghost">Start again</button></p>
 <p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios:{pos}--></p>
 </section>
 </form>"""
@@ -2084,9 +2093,10 @@ def appcta(cfg, block):
             k, v = line.split(":", 1)
             kv[k.strip()] = v.strip()
     pos = kv.get("pos", "inline")
+    btn_pos = pos + ("@" + kv["exam"] if kv.get("exam") else "")
     return (f'<aside class="appcta" aria-label="{E(cfg["name"])} app"><img src="~/favicon.svg" width="44" height="44" alt="">'
             f'<div><p><strong>{kv["title"]}</strong></p><p>{kv["text"]}</p>'
-            f'<p>{PLAY_BTN.format(pos=pos)}</p><p class="sub">{cfg.get("appcta_sub", "")} · <!--ios:{pos}--></p></div></aside>')
+            f'<p>{PLAY_BTN.format(pos=btn_pos)}</p><p class="sub">{cfg.get("appcta_sub", "")} · <!--ios:{pos}--></p></div></aside>')
 
 
 # <!--tutors-->: one quiet line for tutors on the pages they land on (link earning, owner 22/12/2026).
@@ -2775,6 +2785,7 @@ def sparkwise_practice(cfg, out):
 title: All {{{{count:bs7671}}}} 18th Edition questions, and full mock exams, in the app
 text: Practise every Part of BS 7671 with explanations that point to the regulation to look up, worked solutions for calculations and timed 60-question mock exams of 2 hours. {{{{free:bs7671}}}} of the 18th Edition questions are free in the app.
 pos: inline-18th
+exam: bs7671
 -->
 <h2 id="ecs-hse">ECS HS&amp;E practice</h2>
 <p>The ECS Health, Safety and Environmental assessment is the test most electrotechnical workers pass to get or renew an ECS card. It has {ecs['mock']['questionCount']} multiple-choice questions in {ecs['mock']['minutes']} minutes and is closed book. The CITB HS&amp;E test used for CSCS cards does not count for ECS. Read the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a> or go to the <a href="~/ecs-hse-mock-test/">ECS mock test</a>.</p>

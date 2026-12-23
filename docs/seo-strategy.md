@@ -194,7 +194,9 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   home, `/exams/`, `/faq/`, `/practice/`, privacy, terms, the guide (`nav: guide`), `/free-mock-tests/`,
   `/ecs-hse-vs-electrical-safety-unit/`. Pinned by meta: `/2391-51-exam/` and `/eicr-codes/` `cg2391-51`; the BS 7671 topic
   guides (`nav: -`) `bs7671`. Two-exam products use the exam the page is about, else the first (2391 page `cg2391`, solar and
-  battery `cg2922`). A new exam page: check its `exam=` in the built links.
+  battery `cg2922`). A new exam page: check its `exam=` in the built links. Since 22/12/2026 a button about one exam on a page
+  with no exam of its own carries that exam too: write `~play:<position>@<exam id>` (or `exam:` in an `<!--appcta-->` box); the
+  button after a mini mock or a look-up drill gets the exam of its questions from the build. Buttons about several exams stay without.
 - **Buttons:** "Start in your browser" then "Get it on Google Play" (a button labelled "<lead>: Sparkwise on Google Play"
   becomes "<lead> in your browser" and "Get it on Google Play"); sticky bar "Start in browser" and "Google Play" (since the 14/12 conversion design). Both links
   carry the page and position (`web_link()`, `play_link()`). No script changes the page, so the order is the same on Android.
