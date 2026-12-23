@@ -104,8 +104,7 @@ impressions and no click at 38.6; Bluebell 131). Once a month that day is Burner
 
 | # | From | Page and job | Evidence | Expected |
 | --- | --- | --- | --- | --- |
-| 1 | now | `/ecs-electrical-safety-unit/`: the app's Mock 1 on the page (30 questions, 30 minutes) in place of the 10-question set; "mock test" in title and h1 | Google UK 22/12: the first result practises the wrong format (50 questions, 86%); our page 2 clicks from 78 impressions, "ecs electrical safety unit assessment mock test" 55, "esu test" 63; sells its own unlock | Good: thin competition |
-| 2 | now (FareBack day) | FareBack reading of 22/12, never done: the calculator, 15-minute and how-long pages and the pages under "Compare on or after 22/12/2026"; then the GWR title with "calculator" | largest demand of all sites; `/split-tickets/` and the company pages at 9 to 15 | Good: page 1 is close |
+| 1 | early January, after its reading (FareBack day) | FareBack company pages (Northern, GWR, Avanti, TPE first): look at the live UK results page for "northern delay repay" and "gwr delay repay calculator" and find out why nobody clicks; then real work on the page, not a word swap | read 23/12: 7 days to 21/12 Northern 663 impressions at 6.9 and GWR 640 at 9.1 with 1 click between them; "gwr delay repay calculator / rates / amounts" 7 to 9 | Largest demand of all sites; ranking is there, clicks are not |
 | 3 | 26/12, after its reading | `/ecs-hse-mock-test/`: the app's Mock 1 (50 questions, 30 minutes) in place of the two 17-question sets. Then one owner per search: mock and practice test = this page, "ecs test / exam / assessment" = `/ecs-hse-assessment/`, card types = `/which-ecs-test/` | "ecs ..." searches: about 400 impressions spread over 15 of our pages, this page 81 at 69 | Largest demand, hard competition |
 | 4 | 30/12, after its reading | `/experienced-worker-assessment/`: a short "Is there a test?" part that sends people to the entry test page | "experience worker test" 9 at 29; this family brings a third of all clicks | Good: we already rank first for "ewa entry test questions and answers" |
 | 5 | 03/01, after its reading | `/pat-testing-exam-2377/`: the app's Mock 1 (50 questions) in place of the 17; the course page keeps "do you need it" | "test2377", "2377", "2377-77": 41 impressions at 43; Google UK shows only playable mocks | Fair |
@@ -127,7 +126,6 @@ title only** (impressions or CTR fell at the same position).
 
 | Due | Page or pass | Read |
 | --- | --- | --- |
-| overdue (22/12) | FareBack, "Compare on or after 22/12/2026" in its section | as written there; backlog 2 |
 | 26/12 | 12/12 pass | `/ecs-hse-mock-test/` for "ecs mock test", "ecs practice test", "ecs test questions" (was 50 to 60); CTR of `/practice/ecs-hse/work-at-height/`, `/practice/ecs-hse/manual-handling/`, `/pme-vs-pnb/`; `/ewa-entry-test/` searches with "pdf". `/18th-edition-exam-questions/`: indexed since 22/12, done |
 | 27/12 | `/rcd-protection/` title 13/12 | clicks only (see the third fact above); no further title work |
 | 28/12 | `/amendment-4/` title and questions 14/12 | "bs 7671 amendment 4" (was 26.6) |
@@ -138,6 +136,7 @@ title only** (impressions or CTR fell at the same position).
 | 05/01 | `/2346-04-experienced-worker-entrance-test/` (new 15/12), HiVis `/book-citb-hse-test/`, Bluebell `/book-life-in-the-uk-test/`, `/2391-52-assessment/` description 22/12, first links reading | under 10 for "2346-04"? first clicks? new linking sites? |
 | early January | FareBack six company titles of 06/12, `/split-tickets/` title 17/12 (07/01) | CTR over 1% at the same position |
 | 08/01 | `/earthing-systems/` title 18/12 | it stood at 10 to 15 on 14 to 16/12, fell to 29 the day before the change and to 36 to 77 on 18 to 20/12: if it has not recovered, restore the old title |
+| 14/01 | `/ecs-electrical-safety-unit/` Mock 1, title and h1 (23/12) | "ecs electrical safety unit assessment mock test" (55), "esu test" (63), page 80 impressions at 33.8 with 2 clicks; Vantage: `mock_answer`, presses `after-mock` against `top` |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
 ## Hard rules (owner conventions; breaking one is a failed run)
@@ -330,7 +329,7 @@ titles on the ECS, mock, solar and PAT pages. 20/12 evening (`0c121a8`): `/18th-
 pages and repeats no question of any other page; `/18th-edition-course-online/`, `/about/`; per-exam browser starts on
 `/exams/`; IndexNow on every deploy. **The app's free Mock 1 on the page** (`appmock=1`, the free tier guard: only questions of the
 app's own free numbered mock): `/18th-edition-mock-test/`, `/2391-52-mock-exam/` (20/12), `/am2-mock-exam/`,
-`/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12). It must match the app at every new content version (`docs/deployment.md`, "The
+`/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (23/12; the last one whole, 30 of 30). It must match the app at every new content version (`docs/deployment.md`, "The
 app's Mock 1 on a page"). Say on other pages "the app's full Mock 1", never a question count: counts typed there were wrong for two days.
 Pinned question ids must never be held back (`verify: true`) in the app repo's committed state: the build drops them
 silently, so check pins when the app's content changes.
@@ -736,3 +735,10 @@ pages `/delay-repay-calculator/`, `/delay-repay-15-minutes/`, `/how-long-does-de
 check (20/12) is read first; do not revert its six titles because of this pass. If `/delay-repay/` loses its calculator
 impressions without the calculator page picking them up by 22/12, put "Calculator" back in its title.
 
+**Read 23/12/2026** (data to 21/12; 28 days: 37 clicks, about 20,300 impressions, 0.2%, 18.4; last 7 days: 14, 6,850, 0.2%, 13.1).
+The three new pages are indexed and shown: calculator 243 impressions at 15.0 (7 days 14.8), 15 minutes 95 at 11.5 (9.4), how
+long 141 at 17.7 (5.6). `/delay-repay/` 24.5 to 15.2 in the last 7 days and the site's best page (5 clicks): under 20, reached.
+`/season-tickets/` 34.2 to 24.8 and `/cancelled-trains/` 31.1 to 21.2: better, not under 20. `/strikes/` 35.5 to 20.2. Company pages
+of 06/12, last 7 days: Northern 10.8 to 6.9, TPE 12.4 to 8.6, Avanti 15.3 to 9.6, GWR 13.8 to 9.1, TfW 10.5 to 8.8, EMR 14.2 to 9.3,
+Greater Anglia 15.0 to 10.6. CTR stays 0.2%, so the goal of 0.5% is missed. **Verdict: keep everything**, no title goes back (the
+positions rose, CTR did not fall). The open question is why page 1 brings no clicks: Backlog 1.

@@ -1387,7 +1387,9 @@ def minimock(cfg, path, spec, args, used, seq):
     need = -(-pm * n // qc)   # ceiling: the same rate on n questions
     pace = ("Open your copy of the book and aim for about 2 minutes a question, the pace of the real open-book exam."
             if lookup else
-            (f"The real-format mock in the app is {qc} questions in {duration(mock['minutes'])}; this is the same pace on {n}."
+            (f"This is the full length and pace of the real test: {n} questions in {duration(minutes)}."
+             if n == qc and minutes == mock["minutes"] else
+             f"The real-format mock in the app is {qc} questions in {duration(mock['minutes'])}; this is the same pace on {n}."
              if minutes == same_pace else f"You have {minutes} minutes for {n} questions.")
             + " " + (args.get("books") or MM_BOOK_RULE.get(exam_id, MM_BOOK_RULE["open"] if mock.get("openBook") else MM_BOOK_RULE["closed"])))
     pos = "after-drill" if lookup else "after-mock"
@@ -1409,7 +1411,7 @@ def minimock(cfg, path, spec, args, used, seq):
 </ol>
 <div class="mm-bar" aria-label="Timer and score"><span class="mm-clock" role="timer"></span><span class="mm-tally"><span class="mm-okc"></span> right · <span class="mm-donec"></span> of {n} answered</span><span class="mm-up">Time is up</span><span class="mm-prog"><i></i></span></div>
 <section class="card aq mm-end" aria-labelledby="{mid}-e">
-<p class="mm-done" role="status"><strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex['short'])} mocks against {pm} of {qc}; at that rate you would need {need} of these {n}.</p>
+<p class="mm-done" role="status"><strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex['short'])} mocks against {pm} of {qc}{"" if n == qc else f"; at that rate you would need {need} of these {n}"}.</p>
 <h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
 <p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
