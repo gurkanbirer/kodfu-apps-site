@@ -778,7 +778,7 @@ def sw_price_guard():
 # sells: until it does (and until Google Play sells) no sentence may read as if full access can be bought today. After a change: build,
 # commit, deploy. The environment overrides them for a test build (AM2_WEB_SALE=1 AM2_PLAY_LIVE=1 python3 tools/build.py sparkwise).
 AM2_WEB_LIVE = os.environ.get("AM2_WEB_LIVE", "1") == "1"     # https://am2.sparkwiseapp.co.uk/ answers and starts the app (since 22/12/2026)
-AM2_WEB_SALE = os.environ.get("AM2_WEB_SALE", "0") == "1"     # https://am2.sparkwiseapp.co.uk/api/shop says "sale_enabled": true
+AM2_WEB_SALE = os.environ.get("AM2_WEB_SALE", "1") == "1"     # https://am2.sparkwiseapp.co.uk/api/shop says "sale_enabled": true (since 23/12/2026)
 AM2_PLAY_LIVE = os.environ.get("AM2_PLAY_LIVE", "0") == "1"   # the Google Play listing is public
 AM2_WEB_URL = "https://am2.sparkwiseapp.co.uk/"
 AM2_PKG = "uk.co.sparkwiseapp.am2"
@@ -1585,6 +1585,10 @@ SW_SHEET_CSS = (
 SW_AM2_CSS = (
     ".btn.soon{background:transparent;color:var(--muted);border:1.5px dashed var(--muted);cursor:default;padding:10px 18px;font-weight:600}\n"
     ".band .btn.soon,.cta .btn.soon{background:var(--band-chip);color:var(--on-band);border-color:var(--band-hl)}\n"
+    # the film is a picture that links to YouTube: no player on the page, so no cookie and no request to anyone else
+    ".film{position:relative;display:block}.film::after{content:'';position:absolute;left:51.5%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--play);box-shadow:0 6px 24px rgba(0,0,0,.35)}"
+    ".film::before{content:'';position:absolute;z-index:1;left:51.5%;top:50%;margin:-15px 0 0 -8px;border-left:25px solid var(--on-play);border-top:15px solid transparent;border-bottom:15px solid transparent}.film:hover::after{filter:brightness(1.08)}\n"
+    "@media (max-width:480px){.film::after{width:54px;height:54px;margin:-27px 0 0 -27px}.film::before{margin:-11px 0 0 -6px;border-left-width:18px;border-top-width:11px;border-bottom-width:11px}}\n"
     # the screens are cut from the app's store pictures, with a phone's own round corners
     ".shot[src*='am2p-']{border-radius:6.6%/3.4%;border:0}.duo .shot,.shots .shot[src*='am2p-']{box-shadow:0 0 0 1px var(--line)}\n"
     ".am2-id{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-weight:700;color:var(--on-band)}.am2-id img{width:52px;height:52px;border-radius:12px;flex:none}"

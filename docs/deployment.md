@@ -203,10 +203,10 @@ keep their publisher facts: Sparkwise itself is Kodfu's app in the stores.
 
 - **Three switches**, at the top of the "Sparkwise AM2" block in `tools/build.py` (default `"0"` off, `"1"` on):
 
-  | Switch | On means | 22/12/2026 |
+  | Switch | On means | State |
   |---|---|---|
   | `AM2_WEB_LIVE` | button "Start in your browser" to `https://am2.sparkwiseapp.co.uk/` | **on** |
-  | `AM2_WEB_SALE` | the browser version sells: prices, "One payment ...", the link to the terms of sale (`AM2_TERMS_OF_SALE`, already filled in) | off: `/api/shop` there says `"sale_enabled": false` |
+  | `AM2_WEB_SALE` | the browser version sells: prices, "One payment ...", the link to the terms of sale (`AM2_TERMS_OF_SALE`) | **on** since 23/12/2026; back to `"0"` the same day if `/api/shop` there ever says `"sale_enabled": false` |
   | `AM2_PLAY_LIVE` | button "Get it on Google Play" to `uk.co.sparkwiseapp.am2` (before: "Coming soon to Google Play") | off |
 
   Turn a button on only when its target answers 200, and the sale only when `/api/shop` says `"sale_enabled": true`: change the
@@ -224,6 +224,9 @@ keep their publisher facts: Sparkwise itself is Kodfu's app in the stores.
   `~/Code/sparkwise-am2` and prints a warning if they differ. Pictures (final app, 22/12/2026): the screens inside the
   Google Play pictures (`store/play/screenshots/en-GB/`, cut at 119,411 to 961,2069 of 1080 x 2160, 480 x 945 here) as `src/sparkwise/screens/6?-am2p-*.webp`;
   `docs/screens/web-desktop-home.png` as `src/sparkwise/am2/browser.webp`; the Play feature graphic as `am2/og.png`.
+- **The film** (YouTube, unlisted, `Rd_T_UBROG8`) is a picture that links there (`src/sparkwise/am2/film.webp`, a frame of the app repo's
+  `store/play/video/promo-1920x1080.mp4` at 5 s). Never embed the player: it sets cookies and the site's CSP allows no frame or script for
+  it. A new cut is a new address: `store/play/metadata/en-GB/video_url.txt` in the app repo.
 - **Links to it:** the home page (box under the exam chooser, guide list, one answer), the AM2 knowledge, mock, online test and
   checklist pages, safe isolation, `/exams/`, `/faq/`, the experienced worker page, and the footer of every page. The box is
   `<!--am2box-->`: the knowledge pack is for Section E, the practical app is a separate app, sold on its own.
