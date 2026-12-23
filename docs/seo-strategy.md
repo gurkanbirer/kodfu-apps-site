@@ -334,7 +334,7 @@ app's Mock 1 on a page"). Say on other pages "the app's full Mock 1", never a qu
 Pinned question ids must never be held back (`verify: true`) in the app repo's committed state: the build drops them
 silently, so check pins when the app's content changes.
 
-**Still to be crawled** (22/12/2026; request by value, 3 a run): `/2391-52-mock-exam/`, `/pat-testing-course-2377/`,
+**Still to be crawled** (23/12/2026; request by value, 3 a run; requested 23/12: `/2391-52-mock-exam/`, `/ecs-electrical-safety-unit/`): `/pat-testing-course-2377/`,
 `/ev-charging-course-2921/` (last crawled 06/12), `/am2-knowledge-test/` (17/12), `/for-training-centres/`,
 `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 23/12, nothing to do:
 `/18th-edition-exam-questions/`, `/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`,
