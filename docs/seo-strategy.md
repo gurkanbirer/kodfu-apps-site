@@ -110,6 +110,7 @@ impressions and no click at 38.6; Bluebell 131). Once a month that day is Burner
 | 5 | 03/01, after its reading | `/pat-testing-exam-2377/`: the app's Mock 1 (50 questions) in place of the 17; the course page keeps "do you need it" | "test2377", "2377", "2377-77": 41 impressions at 43; Google UK shows only playable mocks | Fair |
 | 6 | 26/12 | `/ev-charging-course-2921/`: title without "Exam Format and 10 Free Questions", so the course page stops competing with the exam page | both pages promised the exam; the exam page has never been shown | Fair, helps the 23/12 change |
 | 7 | after the readings of 13/01 | Mock 1 of 2922 and 2923 on the solar exam page, of 2391-50 on `/inspection-testing-exam-2391/` | solar exam page 3 impressions ever; "2391 mock exam" 69 | Only if the 23/12 pages moved |
+| 9 | after the readings of 13/01, on a HiVis day | HiVis `/citb-mock-test/`: a longer mock near the top in place of the 10 questions, never more than the app gives free (check that first) | read 25/12: page 31 impressions at 69; "health safety and environment test", "hs&e test", "h&s test" 41 to 69 impressions each at 40 to 61; no HiVis click yet | Only if the 23/12 mock pages moved; hard competition |
 | 8 | when a primary source is found | "Is RCD protection a legal requirement?" on `/rcd-protection/` (HSE's standards page does not say; try the HSR25 memorandum) | asked in searches | Small |
 
 Descriptions over 160 characters, to fix only while working on the page: `/18th-edition-exam-only/`,
@@ -334,9 +335,9 @@ app's Mock 1 on a page"). Say on other pages "the app's full Mock 1", never a qu
 Pinned question ids must never be held back (`verify: true`) in the app repo's committed state: the build drops them
 silently, so check pins when the app's content changes.
 
-**Still to be crawled** (23/12/2026; request by value, 3 a run; requested 23/12: `/2391-52-mock-exam/`, `/ecs-electrical-safety-unit/`): `/pat-testing-course-2377/`,
-`/ev-charging-course-2921/` (last crawled 06/12), `/am2-knowledge-test/` (17/12), `/for-training-centres/`,
-`/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 23/12, nothing to do:
+**Still to be crawled** (25/12/2026; request by value, 3 a run; requested 23/12: `/2391-52-mock-exam/`, `/ecs-electrical-safety-unit/`): `/pat-testing-course-2377/`
+(last crawled 06/12, requested 25/12), `/ev-charging-course-2921/` (last crawled 06/12; request it after Backlog 6), `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 25/12, nothing to do:
+`/for-training-centres/`, `/am2-knowledge-test/`, `/ecs-hse-mock-test/`, `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`,
 `/18th-edition-exam-questions/`, `/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`,
 `/rcd-protection/`, `/amendment-4/`, `/pme-vs-pnb/`, `/exams/`.
 
