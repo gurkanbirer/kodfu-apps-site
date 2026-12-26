@@ -351,10 +351,14 @@ def sw_page_exam(path, meta):
 
 # Sparkwise in the App Store (on sale since 26/12/2026, 14:21 UTC). What the public iPhone version has, in one place: it is behind the
 # browser and Google Play versions, so the site never promises more than this. After every iPhone release: new version, exam ids and
-# question count here (and `one_year=True` once it sells years), build, read /faq/#iphone, deploy (docs/deployment.md, "App Store").
+# question count here (1.6.0 is prepared: SW_IOS_1Y in tools/sw_live.py), build, read /faq/#iphone, deploy (docs/deployment.md, "App Store").
 # pt = the provider token of App Store Connect, App Analytics, Campaigns: without it Apple shows no campaign, the ct= tag is there already.
-SW_IOS = dict(app_id="6830720033", version="1.2.1", released="26/12/2026", questions=3303, one_year=False, pt="",
+SW_IOS = dict(app_id="6830720033", version="1.2.1", released="26/12/2026", questions=3303, pt="",
               exams={"bs7671", "ecs-hse", "cg2377", "cg2921", "cg2391", "cg2391-50", "cg2391-51", "ecs-esu", "am2", "ewa", "cg2922", "cg2923"})
+if sw_live.IOS_1Y:   # 1.6.0: the content of the browser version on its release day, one year of access, the 2366 (tools/sw_live.py)
+    if not re.fullmatch(r"\d\d/\d\d/20\d\d", sw_live.IOS_RELEASED):
+        raise SystemExit("sparkwise: SW_IOS_1Y is on without the day 1.6.0 became public (IOS_RELEASED in tools/sw_live.py)")
+    SW_IOS.update(version="1.6.0", released=sw_live.IOS_RELEASED, questions=None, exams=SW_IOS["exams"] | sw_live.EXAMS)
 SW_IOS_URL = f"https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id{SW_IOS['app_id']}"
 
 
@@ -376,10 +380,12 @@ def sw_ios_exams():
 
 def sw_ios_line(exam=None):
     """The line under the buttons. A page about an exam that the iPhone app does not have says so."""
-    if exam in sw_live.EXAMS and not sw_live.PLAY:
+    if exam in sw_live.EXAMS and not sw_live.PLAY and exam not in SW_IOS["exams"]:
         return "The browser version needs no download, on an iPhone, Android phone or computer. The phone apps do not have this exam yet."
     if exam and exam not in SW_IOS["exams"]:
         return "The browser version needs no download. This exam is not in the iPhone app yet: on an iPhone, use the browser version."
+    if sw_live.IOS_1Y:
+        return "The browser version needs no download. The phone apps work offline."
     return "The browser version has every question, with no download. The iPhone app has fewer."
 
 
@@ -429,6 +435,7 @@ def lint_2366(path, doc, own):
         raise SystemExit(f"sparkwise/{path}: offers the 2366 and does not say where it is: {{{{2366:where}}}}, {{{{2366:only}}}} or {{{{2366:note}}}} (tools/sw_live.py)")
     if not own:
         return
+    text = re.sub(r"The 2366 exams are not in the \w+ app yet\.", " ", text)   # saying where they are not is the point
     for name, on, bad in (("Google Play", sw_live.PLAY, r"play\.google\.com|Google Play|Android app"),
                           ("the App Store", sw_live.EXAMS <= SW_IOS["exams"], r"apps\.apple\.com|App Store|apple-itunes-app")):
         m = None if on else re.search(bad, text) or re.search(bad, "".join(re.findall(r"<(?:a|meta)\s[^>]*>", doc)))
@@ -443,15 +450,14 @@ def sw_app_store(doc, cfg, path):
     def add(m):
         web, href, play_href, rest, label = m.groups()
         exam = urllib.parse.parse_qs(urllib.parse.urlsplit(href.replace("&amp;", "&")).query).get("exam", [""])[0]
-        if exam in sw_live.EXAMS and not sw_live.PLAY:   # the browser version only (tools/sw_live.py)
-            return web.rstrip()
-        if exam and exam not in SW_IOS["exams"]:
-            return m.group(0)
+        on_play, on_ios = exam not in sw_live.EXAMS or sw_live.PLAY, not exam or exam in SW_IOS["exams"]   # tools/sw_live.py
+        if not on_ios:
+            return m.group(0) if on_play else web.rstrip()
         ref = urllib.parse.parse_qs(urllib.parse.urlsplit(play_href.replace("&amp;", "&")).query)["referrer"][0]
         pos = urllib.parse.parse_qs(ref)["utm_content"][0]
         if not label.endswith("Google Play"):
             raise SystemExit(f"sparkwise/{path}: a Google Play button with another label: {label!r}")
-        return (f'{web}<a class="btn play" href="{play_href}"{rest}>Google Play</a> '
+        return (f'{web}' + (f'<a class="btn play" href="{play_href}"{rest}>Google Play</a> ' if on_play else "") +
                 f'<a class="btn apple" href="{E(ios_link(cfg, path, pos))}" rel="nofollow noopener">App Store</a>')
     out, n = _IOS_PAIR.subn(add, doc)
     plays = doc.count('<a class="btn play"')
@@ -839,7 +845,7 @@ SW_TERMS = "One payment. Access for 12 months from the day you buy. It does not 
 # Owner decision 14/12/2026 (two routes): the browser shop sells the same products at the same prices (its deploy refuses a
 # price that differs from ~/Code/sparkwise/config/sparkwise.json; sw_price_guard() checks the site against both), and a
 # purchase unlocks only the version it was made in (terms of sale, section 7).
-SW_WHERE = 'Same price in your browser, on Google Play and in the App Store; a purchase unlocks the version you buy it in. <a href="~/faq/#iphone">What is different on an iPhone?</a>'
+SW_WHERE = 'Same price in your browser, on Google Play and in the App Store; a purchase unlocks the version you buy it in.' + ("" if sw_live.IOS_1Y else ' <a href="~/faq/#iphone">What is different on an iPhone?</a>')
 SITES["sparkwise"]["cta"] = SITES["sparkwise"]["cta"].replace("{{sw:where}}", SW_WHERE)
 ALL_EXAMS_PRICE = "£24.99"
 C_G = "https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/"
@@ -2695,7 +2701,7 @@ def expand(app, cfg, path, body, meta):
     body = re.sub(r'href="~play:([\w-]+)"', lambda m: f'href="{E(play_link(cfg, path, m.group(1)))}"', body)
     if cfg.get("web_url"):   # Sparkwise in the App Store: `~ios:<position>` like `~play:`, and what the iPhone version has (SW_IOS)
         body = re.sub(r'href="~ios:([\w-]+)"', lambda m: f'href="{E(ios_link(cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
-        for k, v in (("version", SW_IOS["version"]), ("released", SW_IOS["released"]), ("questions", f"{SW_IOS['questions']:,}")):
+        for k, v in (("version", SW_IOS["version"]), ("released", SW_IOS["released"]), ("questions", f"{SW_IOS['questions'] or 0:,}")):
             body = body.replace("{{ios:%s}}" % k, v)
         body = sw_2366_where(body)
         if "{{ios:exams}}" in body:
