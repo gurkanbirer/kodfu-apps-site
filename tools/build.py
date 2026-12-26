@@ -447,7 +447,7 @@ SITES = {
         band="--band:#111827;--band2:#18233A;--on-band:#FFFFFF;--band-muted:#C9D1DE;--band-chip:rgba(255,255,255,.09);--band-hl:#FFC21A;--band-line:rgba(255,255,255,.12);--play:#FFC21A;--on-play:#111827",
         band_edge="1px solid #262D3A",
         nav=[("home", "Home", ""), ("exam", "18th Edition", "18th-edition-exam/"), ("ecs", "ECS HS&E", "ecs-hse-assessment/"),
-             ("exams", "All 12 exams", "exams/"), ("practice", "Practice", "practice/"), ("guide", "Free guide", "electrician-exams-guide/"),
+             ("exams", "All {{count:exams}} exams", "exams/"), ("practice", "Practice", "practice/"), ("guide", "Free guide", "electrician-exams-guide/"),
              ("a4", "Amendment 4", "amendment-4/"), ("faq", "FAQ", "faq/")],
         pitch="Practise for the 18th Edition and the ECS HS&amp;E on your phone or computer: {{count:bs7671+ecs-hse}} original questions, timed mock exams and worked calculations.",
         # Price wording (owner decision 05/12/2026, live on Google Play with 1.3.0): one year of access for one payment, it
@@ -479,7 +479,7 @@ SITES = {
             "07-a4": ("What changed in A4:2026", "The Sparkwise Amendment 4 hub listing new and changed regulations to read"),
             "08-results": ("Pay once. Both exams.", "Sparkwise practice test results for the ECS HS&E, by topic (sample data)"),
             # Sparkwise 1.2.0 emulator screens (28/11/2026), 480x1067
-            "11-exam-switch": ("12 exams in one app", "The Sparkwise exam switcher: ECS HS&E, 18th Edition, PAT 2377, EV 2921-34, 2391-52, 2391-50, 2391-51, ECS ESU, AM2 knowledge, EWA entry test, Solar PV 2922 and Battery 2923", (480, 1067)),
+            "11-exam-switch": ("Your exams in one app", "The Sparkwise exam switcher: ECS HS&E, 18th Edition, PAT 2377, EV 2921-34, 2391-52, 2391-50, 2391-51, ECS ESU, AM2 knowledge, EWA entry test, Solar PV 2922 and Battery 2923", (480, 1067)),
             "20-pat-home": ("PAT 2377 home", "Sparkwise home screen for PAT 2377 with today's practice, Quick 10 and a 105-minute mock test", (480, 1067)),
             "21-pat-mock": ("PAT mock: 50 questions, 1 h 45", "A Sparkwise PAT 2377 mock test: question 1 of 50, open book, with the timer at 1:44:56", (480, 1067)),
             "22-pat-explain": ("Every answer explained", "An answered PAT 2377 question on equipment types with the explanation and its source", (480, 1067)),
@@ -784,6 +784,16 @@ PACKS = {
         shots=["11-exam-switch", "22-pat-explain", "24-pat-paywall"],
         sources=[("2922 Small Solar Photovoltaic Systems", "City & Guilds", C_G + "2922-small-solar-photovoltaic-systems"),
                  ("2923 Small Electrical Energy Storage Systems", "City & Guilds", C_G + "2923-small-electrical-energy-storage-systems"),
+                 ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/")]),
+    # 26/12/2026: written before the app had the exams. sw_price_guard() stops the build until the app repo sells and ships both,
+    # so the page cannot go live before them. {{count:exams}} takes the number of exams everywhere from the app's own content.
+    "cg2366": dict(
+        short="2366", exams=["cg2366", "cg2366-350"], unlock="2366 exams 350 and 351", price="£7.99", page="2366-exam-350-351/",
+        label="2366 exam", what="the C&amp;G 2366 exams 350 and 351",
+        mocks="timed mocks in each format: 60 questions in 2 hours for exam 350, 50 questions in 90 minutes for exam 351",
+        shots=["11-exam-switch", "22-pat-explain", "24-pat-paywall"],
+        sources=[("2366 Level 3 Technical Occupational Entry in Electrical Installation (Diploma)", "City & Guilds",
+                  C_G + "2366-level-3-technical-occupational-entry-in-electrical-installation-diploma"),
                  ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/")]),
 }
 
@@ -2600,7 +2610,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     ld = "\n".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in lds)
     cur = ' aria-current="page"'
     nav = "".join(
-        f'<li><a href="{relink_href(href, path)}"{cur if key == nav_key else ""}>{E(label)}</a></li>'
+        f'<li><a href="{relink_href(href, path)}"{cur if key == nav_key else ""}>{E(fill_counts(label, cfg.get("bundle")))}</a></li>'
         for key, label, href in cfg["nav"])
     notice = f'<p class="notice">{cfg["notice"]}</p>\n'
     if app == "sparkwise":   # conversion design (owner 14/12/2026): see sw_layout()
@@ -3060,11 +3070,11 @@ def sparkwise_practice(cfg, out):
 <p class="lead">{total} free practice questions by topic for the 18th Edition (City &amp; Guilds 2382-26, BS 7671:2018+A4:2026) and the ECS Health, Safety and Environmental assessment, each with the answer and an explanation.</p>
 <p class="actions"><a class="btn play" href="~play:top">Practise every exam: Sparkwise on Google Play</a> <a class="btn ghost" href="#18th-edition">18th Edition topics</a> <a class="btn ghost" href="#ecs-hse">ECS HS&amp;E topics</a> <a class="btn ghost" href="#more-exams">Other exams</a></p>
 <p class="facts">Free, with no sign-up and nothing saved. Every question is original and comes from the Sparkwise app, which has all {{{{count:bs7671+ecs-hse}}}}; only questions we have checked are published. No app or website can show you the real exam questions.</p>
-<div class="toc"><a href="#18th-edition">18th Edition topics</a> · <a href="#ecs-hse">ECS HS&amp;E topics</a> · <a href="#more-exams">2391, AM2, EWA, PAT, EV, ESU, solar PV</a></div>
+<div class="toc"><a href="#18th-edition">18th Edition topics</a> · <a href="#ecs-hse">ECS HS&amp;E topics</a> · <a href="#more-exams">2391, 2366, AM2, EWA, PAT, EV, ESU, solar PV</a></div>
 <h2 id="18th-edition">18th Edition practice (BS 7671:2018+A4:2026)</h2>
 <p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book. Looking for an 18th Edition course online for free? See <a href="~/18th-edition-course-online/">what is free and what you pay for</a>.</p>
 {topic_links('practice/18th-edition/', bs, files, PER)}
-<p class="muted">Sitting the 2391, AM2, EWA entry test, PAT, EV charging, the ECS Electrical Safety Unit or solar PV? <a href="#more-exams">Jump to those exams</a>.</p>
+<p class="muted">Sitting the 2391, 2366, AM2, EWA entry test, PAT, EV charging, the ECS Electrical Safety Unit or solar PV? <a href="#more-exams">Jump to those exams</a>.</p>
 <!--appcta
 title: All {{{{count:bs7671}}}} 18th Edition questions, and full mock exams, in the app
 text: Practise every Part of BS 7671 with explanations that point to the regulation to look up, worked solutions for calculations and timed 60-question mock exams of 2 hours. {{{{free:bs7671}}}} of the 18th Edition questions are free in the app.
@@ -4588,6 +4598,8 @@ def content_lastmod(app, cfg, written):
 def build(app):
     global CSS_VERSION
     cfg = SITES[app]
+    if app == "sparkwise":
+        sw_price_guard()   # first, before the old pages are removed
     out = os.path.join(ROOT, app)
     css = CSS % cfg + cfg.get("css_extra", "")
     CSS_VERSION = hashlib.sha1(css.encode()).hexdigest()[:8]
@@ -4617,7 +4629,6 @@ def build(app):
         write(out, path, page(app, cfg, path, meta, body, crumbs))
     extra = None
     if app == "sparkwise":
-        sw_price_guard()
         extra = sparkwise_practice(cfg, out)
     if app == "hivis":
         extra = hivis_practice(cfg, out)
