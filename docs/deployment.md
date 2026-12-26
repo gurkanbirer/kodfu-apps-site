@@ -102,7 +102,9 @@ that take a reading or choose an answer stand in a `form.mm`, which the counter 
 knows: the source pages with the day they were read (`SOURCES`, `READ`), a short quote for each rule (`FACTS`), the questions, the
 answers (`CARDS`) and which answers lead to which card (`RULES`, first match wins). `python3 tools/route_checker.py check` (the build runs
 it too and stops on a failure) goes through every different person the questions can describe and refuses a dead end, a rule that is never
-reached, more or less than one "missing" and one "next step" line, a long line in the short part, a NET fact without "check with", and the
+reached, more or less than one "missing" and one "next step" line, a long line in the short part, a NET fact without "check with", a next
+step that costs money with no free step before it, a warning that a person has only in a fold (`VISIBLE`: the folded line and the words the
+visible part must have; a new folded line with a warning word stops the build until it stands there or in `PLAIN`), and the
 answers nobody may get: the EWA without the years, without current work or in Scotland, 5357 in Wales, the closed NVQ for a new starter.
 `python3 tools/route_checker.py quotes` opens the sources again and names each quote that is gone. It never opens the sites in `BY_HAND`
 (NET, Ofqual, the Welsh register, SJIB, SECTT: closed to AI tools or robots, or not answering); it lists their quotes for a person to read in
@@ -113,7 +115,7 @@ others; it also copies or shares it. It sends and stores nothing. **Its first re
 site**, as above. In Vantage: compare page views with `click` "Show my route" (finished); copied and shared are "Copy this answer" and
 "Share". Answers and results are never sent, so every fold and button inside an answer keeps a label that is the same for everybody. The page
 has `quiet: yes`: no app buttons in the header and no sticky bar, the app is offered once, under the answer (position `answer`, with the
-`exam=` of that answer).
+`exam=` of that answer), and not at all under an answer that says "do not pay yet" (`HOLD`).
 
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),

@@ -41,6 +41,7 @@ SOURCES = {
     "tesp-dom": ("Domestic installer courses", "TESP, Electrical Careers", "https://www.electricalcareers.co.uk/joining-the-industry/domestic-installer-courses/"),
     "tesp-scot": ("Training in Scotland", "TESP, Electrical Careers", "https://www.electricalcareers.co.uk/joining-the-industry/training-in-scotland/"),
     "tesp-new": ("Updated pathway to replace the Level 3 NVQ", "TESP", "https://www.the-esp.org.uk/updated-pathway-to-replace-level-3-nvq-cg-2357-eal-1605/"),
+    "tesp-bridge": ("Upskilling route for Domestic Electricians in development", "TESP", "https://www.the-esp.org.uk/upskilling-route-for-domestic-electricians-in-development/"),
     "tesp-eng": ("England, all routes (PDF)", "TESP, Electrical Careers", "https://www.electricalcareers.co.uk/wp-content/uploads/2025/02/Electrical-Training-England-all-guidance-and-routes-Feb25.pdf"),
     "tesp-wales": ("Wales, apprenticeship route sheet (PDF)", "TESP, Electrical Careers", "https://www.electricalcareers.co.uk/wp-content/uploads/2022/05/TESP-Wales-Route-1-Apprenticeship-0522.pdf"),
     "tesp-ni": ("Northern Ireland, apprenticeship route sheet (PDF)", "TESP, Electrical Careers", "https://www.electricalcareers.co.uk/wp-content/uploads/2025/01/NI-Route-1-Apprenticeship-2405.pdf"),
@@ -52,6 +53,7 @@ SOURCES = {
     "ewa-test": ("EWA entry test", "TESP", "https://www.electrical-ewa.org.uk/entry-test/"),
     "cg-test": ("Entrance test 2346-04, test guidance (PDF)", "City &amp; Guilds", "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/2346/installation-and-maintenance-electrician---experienced-worker-entrance-test-2346-04/centre-documents/2346-04-test-guidance-document-2346-v1-1-pdf.pdf"),
     "ecs-gold": ("Installation Electrician card", "ECS", "https://www.ecscard.org.uk/card-types/Electrotechnical/Installation-Electrician"),
+    "ecs-have": ("Already have an ECS card?", "ECS", "https://www.ecscard.org.uk/content/Already-have-an-ECS-card"),
     "ecs-routes": ("Routes to a gold card", "ECS", "https://www.ecscard.org.uk/content/Routes-to-Gold-Card"),
     "ecs-legacy": ("Installation Electrician, legacy qualifications", "ECS", "https://www.ecscard.org.uk/content/Installation-Electrician-%E2%80%93-Legacy-Qualifications"),
     "ecs-dom": ("Domestic Electrician card", "ECS", "https://www.ecscard.org.uk/card-types/Electrotechnical/Domestic-Electrician"),
@@ -101,6 +103,8 @@ FACTS = {
     "gold": ("ecs-gold", "JIB approved UK competency based qualification (NVQ), or equivalent"),
     "gold-hse": ("ecs-gold", "Hold a current ECS Health, Safety and Environmental Assessment"),
     "gold-old": ("ecs-routes", "providing it was the industry-recognised training scheme at the time"),
+    "card-expired": ("ecs-have", "You can renew your card even if it's already expired"),
+    "bridge": ("tesp-bridge", "will soon have a new training route to broaden their skillset"),
     "gold-papers": ("ecs-legacy", "is required for anyone who is unable to provide full documented evidence"),
     "gold-5357": ("ecs-legacy", "valid with the AM2S for apprenticeship standards in England"),
     "dom-card": ("ecs-dom", "in a domestic setting only"),
@@ -113,6 +117,7 @@ FACTS = {
     "hse-closed": ("ecs-guide", "Not have access to any reference material"),
     "fee-ecs": ("ecs-fees", "£47.50 (£57)"),
     "fee-renew": ("ecs-fees", "£38.50 (£46.20)"),
+    "nonuk-aqp": ("ecs-nonuk", "may allow an application for an ECS AQP card for the holder to work in a support role"),
     "nonuk-ewa": ("ecs-nonuk", "must complete the Electrotechnical Experienced Worker Assessment"),
     "nonuk-ecctis": ("ecs-nonuk", "you will be required to undertake the Ecctis"),
     # apprenticeships
@@ -152,6 +157,7 @@ FACTS = {
     "net-am2pd": ("net-book", "City & Guilds 5393-43 or 5393-95"),
     "net-am2": ("net-book", "The recommended price for the AM2 assessment from 01 April 2026 is £885"),
     "net-am2e": ("net-book", "The recommended price for the AM2E v1 assessment from 01 April 2026 is £1235"),
+    "net-am2ed": ("net-book", "The recommended price for the assessment between 01 April 2026 and 31 March 2027 is £1340"),
     "net-unit": ("net-book", "Containment and Safe Isolation Unit - £355"),
     "net-lists": ("net-lists", "AM2SN v1 Checklist - for apprentices in Northern Ireland, Wales"),
     # Experienced Worker Assessment
@@ -183,6 +189,7 @@ FACTS = {
     "test-form": ("ewa-test", "Each test is 100 minutes in duration and comprises 50 questions"),
     "test-form-cg": ("cg-test", "1 hour 30 minutes"),
     "test-resit": ("ewa-test", "only two re-sits are permitted"),
+    "test-approved": ("ewa-test", "Once TESP has approved the candidate application, a test date can be booked"),
     "test-six": ("ewa-test", "You will have a maximum of six months from passing the test to enrol on the EWA"),
     # Scotland
     "s-job": ("sectt-join", "It is your responsibility to find employment"),
@@ -261,7 +268,7 @@ P_FICA = "The FICA has its own knowledge test. We have no practice for it."
 C_ECS = "ECS HS&amp;E assessment and ECS card: £47.50 plus VAT each on the ECS list from 01/01/2025."
 C_APP_EW = ("n=e,w", "TESP says you do not pay for the training on an apprenticeship.")
 C_APP_NI = ("n=i", "TESP says employers can get funding for apprentices of any age. You may have to pay for a retake.")
-C_WRITTEN = "Before you pay, ask for a written list of what the price covers."
+C_AM2ED = "The AM2ED (homes), if the price does not include it: £1,340 on NET's list. Check with NET."
 C_SJIB = "The ECS card and HS&amp;E: ask the SJIB for its prices."
 C_AM2E = "The AM2E, if the price does not include it: £1,235 on NET's list, or £355 for one unit if you hold an AM2. Check with NET."
 YEARS = "years as a mate, labourer or improver do not count"
@@ -277,7 +284,7 @@ def a_(url, words):
 
 
 # ---------- the answers ----------
-# name; one (the route in one line); kind "fits" or "ask"; gap (the ONE thing missing, one line for each person); next (one step);
+# name; one (the route in one line, or a list of them with conditions, one for each person); kind "fits" or "ask"; gap (the ONE thing missing, one line for each person); next (one step);
 # ask (kind "ask" only: (who, where), the question to send); then what is folded: why, more, exams, costs;
 # src (pages to confirm on), facts (FACTS keys behind it), exam (app exam for the practice buttons)
 CARDS = {
@@ -286,15 +293,15 @@ CARDS = {
         one="No course on its own makes you a qualified electrician. TESP says four years is the usual time.",
         kind="fits",
         gap=["An employer. You need the job before you can start."],
-        next=[("n=e", f'Search {a_("https://www.gov.uk/apply-apprenticeship", "apprenticeships on GOV.UK")}, and ask local electrical firms if they take an apprentice or a mate.'),
+        next=[("n=e;w=school", f'On a T Level? Finish it first: leaving early can mean the full four years. If not, search {a_("https://www.gov.uk/apply-apprenticeship", "apprenticeships on GOV.UK")} and ask local electrical firms.'),
+              ("n=e;w=out", f'Search {a_("https://www.gov.uk/apply-apprenticeship", "apprenticeships on GOV.UK")}, and ask local electrical firms if they take an apprentice or a mate.'),
               ("n=w", f'Search the {a_("https://www.gov.wales/find-apprenticeship", "Welsh Government vacancy service")}, and ask local electrical firms if they take an apprentice or a mate.'),
               ("n=i", f'Read {a_(SOURCES["ni-app"][2], "how to start on nidirect")}, then ask local electrical firms if they would take you on.')],
         why=["You cannot qualify without real work in the industry, so the job comes first. Adults can be apprentices too."],
         more=[("n=e", "About four years for Installation and Maintenance, about three for Domestic (homes only)."),
               ("n=w", "About four years, with the Welsh Level 3 in Electrotechnical Installation."),
               ("n=i", "About four years. The Level 2 Traineeship can lead into it, but on its own it gives no recognised competence."),
-              ("n=e,w;w=school", "On a college course? If you get a job during it, you can move onto an apprenticeship and the time gets shorter."),
-              ("n=e;w=school", "On a T Level? Finish it first. TESP says that leaving early can mean the full four years.")],
+              ("n=e,w;w=school", "On a college course? If you get a job during it, you can move onto an apprenticeship and the time gets shorter.")],
         exams=[P_HSE + " You need it before you can ask for an ECS card.",
                'Later: BS 7671, then the AM2. See <a href="~/electrician-exams-guide/new-to-electrical-work/">what comes first when you are new</a>.'],
         costs=[C_APP_EW, C_APP_NI, "Be careful with bundles that promise a qualified electrician in weeks. TESP warns about them."],
@@ -303,11 +310,12 @@ CARDS = {
         exam="ecs-hse"),
     "theory": dict(
         name="Turn your college course into a job in the trade",
-        one="You have the classroom half. TESP says it counts and makes an apprenticeship shorter.",
+        one="You have the classroom half. On its own it is not enough for the electrician card, but it can make an apprenticeship shorter.",
         kind="fits",
         gap=["Paid work with an electrical firm."],
-        next=["Apply to electrical firms as an apprentice or a mate. Ask how much of the apprenticeship your course covers."],
-        why=["The ECS says a technical certificate on its own is not enough for the electrician card."],
+        next=[("n=e;w=school", "On a T Level? Finish it first: leaving early can mean the full four years. If not, apply to electrical firms as an apprentice or a mate."),
+              ("n=e;w=out|n=w,i", "Apply to electrical firms as an apprentice or a mate. Ask how much of the apprenticeship your course covers.")],
+        why=["TESP says you can move from college onto an apprenticeship, and a finished T Level leads to a shorter one."],
         more=[("q=l2", "The Level 3 theory. You can take it during an apprenticeship."),
               "A Level 3 that is assessed at work, then its AM2."],
         exams=[P_HSE, "With a listed Level 2 or 3 and the HS&amp;E you can ask for the ECS Electrical Labourer card, which helps you get on site."],
@@ -317,17 +325,18 @@ CARDS = {
         exam="ecs-hse"),
     "emp-app": dict(
         name="An apprenticeship where you already work",
-        one="You are in the trade already. TESP says apprentices can be any age, and what you know makes it shorter.",
+        one=[("m=helper", "Apprentices can be any age, and what you know makes it shorter. Years of helping do not count for the Experienced Worker Assessment."),
+             ("m!=helper", "You are in the trade already. TESP says apprentices can be any age, and what you know makes it shorter.")],
         kind="fits",
         gap=[("w=emp", "Your employer's yes."),
              ("w=self", "An employer. You are self-employed, and an apprentice has to be employed.")],
         next=[("w=emp", "Ask your boss: will you put me on the electrician apprenticeship, and which college do you use?"),
               ("w=self", "Ask the firm you work with most: would you employ me as an apprentice, and which college do you use?")],
         why=["TESP says many employers do not know that apprentices can be any age.",
-             ("m=helper", "Your years of helping do not count for the Experienced Worker Assessment. It counts years working solely as an electrician.")],
+             ("m=helper", "The Experienced Worker Assessment counts years working solely as an electrician.")],
         more=[("q=none,short,dom", "The Level 2 and Level 3 theory. It is part of the apprenticeship."),
               ("q=l2", "The Level 3 theory. It is part of the apprenticeship, and your Level 2 may be credited."),
-              ("q=l3", "Your college Level 3 may be credited, so ask what is left."),
+              ("q=l3", "Your college Level 3 may be credited, so ask what is left. TESP calls it an accelerated apprenticeship after a T Level."),
               ("n=e;m=homes", "Only homes? England has a Domestic apprenticeship, about three years, with the AM2D at the end."),
               "The AM2 for apprentices at the end."],
         exams=[P_HSE, 'As a mate you may also need the ECS Electrical Labourer card. Without a Level 2 or 3 it can need the <a href="~/ecs-electrical-safety-unit/">Electrical Safety Unit</a>.'],
@@ -337,42 +346,42 @@ CARDS = {
         exam="ecs-hse"),
     "adult": dict(
         name="Adult Level 3 assessed at work, then its AM2",
-        one="For adults in the trade who are not apprentices: City &amp; Guilds 5357-43 or EAL 601/7345/2, at least 24 months.",
+        one="For people of 19 or over who are not apprentices: City &amp; Guilds 5357-43 or EAL 601/7345/2, at least 24 months, with work across the whole range.",
         kind="ask",
         gap=[("m!=homes", "The ECS's yes. Its page says this Level 3 counts only with the AM2S, on an apprenticeship in England."),
              ("m=homes", "Work outside homes too. The version for homes only, 5393-43, is listed for England: check with a local provider.")],
-        next=["Do not pay yet. Send this question first."],
+        next=[("w=emp", "Do not pay yet. Ask your boss about an apprenticeship first, because it is funded. If the answer is no, send this question."),
+              ("w=self,out,school", "Do not pay yet. Send this question first.")],
         ask=(ASK_ECS, "I want to take City &amp; Guilds 5357-43 (or EAL 601/7345/2) as an adult, not an apprentice, and then the AM2P. Will that give me the Installation Electrician gold card?"),
         why=["TESP counts it among the three recognised routes. It took over from the Level 3 NVQ, which closed to new starters on 31 October 2026.",
              ("y=y3;m=narrow,wide", "At 5 years working as an electrician the Experienced Worker Assessment opens too. Ask a provider to compare both."),
              ("y=y1;m=homes", "At 3 years working as an electrician in homes, the Domestic Experienced Worker Assessment opens too."),
-             ("y=y0,y1", "City &amp; Guilds says newcomers should first look at an apprenticeship, because it is funded.")],
-        more=["You must be 19 or over.",
-              "Work that covers the whole range, some of it in commercial or industrial buildings. You sign that you have it.",
+             ("y=y0,y1", "City &amp; Guilds tells newcomers to think about an apprenticeship too, because it is funded.")],
+        more=["Work that covers the whole range, some of it in commercial or industrial buildings. You sign that you have it.",
               ("q=l2,l3", "Your college certificate may be credited. Ask for that in writing."),
               ("r=stopped", "What you passed as an apprentice may be credited."),
               "The AM2 at the end. NET lists the AM2P for this Level 3: check with NET, also what it costs."],
         exams=[P_7671 + " The Level 3 includes it.", P_AM2 + " It was written for the apprentice version, so ask your centre what the AM2P covers.", P_HSE],
-        costs=["The provider's price for the Level 3, and the AM2P.", C_ECS, C_WRITTEN],
+        costs=["The provider's price for the Level 3, and the AM2P.", C_ECS],
         src=["tesp-new", "cg-adult", "ecs-legacy", "net-book"],
         facts=["adult-route", "adult-am2", "adult-24-18", "adult-access", "adult-work", "adult-app-first", "adult-credit", "adult-nations", "adult-commercial", "adult-dom", "net-am2p", "gold-5357", "nvq-closed", "ewa-five", "ewa-three", "fee-ecs"],
         exam="bs7671"),
     "adult-dom": dict(
         name="Domestic adult Level 3, then its AM2",
-        one="For adults whose work is in homes: City &amp; Guilds 5393-43 or EAL 610/1335/3, at least 18 months.",
+        one="For people of 19 or over whose work is in homes: City &amp; Guilds 5393-43 or EAL 610/1335/3, at least 18 months.",
         kind="ask",
         gap=["The ECS's yes. Its Domestic Electrician page names only the domestic apprenticeship and the Domestic Experienced Worker Assessment."],
-        next=["Do not pay yet. Send this question first."],
+        next=[("w=emp", "Do not pay yet. Ask your boss about an apprenticeship first, because it is funded. If the answer is no, send this question."),
+              ("w=self,out,school", "Do not pay yet. Send this question first.")],
         ask=(ASK_ECS, "I want to take City &amp; Guilds 5393-43 (or EAL 610/1335/3) as an adult, not an apprentice, and then the AM2PD. Will this give me the Domestic Electrician card?"),
         why=["TESP describes it as the homes version of the adult route that replaced the Level 3 NVQ.",
              ("y=y1", "At 3 years working as an electrician in homes, the Domestic Experienced Worker Assessment opens too. Ask a provider to compare both.")],
-        more=["You must be 19 or over.",
-              "Work in homes that covers the whole range. You sign that you have it.",
+        more=["Work in homes that covers the whole range. You sign that you have it.",
               ("q=l2,l3", "Your college certificate may be credited. Ask for that in writing."),
               f'The EAL number stands in the {a_("https://find-a-qualification.services.ofqual.gov.uk/", "Ofqual register")}: check there that it is still open.',
               "The AM2 at the end. NET lists the AM2PD for this Level 3: check with NET, also what it costs."],
         exams=[P_HSE, "The AM2PD has a knowledge test. Our AM2 questions were not written for the domestic version."],
-        costs=["The provider's price for the Level 3, and the AM2PD.", C_ECS, C_WRITTEN],
+        costs=["The provider's price for the Level 3, and the AM2PD.", C_ECS],
         src=["cg-adult", "tesp-new", "ecs-dom", "net-book"],
         facts=["adult-dom", "adult-24-18", "adult-am2", "adult-access", "adult-work", "adult-credit", "dom-card-routes", "net-am2pd", "ewa-three", "fee-ecs"],
         exam="ecs-hse"),
@@ -393,20 +402,20 @@ CARDS = {
         exam="am2"),
     "adult-wales": dict(
         name="Wales: ask before you pay for an adult Level 3",
-        one="The Welsh register lists one, EAL 601/7345/2. We could not confirm that a centre in Wales runs it for adults.",
+        one="City &amp; Guilds lists its 5357 for England and Northern Ireland only. The Welsh register has EAL 601/7345/2, but we could not confirm a centre that runs it for adults.",
         kind="ask",
         gap=["Two answers: does a centre in Wales run it, and does the ECS accept it?"],
         next=[("w=emp", "Ask your employer about the apprenticeship first. If the answer is no, send this question."),
               ("w=self", "Send this question before you pay anybody. Ask an EAL centre in Wales as well.")],
         ask=(ASK_ECS, "I work in Wales, I am an adult and not an apprentice. If I take EAL 601/7345/2 and then the AM2P, will that give me the Installation Electrician gold card?"),
-        why=["The Level 3 NVQ is closed to new starters, and City &amp; Guilds lists 5357 for England and Northern Ireland only. The Welsh Level 3 is taken on an apprenticeship.",
+        why=["The Level 3 NVQ is closed to new starters. The Welsh Level 3 is taken on an apprenticeship.",
              ("y=y3;m=narrow,wide", "At 5 years working as an electrician the Experienced Worker Assessment opens to you."),
              ("y=y1;m=homes", "At 3 years working as an electrician in homes, the Domestic Experienced Worker Assessment opens to you.")],
         more=[("w=emp", "Your employer's yes to an apprenticeship. In Wales it is funded at any age from 16."),
               ("w=self", "An apprentice has to be employed, so the apprenticeship is not open to you as you work now."),
               "A Level 3 that is assessed at work, then its AM2."],
         exams=[P_HSE, P_7671],
-        costs=["An apprenticeship: TESP says you do not pay for the training in Wales.", C_ECS, C_WRITTEN],
+        costs=["An apprenticeship: TESP says you do not pay for the training in Wales.", C_ECS],
         src=["tesp-routes", "wales-l3", "cg-5357", "qiw-7345"],
         facts=["nvq-closed", "adult-nations", "adult-wales", "wales-l3", "app-wales-age", "app-wales-job", "app-ew-free", "gold-5357", "ewa-five", "ewa-three", "fee-ecs"],
         exam="ecs-hse"),
@@ -417,8 +426,9 @@ CARDS = {
         gap=[("w=emp", "Your firm's yes to put you back on an apprenticeship."),
              ("w=self", "An employer. You are self-employed, and an apprentice has to be employed."),
              ("w=out,school", "A new employer.")],
-        next=[("n=e,w,i;w=emp", "Ask your old college or training provider for a list of what you passed. Take it to your boss."),
-              ("n=e,w,i;w=self,out,school", "Ask your old college or training provider for a list of what you passed, and which firms take a part-trained apprentice."),
+        next=[("n=e;w=school", "On a T Level? Finish it first: leaving early can mean the full four years. If not, ask your old provider for a list of what you passed."),
+              ("n=e,w,i;w=emp", "Ask your old college or training provider for a list of what you passed. Take it to your boss."),
+              ("n=e,w,i;w=self,out|n=w,i;w=school", "Ask your old college or training provider for a list of what you passed, and which firms take a part-trained apprentice."),
               ("n=s", f'{a_(ASK_SECTT[1], "Call SECTT")} and ask for your Training Officer.')],
         why=[("n=e,w,i", "TESP says earlier experience and knowledge make an apprenticeship shorter and cheaper."),
              ("n=s", "The SJIB says it, SECTT, SELECT and the union make every effort to find another employer for an apprentice who loses the place.")],
@@ -479,9 +489,9 @@ CARDS = {
         exam="am2"),
     "am2-left": dict(
         name="Take the AM2 that belongs to your certificate",
-        one="You are one assessment away. The number on your certificate decides which AM2 it is.",
+        one="You are one assessment away. Took 5357-43 or 5393-43 as an adult? Ask the ECS which card it gives before you book: its pages do not say yet.",
         kind="fits",
-        gap=["The right AM2. Each certificate goes with one."],
+        gap=["The right AM2: the number on your certificate decides which one."],
         next=[f'Find the number on your certificate, then check it on {a_(SOURCES["net-book"][2], "NET&#8217;s booking page")} before you book.'],
         why=["NET checks your certificate before you can book."],
         more=["As NET lists them, so check with NET:",
@@ -491,78 +501,79 @@ CARDS = {
               ("n=w,i", "As an apprentice: AM2SN v1 if you are a newer one. Ask your provider."),
               "The Experienced Worker qualification: AM2E, or AM2ED for homes."],
         exams=[P_AM2, P_HSE + " You need it for the card."],
-        costs=["The AM2: £885 on NET's list, the AM2E £1,235. Check with NET.",
-               "5357-43 or 5393-43 as an adult: ask the ECS in writing which card it gives. Its pages do not say yet."],
+        costs=["The AM2: £885 on NET's list, the AM2E £1,235. Check with NET."],
         src=["net-book", "net-lists", "ecs-legacy"],
         facts=["net-am2p", "net-am2pd", "net-am2", "net-am2e", "net-lists", "gold-5357", "gold-hse"],
         exam="am2"),
     "qualified": dict(
         name="You are already qualified: this is about the card",
-        one="You do not need another route. The ECS also accepts old schemes that were recognised at the time.",
+        one="You need no new route for the work you trained for. Trained for homes only? That is the Domestic Electrician card, and it covers homes only.",
         kind="fits",
-        gap=["Proof: your certificates, a BS 7671 (18th Edition) certificate and a current HS&amp;E pass."],
-        next=[f'Hold your certificates next to the {a_(SOURCES["ecs-gold"][2], "Installation Electrician card page")}, then apply.'],
-        why=["Without full proof the ECS asks for the Experienced Worker Assessment."],
-        more=[f'Trained for homes only? Look at the {a_(SOURCES["ecs-dom"][2], "Domestic Electrician card")} instead.',
+        gap=["Proof: your certificates, BS 7671 (18th Edition) and a current HS&amp;E pass. Without full proof the ECS asks for the Experienced Worker Assessment."],
+        next=[f'Check your papers against the page of your card: {a_(SOURCES["ecs-gold"][2], "Installation")} or {a_(SOURCES["ecs-dom"][2], "Domestic Electrician")}, then apply. Has your card run out? You can {a_(SOURCES["ecs-have"][2], "still renew it")}.'],
+        why=["The ECS also accepts old schemes that were recognised at the time."],
+        more=[f'From homes to other buildings? TESP has announced {a_(SOURCES["tesp-bridge"][2], "a bridging route")}: ask if it has started. The Installation Experienced Worker Assessment asks for 5 years as an electrician.',
               'Adding a skill? See <a href="~/electrician-exams-guide/qualified-electrician/">which exam goes with which work</a>.'],
         exams=[P_HSE, P_7671],
         costs=[C_ECS, "Renewing a card: £38.50 plus VAT on the same list."],
-        src=["ecs-gold", "ecs-routes", "ecs-legacy"],
-        facts=["gold", "gold-hse", "gold-7671", "gold-old", "gold-papers", "dom-card-routes", "fee-ecs", "fee-renew"],
+        src=["ecs-gold", "ecs-dom", "ecs-have", "ecs-legacy"],
+        facts=["gold", "gold-hse", "gold-7671", "gold-old", "gold-papers", "dom-card-routes", "dom-card", "card-expired", "bridge", "ewa-five", "fee-ecs", "fee-renew"],
         exam="ecs-hse"),
     "ewa-inst": dict(
         name="Experienced Worker Assessment, Installation and Maintenance",
-        one="For people with 5 years or more as an electrician and no finished apprenticeship or NVQ. 18 months at most.",
+        one="For experienced electricians with no finished apprenticeship or NVQ. 18 months at most.",
         kind="fits",
-        gap=[f"The provider's check of your certificate and your 5 years as an electrician yourself: {YEARS}."],
+        gap=[("q=l2", f"The provider's check of your certificate and your 5 years as an electrician yourself: {YEARS}."),
+             ("q=l3", f"The provider's check of your certificate (the T Level is not on its list) and your 5 years as an electrician yourself: {YEARS}.")],
         next=[f'Fill in the {a_(SCAN_I, "Skills Scan")} (PDF). If you cannot tick at least "Adequate" everywhere, talk to a provider before you pay.'],
         why=["It asks for a listed Level 2 or higher, the years, and work you are doing now across the whole Skills Scan.",
              ("w=self", "Self-employed people can take it.")],
-        more=[("q=l3", "The T Level is not on the list. With that one, the provider has to ask TESP first."),
+        more=[("q=l3", "With a T Level the provider has to ask TESP."),
               "Fresh evidence. Only work done after you enrol counts.",
               "BS 7671 and Initial Verification, if you do not hold them.",
               "The AM2E at the end."],
         exams=[P_7671, P_IT, P_AM2 + " Ask your centre how long the AM2E version is.", P_HSE],
-        costs=["The provider's price. Each one sets its own.", C_AM2E, C_ECS, C_WRITTEN],
+        costs=["The provider's price. Each one sets its own.", C_AM2E, C_ECS],
         src=["ewa-inst", "ewa-scan", "ewa-faq", "net-book"],
         facts=["ewa-five", "ewa-l2", "ewa-not-listed", "ewa-self", "ewa-now", "ewa-18", "ewa-range", "ewa-inst-iv", "ewa-price", "ewa-nations", "ewa-after", "net-am2e", "net-unit", "fee-ecs"],
         exam="bs7671"),
     "ewa-dom": dict(
         name="Experienced Worker Assessment, Domestic",
-        one="For people with 3 years or more as an electrician in homes. 18 months at most.",
+        one="For experienced electricians who work in homes. 18 months at most, and the card at the end covers homes only.",
         kind="fits",
-        gap=[f"The provider's check of your certificate and your 3 years as an electrician yourself: {YEARS}."],
+        gap=[("q=l2", f"The provider's check of your certificate and your 3 years as an electrician yourself: {YEARS}."),
+             ("q=l3", f"The provider's check of your certificate (the T Level is not on its list) and your 3 years as an electrician yourself: {YEARS}.")],
         next=[f'Fill in the {a_(SCAN_D, "Domestic Skills Scan")} (PDF). If you cannot tick at least "Adequate" everywhere, talk to a provider before you pay.'],
         why=["It asks for a listed Level 2 or higher, the years, and work in homes that you are doing now.",
              ("w=self", "Self-employed people can take it."),
              ("y=y5,y10", "You may have the years for the Installation version too, but it needs evidence from more than homes.")],
-        more=[("q=l3", "The T Level is not on the list. With that one, the provider has to ask TESP first."),
+        more=[("q=l3", "With a T Level the provider has to ask TESP."),
               "Fresh evidence. Only work done after you enrol counts.",
               "BS 7671 and full inspection and testing: initial and periodic.",
-              "The AM2ED at the end. The card you get covers work in homes only."],
+              "The AM2ED at the end."],
         exams=[P_7671, P_IT, "The AM2ED has a knowledge test. Our AM2 questions were not written for the domestic version.", P_HSE],
-        costs=["The provider's price. Each one sets its own. Ask if the AM2ED is in it.", C_ECS, C_WRITTEN],
-        src=["ewa-dom", "ewa-scan-dom", "ewa-faq", "ecs-dom"],
-        facts=["ewa-three", "ewa-l2", "ewa-not-listed", "ewa-self", "ewa-now", "ewa-18", "ewa-talk", "ewa-dom-it", "ewa-price", "ewa-nations", "ewa-after", "dom-card", "fee-ecs"],
+        costs=["The provider's price. Each one sets its own.", C_AM2ED, C_ECS],
+        src=["ewa-dom", "ewa-scan-dom", "ewa-faq", "ecs-dom", "net-book"],
+        facts=["ewa-three", "ewa-l2", "ewa-not-listed", "ewa-self", "ewa-now", "ewa-18", "ewa-talk", "ewa-dom-it", "ewa-price", "ewa-nations", "ewa-after", "dom-card", "net-am2ed", "fee-ecs"],
         exam="cg2391"),
     "cert-check": dict(
         name="Check your certificate: it may open the Experienced Worker Assessment",
-        one="Some domestic installer certificates count as the Level 2 it asks for. Some do not.",
+        one=f"Some domestic installer certificates count as the Level 2 it asks for, some do not. And you need years as an electrician yourself: {YEARS}.",
         kind="ask",
-        gap=[("m=homes", "The number on your certificate, found in Table A, B or C of the Domestic Skills Scan."),
+        gap=[("m=homes", "The number on your certificate, found in Table A, B or C of the Domestic Skills Scan. This way ends with a card that covers homes only."),
              ("m=wide", "The number on your certificate, found in Table A, B or C of the Installation Skills Scan.")],
-        next=[("m=homes", f'Open the {a_(SCAN_D, "Domestic Skills Scan")} (PDF, pages 3 and 4). Number there? Send this to a provider.'),
-              ("m=wide", f'Open the {a_(SCAN_I, "Installation Skills Scan")} (PDF, pages 3 and 4). Number there? Send this to a provider.')],
+        next=[("m=homes", f'Open the {a_(SCAN_D, "Domestic Skills Scan")} (PDF, pages 3 and 4). Number there? Send this question. Not there? You need a listed Level 2, or the entry test with about 10 years.'),
+              ("m=wide", f'Open the {a_(SCAN_I, "Installation Skills Scan")} (PDF, pages 3 and 4). Number there? Send this question. Not there? You need a listed Level 2, or the entry test with about 10 years.')],
         ask=(ASK_EWA, "My certificate is (name, number) and it is in the Skills Scan tables. I have worked as an electrician for (number) years. Can I enrol on the EWA now?"),
         why=[("m=homes", "On the Domestic list: the EAL Level 2 Certificate for Domestic Electrical Installers, and the Level 3 Certificate in Installing, Testing and Ensuring Compliance in Dwellings."),
              ("m=wide", "On the Installation list: the Level 3 Certificate in Installing, Testing and Ensuring Compliance in Dwellings. The EAL Level 2 Certificate for Domestic Electrical Installers is only on the Domestic list."),
              "Not enough: City &amp; Guilds 2393-10 (Part P) and the LCL Awards Domestic Electrical Installer certificate."],
-        more=[("m=homes", f"3 years as an electrician in homes yourself: {YEARS}. If the number is in the tables, you can ask for the Domestic version now."),
-              ("m=wide", f"5 years as an electrician yourself: {YEARS}."),
+        more=[("m=homes", "3 years as an electrician in homes. If the number is in the tables, you can ask for the Domestic version now."),
+              ("m=wide", "5 years as an electrician."),
               "A technical discussion with the provider, who has to be sure your knowledge is at Level 3.",
               "Then fresh evidence, BS 7671, inspection and testing, and the AM2E (AM2ED for homes)."],
         exams=[P_7671, P_IT],
-        costs=["Nothing yet. The provider's price comes later, and each one sets its own.", C_WRITTEN],
+        costs=["Nothing yet. The provider's price comes later, and each one sets its own."],
         src=["ewa-scan-dom", "ewa-scan", "ewa-faq"],
         facts=["dom-l2", "dom-l3", "dom-l3-inst", "dom-not", "ewa-talk", "ewa-three", "ewa-five", "ewa-inst-iv", "ewa-dom-it", "ewa-price"],
         exam="bs7671"),
@@ -576,39 +587,41 @@ CARDS = {
         more=["BS 7671, and Initial Verification (Installation) or full inspection and testing (Domestic).",
               "The AM2E, or the AM2ED for homes, after the qualification."],
         exams=[P_7671, P_IT, P_AM2, "While you are on it you can ask for the ECS Experienced Worker card, valid for 18 months."],
-        costs=[C_AM2E, C_ECS],
+        costs=[C_AM2E, C_AM2ED, C_ECS],
         src=["ewa-faq", "ewa-scan", "net-book"],
-        facts=["ewa-18", "ewa-uk", "ewa-inst-iv", "ewa-dom-it", "ewa-after", "ewa-card", "net-am2e", "net-unit", "fee-ecs"],
+        facts=["ewa-18", "ewa-uk", "ewa-inst-iv", "ewa-dom-it", "ewa-after", "ewa-card", "net-am2e", "net-am2ed", "net-unit", "fee-ecs"],
         exam="am2"),
     "entry-test": dict(
         name="EWA entry test, then the Experienced Worker Assessment",
-        one="For people with about 10 years as an electrician and no listed Level 2 certificate.",
+        one=[("m=wide", "For people with about 10 years as an electrician and no listed Level 2 certificate."),
+             ("m=homes", "For people with about 10 years as an electrician and no listed Level 2 certificate. From homes alone the card at the end covers homes only.")],
         kind="fits",
         gap=[f"TESP's approval. Your years have to be as an electrician yourself: {YEARS}."],
-        next=[f'Ask a provider from the {a_(SOURCES["ewa-test"][2], "TESP entry test page")} to look at your Skills Scan and apply for you.'],
+        next=[f'Fill in the Skills Scan, then ask a provider from the {a_(SOURCES["ewa-test"][2], "TESP entry test page")} to check it. The test date comes after TESP says yes.'],
         why=["You have the years, but not the Level 2. BS 7671, inspection and testing and other short courses do not count as that."],
         more=["A pass. After two resits you wait 12 months.",
               "Enrolling within 6 months of the pass, and then the whole assessment."],
         exams=['The entry test: 50 questions in 100 minutes with EAL, 55 in 90 minutes with City &amp; Guilds, open book, in person. <a href="~/ewa-entry-test/">Free entry test mock</a>.', P_7671, P_IT],
-        costs=["The entry test, then the assessment. Each provider sets its own price, and the AM2E may be extra.", C_ECS, C_WRITTEN],
+        costs=["The entry test, then the assessment. Each provider sets its own price, and the AM2E may be extra.", C_ECS],
         src=["ewa-test", "ewa-faq", "cg-test"],
-        facts=["test-ten", "test-form", "test-form-cg", "test-resit", "test-six", "ewa-l2", "ewa-short", "ewa-price", "ewa-five", "ewa-three", "ewa-nations", "fee-ecs"],
+        facts=["test-ten", "test-approved", "test-form", "test-form-cg", "test-resit", "test-six", "ewa-l2", "ewa-short", "ewa-price", "ewa-five", "ewa-three", "ewa-nations", "fee-ecs"],
         exam="ewa"),
     "level2": dict(
         name="Add a listed Level 2, then the Experienced Worker Assessment",
-        one="You have the work. The assessment also asks for a theory certificate from a set list.",
+        one=[("m=wide", f"You have the work, if it was as an electrician yourself: {YEARS}. The assessment also asks for a theory certificate from a set list."),
+             ("m=homes", f"The work fits if you were the electrician yourself: {YEARS}. You still need a listed Level 2. The card at the end covers homes only.")],
         kind="fits",
         gap=[("q=none,short", "A Level 2 from the Skills Scan list. BS 7671, 2391 and other short courses do not count as that."),
              ("q=dom", "A Level 2 from the Skills Scan list, if your installer certificate is not on it.")],
         next=[("m=wide", f'Open the {a_(SCAN_I, "Skills Scan")} (PDF), look at the Level 2 list in Table C, and ask a local college which one it teaches.'),
               ("m=homes", f'Open the {a_(SCAN_D, "Domestic Skills Scan")} (PDF), look at the Level 2 list in Table C, and ask a local college which one it teaches.')],
-        why=[("m=homes", f"The Domestic version asks for 3 years as an electrician yourself: {YEARS}."),
-             ("m=wide", f"The Installation version asks for 5 years as an electrician yourself: {YEARS}."),
+        why=[("m=homes", "The Domestic version asks for 3 years as an electrician, and its card covers homes only."),
+             ("m=wide", "The Installation version asks for 5 years as an electrician."),
              ("y=y3,y5", "There is an entry test for people without a Level 2, but it is meant for about 10 years of experience.")],
         more=["City &amp; Guilds 2365 Level 2 is one that counts.",
               "Then evidence from current work, BS 7671, inspection and testing, and the AM2E (AM2ED for homes)."],
         exams=["The Level 2 has its own college exams. We have no practice for them.", P_7671 + " You need it for the assessment."],
-        costs=["The Level 2, then the assessment, the AM2E or AM2ED, BS 7671 and inspection and testing. These are often separate prices.", C_WRITTEN],
+        costs=["The Level 2, then the assessment, the AM2E or AM2ED, BS 7671 and inspection and testing. These are often separate prices."],
         src=["ewa-faq", "ewa-scan", "ewa-scan-dom"],
         facts=["ewa-l2", "ewa-short", "dom-not", "ewa-five", "ewa-three", "test-ten", "ewa-price", "ewa-inst-iv", "ewa-dom-it"],
         exam="bs7671"),
@@ -617,25 +630,25 @@ CARDS = {
         one="You have the years. The open question is whether your work is wide enough.",
         kind="ask",
         gap=[f'Proof for the lines outside your usual work. Only panels? There is a separate {a_(SOURCES["ecs-panel"][2], "Wireman and Panel Builder card")} with its own experienced worker route.'],
-        next=[f'Fill in the {a_(SCAN_I, "Skills Scan")} (PDF) and send this question with it. Only panels? Ask {a_(ASK_ECS[1], "the ECS")} which provider runs that route.'],
+        next=[f'Fill in the {a_(SCAN_I, "Skills Scan")} (PDF) and send this question with it before you pay any deposit. Only panels? Ask {a_(ASK_ECS[1], "the ECS")} which provider runs that route.'],
         ask=(ASK_EWA, "Most of my electrical work is one kind. Here is my Skills Scan. Which lines could I not evidence in 18 months, and what would you want to see before you enrol me?"),
         why=["TESP says people who do not work across the full range are unlikely to finish the Experienced Worker Assessment."],
         more=["Perhaps work with another firm for a while, to cover the other lines.",
               ("q=none,short,dom", "A Level 2 from the Skills Scan list, or the entry test with about 10 years as an electrician."),
               ("n=e,i", "The adult Level 3 (5357-43) needs a wide range too, so it does not solve this by itself.")],
         exams=[P_7671, P_HSE],
-        costs=["Nothing yet. Do not pay a deposit until a provider has read your Skills Scan."],
+        costs=["Nothing yet."],
         src=["ewa-scan", "ewa-inst", "ecs-panel"],
         facts=["ewa-range", "ewa-18", "ewa-l2", "ewa-five", "test-ten", "adult-commercial", "panel"],
         exam="bs7671"),
     "returner": dict(
         name="Get back into electrical work, then look again",
-        one="Your years as an electrician can count, but the Experienced Worker Assessment needs work you are doing now.",
+        one=f"The Experienced Worker Assessment needs work you are doing now. Old years can count, if you were the electrician yourself: {YEARS}.",
         kind="fits",
         gap=["Electrical work, employed or your own."],
         next=["Look for work with an electrical firm. When you have it, answer the questions again: your route will be different."],
         why=["The evidence has to come from current work in the UK, after you enrol. Old jobs only help to show your years."],
-        more=[f"5 years as an electrician yourself, or 3 in homes: {YEARS}.",
+        more=["5 years as an electrician, or 3 in homes.",
               ("q=none,short,dom", "A Level 2 from the Skills Scan list. With about 10 years as an electrician there is an entry test instead.")],
         exams=[P_HSE + " You need it before you can ask for an ECS card.", P_7671 + " The electrician card asks for the current edition."],
         costs=[C_ECS, "BS 7671, if yours is old."],
@@ -643,34 +656,42 @@ CARDS = {
         facts=["ewa-now", "ewa-uk", "ewa-after", "ewa-overseas-years", "ewa-l2", "ewa-five", "ewa-three", "test-ten", "gold-7671", "fee-ecs"],
         exam="ecs-hse"),
     "abroad": dict(
-        name="Have your qualification mapped, then the Experienced Worker Assessment",
-        one="The ECS asks everybody who trained outside the UK to take this assessment for the electrician card.",
+        name="Trained abroad: the Experienced Worker Assessment",
+        one="The ECS asks everybody who trained outside the UK to take it for the electrician card. The evidence has to come from work in the UK.",
         kind="fits",
-        gap=[("m!=homes", "The Ecctis statement: the Electrotechnical mapping, not the general one."),
-             ("m=homes", "The Ecctis statement: the Domestic Electrician mapping, not the general one.")],
-        next=[f'Read the ECS page on {a_(SOURCES["ecs-nonuk"][2], "non-UK qualifications")}, then order that mapping from Ecctis.'],
+        gap=[("w=school,out", "Electrical work in the UK."),
+             ("w=emp,self;y=y0,y1", f"Years. It asks for 5 as an electrician yourself, or 3 for homes. Years abroad count; {YEARS}."),
+             ("w=emp,self;y=y3,y5,y10;m=helper", f"Work as the electrician yourself: {YEARS}."),
+             ("w=emp,self;y=y3;m=narrow,wide", "Time. The Installation version asks for 5 years. With 3 to 5 only the Domestic one is open, for work in homes."),
+             ("w=emp,self;y=y5,y10;m=narrow", "A wider range of work. The evidence has to cover the whole Skills Scan."),
+             ("w=emp,self;y=y3,y5,y10;m=homes", "The Ecctis statement: the Domestic Electrician mapping, not the general one. Then TESP's yes to it."),
+             ("w=emp,self;y=y5,y10;m=wide", "The Ecctis statement: the Electrotechnical mapping, not the general one. Then TESP's yes to it.")],
+        next=[("n=e;w=school", "On a T Level? Finish it first. Do not pay for the Ecctis statement before you have electrical work in the UK."),
+              ("n=w,i;w=school|w=out", "Find electrical work in the UK first. Do not pay for the Ecctis statement before that."),
+              ("w=emp,self;y=y0,y1", "Keep working. Do not pay for the Ecctis statement until you are close to 3 years in homes, or 5."),
+              ("w=emp,self;y=y3,y5,y10;m=helper", "Look for work as the electrician first. Do not pay for the Ecctis statement before that."),
+              ("w=emp,self;y=y3;m=narrow,wide", f'Do not pay for the Ecctis statement yet. {a_(ASK_EWA[1], "Ask a provider")} first if your years and your work are enough.'),
+              ("w=emp,self;y=y5,y10;m=narrow", f'Fill in the {a_(SCAN_I, "Skills Scan")} and {a_(ASK_EWA[1], "ask a provider")} if it is enough. Do not pay for the Ecctis statement before that.'),
+              ("w=emp,self;y=y3,y5,y10;m=homes", f'Fill in the {a_(SCAN_D, "Domestic Skills Scan")} first, it is free. At least "Adequate" everywhere? Then order the statement as the {a_(SOURCES["ecs-nonuk"][2], "ECS page")} says.'),
+              ("w=emp,self;y=y5,y10;m=wide", f'Fill in the {a_(SCAN_I, "Skills Scan")} first, it is free. At least "Adequate" everywhere? Then order the statement as the {a_(SOURCES["ecs-nonuk"][2], "ECS page")} says.')],
         why=["Years worked abroad can count towards the 5 years (3 for homes). Evidence cannot: it has to come from work in the UK."],
-        more=["TESP's approval. The provider sends it your statement before you can enrol.",
-              ("w=school,out", "Electrical work in the UK. Without it you cannot produce the evidence, so find work first."),
-              ("m=helper", "Work as an electrician. Helping does not count towards the years."),
-              ("y=y0,y1", "More years: 5 as an electrician, or 3 for homes."),
-              ("y=y3", "With 3 to 5 years only the Domestic version is open to you, and only if you work in homes."),
-              ("m=narrow", "A wider range of work. The evidence has to cover the whole Skills Scan."),
+        more=["The Ecctis statement: the Electrotechnical mapping, or the Domestic Electrician mapping for homes. The provider sends it to TESP for approval.",
+              ("w=school,out", "The ECS says the statement may also allow a card for a support role (AQP). It does not let you work as an electrician unsupervised."),
               "BS 7671, inspection and testing, and the AM2E (AM2ED for homes)."],
         exams=[P_7671 + " UK wiring rules may be new to you.", P_IT, P_HSE],
         costs=["The Ecctis statement.", "The assessment. Each provider sets its own price, and the AM2E may be extra.", C_ECS],
         src=["ecs-nonuk", "ewa-faq"],
-        facts=["nonuk-ewa", "nonuk-ecctis", "ewa-map", "ewa-map-tesp", "ewa-uk", "ewa-overseas-years", "ewa-five", "ewa-three", "ewa-now", "ewa-inst-iv", "ewa-dom-it", "ewa-price", "fee-ecs"],
+        facts=["nonuk-ewa", "nonuk-ecctis", "ewa-map", "ewa-map-tesp", "ewa-uk", "ewa-overseas-years", "ewa-five", "ewa-three", "ewa-now", "nonuk-aqp", "ewa-inst-iv", "ewa-dom-it", "ewa-price", "fee-ecs"],
         exam="bs7671"),
     # ---------- Scotland ----------
     "s-app": dict(
         name="Scotland: SJIB apprenticeship through SECTT",
-        one="The way in for people with little or no experience, at any age. The EWA and the AM2 are for the other nations.",
+        one="For people with little or no experience, at any age, with normal colour vision. The EWA and the AM2 are for the other nations.",
         kind="fits",
         gap=["An employer. SECTT says finding one is up to you."],
         next=[f'Apply for the entry assessment on the {a_(SOURCES["sectt-join"][2], "SECTT page")}, and ask local electrical firms if they take an apprentice.'],
         why=["In Scotland electricians are trained and graded through the SJIB, and SECTT runs the training."],
-        more=["The entry assessment: 45 number questions and 25 technical ones in 1 hour, no calculator. The SJIB also asks for normal colour vision.",
+        more=["The entry assessment: 45 number questions and 25 technical ones in 1 hour, no calculator.",
               ("q=l2,l3,abroad", "Ask SECTT if your qualification makes the training shorter. We found no page that says."),
               ("w=emp", "22 or over, with 12 months of electrical work? The Adult Training Scheme opens as well."),
               "The FICA at the end, after at least three years."],
@@ -681,14 +702,12 @@ CARDS = {
         exam="ecs-hse"),
     "s-ats": dict(
         name="Scotland: SJIB Adult Training Scheme",
-        one="For people of 22 or over in full-time work with an electrical contractor, with at least 12 months of electrical work.",
+        one="For people of 22 or over, full time with an electrical contractor, with 12 months of electrical work and normal colour vision. Under 22: the apprenticeship.",
         kind="fits",
-        gap=["Your employer's signature, and your age: under 22, take the apprenticeship instead."],
-        next=[f'Ask your employer to back you, then get the form from the {a_(SOURCES["sectt-join"][2], "SECTT page")}.'],
+        gap=["Your employer's signature. Employed as a labourer, or by a factory, council or hospital? Ask SECTT first if it counts."],
+        next=[f'Ask your employer to back you, then send the form from the {a_(SOURCES["sectt-join"][2], "SECTT page")} before 30 June.'],
         why=["It leads to the same SVQ and FICA as the apprenticeship, with less time at college."],
-        more=["Worked as a labourer? Ask SECTT if it counts as relevant electrical experience.",
-              "Employed by a factory, council or hospital? Ask SECTT first. The scheme is written for electrical contractors.",
-              "The entry assessment: numbers, technical questions and colour vision. TESP says to apply before 30 June."],
+        more=["The entry assessment: numbers, technical questions and colour vision."],
         exams=[P_HSE_S, P_7671, P_FICA],
         costs=["TESP says you do not pay for the training. A FICA resit is at your own cost.", C_SJIB],
         src=["sectt-ats", "tesp-scot", "sectt-process", "sjib-train"],
@@ -696,7 +715,7 @@ CARDS = {
         exam="ecs-hse"),
     "s-cec": dict(
         name="Scotland: Crediting Electrotechnical Competence (CEC)",
-        one="For people whose earlier electrical apprenticeship covers most of the Scottish qualification.",
+        one="For people whose earlier electrical apprenticeship covers most of the Scottish qualification. The fees come to £1,888 or more (our sum).",
         kind="ask",
         gap=["SECTT's answer: do your qualifications cover at least 75% of the Scottish SVQ?"],
         next=["Send this question before you pay the application fee. It is not given back."],
@@ -716,13 +735,12 @@ CARDS = {
         exam="bs7671"),
     "s-on": dict(
         name="Scotland: finish the scheme you are on, then the FICA",
-        one="The Adult Training Scheme and CEC both end with the FICA and the same SVQ.",
+        one=f'The Adult Training Scheme and CEC both end with the FICA. On an English adult Level 3 instead? {a_(ASK_SJIB[1], "Ask the SJIB")} if it accepts it before you go on.',
         kind="fits",
         gap=["Your site evidence, signed by your employer."],
         next=[f'{a_(ASK_SECTT[1], "Ask SECTT")} which evidence is still open, and your end date.'],
         why=["You are on a recognised Scottish route already. Do not pay for a second one."],
-        more=["On CEC you also need BS 7671 from the last 5 years and a Scottish Building Standards certificate from the last 3 before the FICA.",
-              f'On an English adult Level 3 instead? {a_(ASK_SJIB[1], "Ask the SJIB")} if it accepts it before you go on.'],
+        more=["On CEC you also need BS 7671 from the last 5 years and a Scottish Building Standards certificate from the last 3 before the FICA."],
         exams=[P_FICA, P_7671, P_HSE_S],
         costs=["A FICA resit is at your own cost on the Adult Training Scheme. On CEC the FICA is £588."],
         src=["sectt-process", "sectt-cec", "sjib-train"],
@@ -819,8 +837,8 @@ RULES = [
     ("n=e,i;r=stopped", ["stopped", "adult"]),
     ("r=stopped", ["stopped", "adult-wales"]),
     ("n=e;w=emp;q=none,short,dom,l2;y=y1;m=homes", ["emp-app", "adult-dom"]),
-    ("n=e,i;w=emp;q=none,short,dom,l2;y=y0,y1", ["emp-app", "adult"]),
-    ("n=w;w=emp;q=none,short,dom,l2;y=y0,y1", ["emp-app", "adult-wales"]),
+    ("n=e,i;w=emp;q=none,short,dom,l2;y=y0,y1|n=e,i;w=emp;q=l3;y=y0", ["emp-app", "adult"]),
+    ("n=w;w=emp;q=none,short,dom,l2;y=y0,y1|n=w;w=emp;q=l3;y=y0", ["emp-app", "adult-wales"]),
     ("n=e;w=emp;m=homes", ["adult-dom", "emp-app"]),
     ("n=e;m=homes", ["adult-dom"]),
     ("n=e,i;w=emp", ["adult", "emp-app"]),
@@ -889,6 +907,7 @@ def answer(a):
 
 def lines(items, a=None):
     """The lines of a list that this person sees (all of them when `a` is None)."""
+    items = [items] if isinstance(items, str) else items
     return [t for c, t in ((x if isinstance(x, tuple) else ("", x)) for x in items) if a is None or match(c, a)]
 
 
@@ -904,7 +923,64 @@ def everybody():
 
 
 # ---------- checks ----------
-PARTS = ("gap", "next", "why", "more", "exams", "costs")
+SHORT, FOLDED = ("one", "gap", "next"), ("why", "more", "exams", "costs")
+PARTS = SHORT + FOLDED
+# An answer that says this has no app box under it: nobody is told "do not pay yet" and sold something in the same breath.
+HOLD = re.compile(r"[Dd]o not pay|[Bb]efore you pay (any|the|for)")
+# The visible next step never starts with something that costs money: a free step stands before it in the same line.
+COSTS = re.compile(r"\b(order|buy|book|pay|enrol|apply for (the )?(card|statement)|renew)\b", re.I)
+FREE = re.compile(r"\b(fill in|check|find|ask|search|look|read|send this question|keep working|carry on|do not|finish)\b", re.I)
+# Folded lines that people could decide by. Each one that a person has in a fold needs these words in the part that this person sees
+# without opening anything. A folded line with a warning word (WARNS) that is not here and not in PLAIN stops the build: decide which it is.
+WARNS = re.compile(r"\b(first|before|do not|does not|not|cannot|only|without|until|unless|under|or over|no)\b", re.I)
+VISIBLE = [
+    ("cannot qualify without real work", "need the job before you can start"),
+    ("on its own it gives no recognised", "No course on its own"),
+    ("so your units come first|before you book", "decides which"),
+    ("NET checks your certificate", "decides which"),
+    ("only on the Domestic list|^Not enough: City", "some do not"),
+    ("^Older work does not count", "after you registered"),
+    ("but not the Level 2", "no listed Level 2"),
+    ("card covers homes only", "covers homes only"),
+    ("unlikely to finish", "wide enough"),
+    ("evidence has to come from current work", "needs work you are doing now"),
+    ("Evidence cannot", "evidence has to come from work in the UK"),
+    ("not an apprenticeship, so it may", "earlier electrical apprenticeship"),
+    ("^Application: £300", "not given back"),
+    ("^College: £1,000", "£1,888"),
+    ("Do not pay for a second one", "finish the scheme you are on"),
+    ("^Do not pay for a course sold", "before you pay"),
+]
+PLAIN = [   # read one by one on 26/12/2026: a detail, a reason, or something that comes after the next step
+    "^ECS HS&E assessment:",
+    "^BS 7671",
+    "^Later: BS 7671",
+    "do not pay for the training",
+    "apprentices can be any age",
+    "^About four years for",
+    "^Only homes\\? England",
+    "^As a mate you may",
+    "not written for the domestic version",
+    "^The units",
+    "^The AM2P or AM2PD",
+    "^An apprentice has to be employed",
+    "^No employer will take you",
+    "^The FICA has its own",
+    "^The apprenticeship is the first route",
+    "^Started on or after",
+    "^The AM2(E|ED \\(homes\\)|): |^The AM2ED \\(homes\\), if|^The AM2E, if",
+    "^Fresh evidence",
+    "^There is an entry test",
+    "^The Level 2 has its own",
+    "^The adult Level 3 \\(5357-43\\) needs",
+    "support role \\(AQP\\)",
+    "^The entry assessment",
+    "^Ask SECTT if your qualification",
+    "^22 or over, with 12 months",
+    "^Before the FICA",
+    "^On CEC you also need",
+    "^The SJIB rule says",
+]
 NATION = {"e": "England", "w": "Wales", "i": "Northern Ireland", "s": "Scotland"}
 
 
@@ -934,10 +1010,10 @@ def check(say=print):
         cond_ok(q[3], q[0])
     for k, c in CARDS.items():
         for part in PARTS:
-            for x in c[part]:
+            for x in [c[part]] if isinstance(c[part], str) else c[part]:
                 if isinstance(x, tuple):
                     cond_ok(x[0], f"{k}.{part}")
-        for t in [c["one"]] + lines(c["gap"]) + lines(c["next"]):   # the short part has to stay short
+        for t in [t for p in SHORT for t in lines(c[p])]:   # the short part has to stay short
             if len(plain(t).split()) > 34:
                 no(f"{k}: {len(plain(t).split())} words in one line of the short answer: {plain(t)[:60]}")
         for f in c["facts"]:
@@ -986,9 +1062,30 @@ def check(say=print):
             for part in PARTS:
                 if not lines(c[part], a):
                     no(f"{who}: card {k} shows nothing under {part}")
-            for part in ("gap", "next"):
+            for part in SHORT:
                 if len(lines(c[part], a)) != 1:
                     no(f"{who}: card {k} gives {len(lines(c[part], a))} lines under {part}")
+            # what is seen without opening a fold: no cost before a free step, and every warning that people decide by
+            seen_, step = plain(" ".join([c["name"]] + [t for p in SHORT for t in lines(c[p], a)])), plain(" ".join(lines(c["next"], a)))
+            m = COSTS.search(step)
+            if m and not FREE.search(step[:m.start()]):
+                no(f"{who}: card {k}, the next step costs money and nothing free stands before it: {step}")
+            for t in [plain(t) for p in FOLDED for t in lines(c[p], a)]:
+                need = [v for f, v in VISIBLE if re.search(f, t)]
+                if any(not re.search(v, seen_) for v in need):
+                    no(f"{who}: card {k}, only in a fold: {t}")
+                if WARNS.search(t) and not need and not any(re.search(f, t) for f in PLAIN):
+                    no(f"card {k}: a folded line with a warning word, not in VISIBLE or PLAIN: {t}")
+            if k == got[0] and a["n"] == "e" and a.get("w") == "school" and "T Level? Finish it first" not in step:
+                no(f"{who}: card {k} does not tell a T Level student to finish first")
+            if k == "abroad" and "order the statement" in step and not (working and own and kind != "narrow" and years in (("y3", "y5", "y10") if kind == "homes" else ("y5", "y10"))):
+                no(f"{who}: told to order the Ecctis statement without UK work, own work or the years")
+            if k in ("ewa-inst", "ewa-dom", "entry-test", "level2", "cert-check", "returner") and YEARS not in seen_:
+                no(f"{who}: card {k} does not say that years as a mate do not count")
+            if kind == "homes" and k in ("ewa-dom", "level2", "cert-check", "entry-test") and "covers homes only" not in seen_:
+                no(f"{who}: card {k} does not say that the card covers homes only")
+            if k == "qualified" and "Domestic Electrician card" not in seen_:
+                no(f"{who}: qualified for homes only, and not told")
             # what must never be said to the wrong person
             scot = a["n"] == "s"
             if k.startswith("s-") != scot and k not in ("stopped", "apprentice"):
@@ -1018,7 +1115,7 @@ def check(say=print):
                 no(f"{who}: CEC without a job, 3 years and something to credit")
             if k in ("nvq", "nvq-wales") and a["r"] != "nvq":
                 no(f"{who}: a closed NVQ offered to a new starter")
-            shown = " ".join(" ".join(lines(c[p], a)) for p in PARTS)
+            shown = " ".join(" ".join(lines(c[p], a)) for p in PARTS if p != "one")
             if scot and re.search(r"AM2[A-Z]*\b", shown) and k not in ("s-ask", "s-qualified"):
                 no(f"{who}: card {k} names an AM2 in Scotland")
         # the strongest true claim must win: enough years, a listed Level 2 and the right work now always means the EWA outside Scotland
@@ -1054,11 +1151,13 @@ WHO = {"n": NATION,
 
 def who(cond):
     """"Self-employed: " in front of a line that is not for everybody."""
+    if "|" in cond:
+        return " ".join(who(c) for c in cond.split("|")).replace(":</strong> <strong", "</strong> or <strong")
     out = []
     for p in filter(None, cond.split(";")):
         k, _, vs = p.partition("=")
         if k.endswith("!"):
-            out.append("Not only homes")
+            out.append({"homes": "Not only homes", "helper": "Everybody else"}[vs])
             continue
         words = [WHO[k][v] for v in vs.split(",")] if vs not in WHO[k] else [WHO[k][vs]]
         out.append(", ".join(words) if k == "n" else ", or ".join([words[0]] + [w if w.startswith(("Level", "EWA")) else w[0].lower() + w[1:] for w in words[1:]]))
@@ -1070,7 +1169,9 @@ def cond_attr(c):
 
 
 def items_html(tag, items, cls="", head=""):
-    return "".join(f'<{tag}{cls}{cond_attr(c)}>{head}{who(c)}{t}</{tag}>' for c, t in ((x if isinstance(x, tuple) else ("", x)) for x in items))
+    items = [items] if isinstance(items, str) else items
+    hold = lambda t: " data-hold" if tag == "p" and HOLD.search(t) else ""
+    return "".join(f'<{tag}{cls}{cond_attr(c)}{hold(t)}>{head}{who(c)}{t}</{tag}>' for c, t in ((x if isinstance(x, tuple) else ("", x)) for x in items))
 
 
 def card_html(k):
@@ -1085,7 +1186,7 @@ def card_html(k):
 <section class="rc" id="{k}" data-exam="{c['exam']}">
 <p class="rc-tag {c['kind']}">{"Not clear yet: ask first" if c["kind"] == "ask" else "Fits what you told us"}</p>
 <h3 class="rc-name">{c['name']}</h3>
-<p class="rc-one">{c['one']}</p>
+{items_html("p", c["one"], ' class="rc-one"')}
 {items_html("p", c["gap"], ' class="rc-gap"', "<strong>Missing:</strong> ")}
 {items_html("p", c["next"], ' class="rc-next"', "<strong>Next step:</strong> ")}
 {q}<div class="rc-f"><h4>Why, and what else it needs</h4><ul class="rc-why">{items_html("li", c["why"])}{items_html("li", c["more"])}</ul></div>
@@ -1157,6 +1258,7 @@ button.btn:focus-visible,#rc-text:focus-visible,.rc-f>summary:focus-visible{outl
 .rc h4{font-size:1rem;line-height:1.35;margin:16px 0 4px}
 .rc ul{padding-left:20px;margin:4px 0}
 .rc-one{margin:0 0 10px}
+.rc-note{margin:12px 0;font-size:.9375rem;color:var(--muted)}
 .rc-gap,.rc-next{margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--warnbg)}
 .rc-next{background:var(--chip)}
 .rc-ask{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:12px 0}
@@ -1196,7 +1298,7 @@ def as_text(a, facts=False):
     out = []
     for i, k in enumerate(answer(a)):
         c = CARDS[k]
-        head = f"{plain(c['name'])}. {plain(c['one'])}"
+        head = f"{plain(c['name'])}. {plain(lines(c['one'], a)[0])}"
         short = [f"Missing: {plain(lines(c['gap'], a)[0])}", f"Next step: {plain(lines(c['next'], a)[0])}"]
         if "ask" in c:
             short.append(f"Question to send to {c['ask'][0][0]}: {plain(c['ask'][1])}")

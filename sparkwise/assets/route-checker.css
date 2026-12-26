@@ -24,6 +24,7 @@ button.btn:focus-visible,#rc-text:focus-visible,.rc-f>summary:focus-visible{outl
 .rc h4{font-size:1rem;line-height:1.35;margin:16px 0 4px}
 .rc ul{padding-left:20px;margin:4px 0}
 .rc-one{margin:0 0 10px}
+.rc-note{margin:12px 0;font-size:.9375rem;color:var(--muted)}
 .rc-gap,.rc-next{margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--warnbg)}
 .rc-next{background:var(--chip)}
 .rc-ask{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:12px 0}

@@ -10,7 +10,7 @@
   var sets = Array.from(form.querySelectorAll('fieldset'));
   var more = form.querySelector('.rc-more'), go = form.querySelector('[type=submit]'), back = d.getElementById('rc-back');
   var slot = d.getElementById('rc-slot'), head = box.querySelector('h2'), area = d.getElementById('rc-text'), send = d.getElementById('rc-send');
-  var say = d.createElement('span'), a = {}, cur = sets[0], byPointer = false;
+  var say = d.createElement('span'), note = d.createElement('p'), a = {}, cur = sets[0], byPointer = false;
 
   // The same few lines as match() in tools/route_checker.py: "A|B" one of them holds, "x;y" both do, "m!=homes" is anything but homes.
   function match(cond, a) {
@@ -85,7 +85,7 @@
       words(c.querySelector('.rc-gap')) + '\n' + words(c.querySelector('.rc-next')),
       q && words(q.lastElementChild).replace(/\.$/, ':') + '\n' + words(q.firstElementChild),
       'Check it here:\n' + Array.from(c.querySelectorAll('.rc-src a')).map(function (x) { return '- ' + words(x) + ': ' + x.href; }).join('\n'),
-      box.getAttribute('data-note')].filter(Boolean).join('\n\n');
+      box.getAttribute('data-note') + ' ' + box.getAttribute('data-read')].filter(Boolean).join('\n\n');
   }
 
   function show() {
@@ -101,10 +101,13 @@
     });
     // The label is the same for everybody: the counter notes the label of a fold that is opened, and it must not learn the answer.
     if (ids.length > 1) c.append(fold('Another route that may fit', ids.slice(1).map(route)));
+    note.textContent = box.getAttribute('data-note');
+    note.className = 'rc-note';
     app = box.querySelector('[data-app="' + c.getAttribute('data-exam') + '"]');
     slot.textContent = '';
-    slot.append(c, send);
-    if (app) slot.append(app.firstElementChild.cloneNode(true));
+    slot.append(c, note, send);
+    // Nothing is offered under an answer that says "do not pay yet".
+    if (app && !c.querySelector('.rc-main > [data-hold]')) slot.append(app.firstElementChild.cloneNode(true));
     tell('');
     form.hidden = true;
     box.hidden = false;
