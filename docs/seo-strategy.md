@@ -112,7 +112,7 @@ impressions and no click at 38.6; Bluebell 131). Once a month that day is Burner
 | 7 | after the readings of 13/01 | Mock 1 of 2922 and 2923 on the solar exam page, of 2391-50 on `/inspection-testing-exam-2391/` | solar exam page 3 impressions ever; "2391 mock exam" 69 | Only if the 23/12 pages moved |
 | 9 | after the readings of 13/01, on a HiVis day | HiVis `/citb-mock-test/`: a longer mock near the top in place of the 10 questions, never more than the app gives free (check that first) | read 25/12: page 31 impressions at 69; "health safety and environment test", "hs&e test", "h&s test" 41 to 69 impressions each at 40 to 61; no HiVis click yet | Only if the 23/12 mock pages moved; hard competition |
 | 10 | after the reading of 13/01 | AM2 pass mark wording on `/am2-online-test/`, `/am2-mock-exam/`, `/electrician-exams-guide/all-exams/`: say it as `/am2-knowledge-test/` does since 26/12 | an older NET page (`/am2s-section-e-assessment-of-applied-knowledge/`, last changed 2020) gives 21 of 30 for the AM2S; NET's current pages and manuals give none | Small, but true everywhere |
-| 11 | page by page, after its reading | Name the AM2P and AM2SN v1 where a list still stops at "AM2, AM2S and AM2E". `/am2-practical/` after 29/12 (a separate app: never say it covers these two); `/` after 03/01 (exam tile, exam list, FAQ); `/electrician-exams-guide/` after 04/01 (link list; its AM2S v1 sentence is for England); `/am2-mock-exam/` after 13/01 (two FAQ answers); the h2 and contents line of `/am2-knowledge-test/` after 16/01 and of `/am2-online-test/`; the `what=` of the `am2` pack in `tools/build.py` (the closing box on every AM2 page) after 16/01; "Level 3 with the AM2" in the description of `/electrician-exams-guide/new-to-electrical-work/` | the other lists were done on 26/12; `/am2-knowledge-test/#format` and `#am2p` explain both versions | True everywhere; first searches for "am2p" and "am2sn" |
+| 11 | page by page, after its reading | Name the AM2P and AM2SN v1 where a list still stops at "AM2, AM2S and AM2E". `/am2-practical/` after 29/12 (a separate app: never say it covers these two); `/` after 03/01 (exam tile, FAQ); `/electrician-exams-guide/` after 04/01 (link list; its AM2S v1 sentence is for England); `/am2-mock-exam/` after 13/01 (two FAQ answers); the h2 and contents line of `/am2-knowledge-test/` after 16/01 and of `/am2-online-test/`; the `what=` of the `am2` pack in `tools/build.py` (the closing box on every AM2 page) after 16/01; "Level 3 with the AM2" in the description of `/electrician-exams-guide/new-to-electrical-work/` | the other lists were done on 26/12; `/am2-knowledge-test/#format` and `#am2p` explain both versions | True everywhere; first searches for "am2p" and "am2sn" |
 | 12 | after the reading of 29/12 | `/am2-practical/`: one line with a link to `/am2-fault-finding/` ("AM2 fault finding practice"), beside its fault finding section; then `/am2-mock-exam/` (13/01) and `/am2-knowledge-test/` (16/01) | the trainer is new (26/12) and is linked only from the pages that were not frozen | Small, but its nearest neighbour |
 | 8 | when a primary source is found | "Is RCD protection a legal requirement?" on `/rcd-protection/` (HSE's standards page does not say; try the HSR25 memorandum) | asked in searches | Small |
 
@@ -142,7 +142,7 @@ title only** (impressions or CTR fell at the same position).
 | 14/01 | `/ecs-electrical-safety-unit/` Mock 1, title and h1 (23/12) | "ecs electrical safety unit assessment mock test" (55), "esu test" (63), page 80 impressions at 33.8 with 2 clicks; Vantage: `mock_answer`, presses `after-mock` against `top` |
 | 16/01 | `/ecs-hse-mock-test/` Mock 1, title and h1 (26/12) | before, 13 to 24/12: page 1 / 65 / 51.2; "ecs mock test" 55.5, "ecs practice test" 72, "ecs test questions" 80 (1 to 3 impressions each); Vantage: `mock_answer`, presses `after-mock` against `top-mock` |
 | 16/01 | `/ewa-entry-test/` (26/12, owner's order): Mock 1 with a score for each part, PDF, who sits it, before and after, new description; title and h1 as they were | before, 28d to 24/12: "ewa entry test questions and answers pdf" 4.3, page 9.6; Vantage: `mock_answer`, visits with `utm_source=sheet-pdf`, presses `after-mock`. **Made short the same evening:** 5,562 visible words to about 330, one question at a time (`click` to `#mm1-qN` shows how far people get), no button row at the top any more, so compare all presses per visit, not `top`. If the page falls under position 15 for its searches while others hold, open the folds with the questions again first |
-| 16/01 | answer sections of 26/12: `/experienced-worker-assessment/` (`#is-there-a-test`, `#evidence`), `/am2-knowledge-test/` (`#pass-rate`, `#am2p`), `/inspection-testing-exam-2391/` (`#how-hard`, `#am2-or-2391`, `#new-tester`, `#after-a-fail`), `/18th-edition-exam/` (`#how-hard`), `/electrician-exams-guide/new-to-electrical-work/` (`#career-change`) | "experience worker test" (29), "am2 pass rate", "how hard is the 2391", "how hard is the 18th edition exam", "am2p": shown at all? |
+| 16/01 | answer sections of 26/12: `/experienced-worker-assessment/` (`#is-there-a-test`, `#evidence`), `/am2-knowledge-test/` (`#pass-rate`, `#am2p`), `/inspection-testing-exam-2391/` (`#how-hard`, `#am2-or-2391`, `#new-tester`, `#after-a-fail`), `/18th-edition-exam/` (`#how-hard`; page short since 26/12 evening, this section still open on it), `/electrician-exams-guide/new-to-electrical-work/` (`#career-change`) | "experience worker test" (29), "am2 pass rate", "how hard is the 2391", "how hard is the 18th edition exam", "am2p": shown at all? |
 | 16/01 | `/am2-fault-finding/` (new, released 26/12, owner's order: tools people pass on) | indexed? "am2 fault finding", "am2 fault finding practice"; Vantage: visits with no search referrer, `click` to `#fault-N`, presses on "Name the fault", "Check my answer to fault N", "Copy result" and "Share" and to `wa.me`. Rebuilt short the same evening (one step at a time), so the long version has no reading of its own |
 | 14 days after its crawl | `/practice/ecs-hse/manual-handling/` title 12/12 | last crawl was 29/11; indexing requested 26/12; no impression since 12/12 |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
@@ -227,6 +227,12 @@ pages send visitors only to the Play listing. What it means on the site (built 1
 
 ## Sparkwise page pattern: short pages, the tool or the answer first (owner 26/12/2026)
 
+> **In the hands of the page pattern agent from 26/12/2026: do not edit these Sparkwise pages or their template parts in a daily run.**
+> Every Sparkwise page and `sw_layout()`, `sw_short()`, `sparkwise_practice()`, `minimock()` in `tools/build.py`, until this box is gone. Readings
+> are taken as planned and written down; a change that a reading asks for goes into the Backlog. Free for the daily run: the other
+> brands, and four Sparkwise pages that wait for their reading before they are shortened: `/rcd-protection/` (27/12), `/amendment-4/` (28/12),
+> `/electrician-exams-guide/` (04/01), `/am2-mock-exam/` (13/01).
+
 Owner 26/12/2026, after `/am2-fault-finding/`: "aşırı metin ağırlıklı ve çok uzun bir sayfa ... biz genel olarak ayarı kaçırdık bence bu
 web sayfalarında her yerden bilgi fışkırıyor" (far too much text, on the whole site). This replaces the long pattern of 14/12/2026; his
 two points of that day stay: sparkwiseapp.co.uk is the storefront, and the design works for conversion.
@@ -247,20 +253,24 @@ two points of that day stay: sparkwiseapp.co.uk is the storefront, and the desig
 6. **Strengthening a page means a better first screen, a clearer answer or a better tool, not more paragraphs.** Whoever adds a
    sentence takes one out. A run that makes a page longer than it was has done the job wrong.
 
+The owner saw the first two pages and approved the style for all Sparkwise pages (26/12/2026: "böyle güzel, diğer sayfaları da aynı
+şekilde kısalt").
+
 **How:** `layout: tool` or `layout: info` in the page's meta switches the short layout on (`sw_short()`, `SW_SHORT_CSS`, the limits
-in `tools/page_words.py`). A mock on such a page takes `steps=1`: one question at a time, still without a script. Models:
+in `tools/page_words.py`). With `open: id,id` the build does most of the work (`sw_short_src()`): the named h2 sections stay visible, every
+other section becomes a fold with its own heading, id and words, and the old panel's button row, the contents box, the closing card and all offers but the
+first go; the lead is cut to one sentence by hand. A mock on such a page takes `steps=1`: one question at a time, still without a script. Models:
 `/am2-fault-finding/` (a tool with a script) and `/ewa-entry-test/` (a mock and a search winner). `python3 tools/page_words.py`
 lists every page with its visible and total words, longest first. A page without `layout:` keeps the old template until its turn.
 
-**Rollout, one page at a time, most visited and longest first** (words visible on 26/12/2026; a page with a reading due is changed after
-the reading, or the change is written into that reading's row): `/` (2,736; its own order, below, must get shorter too),
-`/experienced-worker-assessment/` (2,737), `/18th-edition-exam/` (3,026), `/amendment-4/` (3,053), `/rcd-protection/` (2,725),
-`/inspection-testing-exam-2391/` (4,556), `/18th-edition-exam-questions/` (4,811), `/am2-knowledge-test/` (4,161),
-`/ecs-hse-mock-test/`, `/ecs-electrical-safety-unit/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` and the other mock pages (`steps=1`), then the
-topic guides, then the 31 practice pages (one template: `sparkwise_practice()`, one question at a time). **Shared template, once the first
-five have moved:** `sw_layout()` puts the top panel, the contents box and the long notice before the answer on every page without
-`layout:`; the header pitch shows the same two buttons a second time; `after_sample()`, `sw_nudge()`, `appcta` and `<!--cta-->` can put
-five offers on one page. Turn those off in the template when the last long page is gone, not before.
+**Rollout in batches of about ten similar pages**, each compared, released and logged by itself (docs/seo-log.md) before the next:
+the guides and topic pages, the mocks (`steps=1`), the 31 practice pages (one template), the course and exam pages, then FAQ, about,
+privacy and terms (their legal content stays readable). `python3 tools/page_words.py` shows what is left (no "short" beside it).
+**Compare before a release:** `python3 tools/page_words.py lost <page>/ [more/]` lists the source links, figures and rules that the live page has and
+the new one no longer has; read it, and put back what people decide by. A corrected fact never comes back in its old form: the live text
+is the truth, not an older draft. A page with a reading due keeps title, description, h1 and URL, and the date of its short version is
+in the log, so that the reading can be read with it. When the last long page is gone, take the panel, the contents box, the long
+notice, `after_sample()`, `sw_nudge()` and the header pitch out of the template.
 
 **Still valid from 14/12/2026** (pages without `layout:`, and the parts both kinds share):
 - **The browser button** ("Start in your browser", `btn web`, brand yellow, arrow) is the first of the two routes: it works for every
@@ -277,17 +287,14 @@ five offers on one page. Turn those off in the template when the last long page 
   `:has()` the answer is simply open. The counter sends `question_reveal` once per question when its answer appears,
   either way. Other brands keep the old cards.
 - **After-questions and closing cards** (`.aq`, `.cta`) are dark brand bands: the moment a visitor has tried questions.
-- **Home order:** hero (benefit headline, the proof line: question count, real-format timed mocks, Amendment 4; the two
-  buttons; "Free to try · No account · Nothing to install in the browser"; the home screenshot) → "Which exam are you
-  sitting?" tiles (to each exam's page: the browser app cannot open on one exam by link, it always starts with onboarding)
-  → How it works (3 steps, screenshots) → Prices (four cards, each with a button and a Play link; All exams marked "Best
-  value per exam", true at £24.99 for 12 exams; the terms line, seller, terms of sale and refunds under the cards; the
-  full free and unlock lists in a details block) → features → the 12 exams → 18th Edition vs ECS table → Who makes
-  Sparkwise → guides → common questions → closing card → legal. (The "What is new in 1.3.0" block left the home page on
-  20/12/2026: release notes do not help a visitor decide; its features sit in "Also in the app".)
-- **New positions** (Play referrer and browser tags): home `plan-free`, `plan-18th-ecs`, `plan-one`, `plan-all`,
-  `how-it-works`; practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
-  `after-questions`, `home-screens`, `new-exams` and the rest are unchanged.
+- **Home order (short since 26/12/2026):** hero (headline, one proof sentence, the two buttons, one line with the free start, the devices and
+  "1 year from £7.99, it does not renew"; the screenshot from tablet width up) → "Which exam are you sitting?" tiles → Prices (one
+  table of four rows, the terms line, the two buttons) → Who makes Sparkwise with the notice → folds: what each unlock includes with how you pay, seller, terms of
+  sale and refunds; what's in the app; 18th Edition and ECS HS&E compared; guides; common questions and support (`#support`); privacy,
+  terms and purchases.
+- **New positions** (Play referrer and browser tags): home `plan-free` (`plan-18th-ecs`, `plan-one`, `plan-all`,
+  `how-it-works`, `home-screens`, `new-exams` ended on 26/12/2026); practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
+  `after-questions` and the rest are unchanged.
 - **Measured without work (22/12/2026).** The counter names the area of every click from the page structure (`nav.main`
   menu, `.crumb` breadcrumb, `.toc` contents, `.tiles` and `.exam-go` exam chooser, `.plan` price card, `.sticky`,
   `.appcta`, `.cta` closing card, `.nudge`, `.links`, `.faq-q`/`.faq-a`, `details`, `table`, `footer`, the header

@@ -271,13 +271,14 @@ code.copy{display:block;font-size:.875rem;line-height:1.5}.tutors{border-top:1px
 @media (min-width:900px){.features.duo{max-width:none;grid-template-columns:1fr 1fr;gap:28px 36px}.duo .feature{grid-template-columns:190px 1fr;gap:22px;align-items:start;margin:8px 0}.duo .feature .shot{width:190px}.duo .feature h3{margin-top:14px}}
 .short h1{margin:0 0 6px}.short .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 10px}.short h2{margin:28px 0 6px}
 .short .notice{margin:16px 0}
+.prices td:first-child{width:38%;font-size:1.0625rem}
 .folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}
 .fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}
 .fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}
 @media screen{.next:not([open])+*{display:none}}
 @media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}
-@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}}
+@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short.home .hero{padding-bottom:16px}}
 .mm-one{margin:14px 0 24px}.mm-one .mm-head h2{font-size:1.1875rem;margin:0}.mm-one .mm-head p{margin:2px 0 0}.mm-one .mm-start{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
 .mm-one .mm-end{margin-top:4px}.mm-one .mm-end h3{margin-top:0}.mm-part{display:none}.mm-one .mq{margin-bottom:12px;scroll-margin-top:64px}.mm-one .mm-end{scroll-margin-top:64px}
 .mm-nx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:14px 0 0}.mm-nx .so{padding:10px 0}

@@ -1,24 +1,24 @@
 <!--meta
 title: Sparkwise: Electrical Exam Practice App, 18th Edition, ECS
 description: Sparkwise is a free-to-try electrical exam app: practise 18th Edition 2382-26, ECS HS&E, 2391, AM2 and EWA in your browser or on Android. No account needed.
-updated: 2026-12-22
+updated: 2026-12-26
 nav: home
+layout: info
+open: choose,free-pro,about
 sticky: Free to try · 1 year from £7.99
 -->
 <!--hero-->
 <div>
 <p class="kicker">For UK electricians and apprentices · {{count:exams}} exams</p>
 <h1>Get exam-ready for the 18th Edition, ECS HS&amp;E and more UK electrician exams</h1>
-<p class="lead">Sparkwise is an electrical exam practice app: {{count:all}} original questions and timed mock exams in the real format, with every answer explained. Updated for BS 7671 Amendment 4 (A4:2026).</p>
+<p class="lead">Sparkwise is an electrical exam practice app: {{count:all}} original questions and timed mock exams in the real format, with every answer explained, updated for BS 7671 Amendment 4.</p>
 <p class="actions"><a class="btn play" href="~play:hero">Start free: Sparkwise on Google Play</a></p>
-<p class="micro">Free to try · No account · Nothing to install in the browser</p>
-<p class="facts">The browser version runs on an iPhone, iPad, computer or Android phone. Unlock your exam for 1 year from £7.99, the same price in the browser and on Google Play.</p>
+<p class="micro">Free to try, no account. The browser version runs on an iPhone, iPad, computer or Android phone. 1 year from £7.99, it does not renew.</p>
 </div>
-<!--shot:01-home:eager-->
+<!--shot:01-home-->
 <!--/hero-->
 
 <h2 id="choose">Which exam are you sitting?</h2>
-<p class="muted">Pick yours to try free questions on this site, then practise every question in Sparkwise.</p>
 <ul class="tiles">
 <li class="main"><a href="~/18th-edition-exam-questions/"><strong>18th Edition</strong><span>2382-26, A4:2026 · {{count:bs7671}} questions</span></a></li>
 <li class="main"><a href="~/ecs-hse-mock-test/"><strong>ECS HS&amp;E</strong><span>ECS card test · {{count:ecs-hse}} questions</span></a></li>
@@ -31,141 +31,46 @@ sticky: Free to try · 1 year from £7.99
 <li><a href="~/solar-pv-battery-exam-2922-2923/"><strong>Solar PV + battery</strong><span>2922-34 and 2923-34 · {{count:cg2922|cg2923}} questions</span></a></li>
 <li><a href="~/exams/"><strong>Not sure?</strong><span>Compare all {{count:exams}} exams</span></a></li>
 </ul>
-<!--am2box-->
-
-<h2 id="how">How it works</h2>
-<ol class="steps">
-<li><strong>Start free, today.</strong> Open Sparkwise in your browser, or install it from Google Play. No account and no card.</li>
-<li><strong>Practise, then time yourself.</strong> Questions by topic, each with the answer explained and where to look, then full mock exams at the real length.</li>
-<li><strong>Unlock your exam when you are ready.</strong> 1 year of access from £7.99. One payment; it does not renew.</li>
-</ol>
-<!--shots:03-mock,04-question,05-worked-->
-<p class="actions"><a class="btn play" href="~play:how-it-works">Start free: Sparkwise on Google Play</a></p>
+<p>Sitting the AM2 practical too? There is a separate app for it: <a href="~/am2-practical/">AM2 practical in 3D</a><!--am2:none--> <span class="muted">(coming soon)</span><!--/am2:none-->.</p>
 
 <h2 id="free-pro">Prices: free to try, then 1 year of access</h2>
-<p>Start free and judge the questions first. When you are ready, unlock the exam you are sitting, or every exam.</p>
-<div class="plans">
-<div class="plan">
-<h3>Free</h3>
-<p class="price">£0</p>
-<ul>
-<li>Two full topics in every exam</li>
-<li>Three questions in every other topic</li>
-<li>One full mock and one short mock for each exam</li>
-</ul>
-<p class="go"><a class="btn web" href="~web:plan-free">Start free in your browser</a><span class="small">or <a href="~play:plan-free">get it on Google Play</a></span></p>
-</div>
-<div class="plan">
-<h3>18th Edition + ECS HS&amp;E</h3>
-<p class="price">{{price:pro}} <small>for 1 year</small></p>
-<ul>
-<li>All {{count:bs7671+ecs-hse}} questions for both exams</li>
-<li>Every mock exam and worked solution</li>
-<li>Every Find it fast drill and the Amendment 4 hub</li>
-</ul>
-<p class="go"><a class="btn web" href="~web:plan-18th-ecs">Start in your browser</a><span class="small">or <a href="~play:plan-18th-ecs">get it on Google Play</a></span></p>
-</div>
-<div class="plan">
-<h3>One other exam</h3>
-<p class="price">£7.99 <small>or £9.99, for 1 year</small></p>
-<ul>
-<li>Every question and mock for that exam</li>
-<li><a href="~/pat-testing-exam-2377/">PAT 2377</a>, <a href="~/ev-charging-exam-2921/">EV 2921-34</a>, <a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a>, <a href="~/ewa-entry-test/">EWA entry test</a>, <a href="~/solar-pv-battery-exam-2922-2923/">solar PV + battery storage</a>: £7.99</li>
-<li><a href="~/inspection-testing-exam-2391/">2391-52, 2391-50 and 2391-51</a>, <a href="~/am2-knowledge-test/">AM2 knowledge test</a>: £9.99</li>
-</ul>
-<p class="go"><a class="btn web" href="~web:plan-one">Start in your browser</a><span class="small">or <a href="~play:plan-one">get it on Google Play</a></span></p>
-</div>
-<div class="plan pro">
-<p class="badge">Best value per exam</p>
-<h3>All exams</h3>
-<p class="price">{{price:all}} <small>for 1 year</small></p>
-<ul>
-<li>All {{count:exams}} exams and all {{count:all}} questions</li>
-<li>Any exam added during your year, at no extra cost</li>
-</ul>
-<p class="go"><a class="btn web" href="~web:plan-all">Start in your browser</a><span class="small">or <a href="~play:plan-all">get it on Google Play</a></span></p>
-</div>
-</div>
-<p class="terms-line"><strong>One payment. Access for 12 months from the day you buy. It does not renew.</strong> You start free and unlock inside Sparkwise when you are ready, at the same price in your browser and on Google Play. In the browser you pay on Stripe's payment page by card, or by Apple Pay or Google Pay where your device offers them, sold by Granta Intella Ltd (<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">terms of sale</a>; refunds: <a href="mailto:hello@grantaintella.com">hello@grantaintella.com</a>). A purchase unlocks the version you buy it in.</p>
-<details>
-<summary>Exactly what is free, and what each unlock includes</summary>
-<p>The free version is meant to be genuinely useful, so you can judge the questions before you pay anything. When you are ready, buy 1 year of access to the exam you are sitting, or to every exam. One payment. Access for 12 months from the day you buy. It does not renew: if you need another year, you buy it again.</p>
+<table class="prices">
+<tbody>
+<tr><td><strong>Free</strong><br>£0</td><td>In each exam: two full topics, three questions in every other topic, one full mock and one short mock</td></tr>
+<tr><td><strong>18th Edition + ECS&nbsp;HS&amp;E</strong><br>{{price:pro}}</td><td>All {{count:bs7671+ecs-hse}} questions, every mock and worked solution for both exams</td></tr>
+<tr><td><strong>One other exam</strong><br>£7.99 or £9.99</td><td>Every question and mock for that exam</td></tr>
+<tr><td><strong>All {{count:exams}} exams</strong><br>{{price:all}}</td><td>All {{count:all}} questions, and any exam added during your year</td></tr>
+</tbody>
+</table>
+<p class="terms-line"><strong>One payment. Access for 12 months from the day you buy. It does not renew.</strong> Same price in your browser and on Google Play; a purchase unlocks the version you buy it in.</p>
+<p class="actions"><a class="btn play" href="~play:plan-free">Start free: Sparkwise on Google Play</a></p>
+
+<h2 id="about">Who makes Sparkwise</h2>
+<p>Kodfu Bilisim, a small independent developer (<a href="~/about/">more about Sparkwise</a>). The questions are our own practice questions, not the real exam questions. The iPhone app is not available yet, and other products called SparkWise are not connected with this one.</p>
+<!--notice-->
+
+<h2 id="unlocks">What each unlock includes, how you pay, and refunds</h2>
 <ul class="plain">
 <li><strong>Free:</strong> two full topics in each exam (scope, object and fundamental principles and inspection and testing for the 18th Edition, general health and safety and electrotechnical safety for the ECS HS&amp;E); three questions in every other topic ({{free:bs7671}} 18th Edition and {{free:ecs-hse}} ECS HS&amp;E questions free in all); one full mock and one short mock for each exam; one Find it fast round in each open-book exam; the maximum Z<sub>s</sub> calculator and exam-day checklists; the first Amendment 4 changes.</li>
-<li><strong>18th Edition + ECS HS&amp;E, {{price:pro}} for 1 year:</strong> all {{count:bs7671+ecs-hse}} questions in every topic, for both exams; every numbered mock, random mocks and short mocks; every worked solution and every Find it fast drill; every change in the Amendment 4 hub. 1 year of access; it does not renew.</li>
-<li><strong>One other exam, £7.99 or £9.99 for 1 year:</strong> every question and mock for that exam.</li>
-<li><strong>All exams, {{price:all}} for 1 year:</strong> all {{count:exams}} exams and all {{count:all}} questions, and any exam added during your year, at no extra cost. 1 year of access; it does not renew.</li>
+<li><strong>18th Edition + ECS HS&amp;E, {{price:pro}} for 1 year:</strong> all {{count:bs7671+ecs-hse}} questions in every topic, for both exams; every numbered mock, random mocks and short mocks; every worked solution and every Find it fast drill; every change in the Amendment 4 hub.</li>
+<li><strong>One other exam for 1 year, £7.99:</strong> <a href="~/pat-testing-exam-2377/">PAT 2377</a>, <a href="~/ev-charging-exam-2921/">EV 2921-34</a>, <a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit</a>, <a href="~/ewa-entry-test/">EWA entry test</a>, <a href="~/solar-pv-battery-exam-2922-2923/">solar PV + battery storage</a> (both together).</li>
+<li><strong>One other exam for 1 year, £9.99:</strong> <a href="~/inspection-testing-exam-2391/">2391-52, 2391-50 and 2391-51</a> (all three together), <a href="~/am2-knowledge-test/">AM2, AM2S and AM2E knowledge test</a>.</li>
 </ul>
-</details>
+<p>You start free and unlock inside Sparkwise when you are ready. In the browser you pay on Stripe's payment page by card, or by Apple Pay or Google Pay where your device offers them, sold by Granta Intella Ltd (<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">terms of sale</a>; refunds: <a href="mailto:hello@grantaintella.com">hello@grantaintella.com</a>).</p>
 
 <h2 id="features">What's in the app</h2>
-<div class="features">
-<div class="feature">
-<!--shot:03-mock-->
-<div>
-<h3>Mock exams, real length</h3>
-<p>60-question, 2-hour mock exams for the 18th Edition, with an open-book reminder, a question navigator, flags and results grouped by Part. 50-question, 30-minute mock tests for the ECS HS&amp;E, with the same topic mix as the real assessment and the 43 out of 50 pass mark.</p>
-</div>
-</div>
-<div class="feature flip">
-<!--shot:04-question-->
-<div>
-<h3>Know where to look</h3>
-<p>Each answer gives the regulation, table or appendix to look up. We never reproduce BS 7671 text, so you build the habit of finding it yourself, which is what the open-book exam tests. The Find it fast drills ask "where in BS 7671 would you look?" to speed up your searching.</p>
-</div>
-</div>
-<div class="feature">
-<!--shot:05-worked-->
-<div>
-<h3>Every calculation, worked</h3>
-<p>Worked solutions for calculation questions (<a href="~/max-zs/">maximum Z<sub>s</sub></a>, <a href="~/cable-sizing-voltage-drop/">voltage drop</a>, rating factors, fault current, adiabatic checks) show the formula, each step and the usual mistake. The free maximum Z<sub>s</sub> calculator covers Type B, C and D circuit-breakers, with the 80% rule and the working shown.</p>
-</div>
-</div>
-<div class="feature flip">
-<!--shot:07-a4-->
-<div>
-<h3>What changed in A4:2026</h3>
-<p>The Amendment 4 hub lists what changed in BS 7671:2018+A4:2026, with {{count:bs7671/amendment-4}} questions on the changes. See our <a href="~/amendment-4/">Amendment 4 summary</a>.</p>
-</div>
-</div>
-</div>
-<p class="actions"><a class="btn play" href="~play:home-screens">Try it free: Sparkwise on Google Play</a> <a class="btn ghost" href="~/practice/">Try free questions on this site first</a></p>
-
-<h3>Also in the app</h3>
 <ul class="plain">
-<li><strong>Practice by Part of BS 7671</strong>: scope and definitions, general characteristics, protection for safety, selection and erection, inspection and testing, special locations, Part 8 and the appendices.</li>
-<li><strong>All 11 ECS HS&amp;E syllabus areas</strong>, from general health and safety and manual handling to fire and emergency, work at height and electrotechnical safety, written from health and safety law and HSE guidance, not copied from the ECS revision guide.</li>
-<li><strong>A short mock for every exam</strong>: about a third of the real test, at the same pace. One short mock is free in each exam.</li>
-<li>Questions where you put the steps in order, type the number, or answer from a picture.</li>
-<li>Timed Find it fast drills for every open-book exam, and 18th Edition mocks that follow the Parts of BS 7671 in turn.</li>
-<li>Spaced review that brings back the questions you got wrong, plus mistakes and bookmarks lists.</li>
-<li>A readiness score, a daily goal and an optional daily reminder.</li>
-<li>Exam-day checklists for the 18th Edition and ECS HS&amp;E.</li>
-<li>Read aloud, dark mode and large text.</li>
-<li>No account, no ads, and your progress stays on your device. The Android app works offline.</li>
+<li><strong>Mock exams, real length:</strong> 60 questions in 2 hours for the 18th Edition, with flags, a question navigator and results by Part; 50 questions in 30 minutes for the ECS HS&amp;E, with the real 43 out of 50 pass mark. A short mock for every exam: about a third of the real test, at the same pace.</li>
+<li><strong>Know where to look:</strong> each answer gives the regulation, table or appendix to look up. We never reproduce BS 7671 text, so you build the habit of finding it yourself. The timed Find it fast drills ask "where in BS 7671 would you look?".</li>
+<li><strong>Every calculation, worked:</strong> <a href="~/max-zs/">maximum Z<sub>s</sub></a>, <a href="~/cable-sizing-voltage-drop/">voltage drop</a>, rating factors, fault current and adiabatic checks, with the formula, each step and the usual mistake, and a free maximum Z<sub>s</sub> calculator.</li>
+<li><strong>What changed in A4:2026:</strong> an Amendment 4 hub with {{count:bs7671/amendment-4}} questions on the changes. See our <a href="~/amendment-4/">Amendment 4 summary</a>.</li>
+<li><strong>Every topic:</strong> practice by Part of BS 7671, and all 11 ECS HS&amp;E syllabus areas, written from health and safety law and HSE guidance, not copied from the ECS revision guide.</li>
+<li><strong>Revision that adapts:</strong> spaced review of the questions you got wrong, bookmarks, a readiness score, a daily goal, an optional reminder and exam-day checklists.</li>
+<li>Read aloud, dark mode and large text. No ads, and your progress stays on your device. The Android app works offline.</li>
 </ul>
+<!--shots:03-mock,04-question,05-worked-->
 
-<h2 id="new-exams">{{count:exams}} exams in one app</h2>
-<p>{{count:all}} original practice questions, timed mock exams in the real format and worked solutions for calculations, for {{count:exams}} UK electrician exams: the 18th Edition (City &amp; Guilds 2382-26, BS 7671:2018+A4:2026), the ECS HS&amp;E, 2391, AM2, the EWA entry test, PAT, EV charging, solar PV and more.</p>
-<p>Sparkwise now covers ten more exams, each sold on its own. Switch between exams on the Home screen; each keeps its own progress, mocks and mistakes.</p>
-<div class="feature">
-<!--shot:11-exam-switch-->
-<div>
-<ul class="links">
-<li><a href="~/inspection-testing-exam-2391/">2391-52, 2391-50 and 2391-51<span>Inspection and testing online exams: {{count:cg2391|cg2391-50|cg2391-51}} questions, {{price:cg2391}} for 1 year, all three</span></a></li>
-<li><a href="~/am2-knowledge-test/">AM2, AM2S and AM2E knowledge test<span>Section E: {{count:am2}} questions, 45-question mocks, {{price:am2}} for 1 year</span></a></li>
-<li><a href="~/ewa-entry-test/">EWA entry test<span>Part 1 and Part 2: {{count:ewa}} questions, {{price:ewa}} for 1 year</span></a></li>
-<li><a href="~/pat-testing-exam-2377/">PAT testing (2377-77)<span>{{count:cg2377}} questions, 50-question mocks, {{price:cg2377}} for 1 year</span></a></li>
-<li><a href="~/ev-charging-exam-2921/">EV charging (2921-34)<span>{{count:cg2921}} questions, 30-question mocks, {{price:cg2921}} for 1 year</span></a></li>
-<li><a href="~/ecs-electrical-safety-unit/">ECS Electrical Safety Unit<span>{{count:ecs-esu}} questions, 30-question mocks, {{price:ecs-esu}} for 1 year</span></a></li>
-<li><a href="~/solar-pv-battery-exam-2922-2923/">Solar PV (2922-34) and battery storage (2923-34)<span>{{count:cg2922|cg2923}} questions, {{price:cg2922}} for 1 year, both</span></a></li>
-</ul>
-</div>
-</div>
-<p class="actions"><a class="btn play" href="~play:new-exams">Start free: Sparkwise on Google Play</a> <a class="btn ghost" href="~/exams/">Compare all {{count:exams}} exams</a></p>
-
-<h2 id="exams">18th Edition and ECS HS&amp;E</h2>
-<p>Most electricians need both of these at some point, so Sparkwise keeps them side by side, and one unlock covers both: {{price:pro}} for 1 year.</p>
+<h2 id="exams">18th Edition and ECS HS&amp;E compared</h2>
 <div class="table-wrap">
 <table>
 <thead><tr><th></th><th>18th Edition (2382-26)</th><th>ECS HS&amp;E assessment</th></tr></thead>
@@ -180,10 +85,6 @@ sticky: Free to try · 1 year from £7.99
 </table>
 </div>
 <p>Read the full guides: <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a>.</p>
-
-<h2 id="about">Who makes Sparkwise</h2>
-<p>Sparkwise is an exam practice app for UK electricians and apprentices, made by Kodfu Bilisim, a small independent developer (<a href="~/about/">more about Sparkwise</a>). It runs <a href="~web:about">in your browser</a> on an iPhone, iPad, computer or Android phone, and as an Android app <a href="~play:about">on Google Play</a>; the iPhone app is not available yet. Sparkwise is not affiliated with or endorsed by City &amp; Guilds, the IET, BSI, the ECS, the JIB, NET or any other exam or standards body, and its questions are our own original practice questions, not the real exam questions. Other products called SparkWise are not connected with this app.</p>
-<!--notice-->
 
 <h2 id="guides">Guides and free practice</h2>
 <ul class="links">
@@ -202,8 +103,8 @@ sticky: Free to try · 1 year from £7.99
 </ul>
 <p>Popular practice topics: <a href="~/practice/18th-edition/shock-protection/">protection against electric shock</a>, <a href="~/practice/18th-edition/design-calcs/">cable and fault calculations</a>, <a href="~/practice/18th-edition/amendment-4/">Amendment 4 changes</a>, <a href="~/practice/ecs-hse/fire-emergency/">fire and emergency</a>, <a href="~/practice/ecs-hse/electrotechnical/">electrotechnical safety</a> and <a href="~/practice/ecs-hse/work-at-height/">work at height</a>.</p>
 
-<h2 id="support">Common questions</h2>
-<p>Straight answers to what people ask before they start. More in the <a href="~/faq/">FAQ</a>.</p>
+<h2 id="support">Common questions and support</h2>
+<p>Email <a href="mailto:gurkancaner@kodfu.com?subject=Sparkwise%20support">gurkancaner@kodfu.com</a>, or see the <a href="~/faq/">FAQ</a>.</p>
 
 <h3 class="faq-q" id="real-questions">Are these the real exam questions?</h3>
 <div class="faq-a"><p>No. Sparkwise questions are original practice questions written from public sources. They cover the same topics and the same style as the real exams. The ECS publishes its own revision guide, and the 18th Edition exam is open book with your copy of BS 7671. No app or website can show you the real exam questions.</p></div>
@@ -244,16 +145,11 @@ sticky: Free to try · 1 year from £7.99
 <h3 class="faq-q" id="book-exam">Can Sparkwise book my exam?</h3>
 <div class="faq-a"><p>No. Sparkwise is not the official test and cannot book it for you. You book the 18th Edition exam through a City &amp; Guilds approved centre, and the ECS HS&amp;E assessment as the <a href="https://www.ecscard.org.uk/hse-assessment" rel="noopener">ECS website</a> explains.</p></div>
 
-<h3 id="help">Stuck, found a mistake or have a question about buying?</h3>
-<p>We read every message.</p>
-<div class="card" id="contact">
-<h3>Contact us</h3>
+<h3 id="contact">Contact us</h3>
 <p>Email <a href="mailto:gurkancaner@kodfu.com?subject=Sparkwise%20support">gurkancaner@kodfu.com</a>. Tell us your phone model or browser and, if it is about a question, the question number (the Report button in the app adds it for you). We aim to reply within 2 working days.</p>
-<p><a class="btn" href="mailto:gurkancaner@kodfu.com?subject=Sparkwise%20support">Email support</a></p>
-</div>
 
 <!--cta-->
 
-<h2 id="legal">Legal</h2>
+<h2 id="legal">Privacy, terms and purchases</h2>
 <p><a href="~/privacy/">Privacy policy</a> · <a href="~/terms/">Terms of use</a></p>
 <p class="muted">Sparkwise has no account and no ads, and sends no advertising identifiers; its anonymous usage data can be switched off in Settings. Purchases are handled by Google Play in the Android app and by Stripe for Granta Intella Ltd in the browser version (<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">terms of sale</a>, <a href="https://app.sparkwiseapp.co.uk/legal/privacy-web/" rel="noopener">privacy notice</a>).</p>
