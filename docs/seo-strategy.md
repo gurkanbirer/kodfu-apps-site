@@ -167,11 +167,14 @@ title only** (impressions or CTR fell at the same position).
   from a primary or clearly authoritative public source, linked or recorded in the commit message.
   Uncertain facts are worded cautiously or left out. Never promise a pass.
 - Brand disclaimer on every page (the build adds it); en-GB, UK spelling, dates DD/MM/YYYY.
-- No cookies and no third-party scripts, analytics or trackers on any site. The one script allowed is the Sparkwise site's
-  own counter (`assets/v.js` from `tools/vantage-site.js`, owner decision 20/12/2026, sending to Vantage); never add another
-  script, change what it sends, or put it on another brand without the owner. `tools/build.py` (`script_guard()`) and the
-  vhost CSP stop anything else. Copy never claims "no tracking" or "no analytics" on Sparkwise; its privacy page says what is counted.
-  Since 20/12/2026 the same script also warms the browser version's files ("Instant start", owner: the browser version must
+- No cookies and no third-party scripts, analytics or trackers on any site. Scripts are allowed on the Sparkwise site only, our own
+  and from the site itself: its counter (`assets/v.js` from `tools/vantage-site.js`, owner decision 20/12/2026, sending to
+  Vantage), and on a tool page one small script for that tool, on that page only (2026-12-26: the coordinator's reading of the
+  owner's order for tools people share; the owner may overrule it). A tool script stores nothing and sends nothing, the page must
+  work without it, and it is listed in `TOOL_JS` in `tools/build.py` and by its full address in the vhost CSP; today that is
+  `tools/am2-fault.js` for `/am2-fault-finding/`. Never add any other script, change what the counter sends, or put one on another
+  brand without the owner. `script_guard()` and the CSP stop anything else. Copy never claims "no tracking" or "no analytics" on Sparkwise; its privacy page says what is counted.
+  Since 20/12/2026 the counter also warms the browser version's files ("Instant start", owner: the browser version must
   come up at once): after interest it opens `https://app.sparkwiseapp.co.uk/warm.html` in a hidden frame, the one frame the
   CSP allows (`frame-src` exactly that page, checked by `script_guard()`). Never on the page's load, never with Save-Data
   or on 2G/3G; it adds nothing to the page's first paint. Details: `docs/deployment.md`, "Instant start".

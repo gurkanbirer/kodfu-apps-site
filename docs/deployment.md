@@ -84,10 +84,14 @@ it would make the PDF stale at every content release. PDFs are not in the sitema
 reading follows. `python3 tools/am2_fault.py check` (the build runs it too and stops on a failure) compares the model with a ring worked
 out by the IET, each route step with the words beside it, and proves that no other single fault fits the route. `python3
 tools/am2_fault.py sheet <dir>` writes `checker.md` (all readings, no answers) and `answers.md` for a blind check: do that for every
-new or changed fault. It has no script (CSP): radio buttons and CSS, one fault at a time by its address (`#fault-3`; `#day-15` is the
-daily fault of the 15th). A copy button or a date that picks itself would need a second script, so an owner decision. In Vantage: starts
-are `click` with `to` `#fault-N` or `#day-N`, finishes are `click` kind `open` with the label "Check my answer to fault N", shares are
-`click` to `wa.me`; readings and answers are never sent.
+new or changed fault. The trainer itself is radio buttons and CSS, one fault at a time by its address (`#fault-3`; `#day-15` is the
+daily fault of the 15th), and works with scripts off. `tools/am2-fault.js` (the page's own script since 26/12/2026, `TOOL_JS` in
+`tools/build.py`) adds two things: today's fault is open by itself (date in Europe/London; a page left open overnight looks again when
+somebody comes back to it, never in the middle of a fault), and "Copy result" and, where the browser has it, "Share". It sends and
+stores nothing. **The first release with it needs `deploy/deploy.sh nginx sparkwise` before the site**: the CSP names the file, and
+with the old vhost the browser refuses it (the page then behaves as with scripts off). In Vantage: starts are `click` with `to`
+`#fault-N` or `#day-N`, finishes are `click` kind `open` with the label "Check my answer to fault N", shares are `click` on the buttons
+"Copy result" and "Share" and to `wa.me`; readings and answers are never sent.
 
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
@@ -170,8 +174,9 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   data-host=<host> data-web=<browser version host>>` in every page head, copies `tools/vantage-site.js` to
   `<app>/assets/v.js` and changes the footer line. Another brand later: set its `track`, give its vhost the same CSP and
   `/v/` block (and its own Vantage app id in `X-Vantage-Site`, plus a `site` block in Vantage's `apps.json`), update its
-  privacy page in the same release. `script_guard()` refuses any other script tag and checks each vhost's CSP: a tracked
-  site must allow exactly `https://<host>/assets/v.js` and `connect-src 'self'`; an untracked one no script at all.
+  privacy page in the same release. `script_guard()` refuses any other script tag (but a tool page's own, `TOOL_JS`) and checks
+  each vhost's CSP: a tracked site must allow exactly `https://<host>/assets/v.js`, the files in its `TOOL_JS` and
+  `connect-src 'self'`; an untracked one no script at all.
 - **The script** (`tools/vantage-site.js`): no cookie, nothing in local or session storage; sends nothing on another host
   (the GitHub Pages copy) or with Global Privacy Control or Do Not Track; `sendBeacon` (else `fetch` keepalive) to
   `/v/e`, so an outbound press is counted. Pages work fully without it (deferred, changes nothing on the page).
@@ -191,8 +196,8 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   version sends it back, so Vantage follows the visit into the app. `cta_click` now means links to the browser
   version's start page only (its legal pages are a `click`). Size of the shipped file: 5.7 KB (2.4 KB gzip) before,
   10.7 KB (4.3 KB gzip) after; it still loads with `defer`, after the page is drawn.
-- **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js;
-  connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
+- **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js
+  https://sparkwiseapp.co.uk/assets/am2-fault.js; connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
   `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access
   logs stay off. Install with `deploy/deploy.sh nginx sparkwise`.
 - **Visitors, bots, our own visits:** Vantage counts a visitor per UTC day as a salted hash (salt in memory, never

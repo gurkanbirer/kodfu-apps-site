@@ -10,7 +10,7 @@ Every reading on the page is worked out here from one small circuit model, never
 per metre (R_PER_KM), insulation resistance per metre (INSULATION) and the one fault of the case. A new case is a new entry in
 CASES; `check` stops on a route step whose reading is not what its text says, and on any other single fault the route leaves open.
 
-The page needs no script (the CSP allows none but the counter): every test is a radio button on its own, so it can be taken once and
+The page works without a script (tools/am2-fault.js only opens today's fault and copies the result): every test is a radio button on its own, so it can be taken once and
 not taken back; CSS shows its reading, counts the tests and compares the answer. All of a case's inputs and labels are siblings in one
 form, because the `~` rules in css() count and compare across them: do not wrap them. The hidden disabled button keeps Enter from
 sending the form.
@@ -653,7 +653,7 @@ def case_html(c):
 <ul>{"".join(f'<li><span class="g{q}">Right: {w}.</span><span class="h{q}">Not right: {w}.</span></li>' for q, w in right.items())}</ul>
 <p>Take another reading, or change your answer.</p></div>
 <div class="win"><p class="won"><strong>Found it.</strong> <span class="n n0">With no test at all, though, so it is only a guess. Take the readings that prove it.</span>{"".join(f'<span class="n n{k}">You used {share_words(k)}.</span>' for k in ns)} The route below takes {len(c["route"])}.</p>
-<div class="share"><p>Send the fault to somebody, without the answer. Tap the line to select it, then copy:</p>
+<div class="share"><p>Send the fault to somebody, without the answer.<span class="off"> Tap the line to select it, then copy:</span></p>
 <p class="copy"><span class="nl">Sparkwise AM2 fault trainer, fault {n}</span><span class="dl">Sparkwise daily fault</span>: found in {"".join(f'<span class="n n{k}">{share_words(k)}</span>' for k in ns)}. Your turn: {URL}#fault-{n}</p>
 <p>{"".join(f'<a class="btn wa n n{k}" href="{E(wa(k))}" rel="noopener noreferrer">Send it on WhatsApp</a>' for k in ns)}</p></div>
 </div></div></details>""")
@@ -682,7 +682,7 @@ def case_html(c):
 <h4>Put it right and prove it</h4>
 <p>{E(c["fix"])}</p></div>""")
     out.append(f'<p class="after"><button type="reset" class="btn ghost">Start fault {n} again</button> <a class="btn ghost" href="#fault-{nxt}">Next: fault {nxt}</a> <a class="btn ghost" href="#pick">All {len(CASES)} faults</a></p>')
-    return (f'<section class="case c{n}" id="fault-{n}" aria-labelledby="{f}h">\n<p class="tag"><span class="dl">Daily fault · </span>Fault {n} of {len(CASES)} · {E(c["circuit"])} · {E(c["level"])}</p>\n'
+    return (f'<section class="case c{n}{" def" if n == 1 else ""}" id="fault-{n}" aria-labelledby="{f}h">\n<p class="tag"><span class="dl">Daily fault · </span>Fault {n} of {len(CASES)} · {E(c["circuit"])} · {E(c["level"])}</p>\n'
             f'<h3 id="{f}h">{E(c["name"])}: {E(c["symptom"])}</h3>\n<p class="said"><strong>What you are told:</strong> {E(c["complaint"])}</p>\n{diagram(c)}\n'
             f'<p class="safe"><strong>Dead tests only.</strong> The circuit is already isolated, locked off and proved dead, with a voltage indicator that was proved before and after. There is one fault.</p>\n'
             f'<h4 class="name">Choose a test, then the two points</h4>\n'
@@ -694,9 +694,10 @@ def render():
     days = "".join(f'<li><a href="#day-{d}" aria-label="The daily fault for the {ordinal(d)}">{d}</a></li>' for d in range(1, 32))
     tiles = "".join(f'<li><a href="#fault-{c["n"]}"><strong>{c["n"]}. {E(c["name"])}</strong><span>{E(cap(c["symptom"]))} · {E(c["level"])}</span></a></li>' for c in CASES)
     marks = "".join(f'<span class="day f{day_case(d)}" id="day-{d}"></span>' for d in range(1, 32))
-    return (f'<div class="ft-pick" id="pick">\n<h3>Today&#8217;s fault</h3>\n<p>Tap today&#8217;s date. Everybody who taps the same date gets the same fault.</p>\n<ul class="days">{days}</ul>\n'
+    return (f'<div class="ft-pick" id="pick">\n<h3>Today&#8217;s fault</h3>\n<p class="off">Tap today&#8217;s date. Everybody who taps the same date gets the same fault.</p>\n<ul class="days off">{days}</ul>\n'
+            f'<p class="on">Today is <b></b>, UK date. Everybody gets the same fault today, and a new one tomorrow.</p>\n<p class="on"><a class="btn" href="#cases">Open today&#8217;s fault</a></p>\n'
             f'<h3>Or pick one of the {len(CASES)}</h3>\n<ul class="faults">{tiles}</ul>\n</div>\n'
-            f'<div class="cases" data-nosnippet>{marks}\n' + "\n".join(case_html(c) for c in CASES) + "\n</div>")
+            f'<div class="cases" id="cases" data-nosnippet>{marks}\n' + "\n".join(case_html(c) for c in CASES) + "\n</div>")
 
 
 def table():
@@ -723,12 +724,14 @@ def css():
         ".faults{display:grid;gap:8px}.faults a{display:block;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none}",
         ".faults strong{display:block;line-height:1.3}.faults span{font-size:.875rem;color:var(--muted)}.days a:hover,.faults a:hover{border-color:var(--accent)}",
         "@media (min-width:600px){.faults{grid-template-columns:1fr 1fr}}",
-        # one fault at a time: the one in the address (#fault-3, or #day-15 for its daily fault), else fault 1
+        # what only a page without a script needs (.off) and what the script fills in (.on)
+        ".on,.js .off{display:none}.js .on{display:block}",
+        # one fault at a time: the one in the address (#fault-3, or #day-15 for its daily fault), else the one marked .def
+        # (fault 1; the script moves the mark to today's fault and adds .today)
         ".cases{margin:28px 0;scroll-margin-top:8px}.day{display:block;height:0;scroll-margin-top:8px}.case{display:none;scroll-margin-top:8px;border:2px solid var(--line);border-radius:18px;padding:14px 12px}",
-        ".case.c1,.case:target{display:block}",
+        ".def{display:block}:where(.cases:has(.day:target,.case:target)) .def{display:none}.case:target{display:block}",
         ",".join(f".f{c['n']}:target~.c{c['n']}" for c in CASES) + "{display:block}",
-        ".cases:has(.day:not(.f1):target,.case:not(.c1):target) .c1{display:none}",
-        ".dl{display:none}.day:target~.case .dl{display:inline}.day:target~.case .nl{display:none}",
+        ".dl{display:none}.today .dl,.day:target~.case .dl{display:inline}.today .nl,.day:target~.case .nl{display:none}",
         ".tag{font-size:.875rem;font-weight:700;color:var(--accent);margin:0}.case h3{margin:4px 0 8px}.case .name{margin:24px 0 8px;font-size:1.0625rem}.said{font-size:1.0625rem}",
         ".safe{font-size:.9375rem;border-left:4px solid var(--accent);padding-left:12px}",
         ".ft-plan{margin:14px 0}.ft-plan svg{display:block;width:100%;max-width:480px;height:auto}.ft-plan figcaption{font-size:.875rem;color:var(--muted)}",
@@ -761,7 +764,8 @@ def css():
         # how many tests: one more .t:checked in the chain for each
         ".n{display:none}.res .n0{display:inline}.share{display:none}.t:checked~.res .share{display:block}",
         "".join(f"{chain(k)} .n{k}{{display:inline}}{chain(k)} .n{k - 1}{{display:none}}" for k in range(1, SHARE_MAX + 2)),
-        ".btn.wa{padding:14px 18px;min-height:0}",
+        ".btn.wa{padding:14px 18px;min-height:0}.send{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.send [role=status]{font-weight:700}.send .yes:not(:empty)::before{content:'\\2713  '}",
+        ".send~p .btn.wa{background:transparent;color:var(--accent);border:1.5px solid var(--line)}",
         ".giveup{display:flex;width:fit-content;align-items:center;min-height:44px;font-size:.9375rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}.route{display:none}",
         f".give:checked~.route,{all_y}.res[open]~.route{{display:block}}.give:checked+.giveup,{all_y}.res[open]~.giveup{{display:none}}{all_y}.res[open]~.give{{visibility:hidden}}",
         ".route h4{margin:18px 0 4px}.route ol{padding-left:22px}.route ol p{margin:0 0 6px}.route .rd{white-space:nowrap}",

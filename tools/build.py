@@ -190,12 +190,33 @@ def track_footer(cfg, pre):
 
 SCRIPT_TAG = re.compile(r"<script\b[^>]*>", re.I)
 
+# A tool page may load one small script of our own, from this site, on that page only (coordinator's guess of 26/12/2026 inside the
+# owner's order of that day for shareable tools; docs/seo-strategy.md, "Hard rules"): page path -> file in tools/, served as assets/<file>.
+# The page must work without it, and the script sends and stores nothing: script_guard() refuses the words in TOOL_JS_BANNED.
+TOOL_JS = {"sparkwise": {am2_fault.PATH: "am2-fault.js"}}
+TOOL_JS_BANNED = re.compile(r"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\b|eval|Function\(|innerHTML|insertAdjacentHTML|cookie\s*=|"
+                            r"\.cookie|localStorage|sessionStorage|indexedDB|caches|serviceWorker|\.src\b|createElement\('(?:script|img|iframe|link)'")
+
+
+def tool_js_tag(app, path, pre):
+    js = TOOL_JS.get(app, {}).get(path)
+    if not js:
+        return ""
+    v = hashlib.sha1(open(os.path.join(ROOT, "tools", js), "rb").read()).hexdigest()[:8]
+    return f'<script defer src="{pre}assets/{js}?v={v}"></script>\n'
+
 
 def script_guard(app, cfg, out):
     """The no-scripts rule, enforced: a page may carry JSON-LD and, only on a site with track=True, exactly one tag for
-    its own counter (assets/v.js). Anything else stops the build. The vhost must match: a tracked site's CSP allows
-    exactly that file and connections to itself and proxies /v/; an untracked site's CSP allows no script at all."""
+    its own counter (assets/v.js), and a tool page exactly its own TOOL_JS file. Anything else stops the build. The vhost
+    must match: a tracked site's CSP names exactly those files, allows connections to itself and proxies /v/; an untracked
+    site's CSP allows no script at all."""
     bad = []
+    tools = TOOL_JS.get(app, {})
+    for js in tools.values():
+        code = re.sub(r"/\*.*?\*/|(?<!:)//[^\n]*", "", open(os.path.join(ROOT, "tools", js), encoding="utf-8").read(), flags=re.S)
+        if TOOL_JS_BANNED.search(code):
+            bad.append(f"tools/{js}: a tool script may not use \"{TOOL_JS_BANNED.search(code).group(0)}\"")
     for f in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):
         if os.path.basename(f).startswith("google"):   # Search Console verification file, not a page
             continue
@@ -205,7 +226,9 @@ def script_guard(app, cfg, out):
             continue
         own = [t for t in tags if re.fullmatch(r'<script defer src="[./]*assets/v\.js\?v=[0-9a-f]{8}" data-host="[a-z0-9.-]+" data-web="[a-z0-9.-]*">', t)]
         want = 1 if cfg.get("track") else 0
-        if len(tags) != want or len(own) != want:
+        rel = os.path.relpath(f, out).replace(os.sep, "/")
+        tool = tool_js_tag(app, rel[:-len("index.html")], rel_prefix(rel[:-len("index.html")])).split("</script>")[0] if rel.endswith("index.html") else ""
+        if len(tags) != want + bool(tool) or len(own) != want or tags.count(tool) != bool(tool):
             bad.append(f"{os.path.relpath(f, ROOT)}: {len(tags)} script tag(s)")
     host = cfg["host"] if app != "fareback" else FAREBACK_HOST
     conf = os.path.join(ROOT, "deploy", "nginx", f"{host}.conf")
@@ -217,8 +240,9 @@ def script_guard(app, cfg, out):
         web = urllib.parse.urlparse(cfg.get("web_url", "")).hostname if cfg.get("track") else None
         for c in csp:
             if cfg.get("track"):
-                if f"script-src https://{host}/assets/v.js;" not in c or "connect-src 'self';" not in c:
-                    bad.append(f"{conf}: CSP must allow exactly https://{host}/assets/v.js and connect-src 'self'")
+                files = " ".join(f"https://{host}/assets/{js}" for js in ["v.js", *tools.values()])
+                if re.findall(r"script-src[^;]*;", c) != [f"script-src {files};"] or "connect-src 'self';" not in c:
+                    bad.append(f"{conf}: CSP must allow exactly {files} and connect-src 'self'")
             elif "script-src" in c or "connect-src" in c:
                 bad.append(f"{conf}: an untracked site's CSP allows scripts or connections")
             frames = re.findall(r"frame-src ([^;]*);", c)
@@ -2383,6 +2407,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     page_css = ""   # one page's own stylesheet, next to site.css (which stays as it is for all the others)
     if app == "sparkwise" and path == am2_fault.PATH:
         page_css = f'<link rel="stylesheet" href="{pre}assets/am2-fault.css?v={hashlib.sha1(am2_fault.css().encode()).hexdigest()[:8]}">\n'
+    page_css += tool_js_tag(app, path, pre)
     sticky = ""
     if promote and live and cfg.get("promote"):   # (Sparkwise AM2's page has its own bar, am2_chrome)
         sticky = (f'<div class="sticky" role="complementary" aria-label="Get {E(cfg["name"])}"><div class="wrap">'
@@ -4392,6 +4417,8 @@ def build(app):
     if app == "sparkwise":
         sw_sheets(out)
         open(os.path.join(out, "assets", "am2-fault.css"), "w").write(am2_fault.css())
+        for js in TOOL_JS[app].values():
+            shutil.copy(os.path.join(ROOT, "tools", js), os.path.join(out, "assets", js))
         shutil.copytree(os.path.join(src, "am2"), os.path.join(out, "assets", "am2"), dirs_exist_ok=True)   # /am2-practical/ pictures
         am2_facts_check()
         am2_guard(out)
