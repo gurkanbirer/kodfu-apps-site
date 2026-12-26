@@ -448,11 +448,11 @@ CASES = [
          complaint="The RCD holds while nothing is running. Start the kettle or the washing machine on this circuit and it trips. The circuit-breaker never trips.",
          told=dict(breaker="holds", rcd="trips under load"),
          fault=dict(t="short", c="NE", run=1, ohm=0, at=0.5),
-         route=[("ir", "At the board", "N to cpc", "zero", "It needs a load running before it trips, so suspect the neutral. If neutral touches the cpc, part of the load's current goes home through the earth and the RCD sees the difference. Neutral to cpc reads {r}. That alone only means less than about 5,000 Ω, but a leak of thousands of ohms would take almost none of the load's current. So they touch."),
+         route=[("ohm", "At the board", "N to cpc", "path", "It needs a load running before it trips, so suspect the neutral. If neutral touches the cpc, part of the load's current goes home through the earth and the RCD sees the difference. A sound circuit has no path here. The ohmmeter reads {r}: neutral and cpc touch."),
                 ("ir", "At the board", "L to cpc", "clear", "The line is not involved, which is why nothing happens until something is running."),
                 ("split", "Socket 2, towards the board", "N to cpc", "zero", "Split in the middle and look back. The fault is on the board side of socket 2, so two cables are left."),
                 ("split", "Socket 1, away from the board", "N to cpc", "zero", "Look the other way from socket 1 and it is there too. Only the cable between sockets 1 and 2 is in both of the last two readings.")],
-         extra=("ohm", "At the board", "N to cpc", "Quicker still, if you like sums: the ohmmeter at the board reads {r} from neutral to cpc. Each metre is 7.41 mΩ of neutral plus 12.1 mΩ of cpc, 19.51 mΩ in all, so the fault is about {m} m from the board. Socket 1 is at 10 m and socket 2 at 16 m."),
+         extra=("ohm", "At the board", "N to cpc", "Quicker still, if you like sums: the first reading, {r}, already says where. Each metre is 7.41 mΩ of neutral plus 12.1 mΩ of cpc, 19.51 mΩ in all, so the fault is about {m} m from the board. Socket 1 is at 10 m and socket 2 at 16 m."),
          fix="Free the trapped neutral, or replace the damaged length, between sockets 1 and 2. Then repeat the insulation resistance test between all conductors and R1 + R2, and test the RCD once the circuit is live again."),
     dict(name="Lounge ring", circuit="Ring final circuit", level="Next step", kind="ring", points=["S1", "S2", "S3", "S4"], metres=[7, 8, 6, 9, 8], size=TWIN25, empty=SOCK,
          symptom="a lamp that stays live",
@@ -532,7 +532,7 @@ def other_faults(c):
     own, runs, pts, out = c["fault"], runs_of(c), c["points"], []
     ats = sorted({x / 10 for x in range(11)} | ({own["at"]} if own["t"] in ("short", "low") else set()))
     highs = {0.3, 5, 60} | ({own["ohm"]} if own["t"] == "high" else set())
-    pair_lows, wet = {2000, 60000}, [(3000, 4500, 1500), (40000, 60000, 20000)]
+    pair_lows, wet = {20, 2000, 60000}, [(3000, 4500, 1500), (40000, 60000, 20000)]
     if own["t"] == "low" and len(own["c"]) == 2:   # the same leak, but the third conductor is in it as well
         pair_lows.add(own["ohm"])
         wet.append(tuple(own["ohm"] / 2 if k in own["c"] else 1000 for k in "LNE"))
@@ -583,7 +583,7 @@ def fits_told(c, f):
         return False
     if told.get("rcd") == "trips under load":
         le, *ne = network(c, f, join=legs).between((end("L"), end("E")), *((("term", p, "N"), end("E")) for p in c["points"]))
-        return le > 230 / 0.03 and min(ne) < 200   # holds with nothing running; the load's way back has a path to earth, not a leak of thousands of ohms
+        return le > 230 / 0.03 and min(ne) < 40   # holds with nothing running; the load's way back has a path to earth: 13 A over 13 m of neutral is about 1.25 V, 30 mA through 40 ohm
     return True
 
 
@@ -593,8 +593,11 @@ def told_words(c):
 
 
 def same(a, b, inst):
-    """Two readings nobody would tell apart: the same display, or 0.01 ohm beside it."""
-    return a == b or inst == "ohm" and OL not in (a, b) and abs(float(a.split()[0]) - float(b.split()[0])) < 0.015
+    """Two readings nobody would tell apart: the same display, 0.01 ohm beside it, or both 100 megohm or more (sound insulation)."""
+    if a == b or OL in (a, b):
+        return a == b
+    x, y = (float(r.split()[0].lstrip(">")) for r in (a, b))
+    return abs(x - y) < 0.015 if inst == "ohm" else min(x, y) >= 100
 
 
 def proof(c):
