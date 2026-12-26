@@ -2761,7 +2761,7 @@ def sparkwise_practice(cfg, out):
 <h2 id="more">More {E(short)} topics</h2>
 <ul class="links"><li><a href="~/practice/{slug}/{prv['id']}/">Previous: {E(prv['title'])}<span>{E(prv['summary'])}</span></a></li>
 <li><a href="~/practice/{slug}/{nxt['id']}/">Next: {E(nxt['title'])}<span>{E(nxt['summary'])}</span></a></li>
-<li><a href="~/{'18th-edition-exam-questions' if slug == '18th-edition' else 'ecs-hse-mock-test'}/">{'18th Edition exam questions and answers' if slug == '18th-edition' else 'ECS mock test'}<span>{'Questions from every Part of BS 7671 with answers and explanations, to try or print' if slug == '18th-edition' else 'Two free timed sets of 17 questions, the real format and a timing plan'}</span></a></li>
+<li><a href="~/{'18th-edition-exam-questions' if slug == '18th-edition' else 'ecs-hse-mock-test'}/">{'18th Edition exam questions and answers' if slug == '18th-edition' else 'ECS mock test'}<span>{'Questions from every Part of BS 7671 with answers and explanations, to try or print' if slug == '18th-edition' else 'A free mock at the real pace, with answers and a timing plan'}</span></a></li>
 {sw_topic_guides(slug, t['id'])}<li><a href="~/{'18th-edition-exam' if slug == '18th-edition' else 'ecs-hse-assessment'}/">{'18th Edition exam guide' if slug == '18th-edition' else 'ECS HS&amp;E assessment guide'}<span>Format, rules, booking and how to prepare</span></a></li></ul>
 <!--cta-->"""
             meta = {"title": seo.get("title") or short_title(t['title'], short, "Sparkwise"),
