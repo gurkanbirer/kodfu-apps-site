@@ -106,11 +106,11 @@ impressions and no click at 38.6; Bluebell 131). Once a month that day is Burner
 | --- | --- | --- | --- | --- |
 | 1 | early January, after its reading (FareBack day) | FareBack company pages (Northern, GWR, Avanti, TPE first): look at the live UK results page for "northern delay repay" and "gwr delay repay calculator" and find out why nobody clicks; then real work on the page, not a word swap | read 23/12: 7 days to 21/12 Northern 663 impressions at 6.9 and GWR 640 at 9.1 with 1 click between them; "gwr delay repay calculator / rates / amounts" 7 to 9 | Largest demand of all sites; ranking is there, clicks are not |
 | 3 | after the reading of 16/01 | One owner per "ecs" search: "ecs test / exam / assessment" = `/ecs-hse-assessment/`, card types = `/which-ecs-test/`, mock and practice test = `/ecs-hse-mock-test/` (Mock 1 on it since 26/12) | read 26/12: 380 impressions at 54.4, no click; `/which-ecs-test/` gets 129 of them at 50.8, also for "ecs exam" (17.6) and "ecs test" (19.4); the assessment page 63 at 50.5 | Fair; hard competition |
-| 4 | 30/12, after its reading | `/experienced-worker-assessment/`: a short "Is there a test?" part that sends people to the entry test page | "experience worker test" 9 at 29; this family brings a third of all clicks | Good: we already rank first for "ewa entry test questions and answers" |
 | 5 | 03/01, after its reading | `/pat-testing-exam-2377/`: the app's Mock 1 (50 questions) in place of the 17; the course page keeps "do you need it" | "test2377", "2377", "2377-77": 41 impressions at 43; Google UK shows only playable mocks | Fair |
 | 6 | next Sparkwise day (from 27/12) | `/ev-charging-course-2921/`: title without "Exam Format and 10 Free Questions", so the course page stops competing with the exam page | both pages promised the exam; read 26/12: last crawl still 06/12, so the title of 12/12 was never seen by Google and nothing is lost by changing it | Fair, helps the 23/12 change |
 | 7 | after the readings of 13/01 | Mock 1 of 2922 and 2923 on the solar exam page, of 2391-50 on `/inspection-testing-exam-2391/` | solar exam page 3 impressions ever; "2391 mock exam" 69 | Only if the 23/12 pages moved |
 | 9 | after the readings of 13/01, on a HiVis day | HiVis `/citb-mock-test/`: a longer mock near the top in place of the 10 questions, never more than the app gives free (check that first) | read 25/12: page 31 impressions at 69; "health safety and environment test", "hs&e test", "h&s test" 41 to 69 impressions each at 40 to 61; no HiVis click yet | Only if the 23/12 mock pages moved; hard competition |
+| 10 | after the reading of 13/01 | AM2 pass mark wording on `/am2-online-test/`, `/am2-mock-exam/`, `/electrician-exams-guide/all-exams/`: say it as `/am2-knowledge-test/` does since 26/12 | an older NET page (`/am2s-section-e-assessment-of-applied-knowledge/`, last changed 2020) gives 21 of 30 for the AM2S; NET's current pages and manuals give none | Small, but true everywhere |
 | 8 | when a primary source is found | "Is RCD protection a legal requirement?" on `/rcd-protection/` (HSE's standards page does not say; try the HSR25 memorandum) | asked in searches | Small |
 
 Descriptions over 160 characters, to fix only while working on the page: `/18th-edition-exam-only/`,
@@ -130,7 +130,7 @@ title only** (impressions or CTR fell at the same position).
 | 27/12 | `/rcd-protection/` title 13/12 | clicks only (see the third fact above); no further title work |
 | 28/12 | `/amendment-4/` title and questions 14/12 | "bs 7671 amendment 4" (was 26.6) |
 | 29/12 | `/am2-practical/` (new 22/12) | indexed? presses on its box without fewer browser starts on the AM2 pages |
-| 30/12 | `/experienced-worker-assessment/` title 16/12 | "experienced worker route" (was 43) |
+| 30/12 | `/experienced-worker-assessment/` title 16/12 | "experienced worker route" (was 43). Read the title only: the part "Is there an experienced worker test?" was added on 26/12 by the owner's order; its own reading is 16/01 |
 | 03/01 | both 20/12 passes | the 16 topic pages (5 to 9, no clicks), `/ecs-test-online-at-home/` "ecs exam" (7.0), `/which-ecs-test/` "ecs card" 55, "types of ecs cards" 80, "ecs managers card" 24, `/18th-edition-mock-test/` "18th edition mock exam" 68 and "practice exam" 76, "2391 52 mock exam" 66, "rcd socket bs number" 11, "difference between pme and pnb" 11, "am2s" 84, "am2e" 64, "2377" 39, "2377-22" 24, "max zs values" 75, "18th edition course online free" 79, brand: 3rd for "sparkwise", not in the top 8 for "sparkwise electrical"; Vantage `mock_answer` and presses on the mock pages |
 | 04/01 | `/electrician-exams-guide/` title 21/12 | "electrician tests" (was 64) |
 | 05/01 | `/2346-04-experienced-worker-entrance-test/` (new 15/12), HiVis `/book-citb-hse-test/`, Bluebell `/book-life-in-the-uk-test/`, `/2391-52-assessment/` description 22/12, first links reading | under 10 for "2346-04"? first clicks? new linking sites? |
@@ -138,6 +138,8 @@ title only** (impressions or CTR fell at the same position).
 | 08/01 | `/earthing-systems/` title 18/12 | it stood at 10 to 15 on 14 to 16/12, fell to 29 the day before the change and to 36 to 77 on 18 to 20/12: if it has not recovered, restore the old title |
 | 14/01 | `/ecs-electrical-safety-unit/` Mock 1, title and h1 (23/12) | "ecs electrical safety unit assessment mock test" (55), "esu test" (63), page 80 impressions at 33.8 with 2 clicks; Vantage: `mock_answer`, presses `after-mock` against `top` |
 | 16/01 | `/ecs-hse-mock-test/` Mock 1, title and h1 (26/12) | before, 13 to 24/12: page 1 / 65 / 51.2; "ecs mock test" 55.5, "ecs practice test" 72, "ecs test questions" 80 (1 to 3 impressions each); Vantage: `mock_answer`, presses `after-mock` against `top-mock` |
+| 16/01 | `/ewa-entry-test/` (26/12, owner's order): Mock 1 with a score for each part, PDF, who sits it, before and after, new description; title and h1 as they were | before, 28d to 24/12: "ewa entry test questions and answers pdf" 4.3, page 9.6; Vantage: `mock_answer`, visits with `utm_source=sheet-pdf`, presses `after-mock` against `top` |
+| 16/01 | answer sections of 26/12: `/experienced-worker-assessment/` (`#is-there-a-test`), `/am2-knowledge-test/` (`#pass-rate`), `/inspection-testing-exam-2391/` (`#how-hard`), `/18th-edition-exam/` (`#how-hard`) | "experience worker test" (29), "am2 pass rate", "how hard is the 2391", "how hard is the 18th edition exam": shown at all? |
 | 14 days after its crawl | `/practice/ecs-hse/manual-handling/` title 12/12 | last crawl was 29/11; indexing requested 26/12; no impression since 12/12 |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
@@ -322,7 +324,7 @@ users or verification.
   `/cdn-cgi/l/email-protection`), the brand searches "sparkwise", "sparkwise app", "sparkwise electrical" on Google UK.
 - Rules: one title change per page per 14 days; how to judge one: "Readings due". Titles 50 to 60 characters, descriptions
   140 to 155, in the searcher's words, saying what is free. Do not touch a winner (`/ewa-entry-test/`: position about 6, CTR
-  15%). The build drops " | Sparkwise" from titles longer than 60 characters, so write the title without counting on it.
+  15%; its content grew on 26/12 by the owner's order, title and h1 stay). The build drops " | Sparkwise" from titles longer than 60 characters, so write the title without counting on it.
 
 **What the passes built** (details in `docs/seo-log.md`, rows of 12, 20 and 23/12/2026). 12/12: `/ewa-entry-test/` 22 printable
 questions and answers, the ECS question pages merged into `/ecs-hse-mock-test/` (301), titles by `SW_PRACTICE_SEO`, sitemap
@@ -331,14 +333,14 @@ titles on the ECS, mock, solar and PAT pages. 20/12 evening (`0c121a8`): `/18th-
 pages and repeats no question of any other page; `/18th-edition-course-online/`, `/about/`; per-exam browser starts on
 `/exams/`; IndexNow on every deploy. **The app's free Mock 1 on the page** (`appmock=1`, the free tier guard: only questions of the
 app's own free numbered mock): `/18th-edition-mock-test/`, `/2391-52-mock-exam/` (20/12), `/am2-mock-exam/`,
-`/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (23/12; the last one whole, 30 of 30), `/ecs-hse-mock-test/` (26/12). It must match the app at every new content version (`docs/deployment.md`, "The
+`/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (23/12; the last one whole, 30 of 30), `/ecs-hse-mock-test/` and `/ewa-entry-test/` (26/12; the EWA one also scores Part 1 and Part 2, `parts=60`). It must match the app at every new content version (`docs/deployment.md`, "The
 app's Mock 1 on a page"). Say on other pages "the app's full Mock 1", never a question count: counts typed there were wrong for two days.
 Pinned question ids must never be held back (`verify: true`) in the app repo's committed state: the build drops them
 silently, so check pins when the app's content changes.
 
 **Still to be crawled** (26/12/2026; request by value, 3 a run; requested 23/12: `/2391-52-mock-exam/`, `/ecs-electrical-safety-unit/`): `/pat-testing-course-2377/`
-(last crawled 06/12, requested 25/12), `/ecs-hse-mock-test/` and `/practice/ecs-hse/manual-handling/` (requested 26/12), `/ev-charging-course-2921/` (last crawled 06/12; request it after Backlog 6), `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 25/12, nothing to do:
-`/for-training-centres/`, `/am2-knowledge-test/`, `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`,
+(last crawled 06/12, requested 25/12), `/ecs-hse-mock-test/` and `/practice/ecs-hse/manual-handling/` (requested 26/12), `/ev-charging-course-2921/` (last crawled 06/12; request it after Backlog 6), then the pages of 26/12: `/ewa-entry-test/` first, `/am2-knowledge-test/`, `/experienced-worker-assessment/`, `/inspection-testing-exam-2391/`, `/18th-edition-exam/`, then `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 25/12, nothing to do:
+`/for-training-centres/`, `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`,
 `/18th-edition-exam-questions/`, `/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`,
 `/rcd-protection/`, `/amendment-4/`, `/pme-vs-pnb/`, `/exams/`.
 
@@ -363,7 +365,7 @@ release" for links only). On 20/12/2026 two sites linked to us; the pages are go
   who makes it, learners' data, how to report a mistake. Every message to another site points here. In the footer of every
   page, and by one quiet line (`<!--tutors-->`) on the exam pages, `/exams/`, the exams guide and the free mock tests.
 - **Things worth linking to and printing:** `/safe-isolation-sheet/`, `/ecs-test-day-checklist/`,
-  `/am2-preparation-checklist/`: one A4 page each, web page and PDF ("Printable sheets" in `docs/deployment.md`). Facts only
+  `/am2-preparation-checklist/`: one A4 page each, web page and PDF ("Printable sheets" in `docs/deployment.md`). `/ewa-entry-test/` has a five-page one, 22 questions with answers (26/12/2026). Facts only
   from the primary sources named on the sheet; the safe isolation sheet names both positions of the first proving (rule in
   `~/Code/sparkwise/AGENTS.md`, 2026-12-05 content rules). A new sheet only when learners search for it, tutors would print
   it and every line has a primary source. When a source changes, change the sheet, its "Read" date and the PDF together.

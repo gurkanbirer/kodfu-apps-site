@@ -47,7 +47,7 @@ Fragment placeholders (all optional):
                              closing card, after-sample line and sources; meta `sticky:` overrides the bar
   <!--sources-->             official sources card (on pack pages: "Where the exam facts come from")
   <!--tutors-->              Sparkwise: one quiet line to /for-training-centres/ on pages tutors land on (22/12/2026)
-  <section class="qa-print sheet">   Sparkwise: a printable one-page sheet, also offered as assets/sheets/<page>.pdf (sw_sheets(),
+  <section class="qa-print sheet">   Sparkwise: a printable sheet, one A4 page unless `data-pages` says more, also offered as assets/sheets/<page>.pdf (sw_sheets(),
                              tools/sheets_pdf.py; docs/deployment.md "Printable sheets")
   <!--am2get:<position>-->, <!--am2box-->, {{am2:<fact>}}, <!--am2:none-->…<!--/am2:none-->   Sparkwise AM2, the 3D practical app (22/12/2026): its buttons,
                              numbers and copy that follows the switches AM2_WEB_LIVE / AM2_PLAY_LIVE (am2_expand()); meta `chrome: am2`
@@ -1366,9 +1366,20 @@ def minimock(cfg, path, spec, args, used, seq):
     lookup = kind == "lookup"
     title = args.get("title") or (f"Find it in the book: {n} look-up questions" if lookup else f"Free {ex['short']} mini mock: {n} questions in {minutes} minutes")
     letters = "ABCDEFGH"
+    # `parts=60`: a real test that needs that percentage in each of its two parts (the EWA entry test): every question says
+    # which part it is from and the end line gives a score for each part. The part comes from the exam's own topic list.
+    part_of, part_n, part_pass = {}, [0, 0], int(args.get("parts", 0))
+    if part_pass:
+        for t in files[f"manifest.{exam_id}.json"]["topics"]:
+            m = re.match(r"Part ([12])\b", t.get("part") or "")
+            if not m:
+                raise SystemExit(f"<!--minimock:{spec}--> parts=: topic {t['id']} has no Part 1 or Part 2")
+            part_of.update((q["id"], int(m.group(1))) for q in files[t["file"]]["questions"])
+        part_n = [sum(part_of[q["id"]] == x for q in qs) for x in (1, 2)]
     items = []
     for i, q in enumerate(qs, 1):
         qid = f"{mid}-q{i}"
+        part = part_of.get(q["id"])
         c = q["correct"][0]
         key_cls, req = ' class="k"', " required"
         opts = "".join(
@@ -1377,7 +1388,7 @@ def minimock(cfg, path, spec, args, used, seq):
         scen = f'<p class="scenario">{E(q["scenario"])}</p>' if q.get("scenario") else ""
         where = "Where to look" if ex["mock"].get("openBook") else "Source"
         items.append(
-            f'<li class="mq" id="{qid}"><fieldset><legend>{"Find it" if lookup else "Question"} {i} of {n} · '
+            f'<li class="mq{f" p{part}" if part else ""}" id="{qid}"><fieldset><legend>{"Find it" if lookup else "Question"} {i} of {n} · {f"Part {part} · " if part else ""}'
             f'{"True or false?" if q["type"] == "truefalse" else "Choose one answer"}</legend>{scen}<h3>{E(q["stem"])}</h3>'
             f'<div class="mo">{opts}</div>'
             f'<div class="mfb" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one. The answer is {letters[c]}: {E(q["options"][c])}.</p>'
@@ -1399,6 +1410,11 @@ def minimock(cfg, path, spec, args, used, seq):
     if "app_exam" in cfg and "|" not in spec and (
             cfg["app_exam"] is None or (cfg["app_exam"] != exam_id and "/" not in spec and not lookup)):
         at = "@" + exam_id
+    done = (f'<strong>All {n} answered: you got <span class="mm-okc"></span> right,</strong> <span class="mm-p1"></span> of {part_n[0]} in Part 1 and '
+            f'<span class="mm-p2"></span> of {part_n[1]} in Part 2. The real test needs at least {part_pass}% in each part: here that is '
+            f'{-(-part_pass * part_n[0] // 100)} of {part_n[0]} and {-(-part_pass * part_n[1] // 100)} of {part_n[1]}.' if part_pass else
+            f'<strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex["short"])} mocks against {pm} of {qc}'
+            + ("" if n == qc else f"; at that rate you would need {need} of these {n}") + ".")
     checked_line = f" Checked against {E(checked['against'])} on {ddmmyyyy(checked['date'])}." if checked.get("date") else ""
     return f"""<form class="mm mm-t{minutes}" id="{mid}" aria-labelledby="{mid}-h">
 <div class="mm-head">
@@ -1411,7 +1427,7 @@ def minimock(cfg, path, spec, args, used, seq):
 </ol>
 <div class="mm-bar" aria-label="Timer and score"><span class="mm-clock" role="timer"></span><span class="mm-tally"><span class="mm-okc"></span> right · <span class="mm-donec"></span> of {n} answered</span><span class="mm-up">Time is up</span><span class="mm-prog"><i></i></span></div>
 <section class="card aq mm-end" aria-labelledby="{mid}-e">
-<p class="mm-done" role="status"><strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex['short'])} mocks against {pm} of {qc}{"" if n == qc else f"; at that rate you would need {need} of these {n}"}.</p>
+<p class="mm-done" role="status">{done}</p>
 <h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
 <p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
@@ -1428,7 +1444,7 @@ SW_OPEN_CSS = (
     ".byline{font-size:.9375rem;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:12px 0 20px;max-width:none}\n"
     "button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}\nbutton.btn.ghost{border:1.5px solid var(--line)}\n"
     "@property --mm-s{syntax:'<integer>';inherits:false;initial-value:0}\n@property --mm-m{syntax:'<integer>';inherits:false;initial-value:0}\n"
-    ".mm{display:flex;flex-direction:column;margin:28px 0;counter-reset:mmok mmdone}\n"
+    ".mm{display:flex;flex-direction:column;margin:28px 0;counter-reset:mmok mmdone mmp1 mmp2}\n"
     ".mm-head{order:0}.mm-bar{order:1}.mm-list{order:2}.mm-end{order:3}\n"
     ".mm-head h2{margin-top:0}\n"
     ".mm-go{position:absolute;opacity:0;width:1px;height:1px;margin:0}\n.mm-go:focus-visible+.mm-start{outline:3px solid var(--accent);outline-offset:2px}\n"
@@ -1436,7 +1452,7 @@ SW_OPEN_CSS = (
     ".mm-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--band);color:var(--on-band);border-radius:12px;padding:8px 14px;margin:8px 0 0;font-size:.9375rem}\n"
     ".mm-clock{--mm-m:calc(var(--mm-s) / 60 - .5);counter-reset:mmm var(--mm-m) mmss calc(var(--mm-s) - var(--mm-m) * 60);font-weight:800;font-size:1.125rem;font-variant-numeric:tabular-nums;--mm-s:var(--mm-total)}\n"
     ".mm-clock::after{content:counter(mmm) \":\" counter(mmss,decimal-leading-zero)}\n"
-    ".mm-okc::after{content:counter(mmok)}.mm-donec::after{content:counter(mmdone)}\n"
+    ".mm-okc::after{content:counter(mmok)}.mm-donec::after{content:counter(mmdone)}.mm-p1::after{content:counter(mmp1)}.mm-p2::after{content:counter(mmp2)}\n"
     ".mm-up{visibility:hidden;font-weight:700;color:var(--band-hl)}\n"
     ".mm-prog{flex:1 1 100%;height:4px;background:var(--band-line);border-radius:2px;overflow:hidden}\n"
     ".mm-prog i{display:block;height:100%;background:var(--band-hl);transform-origin:left}\n"
@@ -1466,9 +1482,9 @@ SW_OPEN_CSS = (
     ".mfb .m-ok{color:var(--ok);font-weight:700}.mfb .m-no{color:var(--bad);font-weight:700}\n"
     ".mq:has(input:not(.k):checked) .m-ok,.mq:has(input.k:checked) .m-no{display:none}\n"
     ".mfb .src{font-size:.875rem;color:var(--muted)}\n"
-    ".mq input:checked{counter-increment:mmdone}.mq input.k:checked{counter-increment:mmdone mmok}\n"
-    ".mm :invalid{box-shadow:none}\n.mm-done{display:none;background:var(--okbg);border-radius:10px;padding:8px 12px}\n.mm:valid .mm-done{display:block}\n"
-    ".mm-actions{display:flex;flex-wrap:wrap;gap:10px}\n"
+    ".mq input:checked{counter-increment:mmdone}.mq input.k:checked{counter-increment:mmdone mmok}.mq.p1 input.k:checked{counter-increment:mmdone mmok mmp1}.mq.p2 input.k:checked{counter-increment:mmdone mmok mmp2}\n"
+    ".mm :invalid{box-shadow:none}\n.mm-done{display:none;background:var(--okbg);color:var(--fg);border-radius:10px;padding:8px 12px}\n.mm:valid .mm-done{display:block}\n"
+    ".mm-actions{display:flex;flex-wrap:wrap;gap:10px}.mm-actions button.btn.ghost{color:var(--on-band);border-color:rgba(255,255,255,.5)}\n"
     # printable questions and answers (<!--qa:-->, owner 12/12/2026): printing a page that has a .qa-print section prints
     # only that section (plus the footer disclaimer), with no menu, buttons, screenshots or sticky bar
     ".qa-q,.qa-key{padding-left:28px}.qa-q>li{margin:0 0 16px}.qa-q .qa-stem{margin:0 0 4px;font-weight:600}\n"
@@ -1478,7 +1494,7 @@ SW_OPEN_CSS = (
     "@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:11pt}a{color:inherit;text-decoration:none}"
     "header.site,.sticky,.skip,.actions,.btn,.shot,.shots,.appcta,.cta,.mm-bar,.toc{display:none!important}"
     "main:has(.qa-print)>:not(.qa-print){display:none}.qa-print .print-only{display:block}.screen-only{display:none}"
-    ".qa-q>li,.qa-key li{break-inside:avoid}.qa-print h3{break-after:avoid}footer.site{border:0;padding:8px 0 0}"
+    ".qa-q>li,.qa-key li{break-inside:avoid}.qa-print h3{break-after:avoid}.sheet #qa-answers{break-before:page}.sheet .qa-q>li{margin:0 0 9px}.sheet .qa-q .opts li{margin:0}.sheet .qa-key .src{font-size:inherit}footer.site{border:0;padding:8px 0 0}"
     "footer.site p:not(:first-child){display:none}}\n")
 # Two routes (14/12/2026): the browser button and the Play button side by side, wrapping as a pair on phones.
 SW_ROUTES_CSS = (

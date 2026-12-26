@@ -4,8 +4,9 @@
     SPARKWISE=<export of the app repo's committed state> python3 tools/sheets_pdf.py
 
 Builds the site, prints each page that has a `.sheet` section with headless Chromium (Playwright; its own throwaway
-profile, never a person's browser), checks that the sheet is exactly one A4 page, writes src/sparkwise/sheets/<page>.pdf and
-sheets.json, then builds again so the check in sw_sheets() runs. Needs `pip install playwright` and its Chromium; the site
+profile, never a person's browser), checks that the sheet is exactly one A4 page (or the number in the
+section's `data-pages`), writes src/sparkwise/sheets/<page>.pdf and sheets.json, then builds again so the check in sw_sheets()
+runs. A PDF whose sheet has not changed is kept as it is; delete the file to make it again. Needs `pip install playwright` and its Chromium; the site
 build itself does not. Commit src/sparkwise/sheets/ with the page.
 """
 import glob
@@ -53,16 +54,23 @@ def main():
     site_build(SHEETS_PDF="making")
     made = {}
     os.makedirs(build.SHEETS_SRC, exist_ok=True)
+    listed = os.path.join(build.SHEETS_SRC, "sheets.json")
+    before = json.load(open(listed)) if os.path.exists(listed) else {}
     with sync_playwright() as p:
         want = p.chromium.executable_path
         browser = p.chromium.launch(executable_path=want if os.path.exists(want) else chromium())
         page = browser.new_context(color_scheme="light").new_page()
         page.route("**/*", serve)
         for f in sorted(glob.glob(os.path.join(OUT, "*", "index.html"))):
-            key = build.sheet_key(open(f, encoding="utf-8").read())
+            doc = open(f, encoding="utf-8").read()
+            key = build.sheet_key(doc)
             if not key:
                 continue
             slug = os.path.basename(os.path.dirname(f))
+            pages = int((re.search(r'<section class="[^"]*\bsheet\b[^>]*\bdata-pages="(\d+)"', doc) or [0, 1])[1])
+            if before.get(slug) == key and os.path.exists(os.path.join(build.SHEETS_SRC, slug + ".pdf")):
+                made[slug] = key
+                continue
             page.goto(f"{HOST}/{slug}/")
             # A press on the sheet's own address in the PDF is told apart from other direct visits (utm tags, read in Vantage).
             page.evaluate("""s => document.querySelectorAll('.sheet-foot a[href], .sheet-top a[href]').forEach(a => {
@@ -70,11 +78,11 @@ def main():
                   u.search = '?utm_source=sheet-pdf&utm_medium=pdf&utm_campaign=' + s; a.href = u.href; } })""", slug)
             data = page.pdf(prefer_css_page_size=True, print_background=True, tagged=True)
             n = len(re.findall(rb"/Type\s*/Page\b(?!s)", data))
-            if n != 1:
-                raise SystemExit(f"{slug}: the sheet prints on {n} pages; shorten it to one A4 page")
+            if n != pages:
+                raise SystemExit(f"{slug}: the sheet prints on {n} A4 pages, not {pages}; shorten it, or set data-pages and the page's own text")
             open(os.path.join(build.SHEETS_SRC, slug + ".pdf"), "wb").write(data)
             made[slug] = key
-            print(f"{slug}.pdf: 1 page, {len(data) // 1024} KB")
+            print(f"{slug}.pdf: {n} page{'s' if n > 1 else ''}, {len(data) // 1024} KB")
         browser.close()
     for f in glob.glob(os.path.join(build.SHEETS_SRC, "*.pdf")):
         if os.path.basename(f)[:-4] not in made:

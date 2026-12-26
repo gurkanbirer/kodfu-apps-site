@@ -63,7 +63,8 @@ content (from git history). Commit `src/lastmod.json` with the generated folders
 pinned shipped questions grouped under headings and one answer key (answer, explanation, where to look). Wrap it in
 `<section class="qa-print">`: on Sparkwise, printing such a page (or "Save as PDF" in the browser) prints only that
 section and the footer disclaimer (`@media print` in `SW_OPEN_CSS`). Used on `/ewa-entry-test/` and
-`/18th-edition-exam-questions/`. These two pages never promise a downloadable PDF: they offer the browser's print.
+`/18th-edition-exam-questions/`. The 18th Edition page never promises a downloadable PDF: it offers the browser's print. The EWA
+page has a real one since 26/12/2026 (owner): its section is also a printable sheet, see below.
 
 **Printable sheets (22/12/2026, link earning).** `/safe-isolation-sheet/`, `/ecs-test-day-checklist/` and
 `/am2-preparation-checklist/` each hold one `<section class="qa-print sheet">` (styles `SW_SHEET_CSS`; `large` = bigger type):
@@ -71,24 +72,29 @@ on screen a white page, printed it is the only thing on one A4 page, with the ad
 a PDF at `/assets/sheets/<page>.pdf`, made by `tools/sheets_pdf.py` (Playwright's headless Chromium, no network, no person's
 browser) into `src/sparkwise/sheets/`, committed, and copied by the build. The site build needs no Playwright. `sheets.json`
 keeps what each PDF was made from: **if a sheet or its styles change, the build stops until
-`SPARKWISE=<export> python3 tools/sheets_pdf.py` has run** (it also refuses a sheet longer than one page). The address in a
+`SPARKWISE=<export> python3 tools/sheets_pdf.py` has run** (it also refuses a sheet longer than one page, unless the section says
+how many with `data-pages="5"`, as the questions and answers on `/ewa-entry-test/` do: the page tells people that number, so the two must
+agree; and it keeps the PDFs whose sheet did not change). The print rules of `.qa-q` and `.qa-key` in `SW_OPEN_CSS` are not part of that
+check: after changing them delete `src/sparkwise/sheets/ewa-entry-test.pdf` and run the tool again. The address in a
 PDF carries `utm_source=sheet-pdf`, so visits from it can be told apart in Vantage. Never hard-code a question count in a sheet:
 it would make the PDF stale at every content release. PDFs are not in the sitemap; the page is what we want found.
 
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
-`/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` and `/ecs-electrical-safety-unit/` (the last four since 23/12/2026) show the app's own free Mock 1
-(`appmock=1`), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
+`/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
+`/ecs-hse-mock-test/` and `/ewa-entry-test/` (since 26/12/2026) show the app's own free Mock 1 (`appmock=1`; the EWA page adds
+`parts=60`: every question names its part and the end line scores Part 1 and Part 2, because the real test needs 60% in each), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
 copies the app's mock rules, and on 22/12/2026 it had drifted: the app's rules had changed on 20/12 (`7f9dfb3`) and 22/12 (`9c1d447`),
 so one 2391-52 question on the site was not in the app's free mock, and with content v18 it would have been 20 of the 60 18th
 Edition questions too. Check: put the app's own `content/models*.dart`,
 `content/content_pack.dart`, `content/content_loader.dart`, `engine/mock_assembler.dart` and `engine/prng.dart` (from the commit you
 build from) in a small Dart package, copy `mockPools`, `mockTopicOf`, `mockEligible` (`state/providers.dart`) and `bookGroups`
 (`mock_controller.dart`) into its `main`, print `MockAssembler.numbered(seedKey: 'sparkwise/<exam>/v1', mockNumber: 1, ...)` for every
-exam, and compare with `app_mock1_ids()`: same ids, same order, all 12 exams. Then look at the six pages: the title counts itself, but
+exam, and compare with `app_mock1_ids()`: same ids, same order, all 12 exams. Then look at the eight pages: the title counts itself, but
 `min=` is typed (the exam's own pace, over 60 minutes to the nearest 5; the EV and ESU pages need none).
 The ten sample questions of `/18th-edition-exam-questions/` promise to be on
 no other page: after a new content version check them against Mock 1 and the topic pages, whose ten questions move when a topic
-gains or loses one.
+gains or loses one. The 8 sample questions and the 22 printed ones of `/ewa-entry-test/` are pinned outside Mock 1 of content v18 and v19;
+the build stops if a printed one repeats, so check the 8 sample ids by hand.
 
 **Moved Sparkwise pages (301).** A merged page keeps a `redirect: <new>/` fragment (noindex stub for the GitHub Pages
 copy) and gets a `location` line with `return 301` in `deploy/nginx/sparkwiseapp.co.uk.conf`, installed with
