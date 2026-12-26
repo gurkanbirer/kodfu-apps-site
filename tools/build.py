@@ -1776,15 +1776,21 @@ def sw_short_src(body, meta, path):
     body = re.sub(r"<!--appcta\n.*?-->\n?", "", body, flags=re.S)
     src = re.findall(r"<!--sources(?:\n.*?)?-->", body, re.S)
     body = re.sub(r"<!--sources(?:\n.*?)?-->\n?", "", body, flags=re.S)
-    tutors = "<!--tutors-->" if "<!--tutors-->" in body else ""
-    body = body.replace("<!--tutors-->", "")
-    body = re.sub(r'<p class="next">(?:(?!</p>).)*href="~play:.*?</p>\n?', "", body, flags=re.S)
+    foot = [t for t in ("<!--byline-->", "<!--tutors-->") if t in body]
+    body = re.sub(r"<!--(?:byline|tutors)-->\n?", "", body)
+
+    def nxt(m):   # "Next step: ... Get it on Google Play": the shop link goes, the paragraph too unless it leads to a page of the site
+        t = re.sub(r'\s*<a href="~play:[^>]*>.*?</a>', "", m.group(0), flags=re.S)
+        return m.group(0) if "~play:" not in m.group(0) else t if 'href="~/' in t else ""
+    body = re.sub(r'<p class="next">.*?</p>\n?', nxt, body, flags=re.S)
     mocks = re.findall(r"<!--minimock:.*?-->", body, re.S)
     body = re.sub(r"<!--minimock:.*?-->\n?", "", body, flags=re.S)
     heads = [n for n in top_nodes(body) if n[0] == "h2"]
     head = body[:heads[0][2]] if heads else body
     if "<!--hero-->" not in head:   # the home page keeps its two buttons
-        head = re.sub(r'<p class="(?:actions|facts)">.*?</p>\n?', "", head, flags=re.S)
+        pdf = re.findall(r'<a class="btn[^"]*" href="[^"]*\.pdf">.*?</a>', head)   # a printable sheet keeps its PDF button
+        head = re.sub(r'<p class="actions">.*?</p>\n?', f'<p class="actions">{" ".join(pdf)}</p>\n' if pdf else "", head, flags=re.S)
+        head = re.sub(r'<p class="facts">.*?</p>\n?', "", head, flags=re.S)
     limits = re.findall(r'<p class="muted">.*?</p>', head, re.S)   # "our own explanation, check your own copy": stands with the notice
     head = re.sub(r'<p class="muted">.*?</p>\n?', "", head, flags=re.S)
     secs = {}
@@ -1820,7 +1826,7 @@ def sw_short_src(body, meta, path):
         out.append(offers[0])
     if folds or src:
         out.append('<div class="folds">\n' + "\n\n".join(folds + src) + "\n</div>")
-    return "\n\n".join(x for x in out + [tutors] if x) + "\n"
+    return "\n\n".join(x for x in out + foot if x) + "\n"
 
 
 def short_mock(tag):
