@@ -87,36 +87,39 @@ out by the IET, each route step with the words beside it, and stops when the pri
 answer of the page's own lists open: every type on every set of conductors in every cable, a reversal at a point or at one end of a
 length, an extra cable. It tries one fault at a time and a spread of values, not every value: a hard test, not a proof for a real
 circuit. The same sets let the page say when a right answer was named before the readings proved it; it then names another fault that
-still fits, and the shared line says so in place of the number of tests. `python3 tools/am2_fault.py sheet <dir>` writes `checker.md`
+still fits. `python3 tools/am2_fault.py sheet <dir>` writes `checker.md`
 (all readings, no answers) and `answers.md` for a blind check: do that for every new or changed fault. The check takes about 10 seconds
-of each Sparkwise build. The trainer itself is radio buttons and CSS, one fault at a time by its address (`#fault-3`; `#day-15` is the
-daily fault of the 15th), and works with scripts off. `tools/am2-fault.js` (the page's own script since 26/12/2026, `TOOL_JS` in
-`tools/build.py`) adds two things: today's fault is open by itself (date in Europe/London; a page left open overnight looks again when
-somebody comes back to it, never in the middle of a fault), and "Copy result" and, where the browser has it, "Share". It sends and
-stores nothing. **The first release with it needs `deploy/deploy.sh nginx sparkwise` before the site**: the CSP names the file, and
-with the old vhost the browser refuses it (the page then behaves as with scripts off). In Vantage: starts are `click` with `to`
-`#fault-N` or `#day-N`, finishes are `click` kind `open` with the label "Check my answer to fault N", shares are `click` on the buttons
-"Copy result" and "Share" and to `wa.me`; readings and answers are never sent.
+of each Sparkwise build. Since the evening of 26/12/2026 (owner: the page was far too long) the HTML is the simple version for scripts off: one fault
+at a time by its address (`#fault-3`), each kind of test a fold with its readings in a table, the answer a fold. `tools/am2-fault.js` (`TOOL_JS` in
+`tools/build.py`) turns that same HTML into the game, one step on the screen: pick a test, take readings, name the fault, result, share. What only
+the game needs (answer lists, right answers, the sets that prove the fault) is in `data-game` on each fault, from `game()`. Today's fault is open by
+itself (date in Europe/London; a page left open overnight looks again when somebody comes back to it, never in the middle of a fault). The
+script sends and stores nothing. The CSP names the file, so a tool with a new file name needs `deploy/deploy.sh nginx sparkwise` before the site.
+In Vantage: `click` on the buttons "Name the fault", "Check my answer to fault N", "Copy result" and "Share", and to `#fault-N` and `wa.me`. The keys
+that take a reading or choose an answer stand in a `form.mm`, which the counter leaves alone: readings and answers are never sent.
 
 **The route checker (26/12/2026).** `/which-electrician-route/` comes from `tools/route_checker.py`, the one file with everything it
 knows: the source pages with the day they were read (`SOURCES`, `READ`), a short quote for each rule (`FACTS`), the questions, the
 answers (`CARDS`) and which answers lead to which card (`RULES`, first match wins). `python3 tools/route_checker.py check` (the build runs
 it too and stops on a failure) goes through every different person the questions can describe and refuses a dead end, a rule that is never
-reached, an answer without a next step, costs, exams or a page to confirm it, and the answers nobody may get: the EWA without the years,
-without current work or in Scotland, 5357 in Wales, the closed NVQ for a new starter. `python3 tools/route_checker.py quotes` opens every
-source again and names each quote that is gone, or a page that refuses the script (sjib.org.uk does: read it by hand). **Run it once a month, and
-when TESP, the ECS or NET change a rule**; then correct the quote, the cards that use it and `READ`. `say n=e r=none q=l2 w=emp y=y5 m=wide`
-prints one person's answer. With scripts off the page is four tables and every route in full (folded, plain HTML). `tools/route-checker.js` shows the
-questions one after the other and copies the matching route out of the page's own text, without the lines for others; it also copies or shares
-it. It sends and stores nothing. **Its first release needs `deploy/deploy.sh nginx sparkwise` before the site**, as above. In Vantage: started is `click` with the label
-"Answer the questions", finished is `click` with the label "Show my route" (the button appears only when every question is answered), copied and
-shared are "Copy this answer" and "Share"; answers and results are never sent. The page has `quiet: yes`: no app buttons in the header and no
-sticky bar, the app is offered inside the answer (position `answer`, with the `exam=` of that answer) and in the closing card.
+reached, more or less than one "missing" and one "next step" line, a long line in the short part, a NET fact without "check with", and the
+answers nobody may get: the EWA without the years, without current work or in Scotland, 5357 in Wales, the closed NVQ for a new starter.
+`python3 tools/route_checker.py quotes` opens the sources again and names each quote that is gone. It never opens the sites in `BY_HAND`
+(NET, Ofqual, the Welsh register, SJIB, SECTT: closed to AI tools or robots, or not answering); it lists their quotes for a person to read in
+a browser. **Run it once a month, and when TESP, the ECS or NET change a rule**; then correct the quote, the cards that use it and `READ`.
+`say n=e r=none q=l2 w=emp y=y5 m=wide` prints one person's answer. With scripts off the page is four tables and every route in full, folded.
+`tools/route-checker.js` shows one question at a time and copies the matching route out of the page's own text, without the lines for
+others; it also copies or shares it. It sends and stores nothing. **Its first release needs `deploy/deploy.sh nginx sparkwise` before the
+site**, as above. In Vantage: compare page views with `click` "Show my route" (finished); copied and shared are "Copy this answer" and
+"Share". Answers and results are never sent, so every fold and button inside an answer keeps a label that is the same for everybody. The page
+has `quiet: yes`: no app buttons in the header and no sticky bar, the app is offered once, under the answer (position `answer`, with the
+`exam=` of that answer).
 
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
 `/ecs-hse-mock-test/` and `/ewa-entry-test/` (since 26/12/2026) show the app's own free Mock 1 (`appmock=1`; the EWA page adds
-`parts=60`: every question names its part and the end line scores Part 1 and Part 2, because the real test needs 60% in each), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
+`parts=60`: every question names its part and the end line scores Part 1 and Part 2, because the real test needs 60% in each; and `steps=1`, one question at a time by `:target`, the pattern for short pages: hidden questions keep
+`visibility:hidden`, never `display:none`, or the score forgets them), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
 copies the app's mock rules, and on 22/12/2026 it had drifted: the app's rules had changed on 20/12 (`7f9dfb3`) and 22/12 (`9c1d447`),
 so one 2391-52 question on the site was not in the app's free mock, and with content v18 it would have been 20 of the 60 18th
 Edition questions too. Check: put the app's own `content/models*.dart`,

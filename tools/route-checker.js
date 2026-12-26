@@ -1,114 +1,126 @@
 /* Route checker, /which-electrician-route/ only (26/12/2026). Copied by tools/build.py to assets/route-checker.js.
-   The page works without it: every route is there to read, in tables and in full. This shows the questions one after the
-   other and copies the route that fits into "Your answer", without the lines that are for somebody else. The rules and
-   every word come from the page itself (tools/route_checker.py). It sends nothing, stores nothing and sets no cookie;
-   script_guard() in tools/build.py refuses the build if that changes. */
+   The page works without it: every route is there to read, folded, in tables and in full. This shows one question at a time and
+   copies the route that fits into "Your route", without the lines that are for somebody else: first the route, the one thing
+   missing and the next step, the rest folded. The rules and every word come from the page itself (tools/route_checker.py). It
+   sends nothing, stores nothing and sets no cookie; script_guard() in tools/build.py refuses the build if that changes. */
 (function () {
   var d = document, form = d.getElementById('route-form'), box = d.getElementById('your-answer');
   if (!form || !box) return;
   var rules = JSON.parse(form.getAttribute('data-rules'));
   var sets = Array.from(form.querySelectorAll('fieldset'));
-  var more = form.querySelector('.rc-more'), go = form.querySelector('.rc-go'), slot = d.getElementById('rc-slot');
-  var head = box.querySelector('h2'), area = d.getElementById('rc-text'), send = d.getElementById('rc-send'), say = d.createElement('span');
-  var a = {}, open = null, byPointer = false;
+  var more = form.querySelector('.rc-more'), go = form.querySelector('[type=submit]'), back = d.getElementById('rc-back');
+  var slot = d.getElementById('rc-slot'), head = box.querySelector('h2'), area = d.getElementById('rc-text'), send = d.getElementById('rc-send');
+  var say = d.createElement('span'), a = {}, cur = sets[0], byPointer = false;
 
-  // "n=e,w;q=l2" holds when every part does. The same few lines as match() in tools/route_checker.py.
+  // The same few lines as match() in tools/route_checker.py: "A|B" one of them holds, "x;y" both do, "m!=homes" is anything but homes.
   function match(cond, a) {
-    return !cond || cond.split(';').every(function (p) {
-      var x = p.split('=');
-      return x[1].split(',').indexOf(a[x[0]]) >= 0;
+    return !cond || cond.split('|').some(function (alt) {
+      return alt.split(';').every(function (p) {
+        var x = p.split('='), not = x[0].slice(-1) === '!';
+        return (x[1].split(',').indexOf(a[x[0].replace('!', '')]) >= 0) !== not;
+      });
     });
   }
+  function chosen(f) { return f.querySelector('input:checked'); }
 
-  // Which questions this person is asked: up to the first one without an answer.
-  function ask() {
-    var before = open;
+  // The questions this person is asked, up to the first one without an answer; `a` gets the answers.
+  function path() {
+    var list = [];
     a = {};
-    open = null;
-    sets.forEach(function (f) {
-      var on = !open && match(f.getAttribute('data-if'), a), c = on && f.querySelector('input:checked');
-      f.hidden = !on;
+    sets.every(function (f) {
+      if (!match(f.getAttribute('data-if'), a)) return true;
+      var c = chosen(f);
+      list.push(f);
       if (c) a[f.id.slice(2)] = c.value;
-      else if (on) open = f;
+      return !!c;
     });
-    var n = Object.keys(a).length;
-    go.hidden = !!open;
-    more.textContent = !open ? 'That is all we need to know.' : n ? 'Answer ' + n + ' noted. Pick one here and we go on.' : 'Pick one and the next question appears. There are 6 at most.';
-    return before !== open;
+    return list;
   }
 
-  function hide() {
-    if (box.hidden) return;
-    box.hidden = true;
-    slot.textContent = '';
-    area.value = '';
+  function draw() {
+    var list = path(), i = list.indexOf(cur);
+    if (i < 0) cur = list[i = list.length - 1];
+    var last = chosen(cur) && i === list.length - 1;
+    sets.forEach(function (f) { f.hidden = f !== cur; });
+    back.hidden = !i;
+    go.hidden = !chosen(cur);
+    go.textContent = last ? 'Show my route' : 'Next';
+    more.textContent = i ? 'Question ' + (i + 1) + ' of 6 at most' : 'Free. Your answers stay on this page.';
+    return last;
+  }
+
+  function to(step) {
+    var list = path(), next = list[list.indexOf(cur) + step];
+    if (!next) return;
+    cur = next;
+    draw();
+    cur.focus({ preventScroll: true });
+    if (form.getBoundingClientRect().top < 0) form.scrollIntoView();
   }
 
   // One route for this person: a copy of it, without the lines that are for others.
   function route(id) {
     var c = d.getElementById(id).cloneNode(true);
     c.removeAttribute('id');
-    c.removeAttribute('aria-labelledby');
-    c.querySelector('.rc-name').removeAttribute('id');
     c.querySelectorAll('[data-if]').forEach(function (x) { if (!match(x.getAttribute('data-if'), a)) x.remove(); });
     c.querySelectorAll('.who').forEach(function (x) { x.remove(); });
     return c;
   }
-
-  function also(id) {
-    var c = route(id), rest = d.createElement('div'), b = d.createElement('button'), one = c.querySelector('.rc-one');
-    while (one.nextSibling) rest.appendChild(one.nextSibling);
-    c.classList.add('rc-also');
-    rest.hidden = true;
-    b.type = 'button';
-    b.className = 'btn ghost';
-    b.textContent = 'Read it in full';
-    b.setAttribute('aria-expanded', 'false');
-    b.addEventListener('click', function () {
-      rest.hidden = !rest.hidden;
-      b.setAttribute('aria-expanded', String(!rest.hidden));
-    });
-    c.append(b, rest);
-    return c;
+  function fold(label, kids) {
+    var f = d.createElement('details'), s = d.createElement('summary');
+    f.className = 'rc-f';
+    s.textContent = label;
+    f.append(s);
+    kids.forEach(function (k) { f.append(k); });
+    return f;
   }
 
   function words(x) { return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; }
-  function list(c, sel) { return Array.from(c.querySelectorAll(sel)).map(function (x) { return '- ' + words(x); }).join('\n'); }
   function page() { return d.querySelector('link[rel=canonical]').href; }
   // What can be copied: the route, never the list of answers.
   function text(c) {
     var q = c.querySelector('.rc-ask');
     return ['My route to qualified electrician, from the free Sparkwise route checker',
       words(c.querySelector('.rc-name')) + '\n' + words(c.querySelector('.rc-one')),
-      'Next step: ' + words(c.querySelector('.rc-next p')),
-      q && words(q.querySelector('h5')) + ':\n' + words(q.querySelector('blockquote')),
-      'What is missing:\n' + list(c, '.rc-miss li'),
-      'Confirm it here:\n' + Array.from(c.querySelectorAll('.rc-src a')).map(function (x) { return '- ' + words(x) + ': ' + x.href; }).join('\n'),
+      words(c.querySelector('.rc-gap')) + '\n' + words(c.querySelector('.rc-next')),
+      q && words(q.lastElementChild).replace(/\.$/, ':') + '\n' + words(q.firstElementChild),
+      'Check it here:\n' + Array.from(c.querySelectorAll('.rc-src a')).map(function (x) { return '- ' + words(x) + ': ' + x.href; }).join('\n'),
       box.getAttribute('data-note')].filter(Boolean).join('\n\n');
   }
 
   function show() {
-    var ids = (rules.find(function (r) { return match(r[0], a); }) || [])[1], c = ids && route(ids[0]), app, h;
+    var ids = (rules.find(function (r) { return match(r[0], a); }) || [])[1], c = ids && route(ids[0]), app;
     if (!c) return;
-    c.classList.add('rc-main');
-    app = box.querySelector('[data-app="' + c.getAttribute('data-exam') + '"]');
-    if (app) c.querySelector('.rc-exams').after(app.firstElementChild.cloneNode(true));
-    slot.textContent = '';
-    slot.appendChild(c);
-    if (ids.length > 1) {
-      h = d.createElement('h3');
-      h.textContent = 'Also possible';
-      slot.appendChild(h);
-      ids.slice(1).forEach(function (id) { slot.appendChild(also(id)); });
-    }
-    d.getElementById('rc-said').textContent = 'You said: ' + sets.filter(function (f) { return !f.hidden; }).map(function (f) {
-      return words(f.querySelector('input:checked').nextElementSibling);
-    }).join('; ') + '.';
     area.value = text(c) + '\n' + page();
+    area.hidden = true;
+    c.classList.add('rc-main');
+    c.querySelectorAll('.rc-f').forEach(function (x) {
+      var h = x.querySelector('h4');
+      h.remove();
+      x.replaceWith(fold(words(h), Array.from(x.children)));
+    });
+    // The label is the same for everybody: the counter notes the label of a fold that is opened, and it must not learn the answer.
+    if (ids.length > 1) c.append(fold('Another route that may fit', ids.slice(1).map(route)));
+    app = box.querySelector('[data-app="' + c.getAttribute('data-exam') + '"]');
+    slot.textContent = '';
+    slot.append(c, send);
+    if (app) slot.append(app.firstElementChild.cloneNode(true));
     tell('');
+    form.hidden = true;
     box.hidden = false;
     head.focus({ preventScroll: true });
-    box.scrollIntoView();
+    if (box.getBoundingClientRect().top < 0 || innerWidth < 760) box.scrollIntoView();
+  }
+  function again(fresh) {
+    box.hidden = true;
+    form.hidden = false;
+    if (fresh) {
+      form.reset();
+      cur = sets[0];
+    }
+    draw();
+    cur.focus({ preventScroll: true });
+    if (form.getBoundingClientRect().top < 0) form.scrollIntoView();
   }
 
   function tell(t) {
@@ -117,6 +129,7 @@
   }
   function byHand() {
     var ok = false;
+    area.hidden = false;
     area.focus();
     area.select();
     try { ok = d.execCommand('copy'); } catch (e) {}
@@ -142,32 +155,29 @@
   }
   button('Copy this answer', '', copy);
   if (navigator.share) button('Share', ' ghost', share);
+  button('Change an answer', ' ghost', function () { again(false); });
+  button('Start again', ' ghost', function () { again(true); });
   say.setAttribute('role', 'status');
   send.appendChild(say);
 
+  // A tap on an answer goes on to the next question. With a keyboard the arrow keys choose too, so there "Next" goes on.
   form.addEventListener('pointerdown', function () { byPointer = true; });
   form.addEventListener('keydown', function () { byPointer = false; });
-  form.addEventListener('change', function () {
-    var moved = ask(), to = open || go;
-    hide();
-    // After a tap, bring the next question into view. With a keyboard the focus stays where it is, and so does the page.
-    if (moved && byPointer) to.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  form.addEventListener('change', draw);
+  form.addEventListener('click', function (e) {
+    if (e.target.type !== 'radio' || !byPointer) return;
+    if (draw()) go.scrollIntoView({ block: 'nearest' });
+    else to(1);
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    ask();
-    if (!open) show();
+    if (draw()) show();
+    else to(1);
   });
-  form.addEventListener('reset', function () {
-    setTimeout(function () { // the browser clears the answers after this event
-      ask();
-      hide();
-      form.querySelector('input').focus();
-    }, 0);
-  });
-  addEventListener('pageshow', function (e) { if (e.persisted) ask(); });
+  back.addEventListener('click', function () { to(-1); });
+  addEventListener('pageshow', function (e) { if (e.persisted && !form.hidden) draw(); });
 
   d.getElementById('rc-off').hidden = true;
   form.hidden = false;
-  ask();
+  draw();
 })();

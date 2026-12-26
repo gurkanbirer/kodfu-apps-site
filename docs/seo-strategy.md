@@ -92,7 +92,8 @@ better, it has 100+ impressions, and named searches it really answers sit in the
   its mock, a format or rule question; models `/ewa-entry-test/`, `/2346-04-experienced-worker-entrance-test/`) **and only when
   Search Console shows the search with 10 or more impressions and no page of ours answers it.** No more broad topic guides
   (owner 12/12/2026); the existing ones stay and link to the niche pages.
-High-intent searches come before informational ones; pages lead with the practice and end in the two buttons. The words
+**Longer is not stronger** (owner 26/12/2026): real work follows "Sparkwise page pattern" below and leaves the page shorter or as long as it was.
+High-intent searches come before informational ones; pages lead with the practice. The words
 candidates use per exam: `~/Code/sparkwise/docs/electrician-exams-research-2026-11-27.md` §3 and the `aso.md` files above.
 
 **Which brand, by week** (agent's guess 23/12/2026 inside the owner's weights: Sparkwise most runs, FareBack raised 08/12/2026):
@@ -141,10 +142,10 @@ title only** (impressions or CTR fell at the same position).
 | 08/01 | `/earthing-systems/` title 18/12 | it stood at 10 to 15 on 14 to 16/12, fell to 29 the day before the change and to 36 to 77 on 18 to 20/12: if it has not recovered, restore the old title |
 | 14/01 | `/ecs-electrical-safety-unit/` Mock 1, title and h1 (23/12) | "ecs electrical safety unit assessment mock test" (55), "esu test" (63), page 80 impressions at 33.8 with 2 clicks; Vantage: `mock_answer`, presses `after-mock` against `top` |
 | 16/01 | `/ecs-hse-mock-test/` Mock 1, title and h1 (26/12) | before, 13 to 24/12: page 1 / 65 / 51.2; "ecs mock test" 55.5, "ecs practice test" 72, "ecs test questions" 80 (1 to 3 impressions each); Vantage: `mock_answer`, presses `after-mock` against `top-mock` |
-| 16/01 | `/ewa-entry-test/` (26/12, owner's order): Mock 1 with a score for each part, PDF, who sits it, before and after, new description; title and h1 as they were | before, 28d to 24/12: "ewa entry test questions and answers pdf" 4.3, page 9.6; Vantage: `mock_answer`, visits with `utm_source=sheet-pdf`, presses `after-mock` against `top` |
+| 16/01 | `/ewa-entry-test/` (26/12, owner's order): Mock 1 with a score for each part, PDF, who sits it, before and after, new description; title and h1 as they were | before, 28d to 24/12: "ewa entry test questions and answers pdf" 4.3, page 9.6; Vantage: `mock_answer`, visits with `utm_source=sheet-pdf`, presses `after-mock`. **Made short the same evening:** 5,562 visible words to about 330, one question at a time (`click` to `#mm1-qN` shows how far people get), no button row at the top any more, so compare all presses per visit, not `top`. If the page falls under position 15 for its searches while others hold, open the folds with the questions again first |
 | 16/01 | answer sections of 26/12: `/experienced-worker-assessment/` (`#is-there-a-test`, `#evidence`), `/am2-knowledge-test/` (`#pass-rate`, `#am2p`), `/inspection-testing-exam-2391/` (`#how-hard`, `#am2-or-2391`, `#new-tester`, `#after-a-fail`), `/18th-edition-exam/` (`#how-hard`), `/electrician-exams-guide/new-to-electrical-work/` (`#career-change`) | "experience worker test" (29), "am2 pass rate", "how hard is the 2391", "how hard is the 18th edition exam", "am2p": shown at all? |
-| 16/01 | `/am2-fault-finding/` (new, released 26/12, owner's order: tools people pass on) | indexed? "am2 fault finding", "am2 fault finding practice"; Vantage: visits with no search referrer, `click` to `#day-N` and `#fault-N`, "Check my answer to fault N" opened, presses on "Copy result" and "Share" and to `wa.me` |
-| 21 days after its release | `/which-electrician-route/` (new, built 26/12, owner's order: tools from what people really ask) | indexed? "which electrician route", "how to become a qualified electrician", "electrician route"; Vantage: "Answer the questions" (started) against "Show my route" (finished), "Copy this answer" and "Share", presses `answer` to the browser and to Play, visits with no search referrer |
+| 16/01 | `/am2-fault-finding/` (new, released 26/12, owner's order: tools people pass on) | indexed? "am2 fault finding", "am2 fault finding practice"; Vantage: visits with no search referrer, `click` to `#fault-N`, presses on "Name the fault", "Check my answer to fault N", "Copy result" and "Share" and to `wa.me`. Rebuilt short the same evening (one step at a time), so the long version has no reading of its own |
+| 21 days after its release | `/which-electrician-route/` (new, built 26/12, owner's order: tools from what people really ask) | indexed? "which electrician route", "how to become a qualified electrician", "electrician route"; Vantage: page views against "Show my route" (finished), "Copy this answer" and "Share", presses `answer` to the browser and to Play, visits with no search referrer |
 | 14 days after its crawl | `/practice/ecs-hse/manual-handling/` title 12/12 | last crawl was 29/11; indexing requested 26/12; no impression since 12/12 |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
@@ -169,7 +170,7 @@ title only** (impressions or CTR fell at the same position).
 - Every factual claim (regulation numbers, exam format, fees, pass marks, Delay Repay rules) must come
   from a primary or clearly authoritative public source, linked or recorded in the commit message.
   Uncertain facts are worded cautiously or left out. Never promise a pass.
-- Brand disclaimer on every page (the build adds it); en-GB, UK spelling, dates DD/MM/YYYY.
+- Brand disclaimer at the foot of every page, whole (the build adds it), and a notice above it, short on short pages; en-GB, UK spelling, dates DD/MM/YYYY.
 - No cookies and no third-party scripts, analytics or trackers on any site. Scripts are allowed on the Sparkwise site only, our own
   and from the site itself: its counter (`assets/v.js` from `tools/vantage-site.js`, owner decision 20/12/2026, sending to
   Vantage), and on a tool page one small script for that tool, on that page only (2026-12-26: the coordinator's reading of the
@@ -226,24 +227,48 @@ pages send visitors only to the Play listing. What it means on the site (built 1
 - **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
   node for the browser version (free offer, no ratings).
 
-## Sparkwise page pattern: conversion design (owner 14/12/2026)
+## Sparkwise page pattern: short pages, the tool or the answer first (owner 26/12/2026)
 
-Owner 14/12/2026 (recorded in `~/Code/sparkwise/AGENTS.md`): "abi bizim ana sayfamız sparkwiseapp.co.uk ... insanlar oraya
-gidiyor zaten doğrusu da bu" (sparkwiseapp.co.uk is the storefront, not the app subdomain) and "siteyi de adam et
-conversiona odaklansın" (the design must be conversion focused). Built in the shared templates (`SW_DESIGN_CSS`,
-`sw_layout()`, `sw_nudge()` and `sparkwise_practice()` in `tools/build.py`; home `src/sparkwise/index.html`). Keep it:
-- **One primary action per screen.** The browser button ("Start in your browser", `btn web`, brand yellow, arrow) is the
-  primary action everywhere: it works for every visitor (Android, iPhone, iPad, computer) with nothing to install, and
-  most visitors come from Google on a phone wanting to practise now. Google Play is always next to it as the secondary
-  action (outlined, a play mark). Other links in a button row (`btn ghost`) show as plain text links. Sticky bar on phones:
-  only the two buttons.
-- **Top panel.** On every page whose first button row (`<p class="actions">`) comes before the first `<h2>`, the crumb,
-  h1, lead, buttons and the price line after them (`<p class="facts">`) are wrapped in one panel (`.intro`), and on
-  phones the header pitch is hidden there (the sticky bar carries both routes). A new page keeps that order: h1, lead,
-  actions with the Play button (the pair is made by `sw_two_routes()`), facts.
-- **Independence notice:** still on every page, whole and unchanged, but as a calm grey note after the top panel (or
-  before the first section, or at the end of a page with neither), never a yellow box above the offer. The home page
-  places it in "Who makes Sparkwise" with `<!--notice-->`. The footer disclaimer stays.
+Owner 26/12/2026, after `/am2-fault-finding/`: "aşırı metin ağırlıklı ve çok uzun bir sayfa ... biz genel olarak ayarı kaçırdık bence bu
+web sayfalarında her yerden bilgi fışkırıyor" (far too much text, on the whole site). This replaces the long pattern of 14/12/2026; his
+two points of that day stay: sparkwiseapp.co.uk is the storefront, and the design works for conversion.
+
+**The rules, for every page that is new or gets real work:**
+1. **First phone screen (375 x 812):** h1, at most one sentence, and the tool or the short answer itself. No contents box, no button
+   row, no notice above it.
+2. **Words a visitor sees without opening anything** (the tool not counted): about 300 on a tool page, about 700 on an information
+   page. The build stops at 400 and 800 (`tools/page_words.py`): a quarter over the aim is room for a format table or a search
+   phrase that must stay readable, not a new aim. At most five visible blocks (h2).
+3. **Fold what only some readers need:** a closed `<details class="fold">` whose label says what is inside. A fold is not a cellar:
+   delete what repeats, what is obvious and what is there only for search engines. An answer that a search already finds is folded, not
+   deleted, and keeps its words and its id.
+4. **One main action per screen.** On a tool page the tool is the main action. The browser version and Google Play stay both present,
+   but after the result; the sticky bar steps aside while somebody plays.
+5. **The notice is short and stands after the tool or the answer** (`<!--notice-->`); the full affiliation list is at the foot of
+   every page, the sources are a fold.
+6. **Strengthening a page means a better first screen, a clearer answer or a better tool, not more paragraphs.** Whoever adds a
+   sentence takes one out. A run that makes a page longer than it was has done the job wrong.
+
+**How:** `layout: tool` or `layout: info` in the page's meta switches the short layout on (`sw_short()`, `SW_SHORT_CSS`, the limits
+in `tools/page_words.py`). A mock on such a page takes `steps=1`: one question at a time, still without a script. Models:
+`/am2-fault-finding/` and `/which-electrician-route/` (tools with a script) and `/ewa-entry-test/` (a mock and a search winner). `python3 tools/page_words.py`
+lists every page with its visible and total words, longest first. A page without `layout:` keeps the old template until its turn.
+
+**Rollout, one page at a time, most visited and longest first** (words visible on 26/12/2026; a page with a reading due is changed after
+the reading, or the change is written into that reading's row): `/` (2,736; its own order, below, must get shorter too),
+`/experienced-worker-assessment/` (2,737), `/18th-edition-exam/` (3,026), `/amendment-4/` (3,053), `/rcd-protection/` (2,725),
+`/inspection-testing-exam-2391/` (4,556), `/18th-edition-exam-questions/` (4,811), `/am2-knowledge-test/` (4,161),
+`/ecs-hse-mock-test/`, `/ecs-electrical-safety-unit/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` and the other mock pages (`steps=1`), then the
+topic guides, then the 31 practice pages (one template: `sparkwise_practice()`, one question at a time). **Shared template, once the first
+five have moved:** `sw_layout()` puts the top panel, the contents box and the long notice before the answer on every page without
+`layout:`; the header pitch shows the same two buttons a second time; `after_sample()`, `sw_nudge()`, `appcta` and `<!--cta-->` can put
+five offers on one page. Turn those off in the template when the last long page is gone, not before.
+
+**Still valid from 14/12/2026** (pages without `layout:`, and the parts both kinds share):
+- **The browser button** ("Start in your browser", `btn web`, brand yellow, arrow) is the first of the two routes: it works for every
+  visitor with nothing to install. Google Play is always next to it, outlined. Sticky bar on phones: only the two buttons.
+- **Old top panel:** crumb, h1, lead, first button row and facts line in one panel (`.intro`); the notice after it, never a yellow box
+  above the offer. The home page places it in "Who makes Sparkwise".
 - **Practice topic pages:** button row under the lead (`top`), a slim browser-first nudge after question 4
   (`mid-questions`), the "You've seen 10 of N" card after the questions (`after-questions`). Since 20/12/2026 every page
   whose `<!--sample:-->` shows more than four questions gets the same nudge after question 4 (once a page, built in).

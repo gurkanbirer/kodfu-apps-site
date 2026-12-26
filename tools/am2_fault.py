@@ -12,20 +12,17 @@ CASES; `check` stops on a route step whose reading is not what its text says, an
 own lists open (other_faults(): one fault at a time, a spread of values, not every value; a blind check is still needed). The same
 sets (proof()) let the page say when a right answer was named before the readings proved it.
 
-The page works without a script (tools/am2-fault.js only opens today's fault and copies the result): every test is a radio button on its own, so it can be taken once and
-not taken back; CSS shows its reading, counts the tests and compares the answer. All of a case's inputs and labels are siblings in one
-form, because the `~` rules in css() count and compare across them: do not wrap them. The hidden disabled button keeps Enter from
-sending the form.
+The page works without a script: each kind of test is a fold with its readings in a table, the answer is a fold. tools/am2-fault.js makes
+the game out of that same HTML, one step at a time (since 26/12/2026 in the evening, owner: the page was far too long).
 
 The faults are our own. They are not NET's, and nothing here copies its paperwork or assessment material."""
 import html
 import itertools
+import json
 import os
 import sys
-import urllib.parse
 
 PATH = "am2-fault-finding/"
-URL = "https://sparkwiseapp.co.uk/" + PATH
 E = html.escape
 
 # Maximum d.c. resistance of a copper conductor at 20 degrees C, in ohm per km = milliohm per metre, by size in mm2. Read on 26/12/2026 in
@@ -656,20 +653,23 @@ def check(say=print):
 
 
 # ---------- the page ----------
-
-SHARE_MAX = 12   # "found in N tests" is spelled out up to here, then "more than 12 tests"
-
+# One fault at a time. The HTML is the simple version that works without a script: the complaint, the drawing, each kind of test folded
+# with its readings in a table, and the answer folded. tools/am2-fault.js turns the same HTML into the game (pick a test, take a reading,
+# name the fault, result), so no reading, list or explanation is written twice. What only the game needs is in data-game.
 
 def day_case(day):
     return (day - 1) % len(CASES) + 1
 
 
-def ordinal(n):
-    return f"{n}{'th' if 10 < n < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-
-
-def share_words(k):
-    return "1 test" if k == 1 else f"{k} tests" if k <= SHARE_MAX else f"more than {SHARE_MAX} tests"
+def game(c):
+    """data-game: the three answer lists, the right answers in them, the short route's length, and the sets of tests that prove the fault
+    ([words of the other answer that still fits, [numbers of the tests that speak against it]], see proof())."""
+    kind, cond, where = answer(c)
+    what = [t for t in TYPES if c["kind"] == "ring" or t[0] != "link"]
+    conds, places = cond_options(c), where_options(c)
+    return dict(what=[[a, b] for _, a, b in what], cond=[cond_name(k) for k in conds], where=[label for _, label in places],
+                right=[[t[0] for t in what].index(kind), conds.index(cond), [k for k, _ in places].index(where)],
+                route=len(c["route"]), open=[[answer_words(c, key), sorted(against)] for against, key in proof(c)])
 
 
 def diagram(c):
@@ -715,64 +715,24 @@ def diagram(c):
     live, cpc = c["size"]
     cable = (f"Cable: {live} mm² conductors with a {cpc} mm² cpc" if live != cpc else f"Cable: three {live} mm² cores, one of them the cpc")
     return (f'<figure class="ft-plan"><svg viewBox="0 0 360 {h}" role="img" aria-label="{E(cap(text))}">{"".join(t)}</svg>'
-            f'<figcaption>{cable}.</figcaption></figure>')
+            f'<figcaption>{E(c["circuit"])}. {cable}.</figcaption></figure>')
 
 
 def case_html(c):
     n, f = c["n"], f"f{c['n']}"
     kind_answer, cond_answer, where_answer = answer(c)
-    out, i = [], 0
-    ks, sets = kinds(c), proof(c)
-    for q, k in enumerate(ks, 1):
-        out.append(f'<input type="radio" class="s s{q}" name="{f}k" id="{f}k{q}"><label class="kind" for="{f}k{q}">{E(k["name"])}</label>'
-                   f'<p class="note k{q}">{E(k["note"])}</p>')
-        for r, (row, cells) in enumerate(k["rows"]):
-            wide = len(cells)
-            if wide > 1:
-                out.append(f'<p class="row k{q}">{E(row)}</p>')
-            for x, (cell, *_) in enumerate(cells):
-                left = " l" if x == 0 and (wide > 1 or r % 2 == 0) else ""   # first in its line (cells float)
+    folds, i = [], 0
+    for k in kinds(c):   # the cells stand in the order of tests(c): their place is the test's number in data-game
+        rows = []
+        for row, cells in k["rows"]:
+            tds = []
+            for cell, *_ in cells:
                 t = tests(c)[i]
-                v = "".join(f" v{j}" for j, (against, _) in enumerate(sets, 1) if i in against)   # what this reading helps to prove
                 i += 1
                 assert (t["row"], t["cell"]) == (row, cell)
-                out.append(f'<input type="radio" class="t k{q}{v}" name="{f}t{i}" id="{f}t{i}"><label class="c w{wide}{left} k{q}" for="{f}t{i}">'
-                           f'<span class="x">{E(row)}: </span><span class="p">{E(cell)}</span><span class="o" aria-live="polite"><b class="g">Test</b><b class="r">{E(t["reading"])}</b></span></label>')
-
-    def group(no, title, opts):   # one answer group: radio buttons, the right one has class y
-        out.append(f'<h5 class="ask" id="{f}q{no}">{title}</h5>')
-        for j, (right, label, sub, w) in enumerate(opts):
-            w += " l" if w == "half" and j % 2 == 0 else ""
-            out.append(f'<input type="radio" class="q q{no}{" y" if right else ""}" name="{f}q{no}" id="{f}q{no}{j}" aria-describedby="{f}q{no}"><label class="a {w}" for="{f}q{no}{j}">'
-                       f'<span>{E(label)}{f"<small>{E(sub)}</small>" if sub else ""}</span></label>')
-    out.append(f'<p class="tally">Tests used so far: <b></b></p>')
-    out.append(f'<h4 class="name">Name the fault</h4><p class="rule">As in the AM2, say what it is, on which conductors and between which two points. '
-               f'A length includes the terminals at both its ends. Choose a single point only when that point is wired the wrong way round.</p>')
-    ring = c["kind"] == "ring"
-    group(1, "What is it?", [(k == kind_answer, a, b, "full") for k, a, b in TYPES if ring or k != "link"])
-    group(2, "On which conductors?", [(k == cond_answer, cond_name(k), "", "half") for k in cond_options(c)])
-    group(3, "Where?", [(k == where_answer, label.replace("socket ", "socket\u00a0"), "", "half") for k, label in where_options(c)])
-
-    early = "named right, but before my readings proved it"
-    wa = lambda how: "https://wa.me/?" + urllib.parse.urlencode(
-        {"text": f"Sparkwise AM2 fault trainer, fault {n}: {how}. Your turn: {URL}#fault-{n}"}, quote_via=urllib.parse.quote)
-    wa_link = lambda how, cls="": f'<a class="btn wa{cls}" href="{E(wa(how))}" rel="noopener noreferrer">Send it on WhatsApp</a>'
-    ns = range(1, SHARE_MAX + 2)
-    right = {1: "what it is", 2: "the conductors", 3: "the place"}
-    end = {3: " A length includes the terminals at both its ends."}
-    out.append(f"""<details class="res pr m{len(sets)}"><summary>Check my answer to fault {n}</summary>
-<div aria-live="polite">
-<p class="need">Choose one answer in each of the three lists first: what, which conductors, where.</p>
-<div class="not"><p><strong>Not there yet.</strong></p>
-<ul>{"".join(f'<li><span class="g{q}">Right: {w}.</span><span class="h{q}">Not right: {w}.{end.get(q, "")}</span></li>' for q, w in right.items())}</ul>
-<p>Take another reading, or change your answer.</p></div>
-<div class="win"><p class="early np"><strong>Right, but not proved yet.</strong> <span class="n n0">You have not taken a reading, so it is only a guess.</span><span class="some">This fits your readings so far as well: {"".join(f'<span class="u u{j}">{E(answer_words(c, key))}</span>' for j, (_, key) in enumerate(sets, 1))}. Take the reading that tells the two apart.</span></p>
-<p class="won pf"><strong>Found it.</strong> {"".join(f'<span class="n n{k}">You used {share_words(k)}.</span>' for k in ns)} The route below takes {len(c["route"])}.</p>
-<div class="share"><p>Send the fault to somebody, without the answer.<span class="off"> Tap the line to select it, then copy:</span></p>
-<p class="copy"><span class="nl">Sparkwise AM2 fault trainer, fault {n}</span><span class="dl">Sparkwise daily fault</span>: <span class="pf">found in {"".join(f'<span class="n n{k}">{share_words(k)}</span>' for k in ns)}</span><span class="np">{early}</span>. Your turn: {URL}#fault-{n}</p>
-<p><span class="pf">{"".join(wa_link(f"found in {share_words(k)}", f" n n{k}") for k in ns)}</span><span class="np">{wa_link(early)}</span></p></div>
-</div></div></details>""")
-    out.append(f'<input type="checkbox" class="give pr m{len(sets)}" id="{f}give"><label class="giveup pr m{len(sets)}" for="{f}give">I give up: show the answer and the route</label>')
+                tds.append(f'<td><span>{E(cell)}</span> <b>{E(t["reading"])}</b></td>')
+            rows.append(f'<tr><th scope="row">{E(row)}</th>{"".join(tds)}</tr>')
+        folds.append(f'<details class="kind"><summary>{E(k["name"])}</summary><p>{E(k["note"])}</p><table><tbody>{"".join(rows)}</tbody></table></details>')
     steps = []
     for kind, row, cell, _, why in c["route"]:
         t = find_test(c, kind, row, cell)
@@ -789,30 +749,22 @@ def case_html(c):
         extra = f'<p class="callout">{E(words.format(r=t["reading"], m=m))}</p>'
     ty = next(a for k, a, _ in TYPES if k == kind_answer)
     where = next(label for k, label in where_options(c) if k == where_answer)
-    nxt = n % len(CASES) + 1
-    out.append(f"""<div class="route pr m{len(sets)}"><h4>The fault</h4>
-<p><strong>{E(ty)}, {E(cond_name(cond_answer)[0].lower() + cond_name(cond_answer)[1:])}. {E(where)}.</strong></p>
-<h4>A short, sensible route: {len(steps)} tests</h4>
-<ol>{"".join(steps)}</ol>{extra}
-<h4>Put it right and prove it</h4>
-<p>{E(c["fix"])}</p></div>""")
-    out.append(f'<p class="after"><button type="reset" class="btn ghost">Start fault {n} again</button> <a class="btn ghost" href="#fault-{nxt}">Next: fault {nxt}</a> <a class="btn ghost" href="#pick">All {len(CASES)} faults</a></p>')
-    return (f'<section class="case c{n}{" def" if n == 1 else ""}" id="fault-{n}" aria-labelledby="{f}h">\n<p class="tag"><span class="dl">Daily fault · </span>Fault {n} of {len(CASES)} · {E(c["circuit"])} · {E(c["level"])}</p>\n'
-            f'<h3 id="{f}h">{E(c["name"])}: {E(c["symptom"])}</h3>\n<p class="said"><strong>What you are told:</strong> {E(c["complaint"])}</p>\n{diagram(c)}\n'
-            f'<p class="safe"><strong>Dead tests only.</strong> The circuit is already isolated, locked off and proved dead, with a voltage indicator that was proved before and after. There is one fault.</p>\n'
-            f'<h4 class="name">Choose a test, then the two points</h4>\n'
-            f'<form class="ft" autocomplete="off" aria-labelledby="{f}h"><button disabled hidden></button>{"".join(out)}</form>\n</section>')
+    data = E(json.dumps(game(c), ensure_ascii=False, separators=(",", ":")))
+    return (f'<section class="case{" def" if n == 1 else ""}" id="fault-{n}" aria-labelledby="{f}h" data-game="{data}">\n<div class="brief">\n'
+            f'<p class="tag"><b>Fault {n} of {len(CASES)}</b> · {E(c["level"])}</p>\n<h2 id="{f}h">{E(c["name"])}: {E(c["symptom"])}</h2>\n<p class="said">{E(c["complaint"])}</p>\n{diagram(c)}\n'
+            f'<p class="safe">Isolated, locked off and proved dead. There is one fault.</p>\n</div>\n'
+            f'<div class="play">\n<div class="kinds"><h3>Pick a test</h3>\n<p class="off">Open only the tests you would take. Then say what the fault is, on which conductors and where.</p>\n{"".join(folds)}</div>\n'
+            f'<details class="sol"><summary>The answer and a short route: {len(steps)} tests</summary>\n<p class="ans"><strong>{E(ty)}, {E(cond_name(cond_answer)[0].lower() + cond_name(cond_answer)[1:])}. {E(where)}.</strong></p>\n'
+            f'<ol>{"".join(steps)}</ol>{extra}\n<p><strong>Put it right and prove it.</strong> {E(c["fix"])}</p></details>\n</div>\n</section>')
 
 
 def render():
-    """<!--am2fault-->: the calendar, the list of faults and the faults."""
-    days = "".join(f'<li><a href="#day-{d}" aria-label="The daily fault for the {ordinal(d)}">{d}</a></li>' for d in range(1, 32))
-    tiles = "".join(f'<li><a href="#fault-{c["n"]}"><strong>{c["n"]}. {E(c["name"])}</strong><span>{E(cap(c["symptom"]))} · {E(c["level"])}</span></a></li>' for c in CASES)
-    marks = "".join(f'<span class="day f{day_case(d)}" id="day-{d}"></span>' for d in range(1, 32))
-    return (f'<div class="ft-pick" id="pick">\n<h3>Today&#8217;s fault</h3>\n<p class="off">Tap today&#8217;s date. Everybody who taps the same date gets the same fault.</p>\n<ul class="days off">{days}</ul>\n'
-            f'<p class="on">Today is <b></b>, UK date. Everybody gets the same fault today, and a new one tomorrow.</p>\n<p class="on"><a class="btn" href="#cases">Open today&#8217;s fault</a></p>\n'
-            f'<h3>Or pick one of the {len(CASES)}</h3>\n<ul class="faults">{tiles}</ul>\n</div>\n'
-            f'<div class="cases" id="cases" data-nosnippet>{marks}\n' + "\n".join(case_html(c) for c in CASES) + "\n</div>")
+    """<!--am2fault-->: the faults, one of them open, and the list of the others behind one line."""
+    days = lambda n: ", ".join(str(d) for d in range(1, 32) if day_case(d) == n)
+    tiles = "".join(f'<li><a href="#fault-{c["n"]}"><strong>{c["n"]}. {E(c["name"])}</strong><span>{E(cap(c["symptom"]))} · {E(c["level"])}</span>'
+                    f'<span class="off">Fault of the day on {days(c["n"])}</span></a></li>' for c in CASES)
+    return ('<div class="cases" id="cases" data-nosnippet>\n' + "\n".join(case_html(c) for c in CASES)
+            + f'\n<details class="fold others" id="pick"><summary>All {len(CASES)} faults</summary>\n<ul class="faults">{tiles}</ul></details>\n</div>')
 
 
 def table():
@@ -825,78 +777,41 @@ def table():
 
 
 def css():
-    """assets/am2-fault.css, only on this page. Everything is a sibling of everything else in a form.ft (see the top of the file)."""
-    kn = max(len(kinds(c)) for c in CASES)
-    each = lambda pat, sep=",": sep.join(pat.format(q=q) for q in range(1, kn + 1))
-    chain = lambda k: ".t:checked~" * k + ".res"
-    all_q = ".q1:checked~.q2:checked~.q3:checked~"
-    all_y = ".q1.y:checked~.q2.y:checked~.q3.y:checked~"
-    pn = max(len(proof(c)) for c in CASES)
+    """assets/am2-fault.css, only on this page. `.js` is set on .cases by the script; without it the folds and tables below are the page."""
     rules = [
-        "/* AM2 fault finding trainer, made by tools/am2_fault.py css(). No script: radio buttons and sibling rules. */",
-        ".ft-pick h3{margin-top:20px}.days,.faults{list-style:none;margin:10px 0;padding:0}.days li,.faults li{margin:0;max-width:none}",
-        ".days{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}",
-        ".days a{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;text-decoration:none}",
-        ".faults{display:grid;gap:8px}.faults a{display:block;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none}",
-        ".faults strong{display:block;line-height:1.3}.faults span{font-size:.875rem;color:var(--muted)}.days a:hover,.faults a:hover{border-color:var(--accent)}",
-        "@media (min-width:600px){.faults{grid-template-columns:1fr 1fr}}",
-        # what only a page without a script needs (.off) and what the script fills in (.on)
-        ".on,.js .off{display:none}.js .on{display:block}",
-        # one fault at a time: the one in the address (#fault-3, or #day-15 for its daily fault), else the one marked .def
-        # (fault 1; the script moves the mark to today's fault and adds .today)
-        ".cases{margin:28px 0;scroll-margin-top:8px}.day{display:block;height:0;scroll-margin-top:8px}.case{display:none;scroll-margin-top:8px;border:2px solid var(--line);border-radius:18px;padding:14px 12px}",
-        ".def{display:block}:where(.cases:has(.day:target,.case:target)) .def{display:none}.case:target{display:block}",
-        ",".join(f".f{c['n']}:target~.c{c['n']}" for c in CASES) + "{display:block}",
-        ".dl{display:none}.today .dl,.day:target~.case .dl{display:inline}.today .nl,.day:target~.case .nl{display:none}",
-        ".tag{font-size:.875rem;font-weight:700;color:var(--accent);margin:0}.case h3{margin:4px 0 8px}.case .name{margin:24px 0 8px;font-size:1.0625rem}.said{font-size:1.0625rem}",
-        ".safe{font-size:.9375rem;border-left:4px solid var(--accent);padding-left:12px}",
-        ".ft-plan{margin:14px 0}.ft-plan svg{display:block;width:100%;max-width:480px;height:auto}.ft-plan figcaption{font-size:.875rem;color:var(--muted)}",
+        "/* AM2 fault finding trainer, made by tools/am2_fault.py css(). */",
+        "main .cases{margin:0 0 16px}.cases [hidden]{display:none!important}.js .off{display:none}",
+        # one fault at a time: the one in the address (#fault-3), else fault 1; the script shows today's
+        ".case{display:none;grid-template-columns:minmax(0,1fr);scroll-margin-top:8px;border:2px solid var(--line);border-radius:18px;padding:12px 14px}.def{display:grid}.cases:has(.case:target) .def:not(:target){display:none}.case:target{display:grid}",
+        ".cases.js .case:not(.on){display:none}.cases.js .case.on{display:grid}",
+        ".tag{font-size:.875rem;font-weight:700;color:var(--accent);margin:0}.case h2{margin:0 0 4px;font-size:1.125rem}.case h3{margin:0 0 8px;font-size:1.0625rem}.case h3:focus,.case h2:focus{outline:0}.said{margin:0 0 6px;line-height:1.45}",
+        ".ft-plan{margin:6px 0 4px}.ft-plan svg{display:block;width:100%;max-width:440px;height:auto}.ft-plan figcaption,.safe{font-size:.875rem;line-height:1.4;color:var(--muted)}.safe{margin:0 0 12px}",
         ".ft-plan path{fill:none;stroke:var(--fg);stroke-width:2}.ft-plan rect,.ft-plan circle{fill:var(--card);stroke:var(--fg);stroke-width:1.5}.ft-plan text{fill:var(--fg);font-size:14px}.ft-plan .tb{font-weight:700}.ft-plan .ts{font-size:12px;fill:var(--muted)}",
-        # inputs sit unseen beside their label, so focus and scrolling stay in place
-        ".ft{position:relative;counter-reset:used;display:flow-root}.ft>*{clear:both}.ft input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}.ft input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}",
-        ".ft label{cursor:pointer}.kind,.a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;margin:0 0 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;line-height:1.3}",
-        ".kind::before{content:'+';flex:none;width:1em;text-align:center;font-weight:800}.s:checked+.kind::before{content:'\\2212'}.s:checked+.kind,.q:checked+.a{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}",
-        ".kind:hover,.a:hover,.c:hover{border-color:var(--accent)}",
-        ".note,.row,.c{display:none}.note{font-size:.9375rem;margin:0 0 8px}.row{font-weight:700;margin:10px 0 4px}",
-        # a test: a small key until it is taken, then its reading. Taken readings of a closed test stay as one line each
-        ".t{visibility:hidden}" + each(".s{q}:checked~.t.k{q}") + "{visibility:visible}",
-        each(".s{q}:checked~p.k{q}") + "{display:block}",
-        ".t:checked{counter-increment:used}.t:checked+.c{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;margin:0 0 6px;border-left:4px solid var(--accent);background:var(--chip);border-radius:0 8px 8px 0;font-size:.9375rem;cursor:default}",
-        ".c .x{margin-right:-8px}.c .r{display:none;white-space:nowrap}.t:checked+.c .r{display:inline}.t:checked+.c .g{display:none}.t:checked+.c .p{flex:1}",
-        each(".s{q}:checked~.c.k{q}") + "{display:flex;float:left;clear:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;margin:0 2% 8px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9375rem;line-height:1.25;text-align:center}",
-        each(".s{q}:checked~.c.l.k{q}") + "{clear:left}",
-        each(".s{q}:checked~.c.w3.k{q}") + "{width:31.3%}" + each(".s{q}:checked~.c.w2.k{q}") + "," + each(".s{q}:checked~.c.w1.k{q}") + "{width:48%}",
-        each(".s{q}:checked~.t.k{q}:checked+.c") + "{border:2px solid var(--accent);background:var(--chip)}",
-        each(".s{q}:checked~.c.k{q}:not(.w1) .x") + "{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}",
-        each(".s{q}:checked~.c.k{q} .p") + "{flex:none}" + each(".s{q}:checked~.c.k{q} .x") + "{margin:0}",
-        ".c .g{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.c .r{font-size:1.0625rem}",
-        ".tally{margin:0;padding-top:12px;font-weight:600}.tally b::after{content:counter(used)}.rule{font-size:.9375rem}",
-        ".ask{margin:0;padding:14px 0 6px;font-size:1rem;line-height:1.35}.a{font-weight:400}.a.half{float:left;clear:none;width:48%;margin-right:2%;min-height:56px}.a.half.l{clear:left}.a small{display:block;color:var(--muted);font-size:.875rem}",
-        ".a::before{content:'';flex:none;width:18px;height:18px;border:2px solid var(--muted);border-radius:50%}.q:checked+.a{font-weight:700}.q:checked+.a::before{border:6px solid var(--accent)}",
-        ".res{margin:18px 0 8px;border:2px solid var(--accent);border-radius:14px;padding:0 14px}.res summary{min-height:50px;display:flex;align-items:center;font-weight:700;color:var(--accent);cursor:pointer}.res summary::after{content:'\\25BE';margin-left:auto}",
-        ".not,.win{display:none}.not ul{padding-left:20px}.won,.early{border-radius:10px;padding:10px 12px}.won{background:var(--okbg)}.early{background:var(--chip);border-left:4px solid var(--accent)}.not strong::before{content:'\\2717  '}.won strong::before{content:'\\2713  '}",
-        f"{all_q}.res .need{{display:none}}{all_q}.res .not{{display:block}}{all_y}.res .not{{display:none}}{all_y}.res .win{{display:block}}",
-        "".join(f".g{q}{{display:none}}.q{q}.y:checked~.res .g{q}{{display:inline}}.q{q}.y:checked~.res .h{q}{{display:none}}" for q in (1, 2, 3)),
-        # proved or not: a taken test of set j (class vj, see proof()) turns --pj from missing into empty. --qj is empty when every set
-        # before j is, --all when all sets of the case are; a var() with a missing part falls back. .pf shows when proved, .np when not,
-        # .uj names the first answer that still fits. The route opens by itself only when the fault is proved.
-        "".join(f".v{j}:checked~.pr{{--p{j}: ;}}" for j in range(1, pn + 1)),
-        ".pr{--q1: ;" + "".join(f"--q{j + 1}:var(--q{j}) var(--p{j});" for j in range(1, pn + 1)) + "}",
-        "".join(f".m{k}{{--all:var(--q{k + 1})}}" for k in sorted({len(proof(c)) for c in CASES})),
-        ".pr{--no:var(--all) none;--yes:var(--all) block;--in:var(--all) inline}.pf{display:var(--yes,none)}.np{display:var(--no,block)}span.pf{display:var(--in,none)}span.np{display:var(--no,inline)}",
-        "".join(f".u{j}{{--a:var(--p{j}) none;--b:var(--q{j}) inline;display:var(--a,var(--b,none))}}" for j in range(1, pn + 1)),
-        # how many tests: one more .t:checked in the chain for each
-        ".n{display:none}.res .n0{display:inline}.share,.some{display:none}.t:checked~.res .share{display:block}.t:checked~.res .some{display:inline}",
-        "".join(f"{chain(k)} .n{k}{{display:inline}}{chain(k)} .n{k - 1}{{display:none}}" for k in range(1, SHARE_MAX + 2)),
-        ".btn.wa{padding:14px 18px;min-height:0}.send{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.send [role=status]{font-weight:700}.send .yes:not(:empty)::before{content:'\\2713  '}",
-        ".send~p .btn.wa{background:transparent;color:var(--accent);border:1.5px solid var(--line)}",
-        ".giveup{display:flex;width:fit-content;align-items:center;min-height:44px;font-size:.9375rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}.route{display:none}",
-        ".give:checked~.route{display:block}.give:checked+.giveup{display:none}",
-        f"{all_y}.res[open]~.give:not(:checked)~.route{{display:var(--yes,none)}}{all_y}.res[open]~.give:not(:checked)+.giveup{{display:var(--no,flex)}}{all_y}.res[open]~.give{{--h:var(--all) hidden;visibility:var(--h,visible)}}",
-        ".route h4{margin:18px 0 4px}.route ol{padding-left:22px}.route ol p{margin:0 0 6px}.route .rd{white-space:nowrap}",
-        ".after{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 4px}.after .btn{font-size:.9375rem;padding:0 14px}",
-        "@media (min-width:600px){.case{padding:20px 22px}.kind{font-size:1.0625rem}}",
-        "@media print{.ft-pick,.cases{display:none}}",
+        # rows to press: a kind of test, an answer, and the folds of the version without a script
+        ".kind,.opt{display:block;width:100%;min-height:48px;margin:0 0 8px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;line-height:1.3;text-align:left}",
+        "button.kind,button.opt{cursor:pointer}.kind:hover,.opt:hover,.pt:hover{border-color:var(--accent)}.kind b,.opt b{font-weight:600}.kind small,.opt small{display:block;color:var(--muted);font-size:.875rem}",
+        "details.kind{padding:0 14px}details.kind table{margin-bottom:10px}.kind summary{line-height:1.3}",
+        ".case button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}",
+        ".half{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.opt.is{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}",
+        # where to measure: one row for each point, one key for each pair; a key turns into its reading
+        ".case table{font-size:.9375rem}.case th,.case td{padding:3px 3px;border:0;vertical-align:middle}.case th{width:30%;font-weight:600;line-height:1.25;padding-left:0}.case td:last-child{padding-right:0}",
+        ".pt{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:48px;padding:4px 2px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--accent);font:inherit;font-weight:600;line-height:1.2;cursor:pointer}",
+        ".pt.got{border:2px solid var(--accent);background:var(--chip);color:var(--fg);cursor:default}.pt.got span{font-size:.8125rem;font-weight:400}.pt b{white-space:nowrap}",
+        "button.link{border:0;background:none;color:var(--accent);font:inherit;font-weight:600;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}",
+        ".ft.mm{display:block;margin:0}.how{margin:0 0 6px;font-size:.9375rem}.how summary{color:var(--accent);min-height:40px}.how p{margin:0 0 8px}",
+        ".log{list-style:none;margin:10px 0 0;padding:0}.log li{display:flex;justify-content:space-between;gap:12px;max-width:none;margin:0 0 4px;padding:6px 12px;border-left:4px solid var(--accent);background:var(--chip);border-radius:0 8px 8px 0;font-size:.9375rem;line-height:1.35}.log b{white-space:nowrap}",
+        ".case>.play{display:flex;flex-direction:column}.case>.play>:not(.sr){width:100%}[data-step=name] .log{order:-1;margin:0 0 14px}",
+        ".go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0 0}.chosen{margin:0 0 12px;font-weight:600}.hint{font-size:.9375rem;color:var(--muted);margin:0 0 8px}",
+        ".end ul{padding-left:20px;margin:0 0 8px}.end p{margin:0 0 8px}.end .go{margin:0}.end .copy{margin:0 0 10px}.go [role=status]{font-weight:700}.go .yes:not(:empty)::before{content:'\\2713  '}",
+        ".won::before{content:'\\2713  ';color:var(--ok)}.miss::before{content:'\\2717  ';color:var(--bad)}",
+        ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
+        ".sol{margin:12px 0 0}.sol summary{color:var(--accent)}.sol ol{padding-left:22px}.sol ol p{margin:0 0 6px}.rd{white-space:nowrap}",
+        ".others{border-top:0}.others>summary{color:var(--accent)}.faults{list-style:none;margin:0;padding:0;display:grid;gap:8px}.faults li{margin:0;max-width:none}",
+        ".faults a{display:block;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none}.faults a:hover{border-color:var(--accent)}.faults strong{display:block;line-height:1.3}.faults span{display:block;font-size:.875rem;color:var(--muted)}.js .faults .off{display:none}",
+        "body:has(.case.playing) .sticky{display:none}",   # the bar does not cover the game while somebody is in it
+        "@media (min-width:600px){.faults{grid-template-columns:1fr 1fr}}",
+        "@media (min-width:860px){.wrap{max-width:960px}.case{padding:18px 22px;grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:0 32px;align-items:start}}",
+        "@media print{.cases{display:none}}",
     ]
     return "\n".join(rules) + "\n"
 

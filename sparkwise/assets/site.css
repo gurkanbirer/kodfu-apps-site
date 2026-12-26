@@ -269,6 +269,20 @@ code.copy{display:block;font-size:.875rem;line-height:1.5}.tutors{border-top:1px
 .secs h3{margin:0;font-size:1.125rem}.secs h3 small{display:block;font-size:.875rem;font-weight:600;color:var(--muted)}.secs p{margin:4px 0 0;font-size:1rem}
 @media (min-width:760px){.secs{grid-template-columns:1fr 1fr}.bay{margin:0 0 36px}}
 @media (min-width:900px){.features.duo{max-width:none;grid-template-columns:1fr 1fr;gap:28px 36px}.duo .feature{grid-template-columns:190px 1fr;gap:22px;align-items:start;margin:8px 0}.duo .feature .shot{width:190px}.duo .feature h3{margin-top:14px}}
+.short h1{margin:0 0 6px}.short .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 10px}.short h2{margin:28px 0 6px}
+.short .notice{margin:16px 0}
+.folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}
+.fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}
+.fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}
+@media screen{.next:not([open])+*{display:none}}
+@media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}
+@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}}
+.mm-one{margin:14px 0 24px}.mm-one .mm-head h2{font-size:1.1875rem;margin:0}.mm-one .mm-head p{margin:2px 0 0}.mm-one .mm-start{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
+.mm-one .mm-end{margin-top:4px}.mm-one .mm-end h3{margin-top:0}.mm-part{display:none}.mm-one .mq{margin-bottom:12px;scroll-margin-top:64px}.mm-one .mm-end{scroll-margin-top:64px}
+.mm-nx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:14px 0 0}.mm-nx .so{padding:10px 0}
+@supports not selector(:has(*)){.mm-nx{display:none}}
+@supports selector(:has(*)){.mm-one .mm-list{position:relative}.mm-one:has(.mq:target,.mm-end:target) .mq:not(:target),.mm-one .mq:not(:first-child):not(:target){position:absolute;visibility:hidden;height:0;overflow:hidden;padding:0;margin:0;border:0}.mm-one .mm-nx .b,.mm-one .mm-nx .so{display:none}.mm-one .mq:has(.mo input:checked) .mm-nx .b{display:inline}.mm-one .mq:has(.mo input:checked) .mm-nx .a{display:none}.mm-one:has(.mo input:checked) .mm-nx .so{display:inline}.mm-one .mq:not(:has(.mo input:checked)) .mm-nx .btn:has(.a){background:transparent;color:var(--accent);border:1.5px solid var(--line)}.mm-one:not(:has(.mm-go:checked)) .mm-clock,.mm-one:not(:has(.mm-go:checked)) .mm-prog{display:none}.mm-one:has(.mm-end:target):not(:valid) .mm-part{display:block}.mm-one:not(:has(:checked)) .mm-bar,.mm-one:not(:valid) .mm-end:not(:target){display:none}body:has(.mm-one .mo input:checked):not(:has(.mm-one:valid,.mm-end:target)) .sticky{display:none}}
 li.q.pick fieldset{border:0;margin:0;padding:0;min-width:0}
 li.q.pick legend{padding:0;float:none}
 .q.pick .show{margin:4px 0 0}

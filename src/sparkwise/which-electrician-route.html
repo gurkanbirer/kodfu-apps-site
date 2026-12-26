@@ -5,30 +5,25 @@ updated: 2026-12-26
 nav: exams
 offer: open
 quiet: yes
+layout: tool
 -->
 <p class="crumb"><a href="~/electrician-exams-guide/">Guide to UK electrician exams</a> › Route checker</p>
 <h1>Which route to qualified electrician fits me?</h1>
-<p class="lead">Tell us where you are now. You see the route that fits, why, what is still missing and the one thing to do next. If the rules are not clear for you, we say so and give you the question to ask.</p>
-<p class="actions"><a class="btn" href="#check">Answer the questions</a> <a class="btn ghost" href="#nations">Read all the routes</a></p>
-<p class="facts">Free, no sign-up, 6 questions at most. Your answers stay on this page: they are not saved and not sent to us. Rules read on {{route:read}}.</p>
+<p class="lead">Answer up to 6 questions: you see your route, what is missing and the next step.</p>
 
-<h2 id="check">Where are you now?</h2>
-<p id="rc-off">The questions need a small script of our own, and scripts are off in your browser. Nothing is lost: <a href="#nations">find your nation in the tables</a>, then <a href="#details">read that route in full</a>.</p>
+<div class="route">
+<p id="rc-off">The questions need a small script, and scripts are off in your browser. The same routes are below, nation by nation.</p>
 <!--route:form-->
 <section id="your-answer" aria-labelledby="your-answer-h" data-note="Rules read {{route:read}}. The provider, the college or the card body decides, not this page." hidden>
-<h2 id="your-answer-h" tabindex="-1">Your answer</h2>
-<p class="muted small" id="rc-said"></p>
+<h2 id="your-answer-h" tabindex="-1">Your route</h2>
 <div id="rc-slot"></div>
-<label class="rc-text" for="rc-text">Copy or share it</label>
-<p class="small">This is the text you copy. It does not list your answers, but read it before you send it.</p>
-<textarea id="rc-text" readonly rows="8"></textarea>
 <p class="rc-send" id="rc-send"></p>
-<p><a href="#check">Change an answer</a> above, or <a href="#nations">see every route</a> below.</p>
+<textarea id="rc-text" aria-label="Your answer as text" readonly rows="8" hidden></textarea>
 <div hidden>
 <div data-app="ecs-hse">
 <!--appcta
 title: Practise the ECS HS&amp;E test
-text: {{count:ecs-hse}} original questions with explanations, and mocks of 50 questions in 30 minutes. Free to try.
+text: {{count:ecs-hse}} original questions, each explained. Free to try.
 pos: answer
 exam: ecs-hse
 -->
@@ -36,7 +31,7 @@ exam: ecs-hse
 <div data-app="bs7671">
 <!--appcta
 title: Practise BS 7671, the 18th Edition
-text: {{count:bs7671}} original questions with explanations and where to look in the book, and mocks of 60 questions in 2 hours. Free to try.
+text: {{count:bs7671}} original questions, each explained. Free to try.
 pos: answer
 exam: bs7671
 -->
@@ -44,7 +39,7 @@ exam: bs7671
 <div data-app="am2">
 <!--appcta
 title: Practise the AM2 knowledge test
-text: {{count:am2}} original questions with explanations, and mocks of 45 questions in 90 minutes, the pace of the AM2S v1. Free to try.
+text: {{count:am2}} original questions, each explained. Free to try.
 pos: answer
 exam: am2
 -->
@@ -52,7 +47,7 @@ exam: am2
 <div data-app="ewa">
 <!--appcta
 title: Practise the EWA entry test
-text: {{count:ewa}} original questions with explanations, and mocks of 50 questions in 100 minutes. Free to try.
+text: {{count:ewa}} original questions, each explained. Free to try.
 pos: answer
 exam: ewa
 -->
@@ -60,68 +55,41 @@ exam: ewa
 <div data-app="cg2391">
 <!--appcta
 title: Practise inspection and testing, 2391-52
-text: {{count:cg2391}} original questions with explanations, and mocks of 60 questions in 2 hours. Free to try.
+text: {{count:cg2391}} original questions, each explained. Free to try.
 pos: answer
 exam: cg2391
 -->
 </div>
 </div>
 </section>
-
-<div class="callout">
-<p><strong>About qualifications and cards only.</strong> This page does not say what electrical work you may do or sign off today. A route is a way to a qualification, not a promise of a card, a job or a pass. Sparkwise is independent: TESP, the ECS, the JIB, NET, City &amp; Guilds, EAL, SECTT and the SJIB have no part in this page and have not checked it.</p>
 </div>
+<!--notice:A route leads to a qualification. It is no promise of a card, a job or a pass, and it does not say what work you may do today.-->
 
-<h2 id="nations">The routes, nation by nation</h2>
-<p>Every route ends with a practical assessment. The list of every AM2 version, and who takes it, is on the <a href="https://www.netservices.org.uk/readiness-for-assessment/" rel="noopener">NET checklist page</a>.</p>
+<p>Next: <a href="~/electrician-exams-guide/">what each exam is</a>, <a href="~/which-ecs-test/">which ECS test you need</a>, or <a href="~/free-mock-tests/">free mock tests</a>.</p>
+
+<div class="folds">
+<details class="fold" id="nations"><summary><h2>All routes, nation by nation</h2></summary>
+<p>Check two things before you pay: which AM2 goes with your certificate (that is <a href="https://www.netservices.org.uk/booking-and-admin-help/" rel="noopener">NET's list</a>), and whether an EAL number is still open in the <a href="https://find-a-qualification.services.ofqual.gov.uk/" rel="noopener">Ofqual register</a>.</p>
 <!--route:tables-->
+</details>
 
-<h2 id="caught">Three things that catch people out</h2>
-<ul class="plain">
-<li><strong>The Level 3 NVQ is closed to new starters.</strong> City &amp; Guilds 2357 and EAL 1605 took their last registrations on 31 October 2026. If you were registered before that, you can finish.</li>
-<li><strong>A course is not a route.</strong> 18th Edition, 2391 and domestic installer courses do not make you qualified, and they do not count as the Level 2 that the Experienced Worker Assessment asks for.</li>
-<li><strong>The new adult route is recognised by TESP, but the ECS pages do not name it yet.</strong> If you want the gold card from City &amp; Guilds 5357-43 or EAL 601/7345/2 with the AM2P, ask the ECS in writing before you pay.</li>
-</ul>
-
-<h2 id="details">Every route in full</h2>
-<p>Open the one you need. The words in bold at the start of a line say who that line is for.</p>
+<details class="fold" id="details"><summary><h2>Each route in full</h2></summary>
+<p>The words in bold at the start of a line say who the line is for.</p>
 <!--route:cards-->
+</details>
 
-<h2 id="unknown">What we could not confirm</h2>
-<p>We looked for these on {{route:read}} and found no page that settles them. Ask the body named here.</p>
-<ul class="plain">
-<li><strong>The ECS:</strong> does the adult route, 5357-43 or EAL 601/7345/2 with the AM2P, give the Installation Electrician gold card?</li>
-<li><strong>NET, or the test centre:</strong> what does the AM2P cost, what is its pass mark and which books may you use?</li>
-<li><strong>TESP and the ECS:</strong> which work-assessed Level 3 can an adult in Wales start without an apprenticeship?</li>
-<li><strong>City &amp; Guilds or EAL:</strong> is there an adult Level 3 for work in homes only in Northern Ireland? The ones we found are listed for England.</li>
-<li><strong>SECTT and the SJIB:</strong> is there a way in for self-employed people in Scotland, and which certificates from the other nations count as an approved equivalent?</li>
-</ul>
-
-<h2 id="faq">FAQ</h2>
+<details class="fold" id="faq"><summary><h2>Questions people ask</h2></summary>
 <h3 class="faq-q" id="faq-weeks">Can I become a qualified electrician in a few weeks?</h3>
-<div class="faq-a"><p>No. TESP says four years is the usual time from the beginning, and that you cannot qualify until you work in the industry. Short courses teach a part of the theory. They can be useful next to a job, not in place of one.</p></div>
-
-<h3 class="faq-q" id="faq-2357">Can I still start the Level 3 NVQ, 2357?</h3>
-<div class="faq-a"><p>No. City &amp; Guilds 2357 and EAL 1605 closed to new starters on 31 October 2026. For adults who are not apprentices, City &amp; Guilds 5357-43 and EAL 601/7345/2 took over in England and Northern Ireland. It takes at least 24 months, and you need work that covers the whole range.</p></div>
-
+<div class="faq-a"><p>No. TESP says four years is the usual time from the beginning, and that you cannot qualify until you work in the industry. A short course teaches a part of the theory.</p></div>
 <h3 class="faq-q" id="faq-old">Am I too old for an apprenticeship?</h3>
-<div class="faq-a"><p>No. TESP says all four nations have apprenticeships for adults as well. What you need is an employer. If you have experience or certificates, ask what can be credited: it can make the apprenticeship shorter.</p></div>
-
-<h3 class="faq-q" id="faq-self">I am self-employed. Which routes are open to me?</h3>
-<div class="faq-a"><p>In England, Wales and Northern Ireland the Experienced Worker Assessment takes self-employed people with 5 years as an electrician, or 3 in homes, and a Level 2. In England and Northern Ireland the adult Level 3 is the other one, if your work covers the range. An apprentice has to be employed. In Scotland we found no published route for self-employed people, so ask SECTT.</p></div>
-
-<h3 class="faq-q" id="faq-mate">Do my years as a mate count for the Experienced Worker Assessment?</h3>
-<div class="faq-a"><p>TESP asks for years working solely as an electrician, not in training. Helping an electrician is a different job. It does help you get an apprenticeship, because an employer can see what you already do.</p></div>
-
+<div class="faq-a"><p>No. TESP says all four nations have apprenticeships for adults as well. What you need is an employer.</p></div>
+<h3 class="faq-q" id="faq-2357">Can I still start the Level 3 NVQ, 2357?</h3>
+<div class="faq-a"><p>No. City &amp; Guilds 2357 and EAL 1605 closed to new starters on 31 October 2026. Adult versions of the newer Level 3 took over. Ask the ECS which card they give before you pay.</p></div>
 <h3 class="faq-q" id="faq-saved">Do you save my answers?</h3>
-<div class="faq-a"><p>No. A small script of our own compares your answers with the list of routes that is already on this page. It sends nothing and stores nothing, and the page forgets everything when you leave it. Our own counter notes that the page was opened, how far it was read and which links and buttons were pressed ("Show my route", for example), without cookies and without knowing who you are. It never gets your answers or the text you copy. If you press a link or open a route further down, it notes that, as on every page.</p></div>
-
-<div class="callout">
-<p><strong>Next to read:</strong> <a href="~/electrician-exams-guide/">the free guide to UK electrician exams</a> explains each exam, <a href="~/which-ecs-test/">which ECS test do I need</a> covers the cards, and <a href="~/free-mock-tests/">free mock tests</a> lists everything you can practise here.</p>
-</div>
-
-<!--cta-->
+<div class="faq-a"><p>No. A small script of our own compares them with the routes on this page. It sends nothing and stores nothing, and the page forgets them when you leave. The text you copy holds the route, not your answers. Our own counter notes that the page was opened, how far it was read and which links, buttons and folded parts were pressed ("Show my route", for example), without cookies and without knowing who you are.</p></div>
+</details>
 
 <!--sources
 {{route:sources}}
 -->
+</div>
