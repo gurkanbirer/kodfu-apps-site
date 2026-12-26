@@ -179,10 +179,10 @@ site promises only what it has. **`SW_IOS` in `tools/build.py` is the one place 
 - **Look:** our own text button like the Play one. Apple's logo and badge are not used (the logo is allowed only inside Apple's own badge).
 - **Smart App Banner** (`apple-itunes-app`): only on pages about the app or about no single exam, without questions, tool or sheet
   (`sw_app_banner()`); elsewhere it would push the first question and the browser button down.
-- **iPhone 1.6.0 sells one year like Android** (owner 26/12/2026). The wording is ready behind two switches in `tools/sw_live.py`, both off:
-  1. `SW_IOS_LEGAL` to `"1"` before Apple reads the pages (at the submission): `/terms/` (one year from 1.6.0, unlocks with no end date before it) and
-     `/privacy/` (the date check asks www.apple.com on an iPhone). Written by version number, so it is also true for 1.2.1. Check first that
-     the released code asks that address (`app/lib/services/trusted_time.dart`).
+- **iPhone 1.6.0 sells one year like Android** (owner 26/12/2026). The wording is ready behind two switches in `tools/sw_live.py`:
+  1. `SW_IOS_LEGAL`, on since 26/12/2026, before Apple reads the pages: `/terms/` (one year from 1.6.0, unlocks with no end date before it) and
+     `/privacy/` (the date check asks www.apple.com on an iPhone). Written by version number, so it is also true for 1.2.1; `/support/#how-long` too. The released
+     code must ask that address (`app/lib/services/trusted_time.dart`).
   2. `SW_IOS_1Y` to `"1"` and the day in `IOS_RELEASED` once Apple's lookup says 1.6.0: line under the buttons, `/faq/` (`#iphone`, `#app-renew`,
      `#app-earlier-unlocks`, `#web-purchases`), home (terms line, `#pro-renew`, `#browser`, delete answer), `/about/`, `/exams/`, `/for-training-centres/`,
      and the 2366 with an App Store button. Then this list and the old wording can go.

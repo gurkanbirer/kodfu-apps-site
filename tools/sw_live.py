@@ -10,8 +10,8 @@ bought, so each platform has its own switch. Set a default to "1" when the platf
 The iPhone app 1.6.0 sells one year of access like Android (owner 26/12/2026); 1.2.1 sells unlocks with no end date and has less in it:
 
     SW_IOS_1Y      1.6.0 is public in the App Store. Set IOS_RELEASED too: the build stops without the date
-    SW_IOS_LEGAL   /terms/ and /privacy/ only: what holds from version 1.6.0, written by version number, so it is true for 1.2.1 as well and may
-                   go out before Apple reads the pages. On whenever SW_IOS_1Y is on
+    SW_IOS_LEGAL   /terms/ and /privacy/ only: what holds from version 1.6.0, written by version number, so it is true for 1.2.1 as well.
+                   On since 26/12/2026, before Apple reads the pages
 
 The environment overrides them for a test build: SW_2366_WEB=1 SPARKWISE=<app checkout with the exams> python3 tools/build.py sparkwise
 
@@ -23,7 +23,7 @@ EXAMS = {"cg2366", "cg2366-350"}
 WEB = os.environ.get("SW_2366_WEB", "1") == "1"
 PLAY = WEB and os.environ.get("SW_2366_PLAY", "0") == "1"
 IOS_1Y = os.environ.get("SW_IOS_1Y", "0") == "1"
-IOS_LEGAL = IOS_1Y or os.environ.get("SW_IOS_LEGAL", "0") == "1"
+IOS_LEGAL = IOS_1Y or os.environ.get("SW_IOS_LEGAL", "1") == "1"
 IOS_RELEASED = os.environ.get("SW_IOS_RELEASED", "")   # DD/MM/YYYY, the day 1.6.0 became public
 
 
