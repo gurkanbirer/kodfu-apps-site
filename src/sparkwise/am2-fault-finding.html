@@ -26,7 +26,7 @@ pitch: Practise the AM2 knowledge test on your phone or computer: {{count:am2}} 
 </div>
 
 <h2 id="trainer">The fault trainer</h2>
-<p><strong>How it works.</strong> Open a kind of test, then press the points you want to measure. Every reading you take counts as one test and stays on the list. When you are sure, choose the three parts of the answer and open the check. Fewest tests wins, but a guess proves nothing.</p>
+<p><strong>How it works.</strong> Open a kind of test, then press the points you want to measure. Every reading you take counts as one test and stays on the list. When you are sure, choose the three parts of the answer and open the check. Fewest tests wins, but a guess proves nothing: if you name the fault before your readings prove it, the page says so.</p>
 <div class="callout">
 <p><strong>A study aid with made-up readings.</strong> It is not guidance for work on a real installation, and it is not affiliated with NET, City &amp; Guilds or the ECS. The faults are our own: we do not know the ones in the real assessment. All the tests here are dead tests, which come after safe isolation. If that part is not second nature yet, start with the <a href="~/safe-isolation-procedure/">safe isolation procedure</a>.</p>
 </div>
@@ -53,7 +53,7 @@ pos: after-trainer
 <li><strong>Treat the complaint as your first test.</strong> "Sockets 1 and 2 work" has already proved line and neutral as far as socket 2. "It trips only when the kettle is on" is a different fault from "it trips with nothing plugged in".</li>
 <li><strong>Ask what you would expect.</strong> Length times resistance per metre gives you a figure before you touch the meter. A reading means something only next to that figure.</li>
 <li><strong>Choose the test that rules out the most.</strong> One end to end reading looks at a whole conductor of a ring. One insulation test at the board looks at the whole circuit.</li>
-<li><strong>Change one thing at a time.</strong> Measure the same two points with a different way back. If both readings are wrong, the fault is in the conductor they share.</li>
+<li><strong>Change one thing at a time.</strong> Measure the same two points with a different way back. If both readings are wrong, suspect the conductor they share, then measure each conductor on its own: a cut cable fails both tests too.</li>
 <li><strong>Cut what is left in half.</strong> Test in the middle, not at the next point along. On a ring, open it near the middle and look both ways.</li>
 <li><strong>Stop when it is good on one side and bad on the other.</strong> Those are your two points. Now write it down: what, which conductors, between where and where.</li>
 </ol>
@@ -63,7 +63,7 @@ pos: after-trainer
 <table>
 <thead><tr><th>You read</th><th>Think of</th><th>Next question</th></tr></thead>
 <tbody>
-<tr><td>OL, no continuity, where there should be a path</td><td>An open circuit, or a conductor in the wrong terminal</td><td>Which of the two conductors is it? Change the way back.</td></tr>
+<tr><td>OL, no continuity, where there should be a path</td><td>An open circuit, or a conductor in the wrong terminal</td><td>Which conductor is it? Change the way back, then measure each one on its own.</td></tr>
 <tr><td>More ohms than the length explains</td><td>A poor joint</td><td>Where does the extra appear?</td></tr>
 <tr><td>Fewer ohms than the length explains</td><td>A second path, for example an extra cable across a ring</td><td>From which point on is it too low?</td></tr>
 <tr><td>0.00 MΩ, and a low reading on the ohmmeter as well</td><td>A short circuit</td><td>On which side of the middle?</td></tr>
@@ -87,7 +87,7 @@ pos: after-trainer
 <div class="faq-a"><p>2 hours for Section D of the AM2S v1, fault diagnosis and rectification, according to NET. Check the page for your own version and ask your centre if you are not sure.</p></div>
 
 <h3 class="faq-q" id="faq-daily">How does the daily fault work?</h3>
-<div class="faq-a"><p>The page opens the fault of the day by itself, by the date in the UK, and everybody gets the same one that day. If scripts are switched off in your browser, you see a list of dates instead: tap today's. There are {{am2fault:cases}} faults, so each of them comes round again during the month. When you have found it, copy the line with your number of tests and send it to somebody. The line does not give the answer away.</p></div>
+<div class="faq-a"><p>The page opens the fault of the day by itself, by the date in the UK, and everybody gets the same one that day. If scripts are switched off in your browser, you see a list of dates instead: tap today's. There are {{am2fault:cases}} faults, so each of them comes round again during the month. When you have found it, copy the line with your number of tests and send it to somebody. The line does not give the answer away. If you named the fault before your readings proved it, the line says that instead.</p></div>
 
 <h3 class="faq-q" id="faq-fewest">What is a good number of tests?</h3>
 <div class="faq-a"><p>Each fault shows its own short route at the end, between 2 and 6 tests. It is one sensible way, not the only one. Taking one more reading to be sure is good practice, not a mistake.</p></div>
@@ -113,5 +113,6 @@ HSG85 Electricity at work: safe working practices | HSE | https://www.hse.gov.uk
 GS38 Electrical test equipment for use on low voltage electrical systems | HSE | https://www.hse.gov.uk/pubns/books/gs38.htm | 26/12/2026
 6242Y flat twin and earth, data sheet (conductor resistance) | Prysmian | https://datasheet.prysmian.com/pdf/datasheet/en-GB/312416 | 26/12/2026
 Resistance readings for Step 3 of the ring final circuit test | IET Wiring Matters | https://electrical.theiet.org/wiring-matters/years/2022/89-march-2022/resistance-readings-for-step-3-of-the-ring-final-circuit-test/ | 26/12/2026
+The RCD Handbook, October 2020, section 9.4 Neutral to earth faults, page 33 | BEAMA | https://www.beama.org.uk/static/dd77ff1b-da20-440a-bc338a083127ca46/RCD_GUIDE.pdf | 26/12/2026
 Insulation resistance in low voltage installations | NICEIC on Voltimum | https://www.voltimum.co.uk/news/niceic/insulation-resistance-low-voltage | 26/12/2026
 -->

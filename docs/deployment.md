@@ -82,9 +82,13 @@ it would make the PDF stale at every content release. PDFs are not in the sitema
 **The AM2 fault trainer (26/12/2026).** `/am2-fault-finding/` comes from `tools/am2_fault.py`: a small circuit model, the faults
 (`CASES`), the HTML and the page's own stylesheet `assets/am2-fault.css`. No reading is typed: change a length or a fault and every
 reading follows. `python3 tools/am2_fault.py check` (the build runs it too and stops on a failure) compares the model with a ring worked
-out by the IET, each route step with the words beside it, and proves that no other single fault fits the route. `python3
-tools/am2_fault.py sheet <dir>` writes `checker.md` (all readings, no answers) and `answers.md` for a blind check: do that for every
-new or changed fault. The trainer itself is radio buttons and CSS, one fault at a time by its address (`#fault-3`; `#day-15` is the
+out by the IET, each route step with the words beside it, and stops when the printed route and the complaint (`told`) leave another
+answer of the page's own lists open: every type on every set of conductors in every cable, a reversal at a point or at one end of a
+length, an extra cable. It tries one fault at a time and a spread of values, not every value: a hard test, not a proof for a real
+circuit. The same sets let the page say when a right answer was named before the readings proved it; it then names another fault that
+still fits, and the shared line says so in place of the number of tests. `python3 tools/am2_fault.py sheet <dir>` writes `checker.md`
+(all readings, no answers) and `answers.md` for a blind check: do that for every new or changed fault. The check takes about 10 seconds
+of each Sparkwise build. The trainer itself is radio buttons and CSS, one fault at a time by its address (`#fault-3`; `#day-15` is the
 daily fault of the 15th), and works with scripts off. `tools/am2-fault.js` (the page's own script since 26/12/2026, `TOOL_JS` in
 `tools/build.py`) adds two things: today's fault is open by itself (date in Europe/London; a page left open overnight looks again when
 somebody comes back to it, never in the middle of a fault), and "Copy result" and, where the browser has it, "Share". It sends and
