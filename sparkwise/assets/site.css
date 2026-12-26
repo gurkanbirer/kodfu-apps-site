@@ -274,6 +274,7 @@ code.copy{display:block;font-size:.875rem;line-height:1.5}.tutors{border-top:1px
 .before{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0;line-height:1.55}
 .fold .mm-head h2{display:none}.short .answer{margin:10px 0}
 .prices td:first-child{width:38%;font-size:1.0625rem}
+.at{scroll-margin-top:96px}
 .folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}
 .fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}
