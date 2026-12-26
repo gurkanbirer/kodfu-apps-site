@@ -179,6 +179,10 @@ site promises only what it has. **`SW_IOS` in `tools/build.py` is the one place 
 - **Look:** our own text button like the Play one. Apple's logo and badge are not used (the logo is allowed only inside Apple's own badge).
 - **Smart App Banner** (`apple-itunes-app`): only on pages about the app or about no single exam, without questions, tool or sheet
   (`sw_app_banner()`); elsewhere it would push the first question and the browser button down.
+- **Pages the iPhone app opens** (meta `chrome: plain`): `/privacy/`, `/terms/` and `/support/` have a short menu (Home, Support, Privacy, Terms)
+  and no store or browser button, no price, no bottom bar, no Smart App Banner, for all visitors: Apple's review does not like an app that
+  opens a page selling the same thing elsewhere. `lint_plain()` stops the build. The home page sells, so it is not a support page: the App
+  Store listing (`support_url.txt`) and the app's `SUPPORT_URL` should name `/support/` (the share link uses only the host, it stays right).
 - **Tags:** `ct=<page>--<position>` (at most 40 characters) and `mt=8`. Apple shows campaigns only with the provider token as well: App Store
   Connect, App Analytics, Acquisition, Campaigns, "Generate Campaign Link", the number after `pt=`; put it in `SW_IOS["pt"]`.
 - **Vantage:** a press is a `click` with `to` = `apps.apple.com` and the area (hero, sticky, closing card). It is not a `cta_click`: the

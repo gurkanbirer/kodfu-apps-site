@@ -58,6 +58,8 @@ Fragment placeholders (all optional):
                              the route checker's questions, tables, answers and sources, all from tools/route_checker.py; the page alone
                              also loads assets/route-checker.css
   meta `quiet: yes`          no app buttons in the header and no sticky bar: the page offers the app further down, where it helps
+  meta `chrome: plain`       Sparkwise pages the iPhone app opens (/privacy/, /terms/, /support/): a short menu, no store or browser button,
+                             no price, no Smart App Banner; lint_plain() stops the build otherwise (26/12/2026)
   meta `layout: tool` or `layout: info`   Sparkwise short page (owner 26/12/2026; docs/seo-strategy.md, "Sparkwise page pattern"): no panel, no
                              header pitch on phones, the short notice where the fragment puts <!--notice--> (or <!--notice:one more sentence.-->), folded
                              sources; the build stops when too much is visible (tools/page_words.py). Folds are plain HTML:
@@ -378,10 +380,26 @@ def sw_ios_line(exam=None):
     return "The browser version has every question, with no download. The iPhone app has fewer."
 
 
+def sw_plain(app, meta):
+    """meta `chrome: plain` (Sparkwise, 26/12/2026): the pages that the iPhone app and its App Store listing open (/privacy/, /terms/, /support/)."""
+    return app == "sparkwise" and meta.get("chrome") == "plain"
+
+
+# What a plain page may not hold. The browser version's privacy notice is a legal text without anything to buy, so that one link stays.
+_PLAIN_BANNED = re.compile(r'class="btn|class="sticky|class="pitch|apple-itunes-app|£|play\.google\.com|apps\.apple\.com|app\.sparkwiseapp\.co\.uk(?!/legal/privacy-web/| into its)')
+
+
+def lint_plain(path, doc):
+    """Stops the build when a page opened inside the iPhone app would send somebody to another store or to a purchase."""
+    m = _PLAIN_BANNED.search(doc.replace('data-web="app.sparkwiseapp.co.uk"', ""))
+    if m:
+        raise SystemExit(f"sparkwise/{path}: a page with `chrome: plain` is opened from the iPhone app and may not hold {m.group(0)!r}")
+
+
 def sw_app_banner(app, path, meta, body):
     """Apple's Smart App Banner (Safari on an iPhone shows it above the page). Only on pages about the app or about no single exam, without
     questions, a tool or a sheet: everywhere else it would push the first question and the browser button down (26/12/2026)."""
-    if app != "sparkwise" or path == "404.html" or meta.get("chrome") == "am2" or meta.get("quiet") == "yes" or meta.get("layout") == "tool" \
+    if app != "sparkwise" or path == "404.html" or meta.get("chrome") in ("am2", "plain") or meta.get("quiet") == "yes" or meta.get("layout") == "tool" \
             or meta.get("robots") or path.startswith("practice/") or sw_page_exam(path, meta) or re.search(r'<form|class="q"|qa-print', body):
         return ""
     return f'<meta name="apple-itunes-app" content="app-id={SW_IOS["app_id"]}">\n'
@@ -2740,6 +2758,12 @@ def page(app, cfg, path, meta, body, crumbs=None):
                     "url": url, "inLanguage": "en-GB", "publisher": {"@id": url + "#org"}, "about": {"@id": url + "#app"}})
         lds.append({"@context": "https://schema.org", **org, "url": url, "logo": url + "favicon.svg",
                     "brand": {"@type": "Brand", "name": cfg["name"]}, **({"sameAs": same} if same else {})})
+    if sw_plain(app, meta):   # opened inside the iPhone app: home, support, the two legal texts and the address, nothing to buy
+        promote = False
+        cfg = dict(cfg, nav=[("home", "Home", ""), ("support", "Support", "support/"), ("privacy", "Privacy policy", "privacy/"), ("terms", "Terms of use", "terms/")],
+                   foot_links=(f'<a href="{pre}support/">Support</a> · <a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · '
+                               f'<a href="mailto:{EMAIL}">{EMAIL}</a>'))
+        nav_key = path.strip("/")
     if meta.get("schema") == "AboutPage":   # SEO pass 2 (20/12/2026): the brand's About page names the app and its maker
         home_url = f"https://{host}/"
         lds.append({"@context": "https://schema.org", "@type": "AboutPage", "@id": url + "#about", "url": url, "name": meta["title"],
@@ -2854,6 +2878,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         lint_open(path, doc)
     if app == "sparkwise":
         lint_sw_price(path, doc)
+    if sw_plain(app, meta):
+        lint_plain(path, doc)
     if meta.get("layout"):
         over = page_words.problems(meta["layout"], doc)
         if over:
