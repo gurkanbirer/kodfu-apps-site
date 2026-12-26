@@ -412,19 +412,23 @@ _IOS_PAIR = re.compile(r'(<a class="btn web" href="([^"]*)"[^>]*>[^<]*</a>\s*)<a
 
 
 def sw_2366_where(s):
-    """{{2366:where}} for a list line, {{2366:note}} for an answer: empty once every platform has the exams (or before the browser has)."""
+    """{{2366:where}} for a list line, {{2366:only}} inside a sentence or cell, {{2366:note}} for an answer: empty once every platform has the exams (or before the browser has)."""
     lacks = [n for n, on in (("Android", sw_live.PLAY), ("iPhone", sw_live.EXAMS <= SW_IOS["exams"])) if not on]
     where = note = ""
     if sw_live.WEB and len(lacks) == 2:
         where, note = " · browser only for now", " For now the 2366 exams are only in the browser version."
     elif sw_live.WEB and lacks:
         where, note = f" · not on {lacks[0]} yet", f" The 2366 exams are not in the {lacks[0]} app yet."
-    return s.replace("{{2366:where}}", where).replace("{{2366:note}}", note)
+    return s.replace("{{2366:where}}", where).replace("{{2366:only}}", where.replace(" · ", ", ")).replace("{{2366:note}}", note)
 
 
-def lint_2366(path, doc):
-    """A page about the 2366 names only the platforms that have it."""
+def lint_2366(path, doc, own):
+    """A page that offers the 2366 says where it is, and its own page names only the platforms that have it."""
     text = strip_tags(re.sub(r"<(script|style|footer).*?</\1>", " ", doc, flags=re.S))
+    if not (sw_live.PLAY and sw_live.EXAMS <= SW_IOS["exams"]) and not re.search(r"browser only for now|only in the browser version|not on \w+ yet|not in the \w+ app yet", text):
+        raise SystemExit(f"sparkwise/{path}: offers the 2366 and does not say where it is: {{{{2366:where}}}}, {{{{2366:only}}}} or {{{{2366:note}}}} (tools/sw_live.py)")
+    if not own:
+        return
     for name, on, bad in (("Google Play", sw_live.PLAY, r"play\.google\.com|Google Play|Android app"),
                           ("the App Store", sw_live.EXAMS <= SW_IOS["exams"], r"apps\.apple\.com|App Store|apple-itunes-app")):
         m = None if on else re.search(bad, text) or re.search(bad, "".join(re.findall(r"<(?:a|meta)\s[^>]*>", doc)))
@@ -2921,8 +2925,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         lint_sw_price(path, doc)
     if sw_plain(app, meta):
         lint_plain(path, doc)
-    if app == "sparkwise" and cfg.get("app_exam") in sw_live.EXAMS:
-        lint_2366(path, doc)
+    if app == "sparkwise" and (cfg.get("app_exam") in sw_live.EXAMS or "2366-exam-350-351/" in doc):
+        lint_2366(path, doc, cfg.get("app_exam") in sw_live.EXAMS)
     if meta.get("layout"):
         over = page_words.problems(meta["layout"], doc)
         if over:
@@ -3184,7 +3188,7 @@ def more_exams_links():
         names = " and ".join(F["exams"][e]["title"] for e in p["exams"]) if len(p["exams"]) < 3 else \
             "2391-52, 2391-50 and 2391-51 inspection and testing"
         items.append(f'<li><a href="~/{p["page"]}">{E(p["label"][0].upper() + p["label"][1:])}: free exam questions'
-                     f'<span>{names} · {fact("sparkwise", "count", k):,} questions in the app · {p["price"]} for 1 year</span></a></li>')
+                     f'<span>{names} · {fact("sparkwise", "count", k):,} questions in the app · {p["price"]} for 1 year{"{{2366:where}}" if key == "cg2366" else ""}</span></a></li>')
     return '<ul class="links">' + "".join(items) + "</ul>"
 
 
