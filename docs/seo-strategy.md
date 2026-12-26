@@ -157,7 +157,7 @@ title only** (impressions or CTR fell at the same position).
   sticky bar carry both. iPhone, iPad and computer visitors are never left with only a Play button. Copy never assumes "the
   app" means an Android download ("on Google Play or in your browser"); pages whose search intent is "online" or "at home"
   lead with the browser version. A purchase unlocks only the version it is made in (browser or Play) and progress does not
-  move between them; never say otherwise. No App Store or iPhone app claim until Sparkwise is live there.
+  move between them; never say otherwise. The App Store button stands beside every Google Play button since 26/12/2026 (made by the build, `docs/deployment.md`, "App Store"): never write one, and never promise on an iPhone what `SW_IOS` does not have (fewer questions, no short mocks; an exam that is missing there gets no App Store button).
 
 - **`/am2-practical/` is another company's app** (Sparkwise AM2, Granta Intella Ltd, owner 22/12/2026): never put Kodfu's name on it, and
   switch its buttons only as `docs/deployment.md`, "Sparkwise AM2", says. It may be tuned like any other page; its price and numbers
@@ -223,8 +223,8 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   shown after paying and on Stripe's receipt restores access in any browser or device ("Enter a licence code"); lost code:
   hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
   kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
-  offline use of the browser version, an iPhone app.
-- **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
+  offline use of the browser version, or that the iPhone app equals the other two.
+- **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, iOS, Web browser" and both store addresses, plus a `WebApplication`
   node for the browser version (free offer, no ratings).
 
 ## Sparkwise page pattern: short pages, the tool or the answer first (owner 26/12/2026)

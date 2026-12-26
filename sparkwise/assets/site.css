@@ -287,6 +287,14 @@ code.copy{display:block;font-size:.875rem;line-height:1.5}.tutors{border-top:1px
 .mm-nx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:14px 0 0}.mm-nx .so{padding:10px 0}
 @supports not selector(:has(*)){.mm-nx{display:none}}
 @supports selector(:has(*)){.mm-one .mm-list{position:relative}.mm-one:has(.mq:target,.mm-end:target) .mq:not(:target),.mm-one .mq:not(:first-child):not(:target){position:absolute;visibility:hidden;height:0;overflow:hidden;padding:0;margin:0;border:0}.mm-one .mm-nx .b,.mm-one .mm-nx .so{display:none}.mm-one .mq:has(.mo input:checked) .mm-nx .b{display:inline}.mm-one .mq:has(.mo input:checked) .mm-nx .a{display:none}.mm-one:has(.mo input:checked) .mm-nx .so{display:inline}.mm-one .mq:not(:has(.mo input:checked)) .mm-nx .btn:has(.a){background:transparent;color:var(--accent);border:1.5px solid var(--line)}.mm-one:not(:has(.mm-go:checked)) .mm-clock,.mm-one:not(:has(.mm-go:checked)) .mm-prog{display:none}.mm-one:has(.mm-end:target):not(:valid) .mm-part{display:block}.mm-one:not(:has(:checked)) .mm-bar,.mm-one:not(:valid) .mm-end:not(:target){display:none}body:has(.mm-one .mo input:checked):not(:has(.mm-one:valid,.mm-end:target)) .sticky{display:none}}
+.btn.apple{background:transparent;color:var(--fg);border:1.5px solid var(--muted);font-weight:700}
+.btn.apple::before{content:'';box-sizing:border-box;width:10px;height:16px;border:2px solid currentColor;border-radius:3px}
+.band .btn.apple,.sticky .btn.apple,.aq .btn.apple,.cta .btn.apple{background:transparent;color:var(--on-band);border:1.5px solid rgba(255,255,255,.5)}
+.btn.apple:hover{border-color:currentColor}
+.sticky .btn.apple{display:none}
+@media (max-width:759px){.get .btn.play,.get .btn.apple{flex:1 1 calc(50% - 5px);padding:0 10px}}
+@media (min-width:760px){.pitch .get{flex:0 0 290px}.pitch .get .btn{flex:1 1 calc(50% - 5px);padding:0 10px}.pitch .get .btn.web{flex:1 1 100%}}
+@supports (-webkit-touch-callout:none){.get .btn.apple{order:1}.get .btn.play{order:2}.sticky .btn.play{display:none}.sticky .btn.apple{display:inline-flex}}
 li.q.pick fieldset{border:0;margin:0;padding:0;min-width:0}
 li.q.pick legend{padding:0;float:none}
 .q.pick .show{margin:4px 0 0}

@@ -375,7 +375,7 @@ def sw_ios_line(exam=None):
     """The line under the buttons. A page about an exam that the iPhone app does not have says so."""
     if exam and exam not in SW_IOS["exams"]:
         return "The browser version needs no download. This exam is not in the iPhone app yet: on an iPhone, use the browser version."
-    return f"The browser version has every question, with no download. The iPhone app has fewer, for {sw_ios_exams()}."
+    return "The browser version has every question, with no download. The iPhone app has fewer."
 
 
 def sw_app_banner(app, path, meta, body):
