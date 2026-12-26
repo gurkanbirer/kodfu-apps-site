@@ -183,6 +183,14 @@ site promises only what it has. **`SW_IOS` in `tools/build.py` is the one place 
   and no store or browser button, no price, no bottom bar, no Smart App Banner, for all visitors: Apple's review does not like an app that
   opens a page selling the same thing elsewhere. `lint_plain()` stops the build. The home page sells, so it is not a support page: the App
   Store listing (`support_url.txt`) and the app's `SUPPORT_URL` should name `/support/` (the share link uses only the host, it stays right).
+- **The 2366 switch** (`tools/sw_live.py`; C&G 2366, exams 350 and 351). Browser first, Google Play and iPhone later, so one switch per
+  platform. All off: no page, no rows, no count, no line in the route checker, even when the app repo already has the exams.
+  1. **Browser:** when `https://app.sparkwiseapp.co.uk/api/shop` lists `cg2366` and `cg2366-350` and `~/Code/sparkwise` stands on that release:
+     `SW_2366_WEB` to `"1"`. The page then has browser buttons only, and lists say "browser only for now".
+  2. **Google Play:** when the public Android version has both exams: `SW_2366_PLAY` to `"1"`.
+  3. **iPhone:** add both ids to `SW_IOS["exams"]` with that release (version and question count too). The notes disappear by themselves.
+  `lint_2366()` stops the build when the page names a platform that lacks the exams. Test build: `SW_2366_WEB=1 SPARKWISE=<app checkout> python3 tools/build.py sparkwise`,
+  and `SW_2366_WEB=1 python3 tools/route_checker.py check`. Text in fragments: `<!--2366-->...<!--/2366-->`, `<!--no2366-->...`, `{{2366:where}}`, `{{2366:note}}`.
 - **Tags:** `ct=<page>--<position>` (at most 40 characters) and `mt=8`. Apple shows campaigns only with the provider token as well: App Store
   Connect, App Analytics, Acquisition, Campaigns, "Generate Campaign Link", the number after `pt=`; put it in `SW_IOS["pt"]`.
 - **Vantage:** a press is a `click` with `to` = `apps.apple.com` and the area (hero, sticky, closing card). It is not a `cta_click`: the
