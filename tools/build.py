@@ -62,6 +62,8 @@ Fragment placeholders (all optional):
                              header pitch on phones, the short notice where the fragment puts <!--notice--> (or <!--notice:one more sentence.-->), folded
                              sources; the build stops when too much is visible (tools/page_words.py). Folds are plain HTML:
                              <details class="fold" id="x"><summary><h2>Label</h2></summary>…</details>, in one <div class="folds">; `fold next` opens the element after it
+  meta `open: id,id`         with `layout:`: the h2 sections that stay visible, in this order; the build folds all the others and drops the button row, contents
+                             box and closing card of the old template (sw_short_src). Empty (`open:`) folds every section
                              <!--minimock:… steps=1--> shows one question at a time
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
   Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
@@ -96,6 +98,7 @@ import shutil
 import subprocess
 import sys
 import urllib.parse
+from html.parser import HTMLParser
 
 import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
 import route_checker   # tools/route_checker.py, the route checker
@@ -1708,13 +1711,14 @@ SW_AM2_CSS = (
 SW_SHORT_CSS = (
     ".short h1{margin:0 0 6px}.short .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 10px}.short h2{margin:28px 0 6px}\n"
     ".short .notice{margin:16px 0}\n"
+    ".prices td:first-child{width:38%;font-size:1.0625rem}\n"
     ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
     ".fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}\n"
     ".fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}\n"
     ".fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}\n"
     "@media screen{.next:not([open])+*{display:none}}\n"
     "@media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}\n"
-    "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}}\n"
+    "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short.home .hero{padding-bottom:16px}}\n"
     # one question at a time; a browser without :has() shows them all, as the long version does
     ".mm-one{margin:14px 0 24px}.mm-one .mm-head h2{font-size:1.1875rem;margin:0}.mm-one .mm-head p{margin:2px 0 0}.mm-one .mm-start{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}\n"
     ".mm-one .mm-end{margin-top:4px}.mm-one .mm-end h3{margin-top:0}.mm-part{display:none}.mm-one .mq{margin-bottom:12px;scroll-margin-top:64px}.mm-one .mm-end{scroll-margin-top:64px}\n"
@@ -1731,6 +1735,85 @@ SW_SHORT_CSS = (
     "body:has(.mm-one .mo input:checked):not(:has(.mm-one:valid,.mm-end:target)) .sticky{display:none}}\n"
 )
 SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS + SW_SHORT_CSS
+
+
+def top_nodes(body):
+    """[(tag, attributes, start, end)] of the elements at the top level of a fragment, to split it into its sections."""
+    lines, pos = [0], 0
+    for ln in body.split("\n"):
+        pos += len(ln) + 1
+        lines.append(pos)
+    out, stack = [], []
+
+    class P(HTMLParser):
+        def at(self):
+            row, col = self.getpos()
+            return lines[row - 1] + col
+
+        def handle_starttag(self, tag, attrs):
+            if tag in page_words.VOID:
+                return
+            if not stack:
+                out.append([tag, dict(attrs), self.at(), None])
+            stack.append(tag)
+
+        def handle_endtag(self, tag):
+            while stack:
+                if stack.pop() == tag:
+                    break
+            if not stack and out and out[-1][3] is None:
+                out[-1][3] = body.index(">", self.at()) + 1
+    P().feed(body)
+    return out
+
+
+def sw_short_src(body, meta, path):
+    """A long fragment as a short page (meta `layout:` with `open:`, owner 26/12/2026), before its placeholders are filled. The sections named in
+    `open:` (h2 ids, in this order; may be empty) stay visible; every other h2 section becomes a closed fold with its own heading, id and words, so nothing a
+    search finds is lost. The first button row, the price line, the contents box, the closing card and the offers in the text go: one
+    offer (the first <!--appcta) stands after the open sections, a tool page with a mock has its offer in the mock."""
+    where = path or "home"
+    body = re.sub(r'<div class="toc">.*?</div>\n?', "", body, flags=re.S).replace("<!--cta-->", "")
+    body = re.sub(r"<!--after-sample:[^>]*-->\n?", "", body)
+    offers = re.findall(r"<!--appcta\n.*?-->", body, re.S)
+    body = re.sub(r"<!--appcta\n.*?-->\n?", "", body, flags=re.S)
+    src = re.findall(r"<!--sources(?:\n.*?)?-->", body, re.S)
+    body = re.sub(r"<!--sources(?:\n.*?)?-->\n?", "", body, flags=re.S)
+    tutors = "<!--tutors-->" if "<!--tutors-->" in body else ""
+    body = body.replace("<!--tutors-->", "")
+    heads = [n for n in top_nodes(body) if n[0] == "h2"]
+    head = body[:heads[0][2]] if heads else body
+    if "<!--hero-->" not in head:   # the home page keeps its two buttons
+        head = re.sub(r'<p class="(?:actions|facts)">.*?</p>\n?', "", head, flags=re.S)
+    secs = {}
+    for i, (_, attrs, a, b) in enumerate(heads):
+        end = heads[i + 1][2] if i + 1 < len(heads) else len(body)
+        if not attrs.get("id"):
+            raise SystemExit(f"sparkwise/{where}: an h2 without an id: {body[a:b]}")
+        secs[attrs["id"]] = (body[a:b], body[b:end].strip())
+    opened = [x.strip() for x in meta["open"].split(",") if x.strip()]
+    for x in opened:
+        if x not in secs:
+            raise SystemExit(f"sparkwise/{where}: `open:` names a section that is not there: {x} (there are: {', '.join(secs)})")
+    shown = [f"{secs[x][0]}\n{secs[x][1]}" for x in opened]
+    folds = [f'<details class="fold" id="{k}"><summary><h2>{strip_h2(h)}</h2></summary>\n{t}\n</details>' for k, (h, t) in secs.items() if k not in opened]
+    out = [head.strip()]
+    placed = "<!--notice" in body   # the fragment says where the notice stands
+    if not placed and (meta["layout"] == "tool" or not shown):
+        out.append("<!--notice-->")
+    for i, x in enumerate(shown):
+        out.append(x)
+        if i == 0 and meta["layout"] == "info" and not placed:
+            out.append("<!--notice-->")
+    if offers and "<!--minimock:" not in head:
+        out.append(offers[0])
+    if folds or src:
+        out.append('<div class="folds">\n' + "\n\n".join(folds + src) + "\n</div>")
+    return "\n\n".join(x for x in out + [tutors] if x) + "\n"
+
+
+def strip_h2(h):
+    return re.sub(r"^<h2[^>]*>|</h2>$", "", h.strip())
 
 
 def sw_short(body, cfg):
@@ -1927,7 +2010,12 @@ def relink_href(target, path):
     return re.search(r'href="([^"]*)"', relink(f'href="~/{target}"', path)).group(1)
 
 
-def sources_card(app, pack=None):
+def sources_card(app, pack=None, fold=False):
+    if fold:   # the same card as a fold of a short page
+        card = sources_card(app, pack)
+        head = re.search(r"<h2[^>]*>(.*?)</h2>", card).group(1)
+        return (f'<details class="fold" id="sources"><summary><h2>{head}</h2></summary>'
+                + re.sub(r"^<section[^>]*>\s*<h2.*?</h2>|</section>$", "", card.strip(), flags=re.S) + "</details>")
     items = "\n".join(f'<li><a href="{E(u)}" rel="noopener">{E(t)}</a> <span class="muted">({E(p)})</span></li>'
                       for t, p, u in (PACKS[pack]["sources"] if pack else SOURCES[app]))
     if pack:  # exam pages: never the word "official" (owner copy rule for the 1.2.0 exam pages)
@@ -2309,7 +2397,7 @@ def expand(app, cfg, path, body, meta):
         nudged.append(1)
         return (render_questions(qs[:NUDGE_AT], pick=True) + "\n" + sw_nudge(sw_sample_nudge(m.group(1)), "mid-questions")
                 + "\n" + render_questions(qs[NUDGE_AT:], start=NUDGE_AT + 1, pick=True))
-    nudged = [1] if 'class="nudge"' in body else []
+    nudged = [1] if 'class="nudge"' in body or meta.get("layout") else []   # a short page has one offer, not one in the questions too
     body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?-->", sample, body)
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
     body = re.sub(r"<!--qa:(.*?)-->", lambda m: qa_block(cfg["bundle"], m.group(1), used), body, flags=re.S)
@@ -2404,8 +2492,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
                      ("<!--route:cards-->", route_checker.render_cards()), ("{{route:sources}}", route_checker.sources_block()),
                      ("{{route:read}}", route_checker.READ)):
             body = body.replace(k, v)
+    if meta.get("layout") and "open" in meta:
+        body = sw_short_src(body, meta, path)
     body = expand(app, cfg, path, body, meta)
-    body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack")))
+    body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack"), bool(meta.get("layout"))))
     hero = ""
     m = re.search(r"<!--hero-->(.*?)<!--/hero-->", body, re.S)
     if m:
@@ -2526,7 +2616,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
     foot_links = cfg.get("foot_links") or (f'{relink(cfg.get("footer_links", ""), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · '
                                            f'{cfg.get("footer_legal", "")}<a href="mailto:{EMAIL}">{EMAIL}</a>')
     foot_close = cfg.get("foot_close") or f"{track_footer(cfg, pre)} © 2026 Kodfu Bilisim"
-    body_class = ' class="home"' if hero else f' class="short {E(meta["layout"])}"' if meta.get("layout") else ""
+    kinds = (["home"] if hero else []) + (["short", E(meta["layout"])] if meta.get("layout") else [])
+    body_class = f' class="{" ".join(kinds)}"' if kinds else ""
     doc = play_rel(f"""<!doctype html>
 <html lang="en-GB">
 <head>
