@@ -52,6 +52,8 @@ Fragment placeholders (all optional):
   <!--am2get:<position>-->, <!--am2box-->, {{am2:<fact>}}, <!--am2:none-->…<!--/am2:none-->   Sparkwise AM2, the 3D practical app (22/12/2026): its buttons,
                              numbers and copy that follows the switches AM2_WEB_LIVE / AM2_PLAY_LIVE (am2_expand()); meta `chrome: am2`
                              is its page's own notice, footer and structured data (Granta Intella Ltd)
+  <!--am2fault-->, <!--am2fault:cables-->, {{am2fault:cases}}   Sparkwise /am2-fault-finding/ (26/12/2026): the fault finding trainer, its cable
+                             table and number of cases, all from tools/am2_fault.py; the page alone also loads assets/am2-fault.css
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
   Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
                              gives price-free chrome and a lint that stops the build on "pay once" wording, "official" or dashes;
@@ -85,6 +87,8 @@ import shutil
 import subprocess
 import sys
 import urllib.parse
+
+import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAM_APPS = os.environ.get("EXAM_APPS", os.path.expanduser("~/Code/exam-apps"))
@@ -2205,6 +2209,10 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("<!--byline-->", byline(meta))
         body = sw_gate(body)
         body = am2_expand(body)
+        if "<!--am2fault" in body:   # /am2-fault-finding/ (26/12/2026): cases, readings and cable table come from one circuit model
+            am2_fault.check(say=lambda *a: None)   # stops the build if a case and its text disagree
+            body = body.replace("<!--am2fault-->", am2_fault.render()).replace("<!--am2fault:cables-->", am2_fault.table())
+            body = body.replace("{{am2fault:cases}}", str(len(am2_fault.CASES)))
     if app == "fareback":
         body = fb_version_gate(body)
         body = body.replace("<!--operator-list-->", fb_operator_links())
@@ -2272,7 +2280,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
         cfg = dict(cfg, app_exam=sw_page_exam(path, meta))
         if meta.get("chrome") == "am2":   # Sparkwise AM2, another company's app (am2_chrome)
             cfg = dict(cfg, **am2_chrome(cfg))
-        meta = dict(meta, description=am2_expand(meta.get("description", "")))
+        meta = dict(meta, description=am2_expand(meta.get("description", "")).replace("{{am2fault:cases}}", str(len(am2_fault.CASES))))
     body = expand(app, cfg, path, body, meta)
     body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack")))
     hero = ""
@@ -2372,6 +2380,9 @@ def page(app, cfg, path, meta, body, crumbs=None):
         else:   # before launch the header offers the free questions on the site instead of a dead store link
             top = (f'<div class="pitch"><p>{pitch} <strong>Android app coming soon to Google Play.</strong></p>'
                    f'<a class="btn play" href="{relink_href("practice/", path)}">Try free questions</a></div>')
+    page_css = ""   # one page's own stylesheet, next to site.css (which stays as it is for all the others)
+    if app == "sparkwise" and path == am2_fault.PATH:
+        page_css = f'<link rel="stylesheet" href="{pre}assets/am2-fault.css?v={hashlib.sha1(am2_fault.css().encode()).hexdigest()[:8]}">\n'
     sticky = ""
     if promote and live and cfg.get("promote"):   # (Sparkwise AM2's page has its own bar, am2_chrome)
         sticky = (f'<div class="sticky" role="complementary" aria-label="Get {E(cfg["name"])}"><div class="wrap">'
@@ -2407,7 +2418,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 <meta name="twitter:description" content="{E(desc)}">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 {icon_tags(app, pre)}<link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
-{track_tag(cfg, pre)}{ld}
+{page_css}{track_tag(cfg, pre)}{ld}
 </head>
 <body{body_class}>
 <!--email_off-->
@@ -4380,6 +4391,7 @@ def build(app):
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     if app == "sparkwise":
         sw_sheets(out)
+        open(os.path.join(out, "assets", "am2-fault.css"), "w").write(am2_fault.css())
         shutil.copytree(os.path.join(src, "am2"), os.path.join(out, "assets", "am2"), dirs_exist_ok=True)   # /am2-practical/ pictures
         am2_facts_check()
         am2_guard(out)

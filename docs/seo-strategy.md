@@ -111,6 +111,7 @@ impressions and no click at 38.6; Bluebell 131). Once a month that day is Burner
 | 7 | after the readings of 13/01 | Mock 1 of 2922 and 2923 on the solar exam page, of 2391-50 on `/inspection-testing-exam-2391/` | solar exam page 3 impressions ever; "2391 mock exam" 69 | Only if the 23/12 pages moved |
 | 9 | after the readings of 13/01, on a HiVis day | HiVis `/citb-mock-test/`: a longer mock near the top in place of the 10 questions, never more than the app gives free (check that first) | read 25/12: page 31 impressions at 69; "health safety and environment test", "hs&e test", "h&s test" 41 to 69 impressions each at 40 to 61; no HiVis click yet | Only if the 23/12 mock pages moved; hard competition |
 | 10 | after the reading of 13/01 | AM2 pass mark wording on `/am2-online-test/`, `/am2-mock-exam/`, `/electrician-exams-guide/all-exams/`: say it as `/am2-knowledge-test/` does since 26/12 | an older NET page (`/am2s-section-e-assessment-of-applied-knowledge/`, last changed 2020) gives 21 of 30 for the AM2S; NET's current pages and manuals give none | Small, but true everywhere |
+| 11 | after the reading of 29/12 | `/am2-practical/`: one line with a link to `/am2-fault-finding/` ("AM2 fault finding practice"), beside its fault finding section; then `/am2-mock-exam/` (13/01) and `/am2-knowledge-test/` (16/01) | the trainer is new (26/12) and is linked only from the pages that were not frozen | Small, but its nearest neighbour |
 | 8 | when a primary source is found | "Is RCD protection a legal requirement?" on `/rcd-protection/` (HSE's standards page does not say; try the HSR25 memorandum) | asked in searches | Small |
 
 Descriptions over 160 characters, to fix only while working on the page: `/18th-edition-exam-only/`,
@@ -140,6 +141,7 @@ title only** (impressions or CTR fell at the same position).
 | 16/01 | `/ecs-hse-mock-test/` Mock 1, title and h1 (26/12) | before, 13 to 24/12: page 1 / 65 / 51.2; "ecs mock test" 55.5, "ecs practice test" 72, "ecs test questions" 80 (1 to 3 impressions each); Vantage: `mock_answer`, presses `after-mock` against `top-mock` |
 | 16/01 | `/ewa-entry-test/` (26/12, owner's order): Mock 1 with a score for each part, PDF, who sits it, before and after, new description; title and h1 as they were | before, 28d to 24/12: "ewa entry test questions and answers pdf" 4.3, page 9.6; Vantage: `mock_answer`, visits with `utm_source=sheet-pdf`, presses `after-mock` against `top` |
 | 16/01 | answer sections of 26/12: `/experienced-worker-assessment/` (`#is-there-a-test`), `/am2-knowledge-test/` (`#pass-rate`), `/inspection-testing-exam-2391/` (`#how-hard`), `/18th-edition-exam/` (`#how-hard`) | "experience worker test" (29), "am2 pass rate", "how hard is the 2391", "how hard is the 18th edition exam": shown at all? |
+| 21 days after its release | `/am2-fault-finding/` (new, built 26/12, owner's order: tools people pass on) | indexed? "am2 fault finding", "am2 fault finding practice"; Vantage: visits with no search referrer, `click` to `#day-N` and `#fault-N`, "Check my answer to fault N" opened, presses to `wa.me` |
 | 14 days after its crawl | `/practice/ecs-hse/manual-handling/` title 12/12 | last crawl was 29/11; indexing requested 26/12; no impression since 12/12 |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
@@ -339,7 +341,7 @@ Pinned question ids must never be held back (`verify: true`) in the app repo's c
 silently, so check pins when the app's content changes.
 
 **Still to be crawled** (26/12/2026; request by value, 3 a run; requested 23/12: `/2391-52-mock-exam/`, `/ecs-electrical-safety-unit/`): `/pat-testing-course-2377/`
-(last crawled 06/12, requested 25/12), `/ecs-hse-mock-test/` and `/practice/ecs-hse/manual-handling/` (requested 26/12), `/ev-charging-course-2921/` (last crawled 06/12; request it after Backlog 6), then the pages of 26/12: `/ewa-entry-test/` first, `/am2-knowledge-test/`, `/experienced-worker-assessment/`, `/inspection-testing-exam-2391/`, `/18th-edition-exam/`, then `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 25/12, nothing to do:
+(last crawled 06/12, requested 25/12), `/ecs-hse-mock-test/` and `/practice/ecs-hse/manual-handling/` (requested 26/12), `/ev-charging-course-2921/` (last crawled 06/12; request it after Backlog 6), then the pages of 26/12: `/ewa-entry-test/` first, `/am2-fault-finding/` (new, once it is live), `/am2-knowledge-test/`, `/experienced-worker-assessment/`, `/inspection-testing-exam-2391/`, `/18th-edition-exam/`, then `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 25/12, nothing to do:
 `/for-training-centres/`, `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`,
 `/18th-edition-exam-questions/`, `/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`,
 `/rcd-protection/`, `/amendment-4/`, `/pme-vs-pnb/`, `/exams/`.
@@ -364,7 +366,7 @@ release" for links only). On 20/12/2026 two sites linked to us; the pages are go
   providers, employers): the free resources exam by exam, sheets to print, what is free and what is paid, a line to copy,
   who makes it, learners' data, how to report a mistake. Every message to another site points here. In the footer of every
   page, and by one quiet line (`<!--tutors-->`) on the exam pages, `/exams/`, the exams guide and the free mock tests.
-- **Things worth linking to and printing:** `/safe-isolation-sheet/`, `/ecs-test-day-checklist/`,
+- **Things worth linking to and printing:** `/am2-fault-finding/` (a daily fault for a whole class, 26/12/2026), `/safe-isolation-sheet/`, `/ecs-test-day-checklist/`,
   `/am2-preparation-checklist/`: one A4 page each, web page and PDF ("Printable sheets" in `docs/deployment.md`). `/ewa-entry-test/` has a five-page one, 22 questions with answers (26/12/2026). Facts only
   from the primary sources named on the sheet; the safe isolation sheet names both positions of the first proving (rule in
   `~/Code/sparkwise/AGENTS.md`, 2026-12-05 content rules). A new sheet only when learners search for it, tutors would print

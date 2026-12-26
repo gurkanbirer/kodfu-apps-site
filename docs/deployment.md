@@ -79,6 +79,16 @@ check: after changing them delete `src/sparkwise/sheets/ewa-entry-test.pdf` and 
 PDF carries `utm_source=sheet-pdf`, so visits from it can be told apart in Vantage. Never hard-code a question count in a sheet:
 it would make the PDF stale at every content release. PDFs are not in the sitemap; the page is what we want found.
 
+**The AM2 fault trainer (26/12/2026).** `/am2-fault-finding/` comes from `tools/am2_fault.py`: a small circuit model, the faults
+(`CASES`), the HTML and the page's own stylesheet `assets/am2-fault.css`. No reading is typed: change a length or a fault and every
+reading follows. `python3 tools/am2_fault.py check` (the build runs it too and stops on a failure) compares the model with a ring worked
+out by the IET, each route step with the words beside it, and proves that no other single fault fits the route. `python3
+tools/am2_fault.py sheet <dir>` writes `checker.md` (all readings, no answers) and `answers.md` for a blind check: do that for every
+new or changed fault. It has no script (CSP): radio buttons and CSS, one fault at a time by its address (`#fault-3`; `#day-15` is the
+daily fault of the 15th). A copy button or a date that picks itself would need a second script, so an owner decision. In Vantage: starts
+are `click` with `to` `#fault-N` or `#day-N`, finishes are `click` kind `open` with the label "Check my answer to fault N", shares are
+`click` to `wa.me`; readings and answers are never sent.
+
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
 `/ecs-hse-mock-test/` and `/ewa-entry-test/` (since 26/12/2026) show the app's own free Mock 1 (`appmock=1`; the EWA page adds

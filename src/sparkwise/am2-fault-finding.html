@@ -1,0 +1,117 @@
+<!--meta
+title: AM2 Fault Finding Practice: Free Online Fault Trainer
+description: Practise AM2 fault finding online: {{am2fault:cases}} made-up circuits with one fault each. Choose a test, take the reading and name the fault in the fewest tests. Free.
+updated: 2026-12-26
+nav: exams
+offer: open
+exam: am2
+pitch: Practise the AM2 knowledge test on your phone or computer: {{count:am2}} original questions on every Section E area, fault diagnosis included.
+-->
+<p class="crumb"><a href="~/free-mock-tests/">Free mock tests</a> › AM2 fault finding</p>
+<h1>AM2 fault finding practice: find the fault in the fewest tests</h1>
+<p class="lead">A made-up circuit, a complaint in plain words and a test meter. Choose a test and the points to measure, read the result, then name the fault: what it is, on which conductors and where. At the end you see a short route and what each reading tells you.</p>
+<p class="actions"><a class="btn ghost" href="#trainer">Find today's fault</a> <a class="btn play" href="~play:top">AM2 knowledge questions: Sparkwise on Google Play</a></p>
+<p class="facts">{{am2fault:cases}} faults, free, no sign-up. The Sparkwise app is for the other half, the AM2 knowledge test: {{free:am2}} questions free to try, the rest unlock in the app (see Google Play for the current price). <!--ios--></p>
+
+<div class="toc">
+<p><strong>On this page</strong></p>
+<ul>
+<li><a href="#trainer">The fault trainer, with a daily fault</a></li>
+<li><a href="#section-d">What the AM2 asks you to do</a></li>
+<li><a href="#method">How to find a fault in few tests</a></li>
+<li><a href="#readings">What a reading points to</a></li>
+<li><a href="#cable">Where the readings come from</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</div>
+
+<h2 id="trainer">The fault trainer</h2>
+<p><strong>How it works.</strong> Open a kind of test, then press the points you want to measure. Every reading you take counts as one test and stays on the list. When you are sure, choose the three parts of the answer and open the check. Fewest tests wins, but a guess proves nothing.</p>
+<div class="callout">
+<p><strong>A study aid with made-up readings.</strong> It is not guidance for work on a real installation, and it is not affiliated with NET, City &amp; Guilds or the ECS. The faults are our own: we do not know the ones in the real assessment. All the tests here are dead tests, which come after safe isolation. If that part is not second nature yet, start with the <a href="~/safe-isolation-procedure/">safe isolation procedure</a>.</p>
+</div>
+
+<!--am2fault-->
+
+<!--appcta
+title: The knowledge half of the AM2
+text: Section E is a computer test, and fault diagnosis is one of its areas in the AM2S v1. Sparkwise has {{count:am2}} original questions on all of them, each with an explanation and where to look. Free to try.
+pos: after-trainer
+-->
+
+<h2 id="section-d">What the AM2 asks you to do</h2>
+<p>On the AM2S v1, fault diagnosis and rectification is Section D, and NET gives it 2 hours. From the information you are given you identify the fault in each circuit and record three things. NET's pre-assessment manual names them:</p>
+<ul class="plain">
+<li><strong>The type:</strong> a short or open circuit, a high resistance or a mis-connection.</li>
+<li><strong>The place:</strong> between which two points, and on which conductor or conductors.</li>
+<li><strong>The cure:</strong> how you would put it right, and what you would do to prove that it is right.</li>
+</ul>
+<p>The manual also says where candidates go wrong. The place they write down is not specific enough, or they leave out a correct repair. That is why the trainer wants all three parts of the answer and why every route ends with the repair and the retest. For the whole assessment on one page to print, see the <a href="~/am2-preparation-checklist/">AM2 preparation checklist</a>.</p>
+
+<h2 id="method">How to find a fault in few tests</h2>
+<ol>
+<li><strong>Treat the complaint as your first test.</strong> "Sockets 1 and 2 work" has already proved line and neutral as far as socket 2. "It trips only when the kettle is on" is a different fault from "it trips with nothing plugged in".</li>
+<li><strong>Ask what you would expect.</strong> Length times resistance per metre gives you a figure before you touch the meter. A reading means something only next to that figure.</li>
+<li><strong>Choose the test that rules out the most.</strong> One end to end reading looks at a whole conductor of a ring. One insulation test at the board looks at the whole circuit.</li>
+<li><strong>Change one thing at a time.</strong> Measure the same two points with a different way back. If both readings are wrong, the fault is in the conductor they share.</li>
+<li><strong>Cut what is left in half.</strong> Test in the middle, not at the next point along. On a ring, open it near the middle and look both ways.</li>
+<li><strong>Stop when it is good on one side and bad on the other.</strong> Those are your two points. Now write it down: what, which conductors, between where and where.</li>
+</ol>
+
+<h2 id="readings">What a reading points to</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>You read</th><th>Think of</th><th>Next question</th></tr></thead>
+<tbody>
+<tr><td>OL, no continuity, where there should be a path</td><td>An open circuit, or a conductor in the wrong terminal</td><td>Which of the two conductors is it? Change the way back.</td></tr>
+<tr><td>More ohms than the length explains</td><td>A poor joint</td><td>Where does the extra appear?</td></tr>
+<tr><td>Fewer ohms than the length explains</td><td>A second path, for example an extra cable across a ring</td><td>From which point on is it too low?</td></tr>
+<tr><td>0.00 MΩ, and a low reading on the ohmmeter as well</td><td>A short circuit</td><td>On which side of the middle?</td></tr>
+<tr><td>Low MΩ, but nothing on the ohmmeter</td><td>Low insulation resistance: damage or damp</td><td>One pair of conductors, or all three?</td></tr>
+<tr><td>The right figure on the wrong terminal</td><td>Reversed conductors at that point</td><td>Is the next point right?</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="cable">Where the readings come from</h2>
+<p>No reading is typed in by hand. Each fault is a small circuit in our code: the lengths in the drawing, the resistance of copper for each metre, sound insulation and one fault. Every reading is worked out from that circuit, so all the readings of a fault agree with each other.</p>
+<!--am2fault:cables-->
+<p>Those are maximum values at 20 °C from a manufacturer's data sheet for flat twin and earth, in milliohms for each metre. Example: 9 m of 6 mm² cable with a 2.5 mm² cpc is 9 x (3.08 + 7.41) = 94 mΩ, and the meter shows 0.09 Ω. We checked the model against a ring worked out step by step by the IET, and it gives the same figures.</p>
+<p>To keep it fair, the made-up tester is better than a real one. The leads are nulled, sound joints add nothing, and the display never flickers. It shows OL above 99.9 Ω and stops at 999 MΩ. A real reading includes your contacts, your meter's accuracy and the temperature of the cable.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3 class="faq-q" id="faq-real">Are these the real AM2 faults?</h3>
+<div class="faq-a"><p>No. They are our own faults on made-up circuits, for practising how to think. We do not know the faults in the assessment, and Sparkwise is not linked to NET.</p></div>
+
+<h3 class="faq-q" id="faq-time">How long do you get for fault finding in the AM2?</h3>
+<div class="faq-a"><p>2 hours for Section D of the AM2S v1, fault diagnosis and rectification, according to NET. Check the page for your own version and ask your centre if you are not sure.</p></div>
+
+<h3 class="faq-q" id="faq-daily">How does the daily fault work?</h3>
+<div class="faq-a"><p>Tap today's date and you get the same fault as everybody else who taps it. There are {{am2fault:cases}} faults, so each of them comes round again during the month. When you have found it, copy the line with your number of tests and send it to somebody. The line does not give the answer away.</p></div>
+
+<h3 class="faq-q" id="faq-fewest">What is a good number of tests?</h3>
+<div class="faq-a"><p>Each fault shows its own short route at the end, between 2 and 6 tests. It is one sensible way, not the only one. Taking one more reading to be sure is good practice, not a mistake.</p></div>
+
+<h3 class="faq-q" id="faq-live">Why are there no live tests?</h3>
+<div class="faq-a"><p>Because every fault here can be found dead, and dead is safer. HSE's guidance makes working dead the normal policy, and says that in many cases continuity can be tested on a dead circuit, after safe isolation, with a meter that has its own supply. The readings here start after the circuit has been isolated, locked off and proved dead.</p></div>
+
+<h3 class="faq-q" id="faq-saved">Do you save my readings or my answers?</h3>
+<div class="faq-a"><p>No. The trainer works without any script, and the page forgets everything when you leave it. Our own counter notes that a page was opened, how far it was read and which links, buttons and answer checks were pressed, without cookies and without knowing who you are. It never sees which tests you took or what you answered.</p></div>
+
+<div class="callout">
+<p><strong>More on the AM2:</strong> the <a href="~/am2-online-test/">AM2 online test</a> page covers Section E with 15 free questions, the <a href="~/am2-knowledge-test/">AM2 knowledge test guide</a> goes through its areas, and <a href="~/free-mock-tests/">free mock tests</a> lists everything you can sit on this site.</p>
+</div>
+
+<!--am2box-->
+
+<!--cta-->
+
+<!--sources
+AM2S v1, Section D | NET | https://www.netservices.org.uk/am2s-v1/ | 26/12/2026
+Pre-Assessment Manual: AM2S v1, v2025.03 | NET | https://www.netservices.org.uk/wp-content/uploads/2025/04/NET-AM2S-v1-Pre-Assessment-Manual-2503.pdf | 26/12/2026
+HSG85 Electricity at work: safe working practices | HSE | https://www.hse.gov.uk/pubns/books/hsg85.htm | 26/12/2026
+GS38 Electrical test equipment for use on low voltage electrical systems | HSE | https://www.hse.gov.uk/pubns/books/gs38.htm | 26/12/2026
+6242Y flat twin and earth, data sheet (conductor resistance) | Prysmian | https://datasheet.prysmian.com/pdf/datasheet/en-GB/312416 | 26/12/2026
+Resistance readings for Step 3 of the ring final circuit test | IET Wiring Matters | https://electrical.theiet.org/wiring-matters/years/2022/89-march-2022/resistance-readings-for-step-3-of-the-ring-final-circuit-test/ | 26/12/2026
+Insulation resistance in low voltage installations | NICEIC on Voltimum | https://www.voltimum.co.uk/news/niceic/insulation-resistance-low-voltage | 26/12/2026
+-->
