@@ -106,12 +106,17 @@ def lost(page, commit="origin/main"):
     old = subprocess.run(["git", "-C", root, "show", f"{commit}:{rel}"], capture_output=True, text=True, check=True).stdout
     doc = open(os.path.join(root, rel), encoding="utf-8").read()
     new = text_of(doc)
+    prices = lambda d: set(re.findall(r"£\d+\.\d\d", html.unescape(re.search(r"<main.*?</main>", d, re.S).group(0))))
+    gone = prices(old) - prices(doc)
+    full = old
+    # the offers and the long notice are the same on every page and are shortened on purpose: only their prices are compared
+    old = re.sub(r'<(aside|section|div|p) class="(?:notice|appcta|card cta|card aq|nudge|facts|next|actions)\b[^>]*>.*?</\1>', " ", old, flags=re.S)
     whole = " ".join(new).lower()
     word = lambda s: re.findall(r"[a-z0-9£%][a-z0-9%.,/+-]*[a-z0-9%]|[a-z0-9]", s.lower())
     have, bags = set(word(whole)), [set(word(x)) for x in new]
     # links: only the address, tracked shop links left out
     hrefs = lambda d: {html.unescape(h) for h in re.findall(r'href="([^"]+)"', re.search(r"<main.*?</main>", d, re.S).group(0)) if "utm_" not in h and "play.google" not in h and not h.startswith("#")}
-    print(f"/{page}: links gone: {', '.join(sorted(hrefs(old) - hrefs(doc))) or 'none'}")
+    print(f"/{page}: links gone: {', '.join(sorted(hrefs(full) - hrefs(doc))) or 'none'}; prices gone: {', '.join(sorted(gone)) or 'none'}")
     done, counts = set(), [0, 0]
     for s in text_of(old):
         if s.lower() in whole or s in done:

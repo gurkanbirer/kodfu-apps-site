@@ -1706,14 +1706,15 @@ SW_AM2_CSS = (
 SW_SHORT_CSS = (
     ".short h1{margin:0 0 6px}.short .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 10px}.short h2{margin:28px 0 6px}\n"
     ".short .notice{margin:16px 0}\n"
+    ".fold .mm-head h2{display:none}.short .answer{margin:10px 0}\n"
     ".prices td:first-child{width:38%;font-size:1.0625rem}\n"
     ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
     ".fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}\n"
     ".fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}\n"
     ".fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}\n"
-    "@media screen{.next:not([open])+*{display:none}}\n"
+    "@media screen{.fold.next:not([open])+*{display:none}}\n"
     "@media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}\n"
-    "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short.home .hero{padding-bottom:16px}}\n"
+    "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short .table-wrap table{font-size:.9375rem;line-height:1.45}.short .table-wrap th,.short .table-wrap td{padding:8px 6px}.short .table-wrap th:first-child,.short .table-wrap td:first-child{padding-left:0}.short.home .hero{padding-bottom:16px}}\n"
     # one question at a time; a browser without :has() shows them all, as the long version does
     ".mm-one{margin:14px 0 24px}.mm-one .mm-head h2{font-size:1.1875rem;margin:0}.mm-one .mm-head p{margin:2px 0 0}.mm-one .mm-start{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}\n"
     ".mm-one .mm-end{margin-top:4px}.mm-one .mm-end h3{margin-top:0}.mm-part{display:none}.mm-one .mq{margin-bottom:12px;scroll-margin-top:64px}.mm-one .mm-end{scroll-margin-top:64px}\n"
@@ -1766,7 +1767,8 @@ def sw_short_src(body, meta, path):
     """A long fragment as a short page (meta `layout:` with `open:`, owner 26/12/2026), before its placeholders are filled. The sections named in
     `open:` (h2 ids, in this order; may be empty) stay visible; every other h2 section becomes a closed fold with its own heading, id and words, so nothing a
     search finds is lost. The first button row, the price line, the contents box, the closing card and the offers in the text go: one
-    offer (the first <!--appcta) stands after the open sections, a tool page with a mock has its offer in the mock."""
+    offer (the first <!--appcta) stands after the open sections, a page with a mock has its offer in the mock. The first mock is shown one
+    question at a time (tool: under the h1; info: after the open sections), a second one becomes a fold."""
     where = path or "home"
     body = re.sub(r'<div class="toc">.*?</div>\n?', "", body, flags=re.S).replace("<!--cta-->", "")
     body = re.sub(r"<!--after-sample:[^>]*-->\n?", "", body)
@@ -1776,10 +1778,15 @@ def sw_short_src(body, meta, path):
     body = re.sub(r"<!--sources(?:\n.*?)?-->\n?", "", body, flags=re.S)
     tutors = "<!--tutors-->" if "<!--tutors-->" in body else ""
     body = body.replace("<!--tutors-->", "")
+    body = re.sub(r'<p class="next">(?:(?!</p>).)*href="~play:.*?</p>\n?', "", body, flags=re.S)
+    mocks = re.findall(r"<!--minimock:.*?-->", body, re.S)
+    body = re.sub(r"<!--minimock:.*?-->\n?", "", body, flags=re.S)
     heads = [n for n in top_nodes(body) if n[0] == "h2"]
     head = body[:heads[0][2]] if heads else body
     if "<!--hero-->" not in head:   # the home page keeps its two buttons
         head = re.sub(r'<p class="(?:actions|facts)">.*?</p>\n?', "", head, flags=re.S)
+    limits = re.findall(r'<p class="muted">.*?</p>', head, re.S)   # "our own explanation, check your own copy": stands with the notice
+    head = re.sub(r'<p class="muted">.*?</p>\n?', "", head, flags=re.S)
     secs = {}
     for i, (_, attrs, a, b) in enumerate(heads):
         end = heads[i + 1][2] if i + 1 < len(heads) else len(body)
@@ -1792,19 +1799,38 @@ def sw_short_src(body, meta, path):
             raise SystemExit(f"sparkwise/{where}: `open:` names a section that is not there: {x} (there are: {', '.join(secs)})")
     shown = [f"{secs[x][0]}\n{secs[x][1]}" for x in opened]
     folds = [f'<details class="fold" id="{k}"><summary><h2>{strip_h2(h)}</h2></summary>\n{t}\n</details>' for k, (h, t) in secs.items() if k not in opened]
+    for m in mocks[1:]:
+        title = re.search(r'title="([^"{]+)"', m)
+        folds.append(f'<details class="fold"><summary><h2>{E(title.group(1) if title else "More free practice questions")}</h2></summary>\n{short_mock(m)}\n</details>')
     out = [head.strip()]
+    if mocks and meta["layout"] == "tool":
+        out.append(short_mock(mocks[0]))
     placed = "<!--notice" in body   # the fragment says where the notice stands
-    if not placed and (meta["layout"] == "tool" or not shown):
-        out.append("<!--notice-->")
+    note = limits + ([] if placed else ["<!--notice-->"])
+    early = meta["layout"] == "tool" or not shown or 'class="answer"' in head
+    if early:
+        out += note
     for i, x in enumerate(shown):
         out.append(x)
-        if i == 0 and meta["layout"] == "info" and not placed:
-            out.append("<!--notice-->")
-    if offers and "<!--minimock:" not in head:
+        if i == 0 and not early:
+            out += note
+    if mocks and meta["layout"] == "info":
+        out.append(short_mock(mocks[0]))
+    if offers and not mocks:
         out.append(offers[0])
     if folds or src:
         out.append('<div class="folds">\n' + "\n\n".join(folds + src) + "\n</div>")
     return "\n\n".join(x for x in out + [tutors] if x) + "\n"
+
+
+def short_mock(tag):
+    """A <!--minimock:…--> as a short page shows it: steps=1, with one sentence on the books if the fragment has none."""
+    if "steps=" not in tag:
+        exam = re.match(r"<!--minimock:([\w-]+)", tag).group(1)
+        books = "" if "books=" in tag else (' books="Have your books open, as in the real test."' if facts("sparkwise")["exams"][exam]["mock"].get("openBook")
+                                            else ' books="Closed book, as in the real test."')
+        tag = tag[:-3] + " steps=1" + books + "-->"
+    return tag
 
 
 def strip_h2(h):
@@ -2457,6 +2483,9 @@ def expand(app, cfg, path, body, meta):
     return body
 
 
+TOO_LONG = []   # short pages with too much on them: all of them are named, then the build stops
+
+
 def page(app, cfg, path, meta, body, crumbs=None):
     """Wrap a body in the layout. `path` is the URL path below the host ('' or 'x/y/')."""
     host = cfg["host"]
@@ -2654,7 +2683,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     if meta.get("layout"):
         over = page_words.problems(meta["layout"], doc)
         if over:
-            raise SystemExit(f"{app}/{path}: too much on a short page (docs/seo-strategy.md, \"Sparkwise page pattern\"):\n  " + "\n  ".join(over))
+            TOO_LONG.append(f"{app}/{path}:\n  " + "\n  ".join(over))
     return doc
 
 
@@ -4642,6 +4671,8 @@ def build(app):
         if name.startswith("google") and name.endswith(".html"):
             shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
     script_guard(app, cfg, out)
+    if TOO_LONG:
+        raise SystemExit("too much on a short page (docs/seo-strategy.md, \"Sparkwise page pattern\"):\n" + "\n".join(TOO_LONG))
     print(f"{app}: {len(pages)} pages -> https://{cfg['host']}/" + (f" ({extra} {'train company, route and appeal pages' if app == 'fareback' else 'practice questions'})" if extra else ""))
 
 
