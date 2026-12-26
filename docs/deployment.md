@@ -87,21 +87,22 @@ out by the IET, each route step with the words beside it, and stops when the pri
 answer of the page's own lists open: every type on every set of conductors in every cable, a reversal at a point or at one end of a
 length, an extra cable. It tries one fault at a time and a spread of values, not every value: a hard test, not a proof for a real
 circuit. The same sets let the page say when a right answer was named before the readings proved it; it then names another fault that
-still fits, and the shared line says so in place of the number of tests. `python3 tools/am2_fault.py sheet <dir>` writes `checker.md`
+still fits. `python3 tools/am2_fault.py sheet <dir>` writes `checker.md`
 (all readings, no answers) and `answers.md` for a blind check: do that for every new or changed fault. The check takes about 10 seconds
-of each Sparkwise build. The trainer itself is radio buttons and CSS, one fault at a time by its address (`#fault-3`; `#day-15` is the
-daily fault of the 15th), and works with scripts off. `tools/am2-fault.js` (the page's own script since 26/12/2026, `TOOL_JS` in
-`tools/build.py`) adds two things: today's fault is open by itself (date in Europe/London; a page left open overnight looks again when
-somebody comes back to it, never in the middle of a fault), and "Copy result" and, where the browser has it, "Share". It sends and
-stores nothing. **The first release with it needs `deploy/deploy.sh nginx sparkwise` before the site**: the CSP names the file, and
-with the old vhost the browser refuses it (the page then behaves as with scripts off). In Vantage: starts are `click` with `to`
-`#fault-N` or `#day-N`, finishes are `click` kind `open` with the label "Check my answer to fault N", shares are `click` on the buttons
-"Copy result" and "Share" and to `wa.me`; readings and answers are never sent.
+of each Sparkwise build. Since the evening of 26/12/2026 (owner: the page was far too long) the HTML is the simple version for scripts off: one fault
+at a time by its address (`#fault-3`), each kind of test a fold with its readings in a table, the answer a fold. `tools/am2-fault.js` (`TOOL_JS` in
+`tools/build.py`) turns that same HTML into the game, one step on the screen: pick a test, take readings, name the fault, result, share. What only
+the game needs (answer lists, right answers, the sets that prove the fault) is in `data-game` on each fault, from `game()`. Today's fault is open by
+itself (date in Europe/London; a page left open overnight looks again when somebody comes back to it, never in the middle of a fault). The
+script sends and stores nothing. The CSP names the file, so a tool with a new file name needs `deploy/deploy.sh nginx sparkwise` before the site.
+In Vantage: `click` on the buttons "Name the fault", "Check my answer to fault N", "Copy result" and "Share", and to `#fault-N` and `wa.me`. The keys
+that take a reading or choose an answer stand in a `form.mm`, which the counter leaves alone: readings and answers are never sent.
 
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
 `/ecs-hse-mock-test/` and `/ewa-entry-test/` (since 26/12/2026) show the app's own free Mock 1 (`appmock=1`; the EWA page adds
-`parts=60`: every question names its part and the end line scores Part 1 and Part 2, because the real test needs 60% in each), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
+`parts=60`: every question names its part and the end line scores Part 1 and Part 2, because the real test needs 60% in each; and `steps=1`, one question at a time by `:target`, the pattern for short pages: hidden questions keep
+`visibility:hidden`, never `display:none`, or the score forgets them), so the site never gives more than the app gives free. `app_mock1_ids()` in `tools/build.py`
 copies the app's mock rules, and on 22/12/2026 it had drifted: the app's rules had changed on 20/12 (`7f9dfb3`) and 22/12 (`9c1d447`),
 so one 2391-52 question on the site was not in the app's free mock, and with content v18 it would have been 20 of the 60 18th
 Edition questions too. Check: put the app's own `content/models*.dart`,

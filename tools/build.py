@@ -54,6 +54,11 @@ Fragment placeholders (all optional):
                              is its page's own notice, footer and structured data (Granta Intella Ltd)
   <!--am2fault-->, <!--am2fault:cables-->, {{am2fault:cases}}   Sparkwise /am2-fault-finding/ (26/12/2026): the fault finding trainer, its cable
                              table and number of cases, all from tools/am2_fault.py; the page alone also loads assets/am2-fault.css
+  meta `layout: tool` or `layout: info`   Sparkwise short page (owner 26/12/2026; docs/seo-strategy.md, "Sparkwise page pattern"): no panel, no
+                             header pitch on phones, the short notice where the fragment puts <!--notice--> (or <!--notice:one more sentence.-->), folded
+                             sources; the build stops when too much is visible (tools/page_words.py). Folds are plain HTML:
+                             <details class="fold" id="x"><summary><h2>Label</h2></summary>…</details>, in one <div class="folds">; `fold next` opens the element after it
+                             <!--minimock:… steps=1--> shows one question at a time
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
   Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
                              gives price-free chrome and a lint that stops the build on "pay once" wording, "official" or dashes;
@@ -89,6 +94,7 @@ import sys
 import urllib.parse
 
 import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
+import page_words   # tools/page_words.py, the limits of a short page (meta `layout:`)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAM_APPS = os.environ.get("EXAM_APPS", os.path.expanduser("~/Code/exam-apps"))
@@ -497,6 +503,8 @@ SITES = {
         },
         shots=["03-mock", "04-question", "05-worked"],
         notice='<strong>Not a government app.</strong> Sparkwise is an independent study app made by Kodfu Bilisim. It is not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. It does not contain the real exam questions and never reproduces BS 7671 text.',
+        # The short notice of a page with meta `layout:` (26/12/2026). It keeps every point of the long one; the bodies are named in the footer.
+        notice_short='<strong>Not a government app.</strong> Sparkwise is an independent study app by Kodfu Bilisim, <a href="#independent">not linked to any exam body</a>. Our own questions, not the real ones, and no BS 7671 text.',
         disclaimer='Sparkwise is an independent study app made by Kodfu Bilisim. Not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. Practice questions are original; always check real installations against your own copy of BS 7671.',
         cta='''<section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">Practise both exams in the Sparkwise app</h2></div>
@@ -1097,8 +1105,8 @@ def sw_gate(body):
     return body.replace(f"<!--{on}-->", "").replace(f"<!--/{on}-->", "")
 
 
-def open_sources(block):
-    """<!--sources\nTitle | Publisher | URL | read DD/MM/YYYY\n--> as a dated sources card."""
+def open_sources(block, fold=False):
+    """<!--sources\nTitle | Publisher | URL | read DD/MM/YYYY\n--> as a dated sources card; on a short page (meta `layout:`) as a fold."""
     items = []
     for line in block.strip().splitlines():
         parts = [p.strip() for p in line.split("|")]
@@ -1106,6 +1114,9 @@ def open_sources(block):
             raise SystemExit(f"<!--sources--> line needs 'Title | Publisher | https://… | DD/MM/YYYY': {line!r}")
         t, p, u, d = parts
         items.append(f'<li><a href="{E(u)}" rel="noopener">{t}</a> <span class="muted">({p}, read {d})</span></li>')
+    if fold:
+        return ('<details class="fold" id="sources"><summary><h2>Where these facts come from</h2></summary>\n<ul class="plain">\n' + "\n".join(items) +
+                '\n</ul>\n<p class="muted small">Rules, fees and centre arrangements change: ask your centre before you book.</p>\n</details>')
     return (f'<section class="card" aria-labelledby="sources-h">\n<h2 id="sources-h">Where these facts come from</h2>\n'
             f'<p class="muted">Each fact on this page comes from one of these public pages, read on the date shown. Rules, fees and '
             f'centre arrangements change, so check them, or ask your centre, before you book.</p>\n<ul class="plain">\n' + "\n".join(items) +
@@ -1404,9 +1415,17 @@ def minimock(cfg, path, spec, args, used, seq):
                 raise SystemExit(f"<!--minimock:{spec}--> parts=: topic {t['id']} has no Part 1 or Part 2")
             part_of.update((q["id"], int(m.group(1))) for q in files[t["file"]]["questions"])
         part_n = [sum(part_of[q["id"]] == x for q in qs) for x in (1, 2)]
+    # `steps=1` (26/12/2026, short pages): one question on the screen at a time, still without a script. "Next question" is a link to the
+    # next question and CSS :target shows that one (SW_SHORT_CSS), so Back is the question before; the answers stay in the form.
+    steps = args.get("steps") == "1"
     items = []
     for i, q in enumerate(qs, 1):
         qid = f"{mid}-q{i}"
+        nx = ""
+        if steps:
+            nx = (f'<p class="mm-nx"><a class="btn" href="#{mid}-q{i + 1}"><span class="a">Skip</span><span class="b">Next question</span></a> '
+                  f'<a class="so" href="#{mid}-end">Stop and see my score</a></p>' if i < n else
+                  f'<p class="mm-nx"><a class="btn" href="#{mid}-end">See my score</a></p>')
         part = part_of.get(q["id"])
         c = q["correct"][0]
         key_cls, req = ' class="k"', " required"
@@ -1420,7 +1439,7 @@ def minimock(cfg, path, spec, args, used, seq):
             f'{"True or false?" if q["type"] == "truefalse" else "Choose one answer"}</legend>{scen}<h3>{E(q["stem"])}</h3>'
             f'<div class="mo">{opts}</div>'
             f'<div class="mfb" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one. The answer is {letters[c]}: {E(q["options"][c])}.</p>'
-            f'<p>{E(q.get("explanation", ""))}</p><p class="src">{where}: {E(q["source"])}</p></div></fieldset></li>')
+            f'<p>{E(q.get("explanation", ""))}</p><p class="src">{where}: {E(q["source"])}</p></div></fieldset>{nx}</li>')
     mock = ex["mock"]
     pm, qc = mock["passMark"], mock["questionCount"]
     need = -(-pm * n // qc)   # ceiling: the same rate on n questions
@@ -1443,6 +1462,9 @@ def minimock(cfg, path, spec, args, used, seq):
             f'{-(-part_pass * part_n[0] // 100)} of {part_n[0]} and {-(-part_pass * part_n[1] // 100)} of {part_n[1]}.' if part_pass else
             f'<strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex["short"])} mocks against {pm} of {qc}'
             + ("" if n == qc else f"; at that rate you would need {need} of these {n}") + ".")
+    if steps:
+        return minimock_steps(cfg, path, dict(mid=mid, minutes=minutes, title=title, n=n, items=items, done=done, part_pass=part_pass, part_n=part_n, args=args,
+                                              left=count - n, label=sc["label"], k=k, qc=qc, mock=mock, play=PLAY_BTN.format(pos=pos + at), pos=pos))
     checked_line = f" Checked against {E(checked['against'])} on {ddmmyyyy(checked['date'])}." if checked.get("date") else ""
     return f"""<form class="mm mm-t{minutes}" id="{mid}" aria-labelledby="{mid}-h">
 <div class="mm-head">
@@ -1461,6 +1483,35 @@ def minimock(cfg, path, spec, args, used, seq):
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
 <p class="mm-actions">{PLAY_BTN.format(pos=pos + at)} <button type="reset" class="btn ghost">Start again</button></p>
 <p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios:{pos}--></p>
+</section>
+</form>"""
+
+
+def minimock_steps(cfg, path, m):
+    """The same mock for a short page: a heading, one line, one question at a time, and one offer under it. What the long version says
+    around it (which mock this is, what is saved) belongs in a fold on the page, <!--mm-saved--> gives the sentence on what is kept."""
+    a, (p1, p2) = m["args"], m["part_n"]
+    if not a.get("books"):
+        raise SystemExit("<!--minimock … steps=1--> needs books=\"one short sentence on the books\"")
+    parts = (f' Part 1: <span class="mm-p1"></span> of {p1}. Part 2: <span class="mm-p2"></span> of {p2}. The real test needs at least {m["part_pass"]}% in each part.'
+             if m["part_pass"] else "")
+    p = PACKS.get(cfg.get("pack"))
+    price = f"All {{{{count:{m['k']}}}}}: {p['price']} for 1 year. One payment, it does not renew." if p else OPEN_PRICE_LINE
+    return f"""<form class="mm mm-t{m['minutes']} mm-one" id="{m['mid']}" aria-labelledby="{m['mid']}-h">
+<div class="mm-head">
+<h2 id="{m['mid']}-h">{E(m['title'])}</h2>
+<p>{m['n']} questions, one at a time. {E(a['books'])} <input type="checkbox" class="mm-go" id="{m['mid']}-go"><label class="mm-start" for="{m['mid']}-go">Start the {m['minutes']}-minute timer</label></p>
+</div>
+<ol class="mm-list">
+{chr(10).join(m['items'])}
+</ol>
+<div class="mm-bar" aria-label="Timer and score"><span class="mm-clock" role="timer"></span><span class="mm-tally"><span class="mm-okc"></span> right · <span class="mm-donec"></span> of {m['n']} answered</span><span class="mm-up">Time is up</span><span class="mm-prog"><i></i></span></div>
+<section class="card aq mm-end" id="{m['mid']}-end" aria-labelledby="{m['mid']}-e">
+<p class="mm-done" role="status">{m['done']}</p>
+<p class="mm-part"><strong>You got <span class="mm-okc"></span> right of the <span class="mm-donec"></span> you answered.</strong>{parts} <a href="#{m['mid']}-q1">Back to question 1</a> or <a href="~/{path}">start again</a>.</p>
+<h3 id="{m['mid']}-e">{m['left']:,} more {m['label']} questions in the app</h3>
+<p>Every answer explained, and timed mocks of {m['qc']} questions in {duration(m['mock']['minutes'])}. <strong>Free to try:</strong> {{{{free:{m['k']}}}}} questions, one full mock and one short mock. {price}</p>
+<p class="mm-actions">{m['play']}</p>
 </section>
 </form>"""
 
@@ -1647,7 +1698,43 @@ SW_AM2_CSS = (
     "@media (min-width:760px){.secs{grid-template-columns:1fr 1fr}.bay{margin:0 0 36px}}\n"
     "@media (min-width:900px){.features.duo{max-width:none;grid-template-columns:1fr 1fr;gap:28px 36px}.duo .feature{grid-template-columns:190px 1fr;gap:22px;align-items:start;margin:8px 0}.duo .feature .shot{width:190px}.duo .feature h3{margin-top:14px}}\n"
 )
-SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS
+# Short pages (owner 26/12/2026: "her yerden bilgi fışkırıyor"; docs/seo-strategy.md, "Sparkwise page pattern"): meta `layout: tool` or
+# `layout: info`. The tool or the answer is on the first phone screen, the rest is folded, and nothing here touches a page without the meta.
+SW_SHORT_CSS = (
+    ".short h1{margin:0 0 6px}.short .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 10px}.short h2{margin:28px 0 6px}\n"
+    ".short .notice{margin:16px 0}\n"
+    ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
+    ".fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}\n"
+    ".fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}\n"
+    ".fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}\n"
+    "@media screen{.next:not([open])+*{display:none}}\n"
+    "@media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}\n"
+    "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}}\n"
+    # one question at a time; a browser without :has() shows them all, as the long version does
+    ".mm-one{margin:14px 0 24px}.mm-one .mm-head h2{font-size:1.1875rem;margin:0}.mm-one .mm-head p{margin:2px 0 0}.mm-one .mm-start{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}\n"
+    ".mm-one .mm-end{margin-top:4px}.mm-one .mm-end h3{margin-top:0}.mm-part{display:none}.mm-one .mq{margin-bottom:12px;scroll-margin-top:64px}.mm-one .mm-end{scroll-margin-top:64px}\n"
+    ".mm-nx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:14px 0 0}.mm-nx .so{padding:10px 0}\n"
+    "@supports not selector(:has(*)){.mm-nx{display:none}}\n"
+    "@supports selector(:has(*)){.mm-one .mm-list{position:relative}"
+    # hidden, not display:none: the counters of the score only count what is in the layout
+    ".mm-one:has(.mq:target,.mm-end:target) .mq:not(:target),.mm-one .mq:not(:first-child):not(:target){position:absolute;visibility:hidden;height:0;overflow:hidden;padding:0;margin:0;border:0}"
+    ".mm-one .mm-nx .b,.mm-one .mm-nx .so{display:none}.mm-one .mq:has(.mo input:checked) .mm-nx .b{display:inline}.mm-one .mq:has(.mo input:checked) .mm-nx .a{display:none}"
+    ".mm-one:has(.mo input:checked) .mm-nx .so{display:inline}.mm-one .mq:not(:has(.mo input:checked)) .mm-nx .btn:has(.a){background:transparent;color:var(--accent);border:1.5px solid var(--line)}"
+    ".mm-one:not(:has(.mm-go:checked)) .mm-clock,.mm-one:not(:has(.mm-go:checked)) .mm-prog{display:none}.mm-one:has(.mm-end:target):not(:valid) .mm-part{display:block}"
+    # the score bar from the first answer on; the offer only with the score; the sticky bar steps aside while somebody answers
+    ".mm-one:not(:has(:checked)) .mm-bar,.mm-one:not(:valid) .mm-end:not(:target){display:none}"
+    "body:has(.mm-one .mo input:checked):not(:has(.mm-one:valid,.mm-end:target)) .sticky{display:none}}\n"
+)
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS + SW_SHORT_CSS
+
+
+def sw_short(body, cfg):
+    """A short page (meta `layout:`): no panel; the short notice where the fragment puts it, after the tool or the answer."""
+    m = re.search(r"<!--notice(?::([^>]+?))?-->", body)
+    if not m:
+        raise SystemExit("a page with meta `layout:` needs <!--notice--> after its tool or answer")
+    more = f" {m.group(1).strip()}" if m.group(1) else ""
+    return body.replace(m.group(0), f'<p class="notice">{cfg["notice_short"]}{more}</p>', 1)
 
 
 def sw_layout(body, notice):
@@ -2229,7 +2316,8 @@ def expand(app, cfg, path, body, meta):
             seq[0] += 1
             return minimock(cfg, path, m.group(1), args, used, seq[0])
         body = re.sub(r"<!--minimock:([\w|/-]+)(.*?)-->", mm, body, flags=re.S)
-        body = re.sub(r"<!--sources\n(.*?)-->", lambda m: open_sources(m.group(1)), body, flags=re.S)
+        body = re.sub(r"<!--sources\n(.*?)-->", lambda m: open_sources(m.group(1), bool(meta.get("layout"))), body, flags=re.S)
+        body = body.replace("<!--mm-saved-->", MM_SAVED_TRACKED if cfg.get("track") else MM_SAVED)
         body = body.replace("<!--byline-->", byline(meta))
         body = sw_gate(body)
         body = am2_expand(body)
@@ -2386,7 +2474,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
         for key, label, href in cfg["nav"])
     notice = f'<p class="notice">{cfg["notice"]}</p>\n'
     if app == "sparkwise":   # conversion design (owner 14/12/2026): see sw_layout()
-        body, notice = sw_layout(body, notice)
+        if meta.get("layout"):   # short pages (owner 26/12/2026)
+            body, notice = sw_short(body, cfg), ""
+        else:
+            body, notice = sw_layout(body, notice)
     footer_date = "" if "Last updated" in body else f" · Last updated {ddmmyyyy(updated)}"
     home = pre
     top = ""
@@ -2422,7 +2513,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     foot_links = cfg.get("foot_links") or (f'{relink(cfg.get("footer_links", ""), path)}<a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · '
                                            f'{cfg.get("footer_legal", "")}<a href="mailto:{EMAIL}">{EMAIL}</a>')
     foot_close = cfg.get("foot_close") or f"{track_footer(cfg, pre)} © 2026 Kodfu Bilisim"
-    body_class = ' class="home"' if hero else ""
+    body_class = ' class="home"' if hero else f' class="short {E(meta["layout"])}"' if meta.get("layout") else ""
     doc = play_rel(f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -2457,7 +2548,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 {notice}{body.strip()}
 </main>
 <footer class="site"><div class="wrap">
-<p>{cfg['disclaimer']}</p>
+<p{' id="independent"' if meta.get("layout") else ''}>{cfg['disclaimer']}</p>
 <p><a href="{home}">{'Home' if cfg['nav'][0][1] == 'Home' else 'Support'}</a> · {foot_links}</p>
 <p>{foot_close}{footer_date}</p>
 </div></footer>
@@ -2469,6 +2560,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
         lint_open(path, doc)
     if app == "sparkwise":
         lint_sw_price(path, doc)
+    if meta.get("layout"):
+        over = page_words.problems(meta["layout"], doc)
+        if over:
+            raise SystemExit(f"{app}/{path}: too much on a short page (docs/seo-strategy.md, \"Sparkwise page pattern\"):\n  " + "\n  ".join(over))
     return doc
 
 
