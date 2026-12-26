@@ -26,6 +26,8 @@ import subprocess
 import sys
 import tempfile
 
+import sw_live   # tools/sw_live.py, the 2366 switch
+
 PATH = "which-electrician-route/"
 READ = "26/12/2026"   # the day every source below was opened
 # Never opened by a script: robots.txt closes them to AI tools or to all robots (NET, Ofqual, the Welsh register), or they refused or did
@@ -239,9 +241,9 @@ QUESTIONS = [
         ("short", "Short courses only, such as 18th Edition, 2391 or PAT"),
         ("dom", "A domestic installer certificate"),
         ("l2", "A Level 2, such as 2365 or 2330 Level 2"),
-        # ONLY WITH THE APP RELEASE that has the 2366 exams (branch cg2366-page): "the 2366" here and in the two EWA answers. The 2366 is
-        # not on the two Skills Scans (August 2025), like the T Level, so those answers must keep saying so.
-        ("l3", "A Level 3 from college, such as 2365 Level 3, the 2366 or the T Level"),
+        # "the 2366" here and in the two EWA answers only while the site has the 2366 page (tools/sw_live.py). It is not on the two Skills
+        # Scans (August 2025), like the T Level, so those answers must keep saying so.
+        ("l3", "A Level 3 from college, such as 2365 Level 3, the 2366 or the T Level" if sw_live.WEB else "A Level 3 from college, such as 2365 Level 3 or the T Level"),
         ("nvq", "Everything except the final test, the AM2"),
         ("full", "Fully qualified: apprenticeship, NVQ or EWA finished, final test passed"),
         ("abroad", "An electrical qualification from outside the UK")]),
@@ -279,6 +281,9 @@ ASK_SECTT = ("SECTT", "https://sectt.org.uk/contact/")
 ASK_SJIB = ("the SJIB", "https://sjib.org.uk/about-us/contact-us/")
 ASK_EWA = ("an EWA training provider", "https://www.electrical-ewa.org.uk/find-an-ewa-provider/")
 SCAN_I, SCAN_D = SOURCES["ewa-scan"][2], SOURCES["ewa-scan-dom"][2]
+
+
+NOT_LISTED = "its list has no T Level or 2366" if sw_live.WEB else "the T Level is not on its list"
 
 
 def a_(url, words):
@@ -526,11 +531,11 @@ CARDS = {
         one="For experienced electricians with no finished apprenticeship or NVQ. 18 months at most.",
         kind="fits",
         gap=[("q=l2", f"The provider's check of your certificate and your 5 years as an electrician yourself: {YEARS}."),
-             ("q=l3", f"The provider's check of your certificate (its list has no T Level or 2366) and your 5 years as an electrician yourself: {YEARS}.")],
+             ("q=l3", f"The provider's check of your certificate ({NOT_LISTED}) and your 5 years as an electrician yourself: {YEARS}.")],
         next=[f'Fill in the {a_(SCAN_I, "Skills Scan")} (PDF). If you cannot tick at least "Adequate" everywhere, talk to a provider before you pay.'],
         why=["It asks for a listed Level 2 or higher, the years, and work you are doing now across the whole Skills Scan.",
              ("w=self", "Self-employed people can take it.")],
-        more=[("q=l3", "With a T Level or the 2366 the provider has to ask TESP."),
+        more=[("q=l3", f"With a T Level{' or the 2366' if sw_live.WEB else ''} the provider has to ask TESP."),
               "Fresh evidence. Only work done after you enrol counts.",
               "BS 7671 and Initial Verification, if you do not hold them.",
               "The AM2E at the end."],
@@ -544,12 +549,12 @@ CARDS = {
         one="For experienced electricians who work in homes. 18 months at most, and the card at the end covers homes only.",
         kind="fits",
         gap=[("q=l2", f"The provider's check of your certificate and your 3 years as an electrician yourself: {YEARS}."),
-             ("q=l3", f"The provider's check of your certificate (its list has no T Level or 2366) and your 3 years as an electrician yourself: {YEARS}.")],
+             ("q=l3", f"The provider's check of your certificate ({NOT_LISTED}) and your 3 years as an electrician yourself: {YEARS}.")],
         next=[f'Fill in the {a_(SCAN_D, "Domestic Skills Scan")} (PDF). If you cannot tick at least "Adequate" everywhere, talk to a provider before you pay.'],
         why=["It asks for a listed Level 2 or higher, the years, and work in homes that you are doing now.",
              ("w=self", "Self-employed people can take it."),
              ("y=y5,y10", "You may have the years for the Installation version too, but it needs evidence from more than homes.")],
-        more=[("q=l3", "With a T Level or the 2366 the provider has to ask TESP."),
+        more=[("q=l3", f"With a T Level{' or the 2366' if sw_live.WEB else ''} the provider has to ask TESP."),
               "Fresh evidence. Only work done after you enrol counts.",
               "BS 7671 and full inspection and testing: initial and periodic.",
               "The AM2ED at the end."],

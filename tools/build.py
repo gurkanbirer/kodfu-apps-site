@@ -58,6 +58,8 @@ Fragment placeholders (all optional):
                              the route checker's questions, tables, answers and sources, all from tools/route_checker.py; the page alone
                              also loads assets/route-checker.css
   meta `quiet: yes`          no app buttons in the header and no sticky bar: the page offers the app further down, where it helps
+  meta `chrome: plain`       Sparkwise pages the iPhone app opens (/privacy/, /terms/, /support/): a short menu, no store or browser button,
+                             no price, no Smart App Banner; lint_plain() stops the build otherwise (26/12/2026)
   meta `layout: tool` or `layout: info`   Sparkwise short page (owner 26/12/2026; docs/seo-strategy.md, "Sparkwise page pattern"): no panel, no
                              header pitch on phones, the short notice where the fragment puts <!--notice--> (or <!--notice:one more sentence.-->), folded
                              sources; the build stops when too much is visible (tools/page_words.py). Folds are plain HTML:
@@ -103,6 +105,7 @@ from html.parser import HTMLParser
 import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
 import route_checker   # tools/route_checker.py, the route checker
 import page_words   # tools/page_words.py, the limits of a short page (meta `layout:`)
+import sw_live   # tools/sw_live.py, which Sparkwise exams are public where (the 2366 switch)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAM_APPS = os.environ.get("EXAM_APPS", os.path.expanduser("~/Code/exam-apps"))
@@ -314,7 +317,7 @@ def sw_exam_ids():
         ids = set()
         for f in glob.glob(os.path.join(SPARKWISE, "content", "sparkwise", "manifest.*.json")):
             d = json.load(open(f))
-            if isinstance(d, dict) and d.get("id"):
+            if isinstance(d, dict) and d.get("id") and (sw_live.WEB or d["id"] not in sw_live.EXAMS):
                 ids.add(d["id"])
         if not ids:
             raise SystemExit(f"sparkwise: no exam manifests under {SPARKWISE}/content/sparkwise (needed for exam= links)")
@@ -346,10 +349,117 @@ def sw_page_exam(path, meta):
     return SW_NAV_EXAM.get(meta.get("nav", ""))
 
 
+# Sparkwise in the App Store (on sale since 26/12/2026, 14:21 UTC). What the public iPhone version has, in one place: it is behind the
+# browser and Google Play versions, so the site never promises more than this. After every iPhone release: new version, exam ids and
+# question count here (and `one_year=True` once it sells years), build, read /faq/#iphone, deploy (docs/deployment.md, "App Store").
+# pt = the provider token of App Store Connect, App Analytics, Campaigns: without it Apple shows no campaign, the ct= tag is there already.
+SW_IOS = dict(app_id="6830720033", version="1.2.1", released="26/12/2026", questions=3303, one_year=False, pt="",
+              exams={"bs7671", "ecs-hse", "cg2377", "cg2921", "cg2391", "cg2391-50", "cg2391-51", "ecs-esu", "am2", "ewa", "cg2922", "cg2923"})
+SW_IOS_URL = f"https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id{SW_IOS['app_id']}"
+
+
+def ios_link(cfg, path, pos):
+    """The one place App Store links are made, tagged like the Play referrer: ct = <page>--<position>, at most 40 characters (Apple's limit)."""
+    camp = campaign_slug(path)[:40 - len(pos) - 2].strip("-")
+    q = {**({"pt": SW_IOS["pt"]} if SW_IOS["pt"] else {}), "ct": f"{camp}--{pos}", "mt": "8"}
+    return SW_IOS_URL + "?" + urllib.parse.urlencode(q)
+
+
+def sw_ios_exams():
+    """'the same 12 exams' or '12 of the 14 exams': the exams of the iPhone app against the app's own content today."""
+    now = {e for e in sw_exam_ids()}
+    unknown = SW_IOS["exams"] - now
+    if unknown:
+        raise SystemExit(f"sparkwise: SW_IOS names exams the app does not have: {sorted(unknown)}")
+    return f"the same {len(now)} exams" if SW_IOS["exams"] == now else f"{len(SW_IOS['exams'])} of the {len(now)} exams"
+
+
+def sw_ios_line(exam=None):
+    """The line under the buttons. A page about an exam that the iPhone app does not have says so."""
+    if exam in sw_live.EXAMS and not sw_live.PLAY:
+        return "The browser version needs no download, on an iPhone, Android phone or computer. The phone apps do not have this exam yet."
+    if exam and exam not in SW_IOS["exams"]:
+        return "The browser version needs no download. This exam is not in the iPhone app yet: on an iPhone, use the browser version."
+    return "The browser version has every question, with no download. The iPhone app has fewer."
+
+
+def sw_plain(app, meta):
+    """meta `chrome: plain` (Sparkwise, 26/12/2026): the pages that the iPhone app and its App Store listing open (/privacy/, /terms/, /support/)."""
+    return app == "sparkwise" and meta.get("chrome") == "plain"
+
+
+# What a plain page may not hold. The browser version's privacy notice is a legal text without anything to buy, so that one link stays.
+_PLAIN_BANNED = re.compile(r'class="btn|class="sticky|class="pitch|apple-itunes-app|£|play\.google\.com|apps\.apple\.com|app\.sparkwiseapp\.co\.uk(?!/legal/privacy-web/| into its)')
+
+
+def lint_plain(path, doc):
+    """Stops the build when a page opened inside the iPhone app would send somebody to another store or to a purchase."""
+    m = _PLAIN_BANNED.search(doc.replace('data-web="app.sparkwiseapp.co.uk"', ""))
+    if m:
+        raise SystemExit(f"sparkwise/{path}: a page with `chrome: plain` is opened from the iPhone app and may not hold {m.group(0)!r}")
+
+
+def sw_app_banner(app, path, meta, body):
+    """Apple's Smart App Banner (Safari on an iPhone shows it above the page). Only on pages about the app or about no single exam, without
+    questions, a tool or a sheet: everywhere else it would push the first question and the browser button down (26/12/2026)."""
+    if app != "sparkwise" or path == "404.html" or meta.get("chrome") in ("am2", "plain") or meta.get("quiet") == "yes" or meta.get("layout") == "tool" \
+            or meta.get("robots") or path.startswith("practice/") or sw_page_exam(path, meta) or re.search(r'<form|class="q"|qa-print', body):
+        return ""
+    return f'<meta name="apple-itunes-app" content="app-id={SW_IOS["app_id"]}">\n'
+
+
+_IOS_PAIR = re.compile(r'(<a class="btn web" href="([^"]*)"[^>]*>[^<]*</a>\s*)<a class="btn play" href="(https://play\.google\.com/[^"]*)"([^>]*)>([^<]*)</a>')
+
+
+def sw_2366_where(s):
+    """{{2366:where}} for a list line, {{2366:note}} for an answer: empty once every platform has the exams (or before the browser has)."""
+    lacks = [n for n, on in (("Android", sw_live.PLAY), ("iPhone", sw_live.EXAMS <= SW_IOS["exams"])) if not on]
+    where = note = ""
+    if sw_live.WEB and len(lacks) == 2:
+        where, note = " · browser only for now", " For now the 2366 exams are only in the browser version."
+    elif sw_live.WEB and lacks:
+        where, note = f" · not on {lacks[0]} yet", f" The 2366 exams are not in the {lacks[0]} app yet."
+    return s.replace("{{2366:where}}", where).replace("{{2366:note}}", note)
+
+
+def lint_2366(path, doc):
+    """A page about the 2366 names only the platforms that have it."""
+    text = strip_tags(re.sub(r"<(script|style|footer).*?</\1>", " ", doc, flags=re.S))
+    for name, on, bad in (("Google Play", sw_live.PLAY, r"play\.google\.com|Google Play|Android app"),
+                          ("the App Store", sw_live.EXAMS <= SW_IOS["exams"], r"apps\.apple\.com|App Store|apple-itunes-app")):
+        m = None if on else re.search(bad, text) or re.search(bad, "".join(re.findall(r"<(?:a|meta)\s[^>]*>", doc)))
+        if m:
+            raise SystemExit(f"sparkwise/{path}: names {name}, which does not have the 2366 exams yet: {m.group(0)!r} (tools/sw_live.py)")
+
+
+def sw_app_store(doc, cfg, path):
+    """The App Store button beside every Google Play button (coordinator 26/12/2026), on the finished page. The browser button before the pair
+    names the exam (`exam=`): no App Store button for an exam that the iPhone app does not have. On a phone the two stores share one row,
+    so the page grows by nothing; on an iPhone the App Store comes first, and takes the place of Google Play in the bottom bar (SW_IOS_CSS)."""
+    def add(m):
+        web, href, play_href, rest, label = m.groups()
+        exam = urllib.parse.parse_qs(urllib.parse.urlsplit(href.replace("&amp;", "&")).query).get("exam", [""])[0]
+        if exam in sw_live.EXAMS and not sw_live.PLAY:   # the browser version only (tools/sw_live.py)
+            return web.rstrip()
+        if exam and exam not in SW_IOS["exams"]:
+            return m.group(0)
+        ref = urllib.parse.parse_qs(urllib.parse.urlsplit(play_href.replace("&amp;", "&")).query)["referrer"][0]
+        pos = urllib.parse.parse_qs(ref)["utm_content"][0]
+        if not label.endswith("Google Play"):
+            raise SystemExit(f"sparkwise/{path}: a Google Play button with another label: {label!r}")
+        return (f'{web}<a class="btn play" href="{play_href}"{rest}>Google Play</a> '
+                f'<a class="btn apple" href="{E(ios_link(cfg, path, pos))}" rel="nofollow noopener">App Store</a>')
+    out, n = _IOS_PAIR.subn(add, doc)
+    plays = doc.count('<a class="btn play"')
+    if n != plays:
+        raise SystemExit(f"sparkwise/{path}: {plays} Google Play buttons, but {n} with a browser button before them")
+    return out
+
+
 # Two routes on Sparkwise (owner decision 14/12/2026: "the site must sell through the web too"): wherever a page offers the
 # Google Play app it offers the browser version first, because the browser works for every visitor (iPhone, iPad, computer,
-# Android) and Play only for Android. No script changes the page (the CSP allows none, beyond Sparkwise's counter), so the order
-# cannot change per device.
+# Android), has every exam and question, and each store only serves its own phones. No script changes the page (the CSP allows none,
+# beyond Sparkwise's counter); the order of the two stores changes on an iPhone with CSS alone (SW_IOS_CSS).
 WEB_BTN = "Start in your browser"
 _PLAY_TEXT_GENERIC = {"get it on google play", "get sparkwise on google play"}
 
@@ -376,7 +486,7 @@ def sw_two_routes(body):
             return play
         web = f"~web:{pos}{'@' + exam if exam else ''}"
         if strip_tags(label).strip().lower() in _PLAY_TEXT_GENERIC:
-            return f'<a href="{web}">{WEB_BTN}</a> or <a href="~play:{pos}">get it on Google Play</a>'
+            return f'<a href="{web}">{WEB_BTN}</a> or <a href="~play:{pos}">get it on Google Play</a>' + ("" if exam and exam not in SW_IOS["exams"] else f' or <a href="~ios:{pos}">the App Store</a>')
         return f'{play} (or <a href="{web}">in your browser</a>)'
     return re.sub(r'<a href="~play:([\w-]+)(?:@([\w-]+))?"(?: rel="[^"]*")?>(.*?)</a>', txt, body, flags=re.S)
 
@@ -461,10 +571,10 @@ SITES = {
         appcta_sub="Free to try · 18th Edition + ECS HS&amp;E: £12.99 for 1 year, it does not renew",
         pro_line="The 18th Edition + ECS HS&amp;E unlock is £12.99 for 1 year of access: every question, every mock exam and every worked solution for both exams. One payment; it does not renew. Same price in your browser.",
         paid_name="a year of access",
-        # The browser version (on sale since 13/12/2026; one of the two equal routes since 14/12/2026, sw_two_routes()). Not on
-        # the App Store yet: never claim it. ios_line sits under the button pair, so it explains the browser button, no link.
+        # The browser version (on sale since 13/12/2026; first of the routes since 14/12/2026, sw_two_routes()). The line under the
+        # buttons (<!--ios-->) is made by sw_ios_line() from SW_IOS.
         web_url="https://app.sparkwiseapp.co.uk/",
-        ios_line="The browser version needs no download: use it on an iPhone, iPad or computer.",
+        ios_line=sw_ios_line,
         footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
         # "For training centres" (link earning, owner 22/12/2026): the page made for other sites to link to, quiet, on every page.
         footer_links='<a href="~/about/">About Sparkwise</a> · <a href="~/for-training-centres/">For training centres</a> · <a href="~/am2-practical/">AM2 practical in 3D</a> · ',
@@ -725,7 +835,7 @@ SW_TERMS = "One payment. Access for 12 months from the day you buy. It does not 
 # Owner decision 14/12/2026 (two routes): the browser shop sells the same products at the same prices (its deploy refuses a
 # price that differs from ~/Code/sparkwise/config/sparkwise.json; sw_price_guard() checks the site against both), and a
 # purchase unlocks only the version it was made in (terms of sale, section 7).
-SW_WHERE = "Same price in your browser and on Google Play; a purchase unlocks the version you buy it in."
+SW_WHERE = 'Same price in your browser, on Google Play and in the App Store; a purchase unlocks the version you buy it in. <a href="~/faq/#iphone">What is different on an iPhone?</a>'
 SITES["sparkwise"]["cta"] = SITES["sparkwise"]["cta"].replace("{{sw:where}}", SW_WHERE)
 ALL_EXAMS_PRICE = "£24.99"
 C_G = "https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/"
@@ -790,8 +900,8 @@ PACKS = {
         sources=[("2922 Small Solar Photovoltaic Systems", "City & Guilds", C_G + "2922-small-solar-photovoltaic-systems"),
                  ("2923 Small Electrical Energy Storage Systems", "City & Guilds", C_G + "2923-small-electrical-energy-storage-systems"),
                  ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/")]),
-    # 26/12/2026: written before the app had the exams. sw_price_guard() stops the build until the app repo sells and ships both,
-    # so the page cannot go live before them. {{count:exams}} takes the number of exams everywhere from the app's own content.
+    # 26/12/2026: only while SW_2366_WEB is on (tools/sw_live.py). Then sw_price_guard() stops the build until the app repo sells and ships
+    # both exams. {{count:exams}} takes the number of exams everywhere from the app's own content.
     "cg2366": dict(
         short="2366", exams=["cg2366", "cg2366-350"], unlock="2366 exams 350 and 351", price="£7.99", page="2366-exam-350-351/",
         label="2366 exam", what="the C&amp;G 2366 exams 350 and 351",
@@ -801,6 +911,8 @@ PACKS = {
                   C_G + "2366-level-3-technical-occupational-entry-in-electrical-installation-diploma"),
                  ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/")]),
 }
+if not sw_live.WEB:
+    del PACKS["cg2366"]
 
 
 def sw_price_guard():
@@ -1042,7 +1154,7 @@ PRICE_SHOTS = {"08-results", "24-pat-paywall", "33-am2-paywall", "43-ewa-paywall
 # Since 1.3.0 (05/12/2026) these images show wording the app no longer uses ("Pay once", "Lifetime", "One-off"): no Sparkwise
 # page shows them (shots_strip and shot_img skip them). Replace with 1.3.0 paywall screens if wanted later.
 SITES["sparkwise"]["retired_shots"] = PRICE_SHOTS
-OPEN_PRICE_LINE = "The rest unlock in the app: see Google Play or the browser version for the current price."
+OPEN_PRICE_LINE = "The rest unlock in the app: see your store or the browser version for the current price."
 
 
 def open_cfg(cfg, meta):
@@ -1057,14 +1169,14 @@ def open_cfg(cfg, meta):
         first = facts("sparkwise")["exams"][sc["exams"][0]]
         mocks = f"timed {first['mock']['questionCount']}-question mock exams of {duration(first['mock']['minutes'])}"
         head = f"Practise {sc['what']} in the Sparkwise app"
-        lead = (f"{{{{count:{k}}}}} original questions for {sc['what']}, each with an explanation and where it comes from, "
+        lead = (f"{{{{count:{k}}}}} original questions for {sc['what']}, each with an explanation and where to look it up, "
                 f"and {mocks} in the real format. Spaced review brings back the questions you got wrong.")
         free = f"{{{{free:{k}}}}} questions, one full mock and one short mock are free"
         shots = [s for s in sc["shots"] if s not in PRICE_SHOTS]
     else:
         head = "Keep practising in the Sparkwise app"
         lead = ("{{count:all}} original questions for {{count:exams}} UK electrician exams, from the 18th Edition and the ECS HS&amp;E "
-                "to 2391, AM2, EWA, PAT, EV charging and solar PV, each with an explanation and where it comes from, and timed mock exams in the real format.")
+                "to 2391, AM2, EWA, PAT, EV charging and solar PV, each with an explanation and where to look it up, and timed mock exams in the real format.")
         free = "every exam has free questions, one full mock and one short mock"
         shots = ["03-mock", "04-question", "11-exam-switch"]
     cta = f'''<section class="card cta" aria-labelledby="cta-h">
@@ -1080,7 +1192,7 @@ def open_cfg(cfg, meta):
 <p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''
     return dict(cfg, offer="open", cta=cta, pro_line=OPEN_PRICE_LINE, shots=shots, paid_name="an unlock in the app",
-                sticky_sub="Free to try in your browser or on Android", appcta_sub="Free to try · current price in the app")
+                sticky_sub="Free to try in your browser, on iPhone or Android", appcta_sub="Free to try · current price in the app")
 
 
 OPEN_BANNED = re.compile(r"pay once|paid once|one-off|one off|lifetime|no subscription|no time limit|keep it forever|"
@@ -1386,6 +1498,30 @@ def app_mock1_ids(exam_id):
 MM_MAX_MIN = 120
 
 
+# "Checked against" under a mock (26/12/2026): only documents that somebody of us opened. BS 7671, Guidance Note 3, the On-Site Guide and the
+# IET Codes of Practice are sold and were not opened, only public guides on them: an exam without a line here gets no sentence. The texts are
+# those of the app manifests since commit f125b6c of ~/Code/sparkwise; kept here because the site is built from the older content that is on sale.
+SW_CHECKED = {k: {"date": "2026-12-04", "against": v} for k, v in {
+    "cg2377": "HSG107 and public summaries of the IET Code",
+    "cg2921": "the C&G 2921 handbook, UK law and IET guides",
+    "cg2922": "the C&G 2922 handbook, MCS and network guides",
+    "cg2923": "the C&G 2923 handbook and PAS 63100:2024",
+    "ecs-esu": "HSE guidance and public guides to BS 7671",
+    "ecs-hse": "UK safety law and HSE guidance",
+}.items()}
+SW_NOT_OPENED = r"(?:BS 7671|Guidance Note 3|GN3|(?:the )?(?:IET )?On-Site Guide|the IET (?:\w+ )?Code)"
+SW_CLAIM = re.compile(rf"(?:Checked|[Vv]erified) against {SW_NOT_OPENED}|(?:[Qq]uestions?|[Aa]nswers?)\b[^.]*\b(?:written|taken|come|based|checked|verified) (?:from|on|against) {SW_NOT_OPENED}")
+
+
+def claims_guard(out):
+    """Stops a build that says our questions were checked against, or written from, a book that nobody of us has opened (26/12/2026)."""
+    for f in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<style.*?</style>|<(?:/p|/li|/h\d|/td|br|/summary)[^>]*>", ". ", open(f).read(), flags=re.S))))
+        m = SW_CLAIM.search(text)
+        if m:
+            raise SystemExit(f"{os.path.relpath(f, out)}: '{m.group(0)}': that book was not opened, say \"public guidance on BS 7671\"")
+
+
 def minimock(cfg, path, spec, args, used, seq):
     """A timed mini mock that works without scripts (see the block comment above OPEN_SCOPES). `appmock=1` shows the
     app's free Mock 1 for the exam (only what the page can render; `<!--mm-left-->` in the title says how many are left out)."""
@@ -1419,7 +1555,7 @@ def minimock(cfg, path, spec, args, used, seq):
     k = sc["key"]
     count = fact("sparkwise", "count", k)
     files = load_bundle("sparkwise")
-    checked = files[f"manifest.{exam_id}.json"].get("checked") or {}
+    checked = SW_CHECKED.get(exam_id) or {}
     lookup = kind == "lookup"
     title = args.get("title") or (f"Find it in the book: {n} look-up questions" if lookup else f"Free {ex['short']} mini mock: {n} questions in {minutes} minutes")
     letters = "ABCDEFGH"
@@ -1497,7 +1633,7 @@ def minimock(cfg, path, spec, args, used, seq):
 <section class="card aq mm-end" aria-labelledby="{mid}-e">
 <p class="mm-done" role="status">{done}</p>
 <h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
-<p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
+<p>The Sparkwise app has all {count:,}, each with an explanation and where to look it up, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
 <p class="mm-actions">{PLAY_BTN.format(pos=pos + at)} <button type="reset" class="btn ghost">Start again</button></p>
 <p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios:{pos}--></p>
@@ -1672,6 +1808,19 @@ SW_DESIGN_CSS = (
     "@media (min-width:760px){.hero{grid-template-columns:1fr 280px}.hero .shot{width:280px}.hero h1{font-size:2.5rem;line-height:1.12}.actions .get{flex:0 1 auto}}\n"
     "@media (prefers-color-scheme:dark){.plan.pro{box-shadow:none}.btn.web{box-shadow:none}}\n"
 )
+# The App Store button (26/12/2026, sw_app_store()): the same outlined look as Google Play, a small phone shape as its mark (Apple's logo may
+# only be used inside Apple's own badge). On phones the two stores share one row. On an iPhone or iPad (only WebKit on
+# iOS knows -webkit-touch-callout) the App Store stands first, and in the bottom bar in the place of Google Play.
+SW_IOS_CSS = (
+    ".btn.apple{background:transparent;color:var(--fg);border:1.5px solid var(--muted);font-weight:700}\n"
+    ".btn.apple::before{content:'';box-sizing:border-box;width:10px;height:16px;border:2px solid currentColor;border-radius:3px}\n"
+    ".band .btn.apple,.sticky .btn.apple,.aq .btn.apple,.cta .btn.apple{background:transparent;color:var(--on-band);border:1.5px solid rgba(255,255,255,.5)}\n"
+    ".btn.apple:hover{border-color:currentColor}\n"
+    ".sticky .btn.apple{display:none}\n"
+    "@media (max-width:759px){.get .btn.play,.get .btn.apple{flex:1 1 calc(50% - 5px);padding:0 10px}}\n"
+    "@media (min-width:760px){.pitch .get{flex:0 0 290px}.pitch .get .btn{flex:1 1 calc(50% - 5px);padding:0 10px}.pitch .get .btn.web{flex:1 1 100%}}\n"
+    "@supports (-webkit-touch-callout:none){.get .btn.apple{order:1}.get .btn.play{order:2}.sticky .btn.play{display:none}.sticky .btn.apple{display:inline-flex}}\n"
+)
 # Printable sheets (link earning, owner 22/12/2026; docs/deployment.md "Printable sheets"): one `<section class="qa-print sheet">`
 # per page is the sheet. On screen it is a white page in both colour schemes; printed, it is the only thing on the paper
 # (the .qa-print rules above) and must fit one A4 page. No script: the browser prints it, and the same sheet is offered as
@@ -1728,8 +1877,8 @@ SW_SHORT_CSS = (
     ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
     ".fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}\n"
     ".fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}\n"
-    ".fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}\n"
-    "@media screen{.fold.next:not([open])+*{display:none}}\n"
+    ".fold>summary :is(h2,h3){font-size:1.0625rem;margin:0}.fold>summary:hover :is(h2,h3),.fold[open]>summary :is(h2,h3){color:var(--accent)}.fold[open]{padding-bottom:12px}.fq{margin-top:8px}\n"
+    "@media screen{.fold.next:not([open])+*,.fold.next+.qa-print:not(.sheet)>h2{display:none}}\n"
     "@media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}\n"
     "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short .table-wrap table{font-size:.9375rem;line-height:1.45}.short .table-wrap th,.short .table-wrap td{padding:8px 6px}.short .table-wrap th:first-child,.short .table-wrap td:first-child{padding-left:0}.short.home .hero{padding-bottom:16px}}\n"
     # one question at a time; a browser without :has() shows them all, as the long version does
@@ -1747,7 +1896,7 @@ SW_SHORT_CSS = (
     ".mm-one:not(:has(:checked)) .mm-bar,.mm-one:not(:valid) .mm-end:not(:target){display:none}"
     "body:has(.mm-one .mo input:checked):not(:has(.mm-one:valid,.mm-end:target)) .sticky{display:none}}\n"
 )
-SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS + SW_SHORT_CSS
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS + SW_SHORT_CSS + SW_IOS_CSS
 
 
 def top_nodes(body):
@@ -1784,7 +1933,7 @@ def sw_short_src(body, meta, path):
     """A long fragment as a short page (meta `layout:` with `open:`, owner 26/12/2026), before its placeholders are filled. The sections named in
     `open:` (h2 ids, in this order; may be empty) stay visible; every other h2 section becomes a closed fold with its own heading, id and words, so nothing a
     search finds is lost. The first button row, the price line, the contents box, the closing card and the offers in the text go: one
-    offer (the first <!--appcta) stands after the open sections, a page with a mock has its offer in the mock. The first mock is shown one
+    offer (the first <!--appcta) stands after the open sections, a page with a mock or with sample questions has its offer after the last question. The first mock is shown one
     question at a time (tool: under the h1; info: after the open sections), a second one becomes a fold."""
     where = path or "home"
     body = re.sub(r'<div class="toc">.*?</div>\n?', "", body, flags=re.S).replace("<!--cta-->", "")
@@ -1800,12 +1949,19 @@ def sw_short_src(body, meta, path):
         t = re.sub(r'\s*<a href="~play:[^>]*>.*?</a>', "", m.group(0), flags=re.S)
         return m.group(0) if "~play:" not in m.group(0) else t if 'href="~/' in t else ""
     body = re.sub(r'<p class="next">.*?</p>\n?', nxt, body, flags=re.S)
+    papers = []   # questions and answers to print, not a sheet: a fold that shows the section after it, so that printing still finds it (SW_SHORT_CSS)
+
+    def paper(m):
+        papers.append(f'<details class="fold next" id="{m.group(1)}"><summary><h2>{re.search(r"<h2[^>]*>(.*?)</h2>", m.group(0), re.S).group(1)}</h2></summary></details>\n'
+                      + m.group(0).replace(f' id="{m.group(1)}"', "", 1))
+        return ""
+    body = re.sub(r'<section class="qa-print" id="([\w-]+)".*?</section>\n?', paper, body, flags=re.S)
     mocks = re.findall(r"<!--minimock:.*?-->", body, re.S)
     body = re.sub(r"<!--minimock:.*?-->\n?", "", body, flags=re.S)
     heads = [n for n in top_nodes(body) if n[0] == "h2"]
     head = body[:heads[0][2]] if heads else body
     if "<!--hero-->" not in head:   # the home page keeps its two buttons
-        pdf = re.findall(r'<a class="btn[^"]*" href="[^"]*\.pdf">.*?</a>', head)   # a printable sheet keeps its PDF button
+        pdf = re.findall(r'<a class="btn[^"]*" href="[^"]*\.pdf(?:\?[^"]*)?">.*?</a>', head)   # a printable sheet keeps its PDF button
         head = re.sub(r'<p class="actions">.*?</p>\n?', f'<p class="actions">{" ".join(pdf)}</p>\n' if pdf else "", head, flags=re.S)
         head = re.sub(r'<p class="facts">.*?</p>\n?', "", head, flags=re.S)
     limits = re.findall(r'<p class="muted">.*?</p>', head, re.S)   # "our own explanation, check your own copy": stands with the notice
@@ -1816,11 +1972,15 @@ def sw_short_src(body, meta, path):
         if not attrs.get("id"):
             raise SystemExit(f"sparkwise/{where}: an h2 without an id: {body[a:b]}")
         secs[attrs["id"]] = (body[a:b], body[b:end].strip())
+    tried = ""
+    if not mocks and meta["layout"] == "tool" and "<!--sample:" in secs.get("sample", ("", ""))[1]:
+        h, t = secs.pop("sample")
+        tried = re.sub(r"(<!--sample:[^>]*?)-->", r"\1 steps=1-->", f"{h}\n{t}", count=1)
     opened = [x.strip() for x in meta["open"].split(",") if x.strip()]
     for x in opened:
         if x not in secs:
             raise SystemExit(f"sparkwise/{where}: `open:` names a section that is not there: {x} (there are: {', '.join(secs)})")
-    shown = [f"{secs[x][0]}\n{secs[x][1]}" for x in opened]
+    shown = [f"{secs[x][0]}\n{faq_folds(secs[x][1])}" for x in opened]
     folds = [f'<details class="fold" id="{k}"><summary><h2>{strip_h2(h)}</h2></summary>\n{t}\n</details>' for k, (h, t) in secs.items() if k not in opened]
     for m in reversed(mocks[1:]):   # a second mock is a tool too: first in the row of folds
         title = re.search(r'title="([^"{]+)"', m)
@@ -1828,6 +1988,8 @@ def sw_short_src(body, meta, path):
     out = [head.strip()]
     if mocks and meta["layout"] == "tool":
         out.append(short_mock(mocks[0]))
+    elif meta["layout"] == "tool" and tried:   # no mock: the page's sample questions are the tool, one at a time
+        out.append(tried)
     placed = "<!--notice" in body   # the fragment says where the notice stands
     note = limits + ([] if placed else ["<!--notice-->"])
     early = meta["layout"] == "tool" or not shown or 'class="answer"' in head
@@ -1839,11 +2001,18 @@ def sw_short_src(body, meta, path):
             out += note
     if mocks and meta["layout"] == "info":
         out.append(short_mock(mocks[0]))
-    if offers and not mocks:
+    if offers and not mocks and not tried:   # a mock and the sample questions end with the offer
         out.append(offers[0])
-    if folds or src:
-        out.append('<div class="folds">\n' + "\n\n".join(folds + src) + "\n</div>")
+    if papers + folds + src:
+        out.append('<div class="folds">\n' + "\n\n".join(papers + folds + src) + "\n</div>")
     return "\n\n".join(x for x in out + foot if x) + "\n"
+
+
+def faq_folds(t):
+    """An open section of questions and answers on a short page: the questions stay in sight, each answer is a fold (`/faq/`, 26/12/2026)."""
+    t, n = re.subn(r'<h3 class="faq-q" id="([\w-]+)">(.*?)</h3>\s*(<div class="faq-a">.*?</div>)',
+                   r'<details class="fold" id="\1"><summary><h3 class="faq-q">\2</h3></summary>\n\3\n</details>', t, flags=re.S)
+    return re.sub(r'(?:<details class="fold" id=.*?</details>\s*)+', lambda m: f'<div class="folds fq">\n{m.group(0).rstrip()}\n</div>\n\n', t, flags=re.S) if n else t
 
 
 FOLD_ID = re.compile(r'<details class="(fold[^"]*)" id="([\w-]+)">(<summary>.*?</summary>)', re.S)
@@ -2026,7 +2195,7 @@ def strip_tags(s):
 
 
 def parse_fragment(path):
-    s = open(path, encoding="utf-8").read()
+    s = sw_live.tags(open(path, encoding="utf-8").read())
     m = re.match(r"<!--meta\n(.*?)\n-->\n?", s, re.S)
     if not m:
         raise SystemExit(f"{path}: missing <!--meta ... --> header")
@@ -2093,7 +2262,7 @@ def sources_card(app, pack=None, fold=False):
 
 def faq_items(body):
     out = []
-    for q, a in re.findall(r'<h3 class="faq-q"[^>]*>(.*?)</h3>\s*<div class="faq-a">(.*?)</div>', body, re.S):
+    for q, a in re.findall(r'<h3 class="faq-q"[^>]*>(.*?)</h3>(?:</summary>)?\s*(?:<div class="at"[^>]*></div>)?\s*<div class="faq-a">(.*?)</div>', body, re.S):
         out.append({"@type": "Question", "name": strip_tags(q),
                     "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}})
     return out
@@ -2160,6 +2329,8 @@ def load_bundle(brand):
         d = json.load(open(os.path.join(app_repo(brand), "app", "assets", "content", f"{brand}.json")))
         bad = unverified_ids(brand)
         files = d["files"]
+        if brand == "sparkwise" and not sw_live.WEB:   # the app repo may have the 2366 before anybody can open it: it counts nowhere
+            files = {k: v for k, v in files.items() if not any(k == f"manifest.{e}.json" or k.startswith(e + "/") for e in sw_live.EXAMS)}
         for f in files.values():
             if isinstance(f, dict) and isinstance(f.get("questions"), list):
                 f["questions"] = [q for q in f["questions"] if q.get("id") not in bad and q.get("correct") and q.get("options")]
@@ -2448,13 +2619,16 @@ def expand(app, cfg, path, body, meta):
         used.update(q["id"] for q in qs)
         if app != "sparkwise":
             return render_questions(qs)
+        if m.group(4):
+            books = "Open book, as in the real exam." if facts("sparkwise")["exams"][m.group(1).split("|")[0]]["mock"].get("openBook") else "Closed book, as in the real test."
+            return pick_one(qs, f"{len(qs)} questions, one at a time, no sign-up. {books}", pick_end(cfg, len(qs), m.group(1)), "Where to look")
         if len(qs) <= NUDGE_AT or nudged:   # Sparkwise page pattern: the slim nudge after question 4, once a page
             return render_questions(qs, pick=True)
         nudged.append(1)
         return (render_questions(qs[:NUDGE_AT], pick=True) + "\n" + sw_nudge(sw_sample_nudge(m.group(1)), "mid-questions")
                 + "\n" + render_questions(qs[NUDGE_AT:], start=NUDGE_AT + 1, pick=True))
     nudged = [1] if 'class="nudge"' in body or meta.get("layout") else []   # a short page has one offer, not one in the questions too
-    body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?-->", sample, body)
+    body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?( steps=1)?-->", sample, body)
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
     body = re.sub(r"<!--qa:(.*?)-->", lambda m: qa_block(cfg["bundle"], m.group(1), used), body, flags=re.S)
     if app == "sparkwise":   # free pages (docs/sparkwise-free-pages-plan-2026-12-05.md)
@@ -2503,7 +2677,7 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
     if cfg.get("web_url"):   # Sparkwise: the browser route beside every Play route (owner decision 14/12/2026)
         body = sw_two_routes(body)
-    body = re.sub(r"<!--ios(?::([\w-]+))?-->", lambda m: cfg.get("ios_line", IOS_LINE).replace("{pos}", m.group(1) or "top"), body)
+    body = re.sub(r"<!--ios(?::([\w-]+))?-->", lambda m: (cfg["ios_line"](cfg.get("app_exam")) if callable(cfg.get("ios_line")) else cfg.get("ios_line", IOS_LINE)).replace("{pos}", m.group(1) or "top"), body)
     if cfg.get("web_url"):   # Sparkwise in the browser; rel as on Play links (play_rel): tracked URLs are not for crawlers
         # `~web:<position>@<exam id>` names the exam for that one link (the /exams/ chooser and pages about two exams)
         body = re.sub(r'href="~web:([\w-]+)(?:@([\w-]+))?"', lambda m: f'href="{E(web_link(dict(cfg, app_exam=m.group(2)) if m.group(2) else cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
@@ -2515,6 +2689,13 @@ def expand(app, cfg, path, body, meta):
         body = re.sub(r'<a class="btn[^"]*" href="~play:[\w-]+"[^>]*>.*?</a>', cfg.get("soon", SOON), body, flags=re.S)
         body = re.sub(r'<a [^>]*href="~play:[\w-]+"[^>]*>(.*?)</a>', r"\1", body, flags=re.S)
     body = re.sub(r'href="~play:([\w-]+)"', lambda m: f'href="{E(play_link(cfg, path, m.group(1)))}"', body)
+    if cfg.get("web_url"):   # Sparkwise in the App Store: `~ios:<position>` like `~play:`, and what the iPhone version has (SW_IOS)
+        body = re.sub(r'href="~ios:([\w-]+)"', lambda m: f'href="{E(ios_link(cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
+        for k, v in (("version", SW_IOS["version"]), ("released", SW_IOS["released"]), ("questions", f"{SW_IOS['questions']:,}")):
+            body = body.replace("{{ios:%s}}" % k, v)
+        body = sw_2366_where(body)
+        if "{{ios:exams}}" in body:
+            body = body.replace("{{ios:exams}}", sw_ios_exams())
     return body
 
 
@@ -2595,13 +2776,14 @@ def page(app, cfg, path, meta, body, crumbs=None):
         # Brand signals (SEO audit 04/12/2026): the app, the site and the maker tied together, and sameAs to the Play
         # listing while it is public. No ratings or reviews.
         on_store = live and app != "tickover"
-        same = [play(cfg["pkg"])] if on_store else []
+        same = ([play(cfg["pkg"])] + ([SW_IOS_URL] if app == "sparkwise" else [])) if on_store else []
+        stores = same if len(same) > 1 else play(cfg["pkg"])   # Sparkwise: Google Play and the App Store
         org = {"@type": "Organization", "@id": url + "#org", "name": "Kodfu Bilisim", "email": EMAIL}
         lds.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": url + "#app", "name": cfg["name"],
                     **({"alternateName": cfg["alt_names"]} if cfg.get("alt_names") else {}),
-                    "description": desc, "operatingSystem": "Android, Web browser" if cfg.get("web_url") else "Android",
+                    "description": desc, "operatingSystem": "Android, iOS, Web browser" if cfg.get("web_url") else "Android",
                     "applicationCategory": cfg["category"],
-                    "url": url, **({"downloadUrl": play(cfg["pkg"]), "installUrl": play(cfg["pkg"]), "sameAs": same} if on_store else {}),
+                    "url": url, **({"downloadUrl": stores, "installUrl": stores, "sameAs": same} if on_store else {}),
                     "inLanguage": "en-GB", **({"image": f"https://{host}/{cfg['og_image']}"} if cfg.get("og_image") else {}),
                     **({"offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}} if app != "tickover" else {}),
                     "publisher": org, "author": {"@id": url + "#org"},
@@ -2617,6 +2799,12 @@ def page(app, cfg, path, meta, body, crumbs=None):
                     "url": url, "inLanguage": "en-GB", "publisher": {"@id": url + "#org"}, "about": {"@id": url + "#app"}})
         lds.append({"@context": "https://schema.org", **org, "url": url, "logo": url + "favicon.svg",
                     "brand": {"@type": "Brand", "name": cfg["name"]}, **({"sameAs": same} if same else {})})
+    if sw_plain(app, meta):   # opened inside the iPhone app: home, support, the two legal texts and the address, nothing to buy
+        promote = False
+        cfg = dict(cfg, nav=[("home", "Home", ""), ("support", "Support", "support/"), ("privacy", "Privacy policy", "privacy/"), ("terms", "Terms of use", "terms/")],
+                   foot_links=(f'<a href="{pre}support/">Support</a> · <a href="{pre}privacy/">Privacy policy</a> · <a href="{pre}terms/">Terms of use</a> · '
+                               f'<a href="mailto:{EMAIL}">{EMAIL}</a>'))
+        nav_key = path.strip("/")
     if meta.get("schema") == "AboutPage":   # SEO pass 2 (20/12/2026): the brand's About page names the app and its maker
         home_url = f"https://{host}/"
         lds.append({"@context": "https://schema.org", "@type": "AboutPage", "@id": url + "#about", "url": url, "name": meta["title"],
@@ -2701,7 +2889,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 {og_img}<meta name="twitter:card" content="{'summary_large_image' if og_img else 'summary'}">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
-<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+{sw_app_banner(app, path, meta, body)}<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 {icon_tags(app, pre)}<link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
 {page_css}{track_tag(cfg, pre)}{ld}
 </head>
@@ -2725,10 +2913,16 @@ def page(app, cfg, path, meta, body, crumbs=None):
 </body>
 </html>
 """)
+    if app == "sparkwise" and meta.get("chrome") != "am2":
+        doc = sw_app_store(doc, cfg, path)
     if cfg.get("offer") == "open":
         lint_open(path, doc)
     if app == "sparkwise":
         lint_sw_price(path, doc)
+    if sw_plain(app, meta):
+        lint_plain(path, doc)
+    if app == "sparkwise" and cfg.get("app_exam") in sw_live.EXAMS:
+        lint_2366(path, doc)
     if meta.get("layout"):
         over = page_words.problems(meta["layout"], doc)
         if over:
@@ -2785,12 +2979,12 @@ def render_questions(qs, source_label="Source", start=1, pick=False):
     return "\n".join(out)
 
 
-def render_pick_questions(qs, source_label="Source", start=1):
+def render_pick_questions(qs, source_label="Source", start=1, one=False):
     """Sparkwise sample questions that react (owner 20/12/2026, "Smooth web"): the options are real radio buttons (check
     boxes for "Select TWO"), so a visitor can choose one with a tap or the keyboard and see at once whether it is right,
     with the answer, the explanation and where to look. "Show the answer" (a check box) opens the same part without
     choosing. No script: CSS :has() shows it (SW_PICK_CSS); a browser without :has() shows the answer open, as before.
-    Right and wrong are said in words, never by colour alone. The counter sends `question_reveal` once per question when
+    `one`: one question on the screen at a time (pick_one()). Right and wrong are said in words, never by colour alone. The counter sends `question_reveal` once per question when
     its answer is shown either way (tools/vantage-site.js)."""
     letters = "ABCDEFGH"
     out = ['<ol class="qs">']
@@ -2820,9 +3014,34 @@ def render_pick_questions(qs, source_label="Source", start=1):
             f'<span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p>'
             f'<div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p>'
             f'<p class="ans"><strong>Answer</strong> {ans}</p><p>{E(q.get("explanation", ""))}</p>{worked}{src}</div>'
-            f'</fieldset></li>')
+            f'</fieldset>' + (f'<p class="q-nx"><a class="btn" href="#q{i + 1}"><span class="a">Skip</span><span class="b">Next question</span></a></p>'
+                              if one and i < start + len(qs) - 1 else '<p class="q-nx"><a class="btn" href="#q-end">Finish</a></p>' if one else "") + '</li>')
     out.append("</ol>")
     return "\n".join(out)
+
+
+def pick_end(cfg, shown, key, sub=None):
+    """The one offer of a short page after its last sample question: how many more there are, what is free, what a year costs."""
+    F, p = facts(cfg["bundle"]), PACKS.get(cfg.get("pack"))
+    whole, k = fact(cfg["bundle"], "count", key), f"{key}/{sub}" if sub else key
+    n, free, worked = (fact(cfg["bundle"], x, k) for x in ("count", "free", "worked"))
+    ex = F["exams"][key.split("|")[0]]
+    worked_txt = f", {worked} with a worked solution" if worked else ""
+    price = (f"All {whole:,} questions for the {E(p['label'])}: {p['price']}" if p else f"18th Edition + ECS HS&amp;E, all {fact(cfg['bundle'], 'count', 'bs7671+ecs-hse'):,} questions: {PRO_PRICE}")
+    return f"""<section class="card aq" aria-labelledby="aq-h">
+<h2 id="aq-h">You&#8217;ve seen {shown} of {n:,} questions {'in this topic' if sub else 'for the ' + E((p or {}).get('label') or ex['short'])}</h2>
+<p>The app has all {n:,}, each explained{worked_txt}, and timed mocks of {ex['mock']['questionCount']} questions in {duration(ex['mock']['minutes'])}.</p>
+<p><strong>Free: {free:,} of them.</strong> {price} for 1 year. One payment, it does not renew.</p>
+<p>{PLAY_BTN.format(pos='after-questions')}</p>
+</section>"""
+
+
+def pick_one(qs, line, end, source_label="Source"):
+    """Sample questions as the tool of a short page (26/12/2026): one line, one question at a time without a script (a link to the next one and
+    CSS :target, as in a mock), then `end`, the one offer, which shows after the last question. Without :has() all of it is one list."""
+    end = end.replace('<section class="card aq"', '<section class="card aq qs-end" id="q-end"').replace(
+        "</section>", '<p><a href="#q1">Back to question 1</a></p>\n</section>')
+    return f'<div class="qs-one">\n<p class="q-line">{line}</p>\n{render_pick_questions(qs, source_label, one=True)}\n{end}\n</div>'
 
 
 def _pick_done(n):
@@ -2854,6 +3073,19 @@ SW_PICK_CSS = (
         f".q.pick.n{n}:has(.mo {_pick_done(n)}) .mo input:not(.k):checked+label::after{{content:'Your answer: not right';color:var(--bad)}}\n"
         for n in (1, 2, 3))
     + ".q.pick .mo input:checked+label{border-color:var(--accent)}\n"
+    # one question at a time (pick_one(), short pages 26/12/2026): the same :target steps as a mock
+    ".q-line{margin:0 0 8px}.qs-one ol.qs{margin:0;position:relative}.qs-one li.q{margin:0 0 12px;scroll-margin-top:64px}.qs-end{scroll-margin-top:64px;margin:4px 0 0}\n"
+    ".q-nx{margin:12px 0 0}\n@supports not selector(:has(a)){.q-nx{display:none}}\n"
+    "@supports selector(:has(a)){.qs-one:has(li.q:target,.qs-end:target) li.q:not(:target),.qs-one li.q:not(:first-child):not(:target)"
+    "{position:absolute;visibility:hidden;height:0;overflow:hidden;padding:0;margin:0;border:0}"
+    ".q-nx .b{display:none}.qs-one .q-nx .btn:has(.a){background:transparent;color:var(--accent);border:1.5px solid var(--line)}"
+    + "".join(f".q.pick.n{n}:has(.mo {_pick_done(n)}) .q-nx .a{{display:none}}.q.pick.n{n}:has(.mo {_pick_done(n)}) .q-nx .b{{display:inline}}"
+              f".qs-one .q.pick.n{n}:has(.mo {_pick_done(n)}) .q-nx .btn:has(.a){{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}}"
+              for n in (1, 2, 3))
+    + ".q.pick:has(.show input:checked) .q-nx .a{display:none}.q.pick:has(.show input:checked) .q-nx .b{display:inline}"
+    ".qs-one .q.pick:has(.show input:checked) .q-nx .btn:has(.a){background:var(--accent);color:var(--on-accent);border-color:var(--accent)}"
+    ".qs-one:not(:has(.qs-end:target)) .qs-end{display:none}"
+    "body:has(.qs-one input:checked):not(:has(.qs-end:target)) .sticky{display:none}}\n"
     # an old browser without :has(): the answer stays open, as it was before the options could be chosen
     + "@supports not selector(:has(a)){.q.pick .reveal{display:block}.q.pick .show{display:none}}\n"
     # phones (smoothness pass 20/12/2026): the verdict under the option, not squeezing it; nav pills 44 px high; a focused
@@ -2924,7 +3156,7 @@ def notes_html(notes):
     return f'<section class="card notes" aria-labelledby="notes-h"><h2 id="notes-h">Revision notes</h2>{parts}</section>'
 
 
-def topic_links(base, exam, files, per_page):
+def topic_links(base, exam, files, per_page, short=False):   # short: the names only, what each topic holds is said on its own page
     groups, order = {}, []
     for t in exam["topics"]:
         g = t.get("part") or t.get("area") or ""
@@ -2932,7 +3164,8 @@ def topic_links(base, exam, files, per_page):
             groups[g] = []
             order.append(g)
         n = min(per_page, len(files[t["file"]]["questions"]))
-        groups[g].append(f'<li><a href="~/{base}{t["id"]}/">{E(t["title"])}<span>{E(t["summary"])} · {n} questions</span></a></li>')
+        more = "" if short else f'<span>{E(t["summary"])} · {n} questions</span>'
+        groups[g].append(f'<li><a href="~/{base}{t["id"]}/">{E(t["title"])}{more}</a></li>')
     return "\n".join((f"<h3>{E(g)}</h3>" if g else "") + '<ul class="links">' + "".join(groups[g]) + "</ul>" for g in order)
 
 
@@ -3055,72 +3288,68 @@ def sparkwise_practice(cfg, out):
             nxt = topics[(i + 1) % len(topics)]
             prv = topics[i - 1]
             seo = SW_PRACTICE_SEO.get((slug, t["id"])) or (sw_18th_topic_seo(t, len(qs)) if slug == "18th-edition" else {})
-            exam_line = ("Open book: have your copy of BS 7671:2018+A4:2026 ready and look each answer up, as you would in the exam."
+            exam_line = ("Open book: have your BS 7671:2018+A4:2026 ready."
                          if slug == "18th-edition" else
-                         "Closed book, like the real assessment: answer first, then open the explanation.")
-            not_real = ("These are not the real assessment questions; the ECS prints its own bank, with answers, in its free revision guide."
-                        if slug == "ecs-hse" else "These are not the real exam questions: no app or website can show you those.")
-            # SEO pass 2 (20/12/2026): the topic pages are children of the questions hub, said near the top with its words
-            hub = ('</p>\n<p class="muted">One of 16 topics in our <a href="~/18th-edition-exam-questions/#topics">18th Edition exam questions '
-                   'and answers</a>; for a full paper, try the <a href="~/18th-edition-mock-test/">18th Edition mock exam</a>.'
-                   if slug == "18th-edition" else "")
+                         "Closed book, like the real test.")
+            # Short since 26/12/2026: the questions one at a time under the h1, then where to go next; the notes are a fold. The topic pages
+            # are children of the questions hub (SEO pass 2, 20/12/2026): its link stays in sight.
+            line = f"{len(qs)} questions, one at a time, no sign-up. {exam_line}"
+            notes = "".join(f'<h3>{E(n["heading"])}</h3><p>{E(n["body"])}</p>' for n in tf.get("notes") or [])
+            fold = f'<div class="folds">\n<details class="fold" id="notes"><summary><h2>Revision notes</h2></summary>\n{notes}\n</details>\n</div>' if notes else ""
+            hub = ('<li><a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers<span>From every Part of the book</span></a></li>'
+                   '<li><a href="~/18th-edition-mock-test/">18th Edition mock exam<span>A free paper at the real pace</span></a></li>'
+                   if slug == "18th-edition" else
+                   '<li><a href="~/ecs-hse-mock-test/">ECS mock test<span>A free paper at the real pace</span></a></li>')
+            guide = ('<li><a href="~/18th-edition-exam/">18th Edition exam guide<span>Format, open-book rules and booking</span></a></li>' if slug == "18th-edition" else
+                     '<li><a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide<span>Format, booking and renewal</span></a></li>')
             body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › <a href="~/practice/#{slug}">{E(short)}</a></p>
 <h1>{seo.get('h1') or E(t['title']) + ': free ' + E(short) + ' practice questions'}</h1>
 <p class="lead">{E(t['summary'])}</p>
-<p class="actions"><a class="btn play" href="~play:top">Practise all {{{{count:{exam_id}/{t['id']}}}}} questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#q1">Try {len(qs)} free questions below</a></p>
-<p class="facts">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}{hub}</p>
-{render_questions(qs[:NUDGE_AT], label, pick=True)}
-{sw_nudge(f"Getting the hang of it? Sparkwise has all {{{{count:{exam_id}/{t['id']}}}}} questions in this topic, plus timed mock exams.", "mid-questions") if len(qs) > NUDGE_AT else ""}
-{render_questions(qs[NUDGE_AT:], label, NUDGE_AT + 1, pick=True) if len(qs) > NUDGE_AT else ""}
-<!--after-questions:{exam_id}/{t['id']} shown={len(qs)}-->
-{notes_html(tf.get('notes'))}
+{pick_one(qs, line, pick_end(cfg, len(qs), exam_id, t["id"]), label)}
+<!--notice{': The ECS prints its own bank, with answers, in its free revision guide.' if slug == 'ecs-hse' else ''}-->
 <h2 id="more">More {E(short)} topics</h2>
-<ul class="links"><li><a href="~/practice/{slug}/{prv['id']}/">Previous: {E(prv['title'])}<span>{E(prv['summary'])}</span></a></li>
-<li><a href="~/practice/{slug}/{nxt['id']}/">Next: {E(nxt['title'])}<span>{E(nxt['summary'])}</span></a></li>
-<li><a href="~/{'18th-edition-exam-questions' if slug == '18th-edition' else 'ecs-hse-mock-test'}/">{'18th Edition exam questions and answers' if slug == '18th-edition' else 'ECS mock test'}<span>{'Questions from every Part of BS 7671 with answers and explanations, to try or print' if slug == '18th-edition' else 'A free mock at the real pace, with answers and a timing plan'}</span></a></li>
-{sw_topic_guides(slug, t['id'])}<li><a href="~/{'18th-edition-exam' if slug == '18th-edition' else 'ecs-hse-assessment'}/">{'18th Edition exam guide' if slug == '18th-edition' else 'ECS HS&amp;E assessment guide'}<span>Format, rules, booking and how to prepare</span></a></li></ul>
-<!--cta-->"""
+<ul class="links"><li><a href="~/practice/{slug}/{nxt['id']}/">Next: {E(nxt['title'])}<span>{len(pick(files[nxt['file']]['questions'], PER))} free questions</span></a></li>
+{sw_topic_guides(slug, t['id'])}{hub}{guide}
+<li><a href="~/practice/{slug}/{prv['id']}/">Previous: {E(prv['title'])}</a></li></ul>
+{fold}"""
             meta = {"title": seo.get("title") or short_title(t['title'], short, "Sparkwise"),
                     "description": seo.get("description") or f"Free {short} practice questions on {t['title'].lower()}, with answers and explanations. "
                                    + ("BS 7671:2018+A4:2026, C&G 2382-26." if slug == "18th-edition" else "ECS Health, Safety & Environmental assessment."),
-                    "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY), "app-exam": exam_id,
-                    "pitch": topic_pitch(cfg, "sparkwise", exam_id, t["id"], short),
-                    "shots": ("05-worked,06-max-zs,04-question" if t["id"] == "design-calcs" else
-                              "07-a4,04-question,03-mock" if t["id"] == "amendment-4" else
-                              "02-exams,08-results" if slug == "ecs-hse" else "")}
-            if not meta["shots"]:
-                del meta["shots"]
+                    "nav": "practice", "updated": max(files["manifest.json"].get("updated", TODAY), "2026-12-26"), "app-exam": exam_id,
+                    "layout": "tool", "pitch": topic_pitch(cfg, "sparkwise", exam_id, t["id"], short)}
             if not seo:
                 meta["description"] = meta["description"][:158]
             write(out, path, page("sparkwise", cfg, path, meta, body, [("Free practice", f"https://{cfg['host']}/practice/")]))
     bs, ecs = files["manifest.bs7671.json"], files["manifest.ecs-hse.json"]
     body = f"""<h1>Free 18th Edition and ECS HS&amp;E practice questions</h1>
-<p class="lead">{total} free practice questions by topic for the 18th Edition (City &amp; Guilds 2382-26, BS 7671:2018+A4:2026) and the ECS Health, Safety and Environmental assessment, each with the answer and an explanation.</p>
-<p class="actions"><a class="btn play" href="~play:top">Practise every exam: Sparkwise on Google Play</a> <a class="btn ghost" href="#18th-edition">18th Edition topics</a> <a class="btn ghost" href="#ecs-hse">ECS HS&amp;E topics</a> <a class="btn ghost" href="#more-exams">Other exams</a></p>
-<p class="facts">Free, with no sign-up and nothing saved. Every question is original and comes from the Sparkwise app, which has all {{{{count:bs7671+ecs-hse}}}}; only questions we have checked are published. No app or website can show you the real exam questions.</p>
-<div class="toc"><a href="#18th-edition">18th Edition topics</a> · <a href="#ecs-hse">ECS HS&amp;E topics</a> · <a href="#more-exams">2391, 2366, AM2, EWA, PAT, EV, ESU, solar PV</a></div>
+<p class="lead">{total} free questions by topic, no sign-up, each with the answer and an explanation: pick a topic and start.</p>
 <h2 id="18th-edition">18th Edition practice (BS 7671:2018+A4:2026)</h2>
-<p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book. Looking for an 18th Edition course online for free? See <a href="~/18th-edition-course-online/">what is free and what you pay for</a>.</p>
-{topic_links('practice/18th-edition/', bs, files, PER)}
-<p class="muted">Sitting the 2391, 2366, AM2, EWA entry test, PAT, EV charging, the ECS Electrical Safety Unit or solar PV? <a href="#more-exams">Jump to those exams</a>.</p>
-<!--appcta
-title: All {{{{count:bs7671}}}} 18th Edition questions, and full mock exams, in the app
-text: Practise every Part of BS 7671 with explanations that point to the regulation to look up, worked solutions for calculations and timed 60-question mock exams of 2 hours. {{{{free:bs7671}}}} of the 18th Edition questions are free in the app.
-pos: inline-18th
-exam: bs7671
--->
+{topic_links('practice/18th-edition/', bs, files, PER, short=True)}
+<!--notice-->
 <h2 id="ecs-hse">ECS HS&amp;E practice</h2>
-<p>The ECS Health, Safety and Environmental assessment is the test most electrotechnical workers pass to get or renew an ECS card. It has {ecs['mock']['questionCount']} multiple-choice questions in {ecs['mock']['minutes']} minutes and is closed book. The CITB HS&amp;E test used for CSCS cards does not count for ECS. Read the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a> or go to the <a href="~/ecs-hse-mock-test/">ECS mock test</a>.</p>
-{topic_links('practice/ecs-hse/', ecs, files, PER)}
-<h2 id="more-exams">Free questions for the other exams in Sparkwise</h2>
-<p>Each page has 8 to 10 free questions with answers and explanations, the real exam format and what it covers.</p>
+<p>For the ECS card. The CITB HS&amp;E test used for CSCS cards does not count for ECS.</p>
+{topic_links('practice/ecs-hse/', ecs, files, PER, short=True)}
+<!--appcta
+title: All {{{{count:bs7671+ecs-hse}}}} questions, and full mock exams, in the app
+text: Every answer explained, worked solutions for calculations and timed mocks at the real length. {{{{free:bs7671}}}} of the 18th Edition questions are free in the app.
+pos: inline-18th
+-->
+<div class="folds">
+<details class="fold" id="more-exams"><summary><h2>Free questions for the other exams in Sparkwise</h2></summary>
+<p>Each page has free questions with answers and explanations, the real exam format and what it covers.</p>
 {more_exams_links()}
-<!--cta-->
-<!--sources-->"""
+</details>
+<details class="fold" id="about-tests"><summary><h2>The two tests, and how to use these questions</h2></summary>
+<p><strong>18th Edition (City &amp; Guilds 2382-26):</strong> an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book. Looking for an 18th Edition course online for free? See <a href="~/18th-edition-course-online/">what is free and what you pay for</a>.</p>
+<p>The ECS Health, Safety and Environmental assessment is the test most electrotechnical workers pass to get or renew an ECS card. It has {ecs['mock']['questionCount']} multiple-choice questions in {ecs['mock']['minutes']} minutes and is closed book. Read the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a> or go to the <a href="~/ecs-hse-mock-test/">ECS mock test</a>.</p>
+<p>Every question is original and comes from the Sparkwise app; only questions we have checked are published. No app or website can show you the real exam questions.</p>
+</details>
+<!--sources-->
+</div>"""
     meta = {"title": "Free 18th Edition, ECS, 2391 & AM2 Practice Questions | Sparkwise",
             "description": f"{total} free practice questions by topic for the 18th Edition (C&G 2382-26, BS 7671 A4:2026) and the ECS HS&E assessment, with answers and explanations.",
-            "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY),
-            "pitch": "Try free questions here, then practise all {{count:bs7671+ecs-hse}} in the Sparkwise app, with timed mock exams in the real format."}
+            "nav": "practice", "updated": max(files["manifest.json"].get("updated", TODAY), "2026-12-26"),
+            "layout": "info", "pitch": "Try free questions here, then practise all {{count:bs7671+ecs-hse}} in the Sparkwise app, with timed mock exams in the real format."}
     write(out, "practice/", page("sparkwise", cfg, "practice/", meta, body))
     return total
 
@@ -4643,6 +4872,8 @@ def build(app):
     for f in sorted(glob.glob(os.path.join(src, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(f, src)
         meta, body = parse_fragment(f)
+        if app == "sparkwise" and meta.get("pack") == "cg2366" and not sw_live.WEB:   # tools/sw_live.py
+            continue
         qf = f[:-5] + ".questions.json"
         if "<!--questions-->" in body:
             body = body.replace("<!--questions-->", render_questions(json.load(open(qf))))
@@ -4688,6 +4919,7 @@ def build(app):
         shutil.copytree(os.path.join(src, "am2"), os.path.join(out, "assets", "am2"), dirs_exist_ok=True)   # /am2-practical/ pictures
         am2_facts_check()
         am2_guard(out)
+        claims_guard(out)
     if cfg.get("track"):
         shutil.copy(TRACK_JS, os.path.join(out, "assets", "v.js"))
     elif os.path.exists(os.path.join(out, "assets", "v.js")):

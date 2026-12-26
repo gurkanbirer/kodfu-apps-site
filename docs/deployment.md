@@ -78,7 +78,7 @@ agree; and it keeps the PDFs whose sheet did not change). The print rules of `.q
 check: after changing them delete `src/sparkwise/sheets/ewa-entry-test.pdf` and run the tool again. The address in a
 PDF carries `utm_source=sheet-pdf`, so visits from it can be told apart in Vantage. Never hard-code a question count in a sheet:
 it would make the PDF stale at every content release. PDFs are not in the sitemap; the page is what we want found. Cloudflare and browsers keep a PDF for 7
-days: when one changes, raise the `?v=` on the links to it (`/ewa-entry-test/` and `/am2-preparation-checklist/` are at `?v=2` since 26/12/2026).
+days: when one changes, raise the `?v=` on the links to it (`/ewa-entry-test/` is at `?v=3`, `/am2-preparation-checklist/` at `?v=2` since 26/12/2026).
 
 **The AM2 fault trainer (26/12/2026).** `/am2-fault-finding/` comes from `tools/am2_fault.py`: a small circuit model, the faults
 (`CASES`), the HTML and the page's own stylesheet `assets/am2-fault.css`. No reading is typed: change a length or a fault and every
@@ -151,19 +151,42 @@ purchases (for Sparkwise since 14/12/2026 also browser starts and web purchases,
 above the fold (on phones a sticky bottom bar, CSS only, hidden from 760px up), CTAs inside and after
 the content, and app screenshots (`src/<app>/screens/*.webp`, 480×853, made from
 `~/Code/sparkwise/store/sparkwise/screenshots/android/`, `~/Code/exam-apps/store/<app>/screenshots/android/`). Question counts in CTAs come from the shipped
-bundles at build time (`{{count:…}}` tokens), never typed by hand. No App Store links while the iOS
-release is on hold; pages say "Android now; iPhone version not yet available." **Sparkwise sells two routes (owner
+bundles at build time (`{{count:…}}` tokens), never typed by hand. The other brands have no App Store links:
+their iOS release is on hold and their pages say "Android now; iPhone version not yet available." **Sparkwise sells two routes (owner
 decision 14/12/2026, replaces the 13/12/2026 secondary link):** the browser version (`https://app.sparkwiseapp.co.uk/`, on
 sale through Stripe since 13/12/2026, `~/Code/sparkwise/docs/web-sales.md`) and Google Play. `sw_two_routes()` in
 `tools/build.py` turns every `btn play` button in a Sparkwise page into a pair, "Start in your browser" first and the Play
 button second, and puts the browser route beside every Play text link; the header pitch (760px and up) and the mobile
 sticky bar ("Use in browser", "Google Play") carry both. The browser link is made by `web_link()` (`~web:<position>` in
 fragments) with the same page and position names as the Play referrer:
-`?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`. The order is
-the same on every device (no script changes the page). `<!--ios[:<position>]-->` is now a plain line under the pair ("The browser version
-needs no download ..."). Prices: one price per unlock for both routes; `sw_price_guard()` stops the build if
+`?utm_source=sparkwiseapp.co.uk&utm_medium=site&utm_campaign=<page>--<position>&utm_content=<position>`. No
+script changes the page. `<!--ios[:<position>]-->` is a plain line under the buttons (`sw_ios_line()`). Prices: one price per unlock for both routes; `sw_price_guard()` stops the build if
 `PRO_PRICE`, `ALL_EXAMS_PRICE` or `PACKS` differ from `~/Code/sparkwise/config/sparkwise.json` (Play `1y`) or
-`~/Code/sparkwise/web/shop/shop.json` (the shop). Never claim the App Store until Sparkwise is live there.
+`~/Code/sparkwise/web/shop/shop.json` (the shop). 
+
+**App Store (Sparkwise since 26/12/2026; replaces "no App Store links while the iOS release is on hold").** Sparkwise 1.2.1 is public for
+iPhone: https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id6830720033. It is behind the browser and Google Play versions, so the
+site promises only what it has. **`SW_IOS` in `tools/build.py` is the one place for that:** version, exam ids, question count, date.
+
+- **After every iPhone release:** read the released commit (config `PRODUCTS`, `tool/sync_content.py` for the count), change `SW_IOS`, read
+  `/faq/#iphone`, `/terms/` ("Lifetime unlocks") and the short line on `/privacy/`, build, deploy. Until the iPhone app sells years, the FAQ
+  says that an unlock bought there has no end date: a fact in an answer, never a selling point.
+- **Buttons:** `sw_app_store()` puts "App Store" beside every "Google Play" button on the finished page; fragments keep writing the Play
+  button only (`~ios:<position>` is for a text link). No App Store button where the browser button names an exam (`exam=`) that `SW_IOS`
+  does not have; `<!--ios-->` says so there. The build stops when a Play button has no browser button before it.
+- **Order:** browser first everywhere. On phones the two stores share one row. On an iPhone or iPad the App Store stands before Google Play
+  and takes its place in the bottom bar: `SW_IOS_CSS`, `@supports (-webkit-touch-callout:none)`, which only WebKit on iOS knows; no script.
+- **Look:** our own text button like the Play one. Apple's logo and badge are not used (the logo is allowed only inside Apple's own badge).
+- **Smart App Banner** (`apple-itunes-app`): only on pages about the app or about no single exam, without questions, tool or sheet
+  (`sw_app_banner()`); elsewhere it would push the first question and the browser button down.
+- **Pages the iPhone app opens** (meta `chrome: plain`): `/privacy/`, `/terms/` and `/support/` have a short menu (Home, Support, Privacy, Terms)
+  and no store or browser button, no price, no bottom bar, no Smart App Banner, for all visitors: Apple's review does not like an app that
+  opens a page selling the same thing elsewhere. `lint_plain()` stops the build. The home page sells, so it is not a support page: the App
+  Store listing (`support_url.txt`) and the app's `SUPPORT_URL` should name `/support/` (the share link uses only the host, it stays right).
+- **Tags:** `ct=<page>--<position>` (at most 40 characters) and `mt=8`. Apple shows campaigns only with the provider token as well: App Store
+  Connect, App Analytics, Acquisition, Campaigns, "Generate Campaign Link", the number after `pt=`; put it in `SW_IOS["pt"]`.
+- **Vantage:** a press is a `click` with `to` = `apps.apple.com` and the area (hero, sticky, closing card). It is not a `cta_click`: the
+  server accepts only the routes `web` and `play` (`~/Code/vantage/server/src/site.js`, `ROUTES`).
 
 Every Play link is made by `play_link()` in `tools/build.py`. Never type a store URL in a fragment:
 write `href="~play:<position>"` (a plain store URL is rewritten with position `inline`).

@@ -157,7 +157,7 @@ title only** (impressions or CTR fell at the same position).
   sticky bar carry both. iPhone, iPad and computer visitors are never left with only a Play button. Copy never assumes "the
   app" means an Android download ("on Google Play or in your browser"); pages whose search intent is "online" or "at home"
   lead with the browser version. A purchase unlocks only the version it is made in (browser or Play) and progress does not
-  move between them; never say otherwise. No App Store or iPhone app claim until Sparkwise is live there.
+  move between them; never say otherwise. The App Store button stands beside every Google Play button since 26/12/2026 (made by the build, `docs/deployment.md`, "App Store"): never write one, and never promise on an iPhone what `SW_IOS` does not have (fewer questions, no short mocks; an exam that is missing there gets no App Store button).
 
 - **`/am2-practical/` is another company's app** (Sparkwise AM2, Granta Intella Ltd, owner 22/12/2026): never put Kodfu's name on it, and
   switch its buttons only as `docs/deployment.md`, "Sparkwise AM2", says. It may be tuned like any other page; its price and numbers
@@ -223,17 +223,16 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   shown after paying and on Stripe's receipt restores access in any browser or device ("Enter a licence code"); lost code:
   hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
   kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
-  offline use of the browser version, an iPhone app.
-- **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, Web browser" plus a `WebApplication`
+  offline use of the browser version, or that the iPhone app equals the other two.
+- **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, iOS, Web browser" and both store addresses, plus a `WebApplication`
   node for the browser version (free offer, no ratings).
 
 ## Sparkwise page pattern: short pages, the tool or the answer first (owner 26/12/2026)
 
-> **In the hands of the page pattern agent from 26/12/2026: do not edit these Sparkwise pages or their template parts in a daily run.**
-> Every Sparkwise page and `sw_layout()`, `sw_short()`, `sparkwise_practice()`, `minimock()` in `tools/build.py`, until this box is gone. Readings
-> are taken as planned and written down; a change that a reading asks for goes into the Backlog. Free for the daily run: the other
-> brands, and four Sparkwise pages that wait for their reading before they are shortened: `/rcd-protection/` (27/12), `/amendment-4/` (28/12),
-> `/electrician-exams-guide/` (04/01), `/am2-mock-exam/` (13/01).
+> **All Sparkwise pages are short since 26/12/2026, except the ones below; the daily run may edit them again, in this pattern.**
+> Still long, and waiting for a reading first: `/rcd-protection/` (27/12), `/amendment-4/` (28/12), `/electrician-exams-guide/` (04/01),
+> `/am2-mock-exam/` (13/01). Take the reading and write it down, then shorten the page with the steps under **How** and compare it. `/am2-practical/` (29/12) belongs to the
+> separate app and is with another agent; `/privacy/` and `/terms/` stay as they are.
 
 Owner 26/12/2026, after `/am2-fault-finding/`: "aşırı metin ağırlıklı ve çok uzun bir sayfa ... biz genel olarak ayarı kaçırdık bence bu
 web sayfalarında her yerden bilgi fışkırıyor" (far too much text, on the whole site). This replaces the long pattern of 14/12/2026; his
@@ -272,11 +271,12 @@ lists every page with its visible and total words, longest first. A page without
 **A link to a fold opens it (26/12/2026).** Write the id on the fold, `<details class="fold" id="x">`; the build moves it into the fold's
 content (`fold_targets()`), because Chromium and Safari 26 open a closed fold by themselves when the target stands inside it, with scripts off too.
 An older Safari gets it from `unfold()` in the counter script (with scripts off it stays at the top of the page); a fold opened by a link is not counted as a press.
+**Questions that are the page (`/faq/`):** in an open section every `faq-q` with an id becomes a fold of its own, the question in sight, the answer inside
+(`faq_folds()`); the FAQPage data stays the same. An FAQ at the end of another page is one fold.
 **The number of exams** is `{{count:exams}}` everywhere, menu, titles and descriptions included: it changes with the bundle, never by hand.
 
-**Rollout in batches of about ten similar pages**, each compared, released and logged by itself (docs/seo-log.md) before the next:
-the guides and topic pages, the mocks (`steps=1`), the 31 practice pages (one template), the course and exam pages, then FAQ, about,
-privacy and terms (their legal content stays readable). `python3 tools/page_words.py` shows what is left (no "short" beside it).
+**Rollout: done on 26/12/2026 in eight batches** (docs/seo-log.md), the waiting pages in the box above excepted. `python3 tools/page_words.py` shows
+what is left (no "short" beside it).
 **Compare before a release:** `python3 tools/page_words.py lost <page>/ [more/]` lists the source links, figures and rules that the live page has and
 the new one no longer has; read it, and put back what people decide by. A corrected fact never comes back in its old form: the live text
 is the truth, not an older draft. A page with a reading due keeps title, description, h1 and URL, and the date of its short version is
@@ -288,9 +288,12 @@ notice, `after_sample()`, `sw_nudge()` and the header pitch out of the template.
   visitor with nothing to install. Google Play is always next to it, outlined. Sticky bar on phones: only the two buttons.
 - **Old top panel:** crumb, h1, lead, first button row and facts line in one panel (`.intro`); the notice after it, never a yellow box
   above the offer. The home page places it in "Who makes Sparkwise".
-- **Practice topic pages:** button row under the lead (`top`), a slim browser-first nudge after question 4
-  (`mid-questions`), the "You've seen 10 of N" card after the questions (`after-questions`). Since 20/12/2026 every page
-  whose `<!--sample:-->` shows more than four questions gets the same nudge after question 4 (once a page, built in).
+- **Practice topic pages (short since 26/12/2026, `sparkwise_practice()`):** h1, one sentence, then the ten questions one at a time
+  (`pick_one()`: a link to the next question and CSS `:target`, no script; without `:has()` one list), the short "You've seen 10 of N" card after the last one
+  (`pick_end()`, position `after-questions`, the only offer besides the sticky bar), the short notice, the next topic, the hub and mock links, the notes as a fold. The
+  sample on `/18th-edition-exam-questions/` works the same way (`steps=1`, set by the build when a `tool` page has no mock). Its
+  20 printable questions are a fold that opens the section after it (`fold next`), so that printing the page still prints them.
+  A long page whose `<!--sample:-->` shows more than four questions keeps the nudge after question 4 (once a page, built in) until its turn.
 - **Questions react (20/12/2026).** Sample and practice questions are real radio buttons ("Select TWO": check boxes): a tap
   or the keyboard shows at once "Correct." or "Not this one.", the option marked in words ("Your answer: correct",
   "Correct answer", "Your answer: not right") as well as colour, then the answer, explanation and where to look. "Show the
@@ -304,7 +307,7 @@ notice, `after_sample()`, `sw_nudge()` and the header pitch out of the template.
   sale and refunds; what's in the app; 18th Edition and ECS HS&E compared; guides; common questions and support (`#support`); privacy,
   terms and purchases.
 - **New positions** (Play referrer and browser tags): home `plan-free` (`plan-18th-ecs`, `plan-one`, `plan-all`,
-  `how-it-works`, `home-screens`, `new-exams` ended on 26/12/2026); practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
+  `how-it-works`, `home-screens`, `new-exams` ended on 26/12/2026); practice pages `top` and `mid-questions` and `/practice/` `top` (all three ended on 26/12/2026); `/faq/` `top`. `hero`, `sticky`, `footer`,
   `after-questions` and the rest are unchanged.
 - **Measured without work (22/12/2026).** The counter names the area of every click from the page structure (`nav.main`
   menu, `.crumb` breadcrumb, `.toc` contents, `.tiles` and `.exam-go` exam chooser, `.plan` price card, `.sticky`,
