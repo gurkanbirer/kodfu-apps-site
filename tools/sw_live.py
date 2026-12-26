@@ -14,7 +14,7 @@ import os
 import re
 
 EXAMS = {"cg2366", "cg2366-350"}
-WEB = os.environ.get("SW_2366_WEB", "0") == "1"
+WEB = os.environ.get("SW_2366_WEB", "1") == "1"
 PLAY = WEB and os.environ.get("SW_2366_PLAY", "0") == "1"
 
 
