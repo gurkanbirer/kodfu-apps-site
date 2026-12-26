@@ -278,7 +278,7 @@ code.copy{display:block;font-size:.875rem;line-height:1.5}.tutors{border-top:1px
 .folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}
 .fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}
-.fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}
+.fold>summary :is(h2,h3){font-size:1.0625rem;margin:0}.fold>summary:hover :is(h2,h3),.fold[open]>summary :is(h2,h3){color:var(--accent)}.fold[open]{padding-bottom:12px}.fq{margin-top:8px}
 @media screen{.fold.next:not([open])+*,.fold.next+.qa-print:not(.sheet)>h2{display:none}}
 @media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}
 @media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short .table-wrap table{font-size:.9375rem;line-height:1.45}.short .table-wrap th,.short .table-wrap td{padding:8px 6px}.short .table-wrap th:first-child,.short .table-wrap td:first-child{padding-left:0}.short.home .hero{padding-bottom:16px}}

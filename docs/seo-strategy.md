@@ -229,11 +229,10 @@ pages send visitors only to the Play listing. What it means on the site (built 1
 
 ## Sparkwise page pattern: short pages, the tool or the answer first (owner 26/12/2026)
 
-> **In the hands of the page pattern agent from 26/12/2026: do not edit these Sparkwise pages or their template parts in a daily run.**
-> Every Sparkwise page and `sw_layout()`, `sw_short()`, `sparkwise_practice()`, `minimock()` in `tools/build.py`, until this box is gone. Readings
-> are taken as planned and written down; a change that a reading asks for goes into the Backlog. Free for the daily run: the other
-> brands, and four Sparkwise pages that wait for their reading before they are shortened: `/rcd-protection/` (27/12), `/amendment-4/` (28/12),
-> `/electrician-exams-guide/` (04/01), `/am2-mock-exam/` (13/01).
+> **All Sparkwise pages are short since 26/12/2026, except the ones below; the daily run may edit them again, in this pattern.**
+> Still long, and waiting for a reading first: `/rcd-protection/` (27/12), `/amendment-4/` (28/12), `/electrician-exams-guide/` (04/01),
+> `/am2-mock-exam/` (13/01). Take the reading and write it down, then shorten the page with the steps under **How** and compare it. `/am2-practical/` (29/12) belongs to the
+> separate app and is with another agent; `/privacy/` and `/terms/` stay as they are.
 
 Owner 26/12/2026, after `/am2-fault-finding/`: "aşırı metin ağırlıklı ve çok uzun bir sayfa ... biz genel olarak ayarı kaçırdık bence bu
 web sayfalarında her yerden bilgi fışkırıyor" (far too much text, on the whole site). This replaces the long pattern of 14/12/2026; his
@@ -272,11 +271,12 @@ lists every page with its visible and total words, longest first. A page without
 **A link to a fold opens it (26/12/2026).** Write the id on the fold, `<details class="fold" id="x">`; the build moves it into the fold's
 content (`fold_targets()`), because Chromium and Safari 26 open a closed fold by themselves when the target stands inside it, with scripts off too.
 An older Safari gets it from `unfold()` in the counter script (with scripts off it stays at the top of the page); a fold opened by a link is not counted as a press.
+**Questions that are the page (`/faq/`):** in an open section every `faq-q` with an id becomes a fold of its own, the question in sight, the answer inside
+(`faq_folds()`); the FAQPage data stays the same. An FAQ at the end of another page is one fold.
 **The number of exams** is `{{count:exams}}` everywhere, menu, titles and descriptions included: it changes with the bundle, never by hand.
 
-**Rollout in batches of about ten similar pages**, each compared, released and logged by itself (docs/seo-log.md) before the next:
-the guides and topic pages, the mocks (`steps=1`), the 31 practice pages (one template), the course and exam pages, then FAQ, about,
-privacy and terms (their legal content stays readable). `python3 tools/page_words.py` shows what is left (no "short" beside it).
+**Rollout: done on 26/12/2026 in eight batches** (docs/seo-log.md), the waiting pages in the box above excepted. `python3 tools/page_words.py` shows
+what is left (no "short" beside it).
 **Compare before a release:** `python3 tools/page_words.py lost <page>/ [more/]` lists the source links, figures and rules that the live page has and
 the new one no longer has; read it, and put back what people decide by. A corrected fact never comes back in its old form: the live text
 is the truth, not an older draft. A page with a reading due keeps title, description, h1 and URL, and the date of its short version is

@@ -1821,7 +1821,7 @@ SW_SHORT_CSS = (
     ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
     ".fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}\n"
     ".fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}\n"
-    ".fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}\n"
+    ".fold>summary :is(h2,h3){font-size:1.0625rem;margin:0}.fold>summary:hover :is(h2,h3),.fold[open]>summary :is(h2,h3){color:var(--accent)}.fold[open]{padding-bottom:12px}.fq{margin-top:8px}\n"
     "@media screen{.fold.next:not([open])+*,.fold.next+.qa-print:not(.sheet)>h2{display:none}}\n"
     "@media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}\n"
     "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short .table-wrap table{font-size:.9375rem;line-height:1.45}.short .table-wrap th,.short .table-wrap td{padding:8px 6px}.short .table-wrap th:first-child,.short .table-wrap td:first-child{padding-left:0}.short.home .hero{padding-bottom:16px}}\n"
@@ -1924,7 +1924,7 @@ def sw_short_src(body, meta, path):
     for x in opened:
         if x not in secs:
             raise SystemExit(f"sparkwise/{where}: `open:` names a section that is not there: {x} (there are: {', '.join(secs)})")
-    shown = [f"{secs[x][0]}\n{secs[x][1]}" for x in opened]
+    shown = [f"{secs[x][0]}\n{faq_folds(secs[x][1])}" for x in opened]
     folds = [f'<details class="fold" id="{k}"><summary><h2>{strip_h2(h)}</h2></summary>\n{t}\n</details>' for k, (h, t) in secs.items() if k not in opened]
     for m in reversed(mocks[1:]):   # a second mock is a tool too: first in the row of folds
         title = re.search(r'title="([^"{]+)"', m)
@@ -1950,6 +1950,13 @@ def sw_short_src(body, meta, path):
     if papers + folds + src:
         out.append('<div class="folds">\n' + "\n\n".join(papers + folds + src) + "\n</div>")
     return "\n\n".join(x for x in out + foot if x) + "\n"
+
+
+def faq_folds(t):
+    """An open section of questions and answers on a short page: the questions stay in sight, each answer is a fold (`/faq/`, 26/12/2026)."""
+    t, n = re.subn(r'<h3 class="faq-q" id="([\w-]+)">(.*?)</h3>\s*(<div class="faq-a">.*?</div>)',
+                   r'<details class="fold" id="\1"><summary><h3 class="faq-q">\2</h3></summary>\n\3\n</details>', t, flags=re.S)
+    return re.sub(r'(?:<details class="fold" id=.*?</details>\s*)+', lambda m: f'<div class="folds fq">\n{m.group(0).rstrip()}\n</div>\n\n', t, flags=re.S) if n else t
 
 
 FOLD_ID = re.compile(r'<details class="(fold[^"]*)" id="([\w-]+)">(<summary>.*?</summary>)', re.S)
@@ -2199,7 +2206,7 @@ def sources_card(app, pack=None, fold=False):
 
 def faq_items(body):
     out = []
-    for q, a in re.findall(r'<h3 class="faq-q"[^>]*>(.*?)</h3>\s*<div class="faq-a">(.*?)</div>', body, re.S):
+    for q, a in re.findall(r'<h3 class="faq-q"[^>]*>(.*?)</h3>(?:</summary>)?\s*(?:<div class="at"[^>]*></div>)?\s*<div class="faq-a">(.*?)</div>', body, re.S):
         out.append({"@type": "Question", "name": strip_tags(q),
                     "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}})
     return out
