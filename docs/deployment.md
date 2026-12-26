@@ -98,6 +98,25 @@ script sends and stores nothing. The CSP names the file, so a tool with a new fi
 In Vantage: `click` on the buttons "Name the fault", "Check my answer to fault N", "Copy result" and "Share", and to `#fault-N` and `wa.me`. The keys
 that take a reading or choose an answer stand in a `form.mm`, which the counter leaves alone: readings and answers are never sent.
 
+**The route checker (26/12/2026).** `/which-electrician-route/` comes from `tools/route_checker.py`, the one file with everything it
+knows: the source pages with the day they were read (`SOURCES`, `READ`), a short quote for each rule (`FACTS`), the questions, the
+answers (`CARDS`) and which answers lead to which card (`RULES`, first match wins). `python3 tools/route_checker.py check` (the build runs
+it too and stops on a failure) goes through every different person the questions can describe and refuses a dead end, a rule that is never
+reached, more or less than one "missing" and one "next step" line, a long line in the short part, a NET fact without "check with", a next
+step that costs money with no free step before it, a warning that a person has only in a fold (`VISIBLE`: the folded line and the words the
+visible part must have; a new folded line with a warning word stops the build until it stands there or in `PLAIN`), and the
+answers nobody may get: the EWA without the years, without current work or in Scotland, 5357 in Wales, the closed NVQ for a new starter.
+`python3 tools/route_checker.py quotes` opens the sources again and names each quote that is gone. It never opens the sites in `BY_HAND`
+(NET, Ofqual, the Welsh register, SJIB, SECTT: closed to AI tools or robots, or not answering); it lists their quotes for a person to read in
+a browser. **Run it once a month, and when TESP, the ECS or NET change a rule**; then correct the quote, the cards that use it and `READ`.
+`say n=e r=none q=l2 w=emp y=y5 m=wide` prints one person's answer. With scripts off the page is four tables and every route in full, folded.
+`tools/route-checker.js` shows one question at a time and copies the matching route out of the page's own text, without the lines for
+others; it also copies or shares it. It sends and stores nothing. **Its first release needs `deploy/deploy.sh nginx sparkwise` before the
+site**, as above. In Vantage: compare page views with `click` "Show my route" (finished); copied and shared are "Copy this answer" and
+"Share". Answers and results are never sent, so every fold and button inside an answer keeps a label that is the same for everybody. The page
+has `quiet: yes`: no app buttons in the header and no sticky bar, the app is offered once, under the answer (position `answer`, with the
+`exam=` of that answer), and not at all under an answer that says "do not pay yet" (`HOLD`).
+
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
 `/ecs-hse-mock-test/` and `/ewa-entry-test/` (since 26/12/2026) show the app's own free Mock 1 (`appmock=1`; the EWA page adds
@@ -203,7 +222,7 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   version's start page only (its legal pages are a `click`). Size of the shipped file: 5.7 KB (2.4 KB gzip) before,
   10.7 KB (4.3 KB gzip) after; it still loads with `defer`, after the page is drawn.
 - **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js
-  https://sparkwiseapp.co.uk/assets/am2-fault.js; connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
+  https://sparkwiseapp.co.uk/assets/am2-fault.js https://sparkwiseapp.co.uk/assets/route-checker.js; connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
   `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access
   logs stay off. Install with `deploy/deploy.sh nginx sparkwise`.
 - **Visitors, bots, our own visits:** Vantage counts a visitor per UTC day as a salted hash (salt in memory, never

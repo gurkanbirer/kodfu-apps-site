@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 LIMITS = {"tool": 400, "info": 800}     # words a visitor sees without opening anything, the tool itself not counted; aim for 300 and 700
 MAX_BLOCKS = 5                          # visible headings of the second level
 MAX_LEAD = 30                           # words of the one sentence under the h1
-TOOL = {"mm-list", "mm-bar", "cases"}   # the questions of a mock, the fault trainer
+TOOL = {"mm-list", "mm-bar", "cases", "route"}   # the questions of a mock, the fault trainer, the route checker
 UNSEEN = {"reveal", "mm-end", "print-only"}   # shown only after an answer or on paper
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 WORD = re.compile(r"[A-Za-z0-9£][^\s]*")
