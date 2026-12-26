@@ -1,0 +1,49 @@
+/* /which-electrician-route/ only, from tools/route_checker.py */
+[hidden]{display:none!important}
+#check,#your-answer,.rc,#route-form fieldset{scroll-margin-top:12px}
+#route-form{margin:16px 0}
+#route-form fieldset{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px 16px;margin:0 0 14px;min-width:0}
+#route-form legend{font-weight:700;font-size:1.125rem;line-height:1.35;padding:0 6px;margin-left:-6px}
+#route-form .hint{margin:4px 0 10px;color:var(--muted);font-size:.9375rem}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts label{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;line-height:1.35}
+.opts label:hover{border-color:var(--accent)}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--chip);font-weight:600}
+.opts label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.opts input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.opts input:focus{outline:none}
+.rc-more{color:var(--muted);font-size:.9375rem;margin:4px 0 12px}
+.rc-go,.rc-send{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.rc-go .btn,.rc-send .btn,.rc-also .btn{min-height:48px}
+button.btn:focus-visible,#rc-text:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#your-answer{margin:24px 0 8px}
+#your-answer h2:focus{outline:none}
+.rc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--card)}
+.rc>:last-child{margin-bottom:0}
+.rc h4.rc-name{font-size:1.1875rem;line-height:1.3;margin:0 0 6px}
+.rc h5{font-size:1rem;line-height:1.35;margin:18px 0 4px}
+.rc ul{padding-left:20px;margin:4px 0}
+.rc-one{margin:0 0 12px}
+.rc-tag{display:none;margin:0 0 8px;padding:3px 12px;border-radius:99px;font-size:.875rem;font-weight:700;background:var(--okbg)}
+.rc-tag.ask{display:inline-block;background:var(--warnbg)}
+.rc-next{background:var(--chip);border-radius:12px;padding:12px 14px;margin:12px 0}
+.rc-next h5{margin-top:0}.rc-next p{margin:0}.rc-next p+p{margin-top:8px}
+.rc-ask{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin:12px 0}
+.rc-ask h5{margin-top:0}.rc-ask blockquote{margin:0 0 6px}.rc-ask p{margin:0}
+.rc-src{font-size:.9375rem;margin-top:16px}
+#your-answer .rc-main{border:2px solid var(--accent)}
+#your-answer .rc-tag{display:inline-block}
+#your-answer .rc .appcta{background:var(--bg)}
+.rc-text{display:block;font-weight:700;margin:20px 0 4px}
+#rc-text{display:block;width:100%;min-height:200px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;font-size:.9375rem;line-height:1.45;resize:vertical}
+.rc-send span{font-weight:600}
+.rc-group{font-size:1.1875rem;margin-top:28px}
+.rc-d{border:1.5px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
+.rc-d>summary{display:list-item;min-height:48px;padding:12px 14px;line-height:1.35;list-style-position:inside}
+.rc-d>summary:hover{color:var(--accent)}
+.rc-d .rc{border:0;margin:0;padding:4px 16px 16px;background:none}
+.rc-d .rc-name{display:none}
+.rc-t td:first-child{width:32%}.rc-t td:last-child,.rc-t th:last-child{width:22%}
+@media (max-width:560px){.rc-t thead{position:absolute;left:-9999px}.rc-t tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.rc-t td,.rc-t td:first-child,.rc-t td:last-child{display:block;width:auto;border:0;padding:2px 0}.rc-t td:first-child{font-weight:700}.rc-t td:last-child::before{content:"Ends with: ";color:var(--muted)}}
+@media (forced-colors:active){.opts label:has(input:checked){outline:2px solid Highlight}}
+@media print{#route-form,.rc-send,.rc-text,#rc-text{display:none!important}.rc{break-inside:avoid}}

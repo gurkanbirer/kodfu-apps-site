@@ -98,6 +98,21 @@ with the old vhost the browser refuses it (the page then behaves as with scripts
 `#fault-N` or `#day-N`, finishes are `click` kind `open` with the label "Check my answer to fault N", shares are `click` on the buttons
 "Copy result" and "Share" and to `wa.me`; readings and answers are never sent.
 
+**The route checker (26/12/2026).** `/which-electrician-route/` comes from `tools/route_checker.py`, the one file with everything it
+knows: the source pages with the day they were read (`SOURCES`, `READ`), a short quote for each rule (`FACTS`), the questions, the
+answers (`CARDS`) and which answers lead to which card (`RULES`, first match wins). `python3 tools/route_checker.py check` (the build runs
+it too and stops on a failure) goes through every different person the questions can describe and refuses a dead end, a rule that is never
+reached, an answer without a next step, costs, exams or a page to confirm it, and the answers nobody may get: the EWA without the years,
+without current work or in Scotland, 5357 in Wales, the closed NVQ for a new starter. `python3 tools/route_checker.py quotes` opens every
+source again and names each quote that is gone, or a page that refuses the script (sjib.org.uk does: read it by hand). **Run it once a month, and
+when TESP, the ECS or NET change a rule**; then correct the quote, the cards that use it and `READ`. `say n=e r=none q=l2 w=emp y=y5 m=wide`
+prints one person's answer. With scripts off the page is four tables and every route in full (folded, plain HTML). `tools/route-checker.js` shows the
+questions one after the other and copies the matching route out of the page's own text, without the lines for others; it also copies or shares
+it. It sends and stores nothing. **Its first release needs `deploy/deploy.sh nginx sparkwise` before the site**, as above. In Vantage: started is `click` with the label
+"Answer the questions", finished is `click` with the label "Show my route" (the button appears only when every question is answered), copied and
+shared are "Copy this answer" and "Share"; answers and results are never sent. The page has `quiet: yes`: no app buttons in the header and no
+sticky bar, the app is offered inside the answer (position `answer`, with the `exam=` of that answer) and in the closing card.
+
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
 `/ecs-hse-mock-test/` and `/ewa-entry-test/` (since 26/12/2026) show the app's own free Mock 1 (`appmock=1`; the EWA page adds
@@ -202,7 +217,7 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   version's start page only (its legal pages are a `click`). Size of the shipped file: 5.7 KB (2.4 KB gzip) before,
   10.7 KB (4.3 KB gzip) after; it still loads with `defer`, after the page is drawn.
 - **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js
-  https://sparkwiseapp.co.uk/assets/am2-fault.js; connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
+  https://sparkwiseapp.co.uk/assets/am2-fault.js https://sparkwiseapp.co.uk/assets/route-checker.js; connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
   `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access
   logs stay off. Install with `deploy/deploy.sh nginx sparkwise`.
 - **Visitors, bots, our own visits:** Vantage counts a visitor per UTC day as a salted hash (salt in memory, never

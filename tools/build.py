@@ -54,6 +54,10 @@ Fragment placeholders (all optional):
                              is its page's own notice, footer and structured data (Granta Intella Ltd)
   <!--am2fault-->, <!--am2fault:cables-->, {{am2fault:cases}}   Sparkwise /am2-fault-finding/ (26/12/2026): the fault finding trainer, its cable
                              table and number of cases, all from tools/am2_fault.py; the page alone also loads assets/am2-fault.css
+  <!--route:form-->, <!--route:tables-->, <!--route:cards-->, {{route:read}}, {{route:sources}}   Sparkwise /which-electrician-route/ (26/12/2026):
+                             the route checker's questions, tables, answers and sources, all from tools/route_checker.py; the page alone
+                             also loads assets/route-checker.css
+  meta `quiet: yes`          no app buttons in the header and no sticky bar: the page offers the app further down, where it helps
   meta `redirect: <path>/`   moved page: a noindex stub with a meta refresh (nginx sends the real 301); not in the sitemap
   Sparkwise free pages (05/12/2026, docs/sparkwise-free-pages-plan-2026-12-05.md): meta `offer: open` [+ `exam: <key>`]
                              gives price-free chrome and a lint that stops the build on "pay once" wording, "official" or dashes;
@@ -89,6 +93,7 @@ import sys
 import urllib.parse
 
 import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
+import route_checker   # tools/route_checker.py, the route checker
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAM_APPS = os.environ.get("EXAM_APPS", os.path.expanduser("~/Code/exam-apps"))
@@ -193,7 +198,7 @@ SCRIPT_TAG = re.compile(r"<script\b[^>]*>", re.I)
 # A tool page may load one small script of our own, from this site, on that page only (coordinator's guess of 26/12/2026 inside the
 # owner's order of that day for shareable tools; docs/seo-strategy.md, "Hard rules"): page path -> file in tools/, served as assets/<file>.
 # The page must work without it, and the script sends and stores nothing: script_guard() refuses the words in TOOL_JS_BANNED.
-TOOL_JS = {"sparkwise": {am2_fault.PATH: "am2-fault.js"}}
+TOOL_JS = {"sparkwise": {am2_fault.PATH: "am2-fault.js", route_checker.PATH: "route-checker.js"}}
 TOOL_JS_BANNED = re.compile(r"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\b|eval|Function\(|innerHTML|insertAdjacentHTML|cookie\s*=|"
                             r"\.cookie|localStorage|sessionStorage|indexedDB|caches|serviceWorker|\.src\b|createElement\('(?:script|img|iframe|link)'")
 
@@ -2305,6 +2310,12 @@ def page(app, cfg, path, meta, body, crumbs=None):
         if meta.get("chrome") == "am2":   # Sparkwise AM2, another company's app (am2_chrome)
             cfg = dict(cfg, **am2_chrome(cfg))
         meta = dict(meta, description=am2_expand(meta.get("description", "")).replace("{{am2fault:cases}}", str(len(am2_fault.CASES))))
+    if app == "sparkwise" and "<!--route:form-->" in body:   # /which-electrician-route/ (26/12/2026): questions, answers and sources from one file
+        route_checker.check(say=lambda *a: None)   # stops the build on a dead end or a contradiction
+        for k, v in (("<!--route:form-->", route_checker.render_form()), ("<!--route:tables-->", route_checker.render_tables()),
+                     ("<!--route:cards-->", route_checker.render_cards()), ("{{route:sources}}", route_checker.sources_block()),
+                     ("{{route:read}}", route_checker.READ)):
+            body = body.replace(k, v)
     body = expand(app, cfg, path, body, meta)
     body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack")))
     hero = ""
@@ -2392,7 +2403,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     top = ""
     if hero:
         top = f'<div class="hero">{hero}</div>'
-    elif promote:
+    elif promote and meta.get("quiet") != "yes":
         pitch = fill_counts(meta.get("pitch") or cfg["pitch"], cfg.get("bundle"))
         if live and cfg.get("web_url"):   # Sparkwise: both routes, the browser first (owner decision 14/12/2026)
             top = (f'<div class="pitch"><p>{pitch}</p><span class="get">'
@@ -2407,9 +2418,11 @@ def page(app, cfg, path, meta, body, crumbs=None):
     page_css = ""   # one page's own stylesheet, next to site.css (which stays as it is for all the others)
     if app == "sparkwise" and path == am2_fault.PATH:
         page_css = f'<link rel="stylesheet" href="{pre}assets/am2-fault.css?v={hashlib.sha1(am2_fault.css().encode()).hexdigest()[:8]}">\n'
+    if app == "sparkwise" and path == route_checker.PATH:
+        page_css = f'<link rel="stylesheet" href="{pre}assets/route-checker.css?v={hashlib.sha1(route_checker.css().encode()).hexdigest()[:8]}">\n'
     page_css += tool_js_tag(app, path, pre)
     sticky = ""
-    if promote and live and cfg.get("promote"):   # (Sparkwise AM2's page has its own bar, am2_chrome)
+    if promote and live and cfg.get("promote") and meta.get("quiet") != "yes":   # (Sparkwise AM2's page has its own bar, am2_chrome)
         sticky = (f'<div class="sticky" role="complementary" aria-label="Get {E(cfg["name"])}"><div class="wrap">'
                   f'<img src="{pre}favicon.svg" width="36" height="36" alt="">'
                   f'<span class="s-txt"><strong>{E(cfg["name"])}</strong><small>{meta.get("sticky") or cfg["sticky_sub"]}</small></span>'
@@ -4417,6 +4430,7 @@ def build(app):
     if app == "sparkwise":
         sw_sheets(out)
         open(os.path.join(out, "assets", "am2-fault.css"), "w").write(am2_fault.css())
+        open(os.path.join(out, "assets", "route-checker.css"), "w").write(route_checker.css())
         for js in TOOL_JS[app].values():
             shutil.copy(os.path.join(ROOT, "tools", js), os.path.join(out, "assets", js))
         shutil.copytree(os.path.join(src, "am2"), os.path.join(out, "assets", "am2"), dirs_exist_ok=True)   # /am2-practical/ pictures
