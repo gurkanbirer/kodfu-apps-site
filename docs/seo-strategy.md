@@ -250,7 +250,11 @@ two points of that day stay: sparkwiseapp.co.uk is the storefront, and the desig
    but after the result; the sticky bar steps aside while somebody plays.
 5. **The notice is short and stands after the tool or the answer** (`<!--notice-->`); the full affiliation list is at the foot of
    every page, the sources are a fold.
-6. **Strengthening a page means a better first screen, a clearer answer or a better tool, not more paragraphs.** Whoever adds a
+6. **What somebody needs before they book or pay never stands in a fold only** (coordinator 26/12/2026, from the route tool): who may
+   not sit it, what must come first, which nation, what is not accepted, "ask first", no refund. One visible line with meta `before:`
+   (HTML; the build puts it before the notice), the detail may stay folded. `python3 tools/page_words.py folded <page>/` lists what is in folds only: read it for
+   every page before its release.
+7. **Strengthening a page means a better first screen, a clearer answer or a better tool, not more paragraphs.** Whoever adds a
    sentence takes one out. A run that makes a page longer than it was has done the job wrong.
 
 The owner saw the first two pages and approved the style for all Sparkwise pages (26/12/2026: "böyle güzel, diğer sayfaları da aynı

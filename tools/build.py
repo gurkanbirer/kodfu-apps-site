@@ -1706,6 +1706,7 @@ SW_AM2_CSS = (
 SW_SHORT_CSS = (
     ".short h1{margin:0 0 6px}.short .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 10px}.short h2{margin:28px 0 6px}\n"
     ".short .notice{margin:16px 0}\n"
+    ".before{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0;line-height:1.55}\n"
     ".fold .mm-head h2{display:none}.short .answer{margin:10px 0}\n"
     ".prices td:first-child{width:38%;font-size:1.0625rem}\n"
     ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
@@ -2518,6 +2519,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
         meta = dict(meta, description=am2_expand(meta.get("description", "")).replace("{{am2fault:cases}}", str(len(am2_fault.CASES))))
     if meta.get("layout") and "open" in meta:
         body = sw_short_src(body, meta, path)
+    if meta.get("before"):   # what somebody must know before they book or pay never stands in a fold only (coordinator 26/12/2026)
+        if not meta.get("layout") or "<!--notice" not in body:
+            raise SystemExit(f"sparkwise/{path}: `before:` needs a page with `layout:` and a notice")
+        body = body.replace("<!--notice", f'<p class="before">{meta["before"]}</p>\n<!--notice', 1)
     body = expand(app, cfg, path, body, meta)
     body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack"), bool(meta.get("layout"))))
     hero = ""
