@@ -269,6 +269,11 @@ first go; the lead is cut to one sentence by hand. A mock on such a page takes `
 `/am2-fault-finding/` and `/which-electrician-route/` (tools with a script) and `/ewa-entry-test/` (a mock and a search winner). `python3 tools/page_words.py`
 lists every page with its visible and total words, longest first. A page without `layout:` keeps the old template until its turn.
 
+**A link to a fold opens it (26/12/2026).** Write the id on the fold, `<details class="fold" id="x">`; the build moves it into the fold's
+content (`fold_targets()`), because Chromium and Safari 26 open a closed fold by themselves when the target stands inside it, with scripts off too.
+An older Safari gets it from `unfold()` in the counter script (with scripts off it stays at the top of the page); a fold opened by a link is not counted as a press.
+**The number of exams** is `{{count:exams}}` everywhere, menu, titles and descriptions included: it changes with the bundle, never by hand.
+
 **Rollout in batches of about ten similar pages**, each compared, released and logged by itself (docs/seo-log.md) before the next:
 the guides and topic pages, the mocks (`steps=1`), the 31 practice pages (one template), the course and exam pages, then FAQ, about,
 privacy and terms (their legal content stays readable). `python3 tools/page_words.py` shows what is left (no "short" beside it).

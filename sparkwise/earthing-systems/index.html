@@ -25,8 +25,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=e651cc46">
-<script defer src="../assets/v.js?v=cb3e4dbf" data-host="sparkwiseapp.co.uk" data-web="app.sparkwiseapp.co.uk"></script>
+<link rel="stylesheet" href="../assets/site.css?v=ed6a65e9">
+<script defer src="../assets/v.js?v=a3d3a03c" data-host="sparkwiseapp.co.uk" data-web="app.sparkwiseapp.co.uk"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which earthing system is most common in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "For new and many existing domestic supplies it is TN-C-S, usually in its PME form. TN-S is common on older underground supplies, and TT is typical for overhead rural supplies or where a PME earth is not allowed. Always confirm on site and with the distributor."}}, {"@type": "Question", "name": "What is the difference between PME and PNB?", "acceptedAnswer": {"@type": "Answer", "text": "Both are forms of TN-C-S. In PME the distributor earths the combined neutral and protective conductor at several points along the network. In PNB, recognised by Amendment 4, there is a single connection point for a small number of consumers, with the PEN conductor earthed by an electrode close to their supply terminals. The A4 certificates and reports record them as separate options. Full comparison: PME vs PNB ."}}, {"@type": "Question", "name": "Why do TT systems need RCDs?", "acceptedAnswer": {"@type": "Answer", "text": "The earth fault path in a TT system goes through the ground, so its impedance is high and the fault current is usually too low for a fuse or circuit-breaker to disconnect quickly enough. An RCD detects a small residual current, typically 30 mA or 100 mA, and disconnects even when the fault current is low."}}, {"@type": "Question", "name": "What is Ze, and are 0.8, 0.35 and 21 ohms the limits?", "acceptedAnswer": {"@type": "Answer", "text": "Ze is the external earth fault loop impedance: the part of the loop outside the installation. 0.8 Ω (TN-S), 0.35 Ω (TN-C-S) and 21 Ω (TT) are typical figures the IET quotes for what distributors declare. They are not test limits. Measure Ze on site, and use the declared or measured value in your design."}}, {"@type": "Question", "name": "Do I need to draw earthing systems in the 18th Edition exam?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 2382-26 exam is on-screen multiple choice, so you will not draw anything. You do need to recognise each system from a description or diagram and know where it is covered in BS 7671, which is why tabbing Part 3 helps."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sparkwise", "item": "https://sparkwiseapp.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Earthing systems explained: TN-S, TN-C-S and TT", "item": "https://sparkwiseapp.co.uk/earthing-systems/"}]}</script>
 </head>
@@ -71,7 +71,7 @@
 <aside class="appcta" aria-label="Sparkwise app"><img src="../favicon.svg" width="44" height="44" alt=""><div><p><strong>Practise earthing questions in Sparkwise</strong></p><p>51 questions on protective devices, earthing and bonding and 51 on general characteristics, each pointing to where to look in BS 7671. Check Z<sub>s</sub> answers with the free maximum Z<sub>s</sub> calculator, with the working shown.</p><p><span class="get"><a class="btn web" href="https://app.sparkwiseapp.co.uk/?utm_source=sparkwiseapp.co.uk&amp;utm_medium=site&amp;utm_campaign=earthing-systems--inline-earthing&amp;utm_content=inline-earthing&amp;exam=bs7671" rel="nofollow noopener">Start in your browser</a> <a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dearthing-systems--inline-earthing%26utm_content%3Dinline-earthing" rel="nofollow noopener">Get it on Google Play</a></span></p><p class="sub">Free to try · 18th Edition + ECS HS&amp;E: £12.99 for 1 year, it does not renew · The browser version needs no download: use it on an iPhone, iPad or computer.</p></div></aside>
 
 <div class="folds">
-<details class="fold" id="letters"><summary><h2>What the letters mean</h2></summary>
+<details class="fold"><summary><h2>What the letters mean</h2></summary><div class="at" id="letters"></div>
 <p>BS 7671 describes earthing systems with a short code. Each letter answers a question about the system, and the diagrams that go with them are in Part 3 of the book (Chapter 31, Regulation 312.2 and its figures). Learn the logic and you do not need to memorise five separate diagrams.</p>
 <div class="table-wrap">
 <table>
@@ -89,12 +89,12 @@
 <p>So TN-C-S reads as: source earthed (T), installation earthed back to the source through the network (N), with neutral and protective functions combined in part of the system (C) and separate in the rest (S).</p>
 </details>
 
-<details class="fold" id="tn-s"><summary><h2>TN-S: separate earth from the supply</h2></summary>
+<details class="fold"><summary><h2>TN-S: separate earth from the supply</h2></summary><div class="at" id="tn-s"></div>
 <p>In a TN-S system the network provides a separate protective conductor from the transformer to the installation. In older UK underground supplies this is usually the metal sheath or armour of the supply cable, with the consumer's main earthing terminal clamped to it at the cut-out. Inside the installation the neutral and protective conductors stay separate, as they must in every system.</p>
 <p>The fault path for an earth fault runs back along that metallic return to the source, so fault currents are usually high enough for overcurrent devices to disconnect in time, provided Zs is within the limits for the device. The weakness is age: a corroded or damaged sheath can raise Ze, which is why measuring Ze at the origin matters on every inspection.</p>
 </details>
 
-<details class="fold" id="tn-c-s"><summary><h2>TN-C-S: PME and the new PNB form</h2></summary>
+<details class="fold"><summary><h2>TN-C-S: PME and the new PNB form</h2></summary><div class="at" id="tn-c-s"></div>
 <p>TN-C-S is the most common arrangement for new UK supplies. The supply cable has a combined neutral and protective conductor (PEN, often called CNE in the supply industry). At the cut-out the consumer's earthing terminal is connected to that PEN conductor, and from there on the installation is TN-S: separate neutral and protective conductors.</p>
 <h3>Protective multiple earthing (PME)</h3>
 <p>The usual form of TN-C-S in the UK is PME. The distributor earths the PEN conductor at several points along the network, not just at the transformer, so that a break in the PEN conductor is less likely to leave installations without an effective earth. The Electricity Safety, Quality and Continuity Regulations 2002 control this: regulation 8(4) says a consumer must not combine neutral and protective functions in one conductor inside their own installation, and regulation 9 sets the distributor's duties for PME, including not connecting the combined conductor to the metalwork of a caravan or boat.</p>
@@ -103,12 +103,12 @@
 <p>Amendment 4 (2026) recognises PNB for the first time as a form of TN-C-S, with its own figure (Figure 3.9B) and notes under Regulation 312.2.1.1. In PNB there is a single point where consumers' installations connect to the source, and the PEN conductor is earthed through an electrode close to the consumers' supply terminals. It is used where only a few consumers share a supply. The A4 model forms list TN-C-S (PME) and TN-C-S (PNB) as separate choices, so you now have to find out which one you have. More in our <a href="../amendment-4/#pnb">Amendment 4 summary</a>, and the full comparison in <a href="../pme-vs-pnb/">PME vs PNB explained</a>.</p>
 </details>
 
-<details class="fold" id="tt"><summary><h2>TT: the installation's own earth electrode</h2></summary>
+<details class="fold"><summary><h2>TT: the installation's own earth electrode</h2></summary><div class="at" id="tt"></div>
 <p>In a TT system the network provides no earth for the consumer. The installation's exposed-conductive-parts are connected to its own earth electrode, typically one or more earth rods, and the fault path returns to the source through the general mass of Earth. TT is common with overhead rural supplies and is also used where a PME earth must not be used, for example for some outbuildings or outdoor equipment.</p>
 <p>Because the earth path goes through the ground, its impedance is far higher than in a TN system, so the fault current is usually too small for a fuse or circuit-breaker to disconnect within the required time. In practice TT installations rely on RCDs for fault protection, and BS 7671 gives a shorter maximum disconnection time for TT final circuits than for TN ones (see Table 41.1).</p>
 </details>
 
-<details class="fold" id="example"><summary><h2>Worked example: a TT installation</h2></summary>
+<details class="fold"><summary><h2>Worked example: a TT installation</h2></summary><div class="at" id="example"></div>
 <p>For TT systems protected by an RCD, BS 7671 requires the earth electrode resistance and the residual operating current to keep touch voltage to 50 V or less. In its simplest form the check is:</p>
 <p><strong>R<sub>A</sub> × I<sub>Δn</sub> ≤ 50 V</strong></p>
 <p>where R<sub>A</sub> is the sum of the resistances of the earth electrode and the protective conductors connecting it to the exposed-conductive-parts, and I<sub>Δn</sub> is the rated residual operating current of the RCD. Look up the exact regulation in Chapter 41 of your copy (Regulation 411.5.3).</p>
@@ -127,7 +127,7 @@
 <p>The theoretical maximum looks generous, but ground conditions change with frost and drought. BS 7671 and IET guidance caution that an electrode resistance above about 200 Ω may not be stable over time, so aim well below that. Check the note under Table 41.5 in your copy. If the upstream device were a 100 mA RCD at the origin, the same 140 Ω would give 14 V, which still passes, but final circuits will usually also need 30 mA RCDs for additional protection. See our <a href="../rcd-protection/">RCD protection guide</a> for where 30 mA is required and which RCD type to choose.</p>
 </details>
 
-<details class="fold" id="exam"><summary><h2>Exam tips for 2382-26</h2></summary>
+<details class="fold"><summary><h2>Exam tips for 2382-26</h2></summary><div class="at" id="exam"></div>
 <ul>
 <li>Earthing systems sit in Part 3 (general characteristics). Tab Regulation 312.2 and its figures, including the new Figure 3.9B for PNB.</li>
 <li>Questions often hide the system type in the wording: "the installation has its own earth electrode" means TT; "the supply has a combined neutral and protective conductor" means TN-C-S.</li>
@@ -140,7 +140,7 @@
 </div>
 </details>
 
-<details class="fold" id="faq"><summary><h2>FAQ</h2></summary>
+<details class="fold"><summary><h2>FAQ</h2></summary><div class="at" id="faq"></div>
 <h3 class="faq-q" id="faq-common">Which earthing system is most common in the UK?</h3>
 <div class="faq-a"><p>For new and many existing domestic supplies it is TN-C-S, usually in its PME form. TN-S is common on older underground supplies, and TT is typical for overhead rural supplies or where a PME earth is not allowed. Always confirm on site and with the distributor.</p></div>
 
@@ -157,7 +157,7 @@
 <div class="faq-a"><p>No. The 2382-26 exam is on-screen multiple choice, so you will not draw anything. You do need to recognise each system from a description or diagram and know where it is covered in BS 7671, which is why tabbing Part 3 helps.</p></div>
 </details>
 
-<details class="fold" id="sources"><summary><h2>Official sources</h2></summary>
+<details class="fold"><summary><h2>Official sources</h2></summary><div class="at" id="sources"></div>
 <p class="muted">Check these public pages before you book, apply or claim.</p>
 <ul class="plain">
 <li><a href="https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/" rel="noopener">BS 7671 18th Edition wiring regulations</a> <span class="muted">(IET)</span></li>

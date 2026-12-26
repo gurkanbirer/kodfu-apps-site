@@ -6,6 +6,18 @@
    Events and properties: docs/deployment.md "Site tracking" and ~/Code/vantage/docs/events.md "Sites". */
 (function () {
   var s = document.currentScript, n = navigator, w = window;
+
+  // A link to a closed fold opens it (26/12/2026). Chromium and Safari 26 do that by themselves; an older Safari neither
+  // opens it nor goes there, so these lines do both, on every host. A fold opened by a link is not a press: not counted.
+  var linked;
+  function unfold() {
+    var t = document.getElementById(location.hash.slice(1)), d = t && t.closest('details.fold');
+    linked = d;
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+  }
+  addEventListener('hashchange', unfold);
+  unfold();
+
   if (!s || location.hostname !== s.getAttribute('data-host')) return;
   warm(s.getAttribute('data-web'));
   if (n.globalPrivacyControl || n.doNotTrack === '1' || w.doNotTrack === '1') return;
@@ -136,6 +148,7 @@
   document.addEventListener('toggle', function (ev) {
     var d = ev.target;
     if (!d || d.tagName !== 'DETAILS' || !d.open) return;
+    if (d === linked) { linked = null; return; }
     if (d.closest('li.q')) { once('question_reveal', d.closest('li.q')); return; }
     if (opened.indexOf(d) >= 0) return; // a details block counts once per page view
     opened.push(d);

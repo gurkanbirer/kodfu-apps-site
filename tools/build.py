@@ -452,7 +452,7 @@ SITES = {
         band="--band:#111827;--band2:#18233A;--on-band:#FFFFFF;--band-muted:#C9D1DE;--band-chip:rgba(255,255,255,.09);--band-hl:#FFC21A;--band-line:rgba(255,255,255,.12);--play:#FFC21A;--on-play:#111827",
         band_edge="1px solid #262D3A",
         nav=[("home", "Home", ""), ("exam", "18th Edition", "18th-edition-exam/"), ("ecs", "ECS HS&E", "ecs-hse-assessment/"),
-             ("exams", "All 12 exams", "exams/"), ("practice", "Practice", "practice/"), ("guide", "Free guide", "electrician-exams-guide/"),
+             ("exams", "All {{count:exams}} exams", "exams/"), ("practice", "Practice", "practice/"), ("guide", "Free guide", "electrician-exams-guide/"),
              ("a4", "Amendment 4", "amendment-4/"), ("faq", "FAQ", "faq/")],
         pitch="Practise for the 18th Edition and the ECS HS&amp;E on your phone or computer: {{count:bs7671+ecs-hse}} original questions, timed mock exams and worked calculations.",
         # Price wording (owner decision 05/12/2026, live on Google Play with 1.3.0): one year of access for one payment, it
@@ -484,7 +484,7 @@ SITES = {
             "07-a4": ("What changed in A4:2026", "The Sparkwise Amendment 4 hub listing new and changed regulations to read"),
             "08-results": ("Pay once. Both exams.", "Sparkwise practice test results for the ECS HS&E, by topic (sample data)"),
             # Sparkwise 1.2.0 emulator screens (28/11/2026), 480x1067
-            "11-exam-switch": ("12 exams in one app", "The Sparkwise exam switcher: ECS HS&E, 18th Edition, PAT 2377, EV 2921-34, 2391-52, 2391-50, 2391-51, ECS ESU, AM2 knowledge, EWA entry test, Solar PV 2922 and Battery 2923", (480, 1067)),
+            "11-exam-switch": ("{{count:exams}} exams in one app", "The Sparkwise exam switcher: ECS HS&E, 18th Edition, PAT 2377, EV 2921-34, 2391-52, 2391-50, 2391-51, ECS ESU, AM2 knowledge, EWA entry test, Solar PV 2922 and Battery 2923", (480, 1067)),
             "20-pat-home": ("PAT 2377 home", "Sparkwise home screen for PAT 2377 with today's practice, Quick 10 and a 105-minute mock test", (480, 1067)),
             "21-pat-mock": ("PAT mock: 50 questions, 1 h 45", "A Sparkwise PAT 2377 mock test: question 1 of 50, open book, with the timer at 1:44:56", (480, 1067)),
             "22-pat-explain": ("Every answer explained", "An answered PAT 2377 question on equipment types with the explanation and its source", (480, 1067)),
@@ -1714,6 +1714,7 @@ SW_SHORT_CSS = (
     ".before{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0;line-height:1.55}\n"
     ".fold .mm-head h2{display:none}.short .answer{margin:10px 0}\n"
     ".prices td:first-child{width:38%;font-size:1.0625rem}\n"
+    ".at{scroll-margin-top:96px}\n"
     ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
     ".fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}\n"
     ".fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}\n"
@@ -1811,9 +1812,9 @@ def sw_short_src(body, meta, path):
             raise SystemExit(f"sparkwise/{where}: `open:` names a section that is not there: {x} (there are: {', '.join(secs)})")
     shown = [f"{secs[x][0]}\n{secs[x][1]}" for x in opened]
     folds = [f'<details class="fold" id="{k}"><summary><h2>{strip_h2(h)}</h2></summary>\n{t}\n</details>' for k, (h, t) in secs.items() if k not in opened]
-    for m in mocks[1:]:
+    for m in reversed(mocks[1:]):   # a second mock is a tool too: first in the row of folds
         title = re.search(r'title="([^"{]+)"', m)
-        folds.append(f'<details class="fold"><summary><h2>{E(title.group(1) if title else "More free practice questions")}</h2></summary>\n{short_mock(m)}\n</details>')
+        folds.insert(0, f'<details class="fold"><summary><h2>{E(title.group(1) if title else "More free practice questions")}</h2></summary>\n{short_mock(m)}\n</details>')
     out = [head.strip()]
     if mocks and meta["layout"] == "tool":
         out.append(short_mock(mocks[0]))
@@ -1833,6 +1834,17 @@ def sw_short_src(body, meta, path):
     if folds or src:
         out.append('<div class="folds">\n' + "\n\n".join(folds + src) + "\n</div>")
     return "\n\n".join(x for x in out + foot if x) + "\n"
+
+
+FOLD_ID = re.compile(r'<details class="(fold[^"]*)" id="([\w-]+)">(<summary>.*?</summary>)', re.S)
+FOLD_AT = re.compile(r'<details class="(fold[^"]*)">(<summary>.*?</summary>)<div class="at" id="([\w-]+)"></div>', re.S)
+
+
+def fold_targets(body):
+    """A link to a fold opens it (coordinator 26/12/2026). A page is written with the id on the fold; here it moves to an empty element at the
+    start of the fold's content, because a browser opens a closed <details> by itself when the target of the link stands inside it (Chromium
+    and Safari 26, scripts on or off, tested 26/12/2026); `.at` keeps the label in sight. Older Safari: tools/vantage-site.js, unfold()."""
+    return FOLD_ID.sub(r'<details class="\1">\3<div class="at" id="\2"></div>', body)
 
 
 def short_mock(tag):
@@ -2335,6 +2347,7 @@ def shot_img(cfg, name, eager=False):
     if name in cfg.get("retired_shots", ()):
         return ""
     cap, alt, *size = cfg["screens"][name]
+    cap = fill_counts(cap, cfg.get("bundle"))
     w, h = size[0] if size else (SHOT_W, SHOT_H)   # emulator shots (1.2.0) are 480x1067
     lazy = "" if eager else ' loading="lazy"'
     return (f'<img class="shot" src="~/assets/screens/{name}.webp" width="{w}" height="{h}"'
@@ -2601,6 +2614,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
                     "isPartOf": {"@id": home_url + "#site"}})
     if meta.get("chrome") == "am2":
         lds.append(am2_ld(url, desc))
+    if app == "sparkwise":
+        body = fold_targets(body)
     faqs = faq_items(body)
     if faqs:
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs})
@@ -2611,7 +2626,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
     ld = "\n".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in lds)
     cur = ' aria-current="page"'
     nav = "".join(
-        f'<li><a href="{relink_href(href, path)}"{cur if key == nav_key else ""}>{E(label)}</a></li>'
+        f'<li><a href="{relink_href(href, path)}"{cur if key == nav_key else ""}>{E(fill_counts(label, cfg.get("bundle")))}</a></li>'
         for key, label, href in cfg["nav"])
     notice = f'<p class="notice">{cfg["notice"]}</p>\n'
     if app == "sparkwise":   # conversion design (owner 14/12/2026): see sw_layout()
@@ -4545,7 +4560,7 @@ def content_key(doc):
     parts = []
     for pat in (r"<title>(.*?)</title>", r'<meta name="description" content="([^"]*)"', r"<main\b[^>]*>(.*?)</main>"):
         m = re.search(pat, doc, re.S)
-        parts.append(m.group(1) if m else "")
+        parts.append(FOLD_AT.sub(r'<details class="\1" id="\3">\2', m.group(1)) if m else "")   # where a fold's id stands is no change of content
     return hashlib.sha1("\x00".join(parts).encode()).hexdigest()[:16]
 
 
