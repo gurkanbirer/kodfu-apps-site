@@ -1798,7 +1798,7 @@ def sw_short_src(body, meta, path):
     """A long fragment as a short page (meta `layout:` with `open:`, owner 26/12/2026), before its placeholders are filled. The sections named in
     `open:` (h2 ids, in this order; may be empty) stay visible; every other h2 section becomes a closed fold with its own heading, id and words, so nothing a
     search finds is lost. The first button row, the price line, the contents box, the closing card and the offers in the text go: one
-    offer (the first <!--appcta) stands after the open sections, a page with a mock has its offer in the mock. The first mock is shown one
+    offer (the first <!--appcta) stands after the open sections, a page with a mock or with sample questions has its offer after the last question. The first mock is shown one
     question at a time (tool: under the h1; info: after the open sections), a second one becomes a fold."""
     where = path or "home"
     body = re.sub(r'<div class="toc">.*?</div>\n?', "", body, flags=re.S).replace("<!--cta-->", "")
@@ -1826,7 +1826,7 @@ def sw_short_src(body, meta, path):
     heads = [n for n in top_nodes(body) if n[0] == "h2"]
     head = body[:heads[0][2]] if heads else body
     if "<!--hero-->" not in head:   # the home page keeps its two buttons
-        pdf = re.findall(r'<a class="btn[^"]*" href="[^"]*\.pdf">.*?</a>', head)   # a printable sheet keeps its PDF button
+        pdf = re.findall(r'<a class="btn[^"]*" href="[^"]*\.pdf(?:\?[^"]*)?">.*?</a>', head)   # a printable sheet keeps its PDF button
         head = re.sub(r'<p class="actions">.*?</p>\n?', f'<p class="actions">{" ".join(pdf)}</p>\n' if pdf else "", head, flags=re.S)
         head = re.sub(r'<p class="facts">.*?</p>\n?', "", head, flags=re.S)
     limits = re.findall(r'<p class="muted">.*?</p>', head, re.S)   # "our own explanation, check your own copy": stands with the notice
@@ -1866,7 +1866,7 @@ def sw_short_src(body, meta, path):
             out += note
     if mocks and meta["layout"] == "info":
         out.append(short_mock(mocks[0]))
-    if offers and not mocks:
+    if offers and not mocks and not tried:   # a mock and the sample questions end with the offer
         out.append(offers[0])
     if papers + folds + src:
         out.append('<div class="folds">\n' + "\n\n".join(papers + folds + src) + "\n</div>")
