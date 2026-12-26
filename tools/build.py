@@ -346,10 +346,76 @@ def sw_page_exam(path, meta):
     return SW_NAV_EXAM.get(meta.get("nav", ""))
 
 
+# Sparkwise in the App Store (on sale since 26/12/2026, 14:21 UTC). What the public iPhone version has, in one place: it is behind the
+# browser and Google Play versions, so the site never promises more than this. After every iPhone release: new version, exam ids and
+# question count here (and `one_year=True` once it sells years), build, read /faq/#iphone, deploy (docs/deployment.md, "App Store").
+# pt = the provider token of App Store Connect, App Analytics, Campaigns: without it Apple shows no campaign, the ct= tag is there already.
+SW_IOS = dict(app_id="6830720033", version="1.2.1", released="26/12/2026", questions=3303, one_year=False, pt="",
+              exams={"bs7671", "ecs-hse", "cg2377", "cg2921", "cg2391", "cg2391-50", "cg2391-51", "ecs-esu", "am2", "ewa", "cg2922", "cg2923"})
+SW_IOS_URL = f"https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id{SW_IOS['app_id']}"
+
+
+def ios_link(cfg, path, pos):
+    """The one place App Store links are made, tagged like the Play referrer: ct = <page>--<position>, at most 40 characters (Apple's limit)."""
+    camp = campaign_slug(path)[:40 - len(pos) - 2].strip("-")
+    q = {**({"pt": SW_IOS["pt"]} if SW_IOS["pt"] else {}), "ct": f"{camp}--{pos}", "mt": "8"}
+    return SW_IOS_URL + "?" + urllib.parse.urlencode(q)
+
+
+def sw_ios_exams():
+    """'the same 12 exams' or '12 of the 14 exams': the exams of the iPhone app against the app's own content today."""
+    now = {e for e in sw_exam_ids()}
+    unknown = SW_IOS["exams"] - now
+    if unknown:
+        raise SystemExit(f"sparkwise: SW_IOS names exams the app does not have: {sorted(unknown)}")
+    return f"the same {len(now)} exams" if SW_IOS["exams"] == now else f"{len(SW_IOS['exams'])} of the {len(now)} exams"
+
+
+def sw_ios_line(exam=None):
+    """The line under the buttons. A page about an exam that the iPhone app does not have says so."""
+    if exam and exam not in SW_IOS["exams"]:
+        return "The browser version needs no download. This exam is not in the iPhone app yet: on an iPhone, use the browser version."
+    return f"The browser version has every question, with no download. The iPhone app has fewer, for {sw_ios_exams()}."
+
+
+def sw_app_banner(app, path, meta, body):
+    """Apple's Smart App Banner (Safari on an iPhone shows it above the page). Only on pages about the app or about no single exam, without
+    questions, a tool or a sheet: everywhere else it would push the first question and the browser button down (26/12/2026)."""
+    if app != "sparkwise" or path == "404.html" or meta.get("chrome") == "am2" or meta.get("quiet") == "yes" or meta.get("layout") == "tool" \
+            or meta.get("robots") or path.startswith("practice/") or sw_page_exam(path, meta) or re.search(r'<form|class="q"|qa-print', body):
+        return ""
+    return f'<meta name="apple-itunes-app" content="app-id={SW_IOS["app_id"]}">\n'
+
+
+_IOS_PAIR = re.compile(r'(<a class="btn web" href="([^"]*)"[^>]*>[^<]*</a>\s*)<a class="btn play" href="(https://play\.google\.com/[^"]*)"([^>]*)>([^<]*)</a>')
+
+
+def sw_app_store(doc, cfg, path):
+    """The App Store button beside every Google Play button (coordinator 26/12/2026), on the finished page. The browser button before the pair
+    names the exam (`exam=`): no App Store button for an exam that the iPhone app does not have. On a phone the two stores share one row,
+    so the page grows by nothing; on an iPhone the App Store comes first, and takes the place of Google Play in the bottom bar (SW_IOS_CSS)."""
+    def add(m):
+        web, href, play_href, rest, label = m.groups()
+        exam = urllib.parse.parse_qs(urllib.parse.urlsplit(href.replace("&amp;", "&")).query).get("exam", [""])[0]
+        if exam and exam not in SW_IOS["exams"]:
+            return m.group(0)
+        ref = urllib.parse.parse_qs(urllib.parse.urlsplit(play_href.replace("&amp;", "&")).query)["referrer"][0]
+        pos = urllib.parse.parse_qs(ref)["utm_content"][0]
+        if not label.endswith("Google Play"):
+            raise SystemExit(f"sparkwise/{path}: a Google Play button with another label: {label!r}")
+        return (f'{web}<a class="btn play" href="{play_href}"{rest}>Google Play</a> '
+                f'<a class="btn apple" href="{E(ios_link(cfg, path, pos))}" rel="nofollow noopener">App Store</a>')
+    out, n = _IOS_PAIR.subn(add, doc)
+    plays = doc.count('<a class="btn play"')
+    if n != plays:
+        raise SystemExit(f"sparkwise/{path}: {plays} Google Play buttons, but {n} with a browser button before them")
+    return out
+
+
 # Two routes on Sparkwise (owner decision 14/12/2026: "the site must sell through the web too"): wherever a page offers the
 # Google Play app it offers the browser version first, because the browser works for every visitor (iPhone, iPad, computer,
-# Android) and Play only for Android. No script changes the page (the CSP allows none, beyond Sparkwise's counter), so the order
-# cannot change per device.
+# Android), has every exam and question, and each store only serves its own phones. No script changes the page (the CSP allows none,
+# beyond Sparkwise's counter); the order of the two stores changes on an iPhone with CSS alone (SW_IOS_CSS).
 WEB_BTN = "Start in your browser"
 _PLAY_TEXT_GENERIC = {"get it on google play", "get sparkwise on google play"}
 
@@ -376,7 +442,7 @@ def sw_two_routes(body):
             return play
         web = f"~web:{pos}{'@' + exam if exam else ''}"
         if strip_tags(label).strip().lower() in _PLAY_TEXT_GENERIC:
-            return f'<a href="{web}">{WEB_BTN}</a> or <a href="~play:{pos}">get it on Google Play</a>'
+            return f'<a href="{web}">{WEB_BTN}</a> or <a href="~play:{pos}">get it on Google Play</a>' + ("" if exam and exam not in SW_IOS["exams"] else f' or <a href="~ios:{pos}">the App Store</a>')
         return f'{play} (or <a href="{web}">in your browser</a>)'
     return re.sub(r'<a href="~play:([\w-]+)(?:@([\w-]+))?"(?: rel="[^"]*")?>(.*?)</a>', txt, body, flags=re.S)
 
@@ -461,10 +527,10 @@ SITES = {
         appcta_sub="Free to try · 18th Edition + ECS HS&amp;E: £12.99 for 1 year, it does not renew",
         pro_line="The 18th Edition + ECS HS&amp;E unlock is £12.99 for 1 year of access: every question, every mock exam and every worked solution for both exams. One payment; it does not renew. Same price in your browser.",
         paid_name="a year of access",
-        # The browser version (on sale since 13/12/2026; one of the two equal routes since 14/12/2026, sw_two_routes()). Not on
-        # the App Store yet: never claim it. ios_line sits under the button pair, so it explains the browser button, no link.
+        # The browser version (on sale since 13/12/2026; first of the routes since 14/12/2026, sw_two_routes()). The line under the
+        # buttons (<!--ios-->) is made by sw_ios_line() from SW_IOS.
         web_url="https://app.sparkwiseapp.co.uk/",
-        ios_line="The browser version needs no download: use it on an iPhone, iPad or computer.",
+        ios_line=sw_ios_line,
         footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
         # "For training centres" (link earning, owner 22/12/2026): the page made for other sites to link to, quiet, on every page.
         footer_links='<a href="~/about/">About Sparkwise</a> · <a href="~/for-training-centres/">For training centres</a> · <a href="~/am2-practical/">AM2 practical in 3D</a> · ',
@@ -725,7 +791,7 @@ SW_TERMS = "One payment. Access for 12 months from the day you buy. It does not 
 # Owner decision 14/12/2026 (two routes): the browser shop sells the same products at the same prices (its deploy refuses a
 # price that differs from ~/Code/sparkwise/config/sparkwise.json; sw_price_guard() checks the site against both), and a
 # purchase unlocks only the version it was made in (terms of sale, section 7).
-SW_WHERE = "Same price in your browser and on Google Play; a purchase unlocks the version you buy it in."
+SW_WHERE = 'Same price in your browser, on Google Play and in the App Store; a purchase unlocks the version you buy it in. <a href="~/faq/#iphone">What is different on an iPhone?</a>'
 SITES["sparkwise"]["cta"] = SITES["sparkwise"]["cta"].replace("{{sw:where}}", SW_WHERE)
 ALL_EXAMS_PRICE = "£24.99"
 C_G = "https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/"
@@ -1032,7 +1098,7 @@ PRICE_SHOTS = {"08-results", "24-pat-paywall", "33-am2-paywall", "43-ewa-paywall
 # Since 1.3.0 (05/12/2026) these images show wording the app no longer uses ("Pay once", "Lifetime", "One-off"): no Sparkwise
 # page shows them (shots_strip and shot_img skip them). Replace with 1.3.0 paywall screens if wanted later.
 SITES["sparkwise"]["retired_shots"] = PRICE_SHOTS
-OPEN_PRICE_LINE = "The rest unlock in the app: see Google Play or the browser version for the current price."
+OPEN_PRICE_LINE = "The rest unlock in the app: see your store or the browser version for the current price."
 
 
 def open_cfg(cfg, meta):
@@ -1070,7 +1136,7 @@ def open_cfg(cfg, meta):
 <p class="muted small"><!--ios:footer--> Sparkwise helps you prepare; it cannot promise a pass.</p>
 </section>'''
     return dict(cfg, offer="open", cta=cta, pro_line=OPEN_PRICE_LINE, shots=shots, paid_name="an unlock in the app",
-                sticky_sub="Free to try in your browser or on Android", appcta_sub="Free to try · current price in the app")
+                sticky_sub="Free to try in your browser, on iPhone or Android", appcta_sub="Free to try · current price in the app")
 
 
 OPEN_BANNED = re.compile(r"pay once|paid once|one-off|one off|lifetime|no subscription|no time limit|keep it forever|"
@@ -1686,6 +1752,19 @@ SW_DESIGN_CSS = (
     "@media (min-width:760px){.hero{grid-template-columns:1fr 280px}.hero .shot{width:280px}.hero h1{font-size:2.5rem;line-height:1.12}.actions .get{flex:0 1 auto}}\n"
     "@media (prefers-color-scheme:dark){.plan.pro{box-shadow:none}.btn.web{box-shadow:none}}\n"
 )
+# The App Store button (26/12/2026, sw_app_store()): the same outlined look as Google Play, a small phone shape as its mark (Apple's logo may
+# only be used inside Apple's own badge). On phones the two stores share one row. On an iPhone or iPad (only WebKit on
+# iOS knows -webkit-touch-callout) the App Store stands first, and in the bottom bar in the place of Google Play.
+SW_IOS_CSS = (
+    ".btn.apple{background:transparent;color:var(--fg);border:1.5px solid var(--muted);font-weight:700}\n"
+    ".btn.apple::before{content:'';box-sizing:border-box;width:10px;height:16px;border:2px solid currentColor;border-radius:3px}\n"
+    ".band .btn.apple,.sticky .btn.apple,.aq .btn.apple,.cta .btn.apple{background:transparent;color:var(--on-band);border:1.5px solid rgba(255,255,255,.5)}\n"
+    ".btn.apple:hover{border-color:currentColor}\n"
+    ".sticky .btn.apple{display:none}\n"
+    "@media (max-width:759px){.get .btn.play,.get .btn.apple{flex:1 1 calc(50% - 5px);padding:0 10px}}\n"
+    "@media (min-width:760px){.pitch .get{flex:0 0 290px}.pitch .get .btn{flex:1 1 calc(50% - 5px);padding:0 10px}.pitch .get .btn.web{flex:1 1 100%}}\n"
+    "@supports (-webkit-touch-callout:none){.get .btn.apple{order:1}.get .btn.play{order:2}.sticky .btn.play{display:none}.sticky .btn.apple{display:inline-flex}}\n"
+)
 # Printable sheets (link earning, owner 22/12/2026; docs/deployment.md "Printable sheets"): one `<section class="qa-print sheet">`
 # per page is the sheet. On screen it is a white page in both colour schemes; printed, it is the only thing on the paper
 # (the .qa-print rules above) and must fit one A4 page. No script: the browser prints it, and the same sheet is offered as
@@ -1761,7 +1840,7 @@ SW_SHORT_CSS = (
     ".mm-one:not(:has(:checked)) .mm-bar,.mm-one:not(:valid) .mm-end:not(:target){display:none}"
     "body:has(.mm-one .mo input:checked):not(:has(.mm-one:valid,.mm-end:target)) .sticky{display:none}}\n"
 )
-SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS + SW_SHORT_CSS
+SITES["sparkwise"]["css_extra"] = SW_OPEN_CSS + SW_ROUTES_CSS + SW_DESIGN_CSS + SW_SHEET_CSS + SW_AM2_CSS + SW_SHORT_CSS + SW_IOS_CSS
 
 
 def top_nodes(body):
@@ -2533,7 +2612,7 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
     if cfg.get("web_url"):   # Sparkwise: the browser route beside every Play route (owner decision 14/12/2026)
         body = sw_two_routes(body)
-    body = re.sub(r"<!--ios(?::([\w-]+))?-->", lambda m: cfg.get("ios_line", IOS_LINE).replace("{pos}", m.group(1) or "top"), body)
+    body = re.sub(r"<!--ios(?::([\w-]+))?-->", lambda m: (cfg["ios_line"](cfg.get("app_exam")) if callable(cfg.get("ios_line")) else cfg.get("ios_line", IOS_LINE)).replace("{pos}", m.group(1) or "top"), body)
     if cfg.get("web_url"):   # Sparkwise in the browser; rel as on Play links (play_rel): tracked URLs are not for crawlers
         # `~web:<position>@<exam id>` names the exam for that one link (the /exams/ chooser and pages about two exams)
         body = re.sub(r'href="~web:([\w-]+)(?:@([\w-]+))?"', lambda m: f'href="{E(web_link(dict(cfg, app_exam=m.group(2)) if m.group(2) else cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
@@ -2545,6 +2624,12 @@ def expand(app, cfg, path, body, meta):
         body = re.sub(r'<a class="btn[^"]*" href="~play:[\w-]+"[^>]*>.*?</a>', cfg.get("soon", SOON), body, flags=re.S)
         body = re.sub(r'<a [^>]*href="~play:[\w-]+"[^>]*>(.*?)</a>', r"\1", body, flags=re.S)
     body = re.sub(r'href="~play:([\w-]+)"', lambda m: f'href="{E(play_link(cfg, path, m.group(1)))}"', body)
+    if cfg.get("web_url"):   # Sparkwise in the App Store: `~ios:<position>` like `~play:`, and what the iPhone version has (SW_IOS)
+        body = re.sub(r'href="~ios:([\w-]+)"', lambda m: f'href="{E(ios_link(cfg, path, m.group(1)))}" rel="nofollow noopener"', body)
+        for k, v in (("version", SW_IOS["version"]), ("released", SW_IOS["released"]), ("questions", f"{SW_IOS['questions']:,}")):
+            body = body.replace("{{ios:%s}}" % k, v)
+        if "{{ios:exams}}" in body:
+            body = body.replace("{{ios:exams}}", sw_ios_exams())
     return body
 
 
@@ -2625,13 +2710,14 @@ def page(app, cfg, path, meta, body, crumbs=None):
         # Brand signals (SEO audit 04/12/2026): the app, the site and the maker tied together, and sameAs to the Play
         # listing while it is public. No ratings or reviews.
         on_store = live and app != "tickover"
-        same = [play(cfg["pkg"])] if on_store else []
+        same = ([play(cfg["pkg"])] + ([SW_IOS_URL] if app == "sparkwise" else [])) if on_store else []
+        stores = same if len(same) > 1 else play(cfg["pkg"])   # Sparkwise: Google Play and the App Store
         org = {"@type": "Organization", "@id": url + "#org", "name": "Kodfu Bilisim", "email": EMAIL}
         lds.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": url + "#app", "name": cfg["name"],
                     **({"alternateName": cfg["alt_names"]} if cfg.get("alt_names") else {}),
-                    "description": desc, "operatingSystem": "Android, Web browser" if cfg.get("web_url") else "Android",
+                    "description": desc, "operatingSystem": "Android, iOS, Web browser" if cfg.get("web_url") else "Android",
                     "applicationCategory": cfg["category"],
-                    "url": url, **({"downloadUrl": play(cfg["pkg"]), "installUrl": play(cfg["pkg"]), "sameAs": same} if on_store else {}),
+                    "url": url, **({"downloadUrl": stores, "installUrl": stores, "sameAs": same} if on_store else {}),
                     "inLanguage": "en-GB", **({"image": f"https://{host}/{cfg['og_image']}"} if cfg.get("og_image") else {}),
                     **({"offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}} if app != "tickover" else {}),
                     "publisher": org, "author": {"@id": url + "#org"},
@@ -2731,7 +2817,7 @@ def page(app, cfg, path, meta, body, crumbs=None):
 {og_img}<meta name="twitter:card" content="{'summary_large_image' if og_img else 'summary'}">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
-<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+{sw_app_banner(app, path, meta, body)}<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 {icon_tags(app, pre)}<link rel="stylesheet" href="{pre}assets/site.css?v={CSS_VERSION}">
 {page_css}{track_tag(cfg, pre)}{ld}
 </head>
@@ -2755,6 +2841,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
 </body>
 </html>
 """)
+    if app == "sparkwise" and meta.get("chrome") != "am2":
+        doc = sw_app_store(doc, cfg, path)
     if cfg.get("offer") == "open":
         lint_open(path, doc)
     if app == "sparkwise":
