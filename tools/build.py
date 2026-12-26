@@ -1047,14 +1047,14 @@ def open_cfg(cfg, meta):
         first = facts("sparkwise")["exams"][sc["exams"][0]]
         mocks = f"timed {first['mock']['questionCount']}-question mock exams of {duration(first['mock']['minutes'])}"
         head = f"Practise {sc['what']} in the Sparkwise app"
-        lead = (f"{{{{count:{k}}}}} original questions for {sc['what']}, each with an explanation and where it comes from, "
+        lead = (f"{{{{count:{k}}}}} original questions for {sc['what']}, each with an explanation and where to look it up, "
                 f"and {mocks} in the real format. Spaced review brings back the questions you got wrong.")
         free = f"{{{{free:{k}}}}} questions, one full mock and one short mock are free"
         shots = [s for s in sc["shots"] if s not in PRICE_SHOTS]
     else:
         head = "Keep practising in the Sparkwise app"
         lead = ("{{count:all}} original questions for {{count:exams}} UK electrician exams, from the 18th Edition and the ECS HS&amp;E "
-                "to 2391, AM2, EWA, PAT, EV charging and solar PV, each with an explanation and where it comes from, and timed mock exams in the real format.")
+                "to 2391, AM2, EWA, PAT, EV charging and solar PV, each with an explanation and where to look it up, and timed mock exams in the real format.")
         free = "every exam has free questions, one full mock and one short mock"
         shots = ["03-mock", "04-question", "11-exam-switch"]
     cta = f'''<section class="card cta" aria-labelledby="cta-h">
@@ -1376,6 +1376,30 @@ def app_mock1_ids(exam_id):
 MM_MAX_MIN = 120
 
 
+# "Checked against" under a mock (26/12/2026): only documents that somebody of us opened. BS 7671, Guidance Note 3, the On-Site Guide and the
+# IET Codes of Practice are sold and were not opened, only public guides on them: an exam without a line here gets no sentence. The texts are
+# those of the app manifests since commit f125b6c of ~/Code/sparkwise; kept here because the site is built from the older content that is on sale.
+SW_CHECKED = {k: {"date": "2026-12-04", "against": v} for k, v in {
+    "cg2377": "HSG107 and public summaries of the IET Code",
+    "cg2921": "the C&G 2921 handbook, UK law and IET guides",
+    "cg2922": "the C&G 2922 handbook, MCS and network guides",
+    "cg2923": "the C&G 2923 handbook and PAS 63100:2024",
+    "ecs-esu": "HSE guidance and public guides to BS 7671",
+    "ecs-hse": "UK safety law and HSE guidance",
+}.items()}
+SW_NOT_OPENED = r"(?:BS 7671|Guidance Note 3|GN3|(?:the )?(?:IET )?On-Site Guide|the IET (?:\w+ )?Code)"
+SW_CLAIM = re.compile(rf"(?:Checked|[Vv]erified) against {SW_NOT_OPENED}|(?:[Qq]uestions?|[Aa]nswers?)\b[^.]*\b(?:written|taken|come|based|checked|verified) (?:from|on|against) {SW_NOT_OPENED}")
+
+
+def claims_guard(out):
+    """Stops a build that says our questions were checked against, or written from, a book that nobody of us has opened (26/12/2026)."""
+    for f in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<style.*?</style>|<(?:/p|/li|/h\d|/td|br|/summary)[^>]*>", ". ", open(f).read(), flags=re.S))))
+        m = SW_CLAIM.search(text)
+        if m:
+            raise SystemExit(f"{os.path.relpath(f, out)}: '{m.group(0)}': that book was not opened, say \"public guidance on BS 7671\"")
+
+
 def minimock(cfg, path, spec, args, used, seq):
     """A timed mini mock that works without scripts (see the block comment above OPEN_SCOPES). `appmock=1` shows the
     app's free Mock 1 for the exam (only what the page can render; `<!--mm-left-->` in the title says how many are left out)."""
@@ -1409,7 +1433,7 @@ def minimock(cfg, path, spec, args, used, seq):
     k = sc["key"]
     count = fact("sparkwise", "count", k)
     files = load_bundle("sparkwise")
-    checked = files[f"manifest.{exam_id}.json"].get("checked") or {}
+    checked = SW_CHECKED.get(exam_id) or {}
     lookup = kind == "lookup"
     title = args.get("title") or (f"Find it in the book: {n} look-up questions" if lookup else f"Free {ex['short']} mini mock: {n} questions in {minutes} minutes")
     letters = "ABCDEFGH"
@@ -1487,7 +1511,7 @@ def minimock(cfg, path, spec, args, used, seq):
 <section class="card aq mm-end" aria-labelledby="{mid}-e">
 <p class="mm-done" role="status">{done}</p>
 <h3 id="{mid}-e">There are {count - n:,} more {sc['label']} questions in the app</h3>
-<p>The Sparkwise app has all {count:,}, each with an explanation and where it comes from, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
+<p>The Sparkwise app has all {count:,}, each with an explanation and where to look it up, and timed {qc}-question mock exams of {duration(mock['minutes'])}<!--shortmock--> plus a short mock of a third of the length<!--/shortmock-->. Spaced review brings back the ones you got wrong.</p>
 <p><strong>Free to try:</strong> {{{{free:{k}}}}} questions, one full mock and one short mock are free. {OPEN_PRICE_LINE}</p>
 <p class="mm-actions">{PLAY_BTN.format(pos=pos + at)} <button type="reset" class="btn ghost">Start again</button></p>
 <p class="muted small">Original practice questions written for Sparkwise, not the real paper.{checked_line} <!--ios:{pos}--></p>
@@ -4677,6 +4701,7 @@ def build(app):
         shutil.copytree(os.path.join(src, "am2"), os.path.join(out, "assets", "am2"), dirs_exist_ok=True)   # /am2-practical/ pictures
         am2_facts_check()
         am2_guard(out)
+        claims_guard(out)
     if cfg.get("track"):
         shutil.copy(TRACK_JS, os.path.join(out, "assets", "v.js"))
     elif os.path.exists(os.path.join(out, "assets", "v.js")):

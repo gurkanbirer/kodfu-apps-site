@@ -78,7 +78,7 @@ agree; and it keeps the PDFs whose sheet did not change). The print rules of `.q
 check: after changing them delete `src/sparkwise/sheets/ewa-entry-test.pdf` and run the tool again. The address in a
 PDF carries `utm_source=sheet-pdf`, so visits from it can be told apart in Vantage. Never hard-code a question count in a sheet:
 it would make the PDF stale at every content release. PDFs are not in the sitemap; the page is what we want found. Cloudflare and browsers keep a PDF for 7
-days: when one changes, raise the `?v=` on the links to it (`/ewa-entry-test/` and `/am2-preparation-checklist/` are at `?v=2` since 26/12/2026).
+days: when one changes, raise the `?v=` on the links to it (`/ewa-entry-test/` is at `?v=3`, `/am2-preparation-checklist/` at `?v=2` since 26/12/2026).
 
 **The AM2 fault trainer (26/12/2026).** `/am2-fault-finding/` comes from `tools/am2_fault.py`: a small circuit model, the faults
 (`CASES`), the HTML and the page's own stylesheet `assets/am2-fault.css`. No reading is typed: change a length or a fault and every
