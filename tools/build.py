@@ -1743,7 +1743,7 @@ SW_SHORT_CSS = (
     ".fold>summary{list-style:none;justify-content:space-between;gap:16px;min-height:52px;padding:8px 2px}.fold>summary::-webkit-details-marker{display:none}\n"
     ".fold>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg)}\n"
     ".fold>summary h2{font-size:1.0625rem;margin:0}.fold>summary:hover h2,.fold[open]>summary h2{color:var(--accent)}.fold[open]{padding-bottom:12px}\n"
-    "@media screen{.fold.next:not([open])+*{display:none}}\n"
+    "@media screen{.fold.next:not([open])+*,.fold.next+.qa-print:not(.sheet)>h2{display:none}}\n"
     "@media print{main>.folds:has(.qa-print){display:block;margin:0;border:0}.folds:has(.qa-print)>:not(.qa-print){display:none}}\n"
     "@media (max-width:759px){.short header.site{margin-bottom:12px}.short .pitch,.short .crumb{display:none}.short h1{font-size:1.5rem}.short.home .hero .shot{display:none}.short .table-wrap table{font-size:.9375rem;line-height:1.45}.short .table-wrap th,.short .table-wrap td{padding:8px 6px}.short .table-wrap th:first-child,.short .table-wrap td:first-child{padding-left:0}.short.home .hero{padding-bottom:16px}}\n"
     # one question at a time; a browser without :has() shows them all, as the long version does
@@ -1814,6 +1814,13 @@ def sw_short_src(body, meta, path):
         t = re.sub(r'\s*<a href="~play:[^>]*>.*?</a>', "", m.group(0), flags=re.S)
         return m.group(0) if "~play:" not in m.group(0) else t if 'href="~/' in t else ""
     body = re.sub(r'<p class="next">.*?</p>\n?', nxt, body, flags=re.S)
+    papers = []   # questions and answers to print, not a sheet: a fold that shows the section after it, so that printing still finds it (SW_SHORT_CSS)
+
+    def paper(m):
+        papers.append(f'<details class="fold next" id="{m.group(1)}"><summary><h2>{re.search(r"<h2[^>]*>(.*?)</h2>", m.group(0), re.S).group(1)}</h2></summary></details>\n'
+                      + m.group(0).replace(f' id="{m.group(1)}"', "", 1))
+        return ""
+    body = re.sub(r'<section class="qa-print" id="([\w-]+)".*?</section>\n?', paper, body, flags=re.S)
     mocks = re.findall(r"<!--minimock:.*?-->", body, re.S)
     body = re.sub(r"<!--minimock:.*?-->\n?", "", body, flags=re.S)
     heads = [n for n in top_nodes(body) if n[0] == "h2"]
@@ -1830,6 +1837,10 @@ def sw_short_src(body, meta, path):
         if not attrs.get("id"):
             raise SystemExit(f"sparkwise/{where}: an h2 without an id: {body[a:b]}")
         secs[attrs["id"]] = (body[a:b], body[b:end].strip())
+    tried = ""
+    if not mocks and meta["layout"] == "tool" and "<!--sample:" in secs.get("sample", ("", ""))[1]:
+        h, t = secs.pop("sample")
+        tried = re.sub(r"(<!--sample:[^>]*?)-->", r"\1 steps=1-->", f"{h}\n{t}", count=1)
     opened = [x.strip() for x in meta["open"].split(",") if x.strip()]
     for x in opened:
         if x not in secs:
@@ -1842,6 +1853,8 @@ def sw_short_src(body, meta, path):
     out = [head.strip()]
     if mocks and meta["layout"] == "tool":
         out.append(short_mock(mocks[0]))
+    elif meta["layout"] == "tool" and tried:   # no mock: the page's sample questions are the tool, one at a time
+        out.append(tried)
     placed = "<!--notice" in body   # the fragment says where the notice stands
     note = limits + ([] if placed else ["<!--notice-->"])
     early = meta["layout"] == "tool" or not shown or 'class="answer"' in head
@@ -1855,8 +1868,8 @@ def sw_short_src(body, meta, path):
         out.append(short_mock(mocks[0]))
     if offers and not mocks:
         out.append(offers[0])
-    if folds or src:
-        out.append('<div class="folds">\n' + "\n\n".join(folds + src) + "\n</div>")
+    if papers + folds + src:
+        out.append('<div class="folds">\n' + "\n\n".join(papers + folds + src) + "\n</div>")
     return "\n\n".join(x for x in out + foot if x) + "\n"
 
 
@@ -2462,13 +2475,16 @@ def expand(app, cfg, path, body, meta):
         used.update(q["id"] for q in qs)
         if app != "sparkwise":
             return render_questions(qs)
+        if m.group(4):
+            books = "Open book, as in the real exam." if facts("sparkwise")["exams"][m.group(1).split("|")[0]]["mock"].get("openBook") else "Closed book, as in the real test."
+            return pick_one(qs, f"{len(qs)} questions, one at a time, no sign-up. {books}", pick_end(cfg, len(qs), m.group(1)), "Where to look")
         if len(qs) <= NUDGE_AT or nudged:   # Sparkwise page pattern: the slim nudge after question 4, once a page
             return render_questions(qs, pick=True)
         nudged.append(1)
         return (render_questions(qs[:NUDGE_AT], pick=True) + "\n" + sw_nudge(sw_sample_nudge(m.group(1)), "mid-questions")
                 + "\n" + render_questions(qs[NUDGE_AT:], start=NUDGE_AT + 1, pick=True))
     nudged = [1] if 'class="nudge"' in body or meta.get("layout") else []   # a short page has one offer, not one in the questions too
-    body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?-->", sample, body)
+    body = re.sub(r"<!--sample:([\w|-]+)(?: n=(\d+))?(?: ids=([\w,-]+))?( steps=1)?-->", sample, body)
     body = re.sub(r"<!--after-sample:([\w|-]+)-->", lambda m: after_sample(cfg, shown.get(m.group(1), 8), m.group(1)), body)
     body = re.sub(r"<!--qa:(.*?)-->", lambda m: qa_block(cfg["bundle"], m.group(1), used), body, flags=re.S)
     if app == "sparkwise":   # free pages (docs/sparkwise-free-pages-plan-2026-12-05.md)
@@ -2799,12 +2815,12 @@ def render_questions(qs, source_label="Source", start=1, pick=False):
     return "\n".join(out)
 
 
-def render_pick_questions(qs, source_label="Source", start=1):
+def render_pick_questions(qs, source_label="Source", start=1, one=False):
     """Sparkwise sample questions that react (owner 20/12/2026, "Smooth web"): the options are real radio buttons (check
     boxes for "Select TWO"), so a visitor can choose one with a tap or the keyboard and see at once whether it is right,
     with the answer, the explanation and where to look. "Show the answer" (a check box) opens the same part without
     choosing. No script: CSS :has() shows it (SW_PICK_CSS); a browser without :has() shows the answer open, as before.
-    Right and wrong are said in words, never by colour alone. The counter sends `question_reveal` once per question when
+    `one`: one question on the screen at a time (pick_one()). Right and wrong are said in words, never by colour alone. The counter sends `question_reveal` once per question when
     its answer is shown either way (tools/vantage-site.js)."""
     letters = "ABCDEFGH"
     out = ['<ol class="qs">']
@@ -2834,9 +2850,34 @@ def render_pick_questions(qs, source_label="Source", start=1):
             f'<span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p>'
             f'<div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p>'
             f'<p class="ans"><strong>Answer</strong> {ans}</p><p>{E(q.get("explanation", ""))}</p>{worked}{src}</div>'
-            f'</fieldset></li>')
+            f'</fieldset>' + (f'<p class="q-nx"><a class="btn" href="#q{i + 1}"><span class="a">Skip</span><span class="b">Next question</span></a></p>'
+                              if one and i < start + len(qs) - 1 else '<p class="q-nx"><a class="btn" href="#q-end">Finish</a></p>' if one else "") + '</li>')
     out.append("</ol>")
     return "\n".join(out)
+
+
+def pick_end(cfg, shown, key, sub=None):
+    """The one offer of a short page after its last sample question: how many more there are, what is free, what a year costs."""
+    F, p = facts(cfg["bundle"]), PACKS.get(cfg.get("pack"))
+    whole, k = fact(cfg["bundle"], "count", key), f"{key}/{sub}" if sub else key
+    n, free, worked = (fact(cfg["bundle"], x, k) for x in ("count", "free", "worked"))
+    ex = F["exams"][key.split("|")[0]]
+    worked_txt = f", {worked} with a worked solution" if worked else ""
+    price = (f"All {whole:,} questions for the {E(p['label'])}: {p['price']}" if p else f"18th Edition + ECS HS&amp;E, all {fact(cfg['bundle'], 'count', 'bs7671+ecs-hse'):,} questions: {PRO_PRICE}")
+    return f"""<section class="card aq" aria-labelledby="aq-h">
+<h2 id="aq-h">You&#8217;ve seen {shown} of {n:,} questions {'in this topic' if sub else 'for the ' + E((p or {}).get('label') or ex['short'])}</h2>
+<p>The app has all {n:,}, each explained{worked_txt}, and timed mocks of {ex['mock']['questionCount']} questions in {duration(ex['mock']['minutes'])}.</p>
+<p><strong>Free: {free:,} of them.</strong> {price} for 1 year. One payment, it does not renew.</p>
+<p>{PLAY_BTN.format(pos='after-questions')}</p>
+</section>"""
+
+
+def pick_one(qs, line, end, source_label="Source"):
+    """Sample questions as the tool of a short page (26/12/2026): one line, one question at a time without a script (a link to the next one and
+    CSS :target, as in a mock), then `end`, the one offer, which shows after the last question. Without :has() all of it is one list."""
+    end = end.replace('<section class="card aq"', '<section class="card aq qs-end" id="q-end"').replace(
+        "</section>", '<p><a href="#q1">Back to question 1</a></p>\n</section>')
+    return f'<div class="qs-one">\n<p class="q-line">{line}</p>\n{render_pick_questions(qs, source_label, one=True)}\n{end}\n</div>'
 
 
 def _pick_done(n):
@@ -2868,6 +2909,19 @@ SW_PICK_CSS = (
         f".q.pick.n{n}:has(.mo {_pick_done(n)}) .mo input:not(.k):checked+label::after{{content:'Your answer: not right';color:var(--bad)}}\n"
         for n in (1, 2, 3))
     + ".q.pick .mo input:checked+label{border-color:var(--accent)}\n"
+    # one question at a time (pick_one(), short pages 26/12/2026): the same :target steps as a mock
+    ".q-line{margin:0 0 8px}.qs-one ol.qs{margin:0;position:relative}.qs-one li.q{margin:0 0 12px;scroll-margin-top:64px}.qs-end{scroll-margin-top:64px;margin:4px 0 0}\n"
+    ".q-nx{margin:12px 0 0}\n@supports not selector(:has(a)){.q-nx{display:none}}\n"
+    "@supports selector(:has(a)){.qs-one:has(li.q:target,.qs-end:target) li.q:not(:target),.qs-one li.q:not(:first-child):not(:target)"
+    "{position:absolute;visibility:hidden;height:0;overflow:hidden;padding:0;margin:0;border:0}"
+    ".q-nx .b{display:none}.qs-one .q-nx .btn:has(.a){background:transparent;color:var(--accent);border:1.5px solid var(--line)}"
+    + "".join(f".q.pick.n{n}:has(.mo {_pick_done(n)}) .q-nx .a{{display:none}}.q.pick.n{n}:has(.mo {_pick_done(n)}) .q-nx .b{{display:inline}}"
+              f".qs-one .q.pick.n{n}:has(.mo {_pick_done(n)}) .q-nx .btn:has(.a){{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}}"
+              for n in (1, 2, 3))
+    + ".q.pick:has(.show input:checked) .q-nx .a{display:none}.q.pick:has(.show input:checked) .q-nx .b{display:inline}"
+    ".qs-one .q.pick:has(.show input:checked) .q-nx .btn:has(.a){background:var(--accent);color:var(--on-accent);border-color:var(--accent)}"
+    ".qs-one:not(:has(.qs-end:target)) .qs-end{display:none}"
+    "body:has(.qs-one input:checked):not(:has(.qs-end:target)) .sticky{display:none}}\n"
     # an old browser without :has(): the answer stays open, as it was before the options could be chosen
     + "@supports not selector(:has(a)){.q.pick .reveal{display:block}.q.pick .show{display:none}}\n"
     # phones (smoothness pass 20/12/2026): the verdict under the option, not squeezing it; nav pills 44 px high; a focused
@@ -2938,7 +2992,7 @@ def notes_html(notes):
     return f'<section class="card notes" aria-labelledby="notes-h"><h2 id="notes-h">Revision notes</h2>{parts}</section>'
 
 
-def topic_links(base, exam, files, per_page):
+def topic_links(base, exam, files, per_page, short=False):   # short: the names only, what each topic holds is said on its own page
     groups, order = {}, []
     for t in exam["topics"]:
         g = t.get("part") or t.get("area") or ""
@@ -2946,7 +3000,8 @@ def topic_links(base, exam, files, per_page):
             groups[g] = []
             order.append(g)
         n = min(per_page, len(files[t["file"]]["questions"]))
-        groups[g].append(f'<li><a href="~/{base}{t["id"]}/">{E(t["title"])}<span>{E(t["summary"])} · {n} questions</span></a></li>')
+        more = "" if short else f'<span>{E(t["summary"])} · {n} questions</span>'
+        groups[g].append(f'<li><a href="~/{base}{t["id"]}/">{E(t["title"])}{more}</a></li>')
     return "\n".join((f"<h3>{E(g)}</h3>" if g else "") + '<ul class="links">' + "".join(groups[g]) + "</ul>" for g in order)
 
 
@@ -3069,72 +3124,68 @@ def sparkwise_practice(cfg, out):
             nxt = topics[(i + 1) % len(topics)]
             prv = topics[i - 1]
             seo = SW_PRACTICE_SEO.get((slug, t["id"])) or (sw_18th_topic_seo(t, len(qs)) if slug == "18th-edition" else {})
-            exam_line = ("Open book: have your copy of BS 7671:2018+A4:2026 ready and look each answer up, as you would in the exam."
+            exam_line = ("Open book: have your BS 7671:2018+A4:2026 ready."
                          if slug == "18th-edition" else
-                         "Closed book, like the real assessment: answer first, then open the explanation.")
-            not_real = ("These are not the real assessment questions; the ECS prints its own bank, with answers, in its free revision guide."
-                        if slug == "ecs-hse" else "These are not the real exam questions: no app or website can show you those.")
-            # SEO pass 2 (20/12/2026): the topic pages are children of the questions hub, said near the top with its words
-            hub = ('</p>\n<p class="muted">One of 16 topics in our <a href="~/18th-edition-exam-questions/#topics">18th Edition exam questions '
-                   'and answers</a>; for a full paper, try the <a href="~/18th-edition-mock-test/">18th Edition mock exam</a>.'
-                   if slug == "18th-edition" else "")
+                         "Closed book, like the real test.")
+            # Short since 26/12/2026: the questions one at a time under the h1, then where to go next; the notes are a fold. The topic pages
+            # are children of the questions hub (SEO pass 2, 20/12/2026): its link stays in sight.
+            line = f"{len(qs)} questions, one at a time, no sign-up. {exam_line}"
+            notes = "".join(f'<h3>{E(n["heading"])}</h3><p>{E(n["body"])}</p>' for n in tf.get("notes") or [])
+            fold = f'<div class="folds">\n<details class="fold" id="notes"><summary><h2>Revision notes</h2></summary>\n{notes}\n</details>\n</div>' if notes else ""
+            hub = ('<li><a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers<span>From every Part of the book</span></a></li>'
+                   '<li><a href="~/18th-edition-mock-test/">18th Edition mock exam<span>A free paper at the real pace</span></a></li>'
+                   if slug == "18th-edition" else
+                   '<li><a href="~/ecs-hse-mock-test/">ECS mock test<span>A free paper at the real pace</span></a></li>')
+            guide = ('<li><a href="~/18th-edition-exam/">18th Edition exam guide<span>Format, open-book rules and booking</span></a></li>' if slug == "18th-edition" else
+                     '<li><a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide<span>Format, booking and renewal</span></a></li>')
             body = f"""<p class="crumb"><a href="~/practice/">Free practice</a> › <a href="~/practice/#{slug}">{E(short)}</a></p>
 <h1>{seo.get('h1') or E(t['title']) + ': free ' + E(short) + ' practice questions'}</h1>
 <p class="lead">{E(t['summary'])}</p>
-<p class="actions"><a class="btn play" href="~play:top">Practise all {{{{count:{exam_id}/{t['id']}}}}} questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#q1">Try {len(qs)} free questions below</a></p>
-<p class="facts">{len(qs)} original questions from the Sparkwise app, each with the answer and an explanation. {E(exam_line)} No sign-up, nothing saved. {not_real}{hub}</p>
-{render_questions(qs[:NUDGE_AT], label, pick=True)}
-{sw_nudge(f"Getting the hang of it? Sparkwise has all {{{{count:{exam_id}/{t['id']}}}}} questions in this topic, plus timed mock exams.", "mid-questions") if len(qs) > NUDGE_AT else ""}
-{render_questions(qs[NUDGE_AT:], label, NUDGE_AT + 1, pick=True) if len(qs) > NUDGE_AT else ""}
-<!--after-questions:{exam_id}/{t['id']} shown={len(qs)}-->
-{notes_html(tf.get('notes'))}
+{pick_one(qs, line, pick_end(cfg, len(qs), exam_id, t["id"]), label)}
+<!--notice{': The ECS prints its own bank, with answers, in its free revision guide.' if slug == 'ecs-hse' else ''}-->
 <h2 id="more">More {E(short)} topics</h2>
-<ul class="links"><li><a href="~/practice/{slug}/{prv['id']}/">Previous: {E(prv['title'])}<span>{E(prv['summary'])}</span></a></li>
-<li><a href="~/practice/{slug}/{nxt['id']}/">Next: {E(nxt['title'])}<span>{E(nxt['summary'])}</span></a></li>
-<li><a href="~/{'18th-edition-exam-questions' if slug == '18th-edition' else 'ecs-hse-mock-test'}/">{'18th Edition exam questions and answers' if slug == '18th-edition' else 'ECS mock test'}<span>{'Questions from every Part of BS 7671 with answers and explanations, to try or print' if slug == '18th-edition' else 'A free mock at the real pace, with answers and a timing plan'}</span></a></li>
-{sw_topic_guides(slug, t['id'])}<li><a href="~/{'18th-edition-exam' if slug == '18th-edition' else 'ecs-hse-assessment'}/">{'18th Edition exam guide' if slug == '18th-edition' else 'ECS HS&amp;E assessment guide'}<span>Format, rules, booking and how to prepare</span></a></li></ul>
-<!--cta-->"""
+<ul class="links"><li><a href="~/practice/{slug}/{nxt['id']}/">Next: {E(nxt['title'])}<span>{len(pick(files[nxt['file']]['questions'], PER))} free questions</span></a></li>
+{sw_topic_guides(slug, t['id'])}{hub}{guide}
+<li><a href="~/practice/{slug}/{prv['id']}/">Previous: {E(prv['title'])}</a></li></ul>
+{fold}"""
             meta = {"title": seo.get("title") or short_title(t['title'], short, "Sparkwise"),
                     "description": seo.get("description") or f"Free {short} practice questions on {t['title'].lower()}, with answers and explanations. "
                                    + ("BS 7671:2018+A4:2026, C&G 2382-26." if slug == "18th-edition" else "ECS Health, Safety & Environmental assessment."),
-                    "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY), "app-exam": exam_id,
-                    "pitch": topic_pitch(cfg, "sparkwise", exam_id, t["id"], short),
-                    "shots": ("05-worked,06-max-zs,04-question" if t["id"] == "design-calcs" else
-                              "07-a4,04-question,03-mock" if t["id"] == "amendment-4" else
-                              "02-exams,08-results" if slug == "ecs-hse" else "")}
-            if not meta["shots"]:
-                del meta["shots"]
+                    "nav": "practice", "updated": max(files["manifest.json"].get("updated", TODAY), "2026-12-26"), "app-exam": exam_id,
+                    "layout": "tool", "pitch": topic_pitch(cfg, "sparkwise", exam_id, t["id"], short)}
             if not seo:
                 meta["description"] = meta["description"][:158]
             write(out, path, page("sparkwise", cfg, path, meta, body, [("Free practice", f"https://{cfg['host']}/practice/")]))
     bs, ecs = files["manifest.bs7671.json"], files["manifest.ecs-hse.json"]
     body = f"""<h1>Free 18th Edition and ECS HS&amp;E practice questions</h1>
-<p class="lead">{total} free practice questions by topic for the 18th Edition (City &amp; Guilds 2382-26, BS 7671:2018+A4:2026) and the ECS Health, Safety and Environmental assessment, each with the answer and an explanation.</p>
-<p class="actions"><a class="btn play" href="~play:top">Practise every exam: Sparkwise on Google Play</a> <a class="btn ghost" href="#18th-edition">18th Edition topics</a> <a class="btn ghost" href="#ecs-hse">ECS HS&amp;E topics</a> <a class="btn ghost" href="#more-exams">Other exams</a></p>
-<p class="facts">Free, with no sign-up and nothing saved. Every question is original and comes from the Sparkwise app, which has all {{{{count:bs7671+ecs-hse}}}}; only questions we have checked are published. No app or website can show you the real exam questions.</p>
-<div class="toc"><a href="#18th-edition">18th Edition topics</a> · <a href="#ecs-hse">ECS HS&amp;E topics</a> · <a href="#more-exams">2391, AM2, EWA, PAT, EV, ESU, solar PV</a></div>
+<p class="lead">{total} free questions by topic, no sign-up, each with the answer and an explanation: pick a topic and start.</p>
 <h2 id="18th-edition">18th Edition practice (BS 7671:2018+A4:2026)</h2>
-<p>The City &amp; Guilds 2382-26 exam tests whether you can find and apply the requirements of the current Wiring Regulations. It is an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, and it is open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book. Looking for an 18th Edition course online for free? See <a href="~/18th-edition-course-online/">what is free and what you pay for</a>.</p>
-{topic_links('practice/18th-edition/', bs, files, PER)}
-<p class="muted">Sitting the 2391, AM2, EWA entry test, PAT, EV charging, the ECS Electrical Safety Unit or solar PV? <a href="#more-exams">Jump to those exams</a>.</p>
-<!--appcta
-title: All {{{{count:bs7671}}}} 18th Edition questions, and full mock exams, in the app
-text: Practise every Part of BS 7671 with explanations that point to the regulation to look up, worked solutions for calculations and timed 60-question mock exams of 2 hours. {{{{free:bs7671}}}} of the 18th Edition questions are free in the app.
-pos: inline-18th
-exam: bs7671
--->
+{topic_links('practice/18th-edition/', bs, files, PER, short=True)}
+<!--notice-->
 <h2 id="ecs-hse">ECS HS&amp;E practice</h2>
-<p>The ECS Health, Safety and Environmental assessment is the test most electrotechnical workers pass to get or renew an ECS card. It has {ecs['mock']['questionCount']} multiple-choice questions in {ecs['mock']['minutes']} minutes and is closed book. The CITB HS&amp;E test used for CSCS cards does not count for ECS. Read the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a> or go to the <a href="~/ecs-hse-mock-test/">ECS mock test</a>.</p>
-{topic_links('practice/ecs-hse/', ecs, files, PER)}
-<h2 id="more-exams">Free questions for the other exams in Sparkwise</h2>
-<p>Each page has 8 to 10 free questions with answers and explanations, the real exam format and what it covers.</p>
+<p>For the ECS card. The CITB HS&amp;E test used for CSCS cards does not count for ECS.</p>
+{topic_links('practice/ecs-hse/', ecs, files, PER, short=True)}
+<!--appcta
+title: All {{{{count:bs7671+ecs-hse}}}} questions, and full mock exams, in the app
+text: Every answer explained, worked solutions for calculations and timed mocks at the real length. {{{{free:bs7671}}}} of the 18th Edition questions are free in the app.
+pos: inline-18th
+-->
+<div class="folds">
+<details class="fold" id="more-exams"><summary><h2>Free questions for the other exams in Sparkwise</h2></summary>
+<p>Each page has free questions with answers and explanations, the real exam format and what it covers.</p>
 {more_exams_links()}
-<!--cta-->
-<!--sources-->"""
+</details>
+<details class="fold" id="about-tests"><summary><h2>The two tests, and how to use these questions</h2></summary>
+<p><strong>18th Edition (City &amp; Guilds 2382-26):</strong> an online multiple-choice exam of {bs['mock']['questionCount']} questions in {bs['mock']['minutes']} minutes, open book, so practise with your own copy of BS 7671 to hand. Each answer points to a regulation, table or appendix to look up. Read the <a href="~/18th-edition-exam/">18th Edition exam guide</a> and <a href="~/amendment-4/">what changed in Amendment 4</a>, or try <a href="~/18th-edition-exam-questions/">18th Edition exam questions and answers</a> from every Part of the book. Looking for an 18th Edition course online for free? See <a href="~/18th-edition-course-online/">what is free and what you pay for</a>.</p>
+<p>The ECS Health, Safety and Environmental assessment is the test most electrotechnical workers pass to get or renew an ECS card. It has {ecs['mock']['questionCount']} multiple-choice questions in {ecs['mock']['minutes']} minutes and is closed book. Read the <a href="~/ecs-hse-assessment/">ECS HS&amp;E assessment guide</a> or go to the <a href="~/ecs-hse-mock-test/">ECS mock test</a>.</p>
+<p>Every question is original and comes from the Sparkwise app; only questions we have checked are published. No app or website can show you the real exam questions.</p>
+</details>
+<!--sources-->
+</div>"""
     meta = {"title": "Free 18th Edition, ECS, 2391 & AM2 Practice Questions | Sparkwise",
             "description": f"{total} free practice questions by topic for the 18th Edition (C&G 2382-26, BS 7671 A4:2026) and the ECS HS&E assessment, with answers and explanations.",
-            "nav": "practice", "updated": files["manifest.json"].get("updated", TODAY),
-            "pitch": "Try free questions here, then practise all {{count:bs7671+ecs-hse}} in the Sparkwise app, with timed mock exams in the real format."}
+            "nav": "practice", "updated": max(files["manifest.json"].get("updated", TODAY), "2026-12-26"),
+            "layout": "info", "pitch": "Try free questions here, then practise all {{count:bs7671+ecs-hse}} in the Sparkwise app, with timed mock exams in the real format."}
     write(out, "practice/", page("sparkwise", cfg, "practice/", meta, body))
     return total
 

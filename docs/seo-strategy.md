@@ -288,9 +288,12 @@ notice, `after_sample()`, `sw_nudge()` and the header pitch out of the template.
   visitor with nothing to install. Google Play is always next to it, outlined. Sticky bar on phones: only the two buttons.
 - **Old top panel:** crumb, h1, lead, first button row and facts line in one panel (`.intro`); the notice after it, never a yellow box
   above the offer. The home page places it in "Who makes Sparkwise".
-- **Practice topic pages:** button row under the lead (`top`), a slim browser-first nudge after question 4
-  (`mid-questions`), the "You've seen 10 of N" card after the questions (`after-questions`). Since 20/12/2026 every page
-  whose `<!--sample:-->` shows more than four questions gets the same nudge after question 4 (once a page, built in).
+- **Practice topic pages (short since 26/12/2026, `sparkwise_practice()`):** h1, one sentence, then the ten questions one at a time
+  (`pick_one()`: a link to the next question and CSS `:target`, no script; without `:has()` one list), the short "You've seen 10 of N" card after the last one
+  (`pick_end()`, position `after-questions`, the only offer besides the sticky bar), the short notice, the next topic, the hub and mock links, the notes as a fold. The
+  sample on `/18th-edition-exam-questions/` works the same way (`steps=1`, set by the build when a `tool` page has no mock). Its
+  20 printable questions are a fold that opens the section after it (`fold next`), so that printing the page still prints them.
+  A long page whose `<!--sample:-->` shows more than four questions keeps the nudge after question 4 (once a page, built in) until its turn.
 - **Questions react (20/12/2026).** Sample and practice questions are real radio buttons ("Select TWO": check boxes): a tap
   or the keyboard shows at once "Correct." or "Not this one.", the option marked in words ("Your answer: correct",
   "Correct answer", "Your answer: not right") as well as colour, then the answer, explanation and where to look. "Show the
@@ -304,7 +307,7 @@ notice, `after_sample()`, `sw_nudge()` and the header pitch out of the template.
   sale and refunds; what's in the app; 18th Edition and ECS HS&E compared; guides; common questions and support (`#support`); privacy,
   terms and purchases.
 - **New positions** (Play referrer and browser tags): home `plan-free` (`plan-18th-ecs`, `plan-one`, `plan-all`,
-  `how-it-works`, `home-screens`, `new-exams` ended on 26/12/2026); practice pages `top`, `mid-questions`; `/practice/` `top`; `/faq/` `top`. `hero`, `sticky`, `footer`,
+  `how-it-works`, `home-screens`, `new-exams` ended on 26/12/2026); practice pages `top` and `mid-questions` and `/practice/` `top` (all three ended on 26/12/2026); `/faq/` `top`. `hero`, `sticky`, `footer`,
   `after-questions` and the rest are unchanged.
 - **Measured without work (22/12/2026).** The counter names the area of every click from the page structure (`nav.main`
   menu, `.crumb` breadcrumb, `.toc` contents, `.tiles` and `.exam-go` exam chooser, `.plan` price card, `.sticky`,
