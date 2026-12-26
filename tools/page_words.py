@@ -5,6 +5,8 @@ in docs/seo-strategy.md, "Sparkwise page pattern"). No dependencies, reads the b
     python3 tools/page_words.py [sparkwise]     # every page of the site, longest first, with the pages that already follow the pattern
     python3 tools/page_words.py lost ewa-entry-test/ [more/] [commit]   # what the page said at that commit (default origin/main) and says no more:
                                                 # read every line before a release (26/12/2026: a correction of the same day was lost in the shortening)
+    python3 tools/page_words.py folded ewa-entry-test/ [more/]          # what people decide, book or pay by that stands in a closed fold only:
+                                                # say it in one visible line (meta `before:`), the detail may stay folded (26/12/2026)
 
 tools/build.py calls problems() for a page with meta `layout: tool` or `layout: info` and stops when it is over its limit.
 Counted: <main>. Not counted: what is inside a closed <details> (its summary is), the element after <details class="next">, which
@@ -135,6 +137,54 @@ def lost(page, commit="origin/main"):
     print(f"  {counts[0]} sentences with a figure or a name that is gone, {counts[1]} rules without a near match")
 
 
+DECIDE = re.compile(r"\b(must|cannot|may not|not accepted|no longer|not allowed|not enough|does not count|only if|only for|only once|unless|before you (?:book|pay|buy|register|apply|start)|"
+                    r"check with|ask|first|Scotland|Wales|Northern Ireland|England|refund|exempt\w*|approv\w*|expires?|valid|wait|within \d|resit|not suitable|on its own|separate|extra|charge|deadline|until|since \d)\b", re.I)
+
+
+class Folds(HTMLParser):
+    """The words of <main> in two heaps: seen at once, and only in a closed fold. Offers, questions and sources are left out."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.seen, self.fold = [], [], []
+
+    def add(self, x):
+        kinds = [k for _, k in self.stack]
+        if "main" in kinds and "out" not in kinds:
+            (self.fold if "fold" in kinds and "label" not in kinds else self.seen).append(x)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in VOID:
+            return
+        cls, i = set((dict(attrs).get("class") or "").split()), dict(attrs).get("id") or ""
+        out = tag in ("script", "style", "svg", "form") or cls & {"appcta", "qs", "q"} or "sources" in i
+        self.stack.append((tag, "out" if out else "main" if tag == "main" else "fold" if tag == "details" and "fold" in cls else "label" if tag == "summary" else ""))
+        self.add("\n" if tag not in ("a", "strong", "em", "b", "i", "span") else "")
+
+    def handle_endtag(self, tag):
+        self.add("\n" if tag not in ("a", "strong", "em", "b", "i", "span") else "")
+        while self.stack and self.stack.pop()[0] != tag:
+            pass
+
+    def handle_data(self, data):
+        self.add(data)
+
+
+def folded(page):
+    """Rules, conditions and nations a visitor meets only after opening a fold."""
+    page = page.strip("/")
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = Folds()
+    r.feed(open(os.path.join(root, *(x for x in ("sparkwise", page, "index.html") if x)), encoding="utf-8").read())
+    says = lambda t: [x.strip() for line in "".join(t).split("\n") for x in re.split(r"(?<=[.!?;]) (?=[A-Z\"])", re.sub(r"\s+", " ", line)) if len(x.split()) > 3]
+    bag = lambda s: {w for w in re.findall(r"[a-z0-9£%/-]+", s.lower()) if len(w) > 3 or w.isdigit()}
+    seen = [bag(x) for x in says(r.seen)]
+    out = [x for x in dict.fromkeys(says(r.fold)) if DECIDE.search(x) and bag(x) and max((len(bag(x) & b) / len(bag(x)) for b in seen), default=0) < 0.6]
+    print(f"/{page}: {len(out)} sentences people may decide by are only in a fold")
+    for x in out:
+        print("  " + x)
+
+
 def main(site):
     root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), site)
     rows = []
@@ -157,5 +207,8 @@ if __name__ == "__main__":
         at = pages.pop() if len(pages) > 1 and not pages[-1].endswith("/") else "origin/main"
         for x in pages:
             lost(x, at)
+    elif sys.argv[1:2] == ["folded"]:
+        for x in sys.argv[2:]:
+            folded(x)
     else:
         main(sys.argv[1] if len(sys.argv) > 1 else "sparkwise")

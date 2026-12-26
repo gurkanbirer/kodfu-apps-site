@@ -1711,6 +1711,7 @@ SW_AM2_CSS = (
 SW_SHORT_CSS = (
     ".short h1{margin:0 0 6px}.short .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 10px}.short h2{margin:28px 0 6px}\n"
     ".short .notice{margin:16px 0}\n"
+    ".before{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0;line-height:1.55}\n"
     ".fold .mm-head h2{display:none}.short .answer{margin:10px 0}\n"
     ".prices td:first-child{width:38%;font-size:1.0625rem}\n"
     ".folds{margin:28px 0;border-bottom:1px solid var(--line)}.fold{margin:0;border-top:1px solid var(--line)}\n"
@@ -1781,15 +1782,21 @@ def sw_short_src(body, meta, path):
     body = re.sub(r"<!--appcta\n.*?-->\n?", "", body, flags=re.S)
     src = re.findall(r"<!--sources(?:\n.*?)?-->", body, re.S)
     body = re.sub(r"<!--sources(?:\n.*?)?-->\n?", "", body, flags=re.S)
-    tutors = "<!--tutors-->" if "<!--tutors-->" in body else ""
-    body = body.replace("<!--tutors-->", "")
-    body = re.sub(r'<p class="next">(?:(?!</p>).)*href="~play:.*?</p>\n?', "", body, flags=re.S)
+    foot = [t for t in ("<!--byline-->", "<!--tutors-->") if t in body]
+    body = re.sub(r"<!--(?:byline|tutors)-->\n?", "", body)
+
+    def nxt(m):   # "Next step: ... Get it on Google Play": the shop link goes, the paragraph too unless it leads to a page of the site
+        t = re.sub(r'\s*<a href="~play:[^>]*>.*?</a>', "", m.group(0), flags=re.S)
+        return m.group(0) if "~play:" not in m.group(0) else t if 'href="~/' in t else ""
+    body = re.sub(r'<p class="next">.*?</p>\n?', nxt, body, flags=re.S)
     mocks = re.findall(r"<!--minimock:.*?-->", body, re.S)
     body = re.sub(r"<!--minimock:.*?-->\n?", "", body, flags=re.S)
     heads = [n for n in top_nodes(body) if n[0] == "h2"]
     head = body[:heads[0][2]] if heads else body
     if "<!--hero-->" not in head:   # the home page keeps its two buttons
-        head = re.sub(r'<p class="(?:actions|facts)">.*?</p>\n?', "", head, flags=re.S)
+        pdf = re.findall(r'<a class="btn[^"]*" href="[^"]*\.pdf">.*?</a>', head)   # a printable sheet keeps its PDF button
+        head = re.sub(r'<p class="actions">.*?</p>\n?', f'<p class="actions">{" ".join(pdf)}</p>\n' if pdf else "", head, flags=re.S)
+        head = re.sub(r'<p class="facts">.*?</p>\n?', "", head, flags=re.S)
     limits = re.findall(r'<p class="muted">.*?</p>', head, re.S)   # "our own explanation, check your own copy": stands with the notice
     head = re.sub(r'<p class="muted">.*?</p>\n?', "", head, flags=re.S)
     secs = {}
@@ -1825,7 +1832,7 @@ def sw_short_src(body, meta, path):
         out.append(offers[0])
     if folds or src:
         out.append('<div class="folds">\n' + "\n\n".join(folds + src) + "\n</div>")
-    return "\n\n".join(x for x in out + [tutors] if x) + "\n"
+    return "\n\n".join(x for x in out + foot if x) + "\n"
 
 
 def short_mock(tag):
@@ -2523,6 +2530,10 @@ def page(app, cfg, path, meta, body, crumbs=None):
             body = body.replace(k, v)
     if meta.get("layout") and "open" in meta:
         body = sw_short_src(body, meta, path)
+    if meta.get("before"):   # what somebody must know before they book or pay never stands in a fold only (coordinator 26/12/2026)
+        if not meta.get("layout") or "<!--notice" not in body:
+            raise SystemExit(f"sparkwise/{path}: `before:` needs a page with `layout:` and a notice")
+        body = body.replace("<!--notice", f'<p class="before">{meta["before"]}</p>\n<!--notice', 1)
     body = expand(app, cfg, path, body, meta)
     body = body.replace("<!--sources-->", sources_card(app, cfg.get("pack"), bool(meta.get("layout"))))
     hero = ""
