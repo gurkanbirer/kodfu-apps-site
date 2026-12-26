@@ -105,10 +105,10 @@ impressions and no click at 38.6; Bluebell 131). Once a month that day is Burner
 | # | From | Page and job | Evidence | Expected |
 | --- | --- | --- | --- | --- |
 | 1 | early January, after its reading (FareBack day) | FareBack company pages (Northern, GWR, Avanti, TPE first): look at the live UK results page for "northern delay repay" and "gwr delay repay calculator" and find out why nobody clicks; then real work on the page, not a word swap | read 23/12: 7 days to 21/12 Northern 663 impressions at 6.9 and GWR 640 at 9.1 with 1 click between them; "gwr delay repay calculator / rates / amounts" 7 to 9 | Largest demand of all sites; ranking is there, clicks are not |
-| 3 | 26/12, after its reading | `/ecs-hse-mock-test/`: the app's Mock 1 (50 questions, 30 minutes) in place of the two 17-question sets. Then one owner per search: mock and practice test = this page, "ecs test / exam / assessment" = `/ecs-hse-assessment/`, card types = `/which-ecs-test/` | "ecs ..." searches: about 400 impressions spread over 15 of our pages, this page 81 at 69 | Largest demand, hard competition |
+| 3 | after the reading of 16/01 | One owner per "ecs" search: "ecs test / exam / assessment" = `/ecs-hse-assessment/`, card types = `/which-ecs-test/`, mock and practice test = `/ecs-hse-mock-test/` (Mock 1 on it since 26/12) | read 26/12: 380 impressions at 54.4, no click; `/which-ecs-test/` gets 129 of them at 50.8, also for "ecs exam" (17.6) and "ecs test" (19.4); the assessment page 63 at 50.5 | Fair; hard competition |
 | 4 | 30/12, after its reading | `/experienced-worker-assessment/`: a short "Is there a test?" part that sends people to the entry test page | "experience worker test" 9 at 29; this family brings a third of all clicks | Good: we already rank first for "ewa entry test questions and answers" |
 | 5 | 03/01, after its reading | `/pat-testing-exam-2377/`: the app's Mock 1 (50 questions) in place of the 17; the course page keeps "do you need it" | "test2377", "2377", "2377-77": 41 impressions at 43; Google UK shows only playable mocks | Fair |
-| 6 | 26/12 | `/ev-charging-course-2921/`: title without "Exam Format and 10 Free Questions", so the course page stops competing with the exam page | both pages promised the exam; the exam page has never been shown | Fair, helps the 23/12 change |
+| 6 | next Sparkwise day (from 27/12) | `/ev-charging-course-2921/`: title without "Exam Format and 10 Free Questions", so the course page stops competing with the exam page | both pages promised the exam; read 26/12: last crawl still 06/12, so the title of 12/12 was never seen by Google and nothing is lost by changing it | Fair, helps the 23/12 change |
 | 7 | after the readings of 13/01 | Mock 1 of 2922 and 2923 on the solar exam page, of 2391-50 on `/inspection-testing-exam-2391/` | solar exam page 3 impressions ever; "2391 mock exam" 69 | Only if the 23/12 pages moved |
 | 9 | after the readings of 13/01, on a HiVis day | HiVis `/citb-mock-test/`: a longer mock near the top in place of the 10 questions, never more than the app gives free (check that first) | read 25/12: page 31 impressions at 69; "health safety and environment test", "hs&e test", "h&s test" 41 to 69 impressions each at 40 to 61; no HiVis click yet | Only if the 23/12 mock pages moved; hard competition |
 | 8 | when a primary source is found | "Is RCD protection a legal requirement?" on `/rcd-protection/` (HSE's standards page does not say; try the HSR25 memorandum) | asked in searches | Small |
@@ -127,7 +127,6 @@ title only** (impressions or CTR fell at the same position).
 
 | Due | Page or pass | Read |
 | --- | --- | --- |
-| 26/12 | 12/12 pass | `/ecs-hse-mock-test/` for "ecs mock test", "ecs practice test", "ecs test questions" (was 50 to 60); CTR of `/practice/ecs-hse/work-at-height/`, `/practice/ecs-hse/manual-handling/`, `/pme-vs-pnb/`; `/ewa-entry-test/` searches with "pdf". `/18th-edition-exam-questions/`: indexed since 22/12, done |
 | 27/12 | `/rcd-protection/` title 13/12 | clicks only (see the third fact above); no further title work |
 | 28/12 | `/amendment-4/` title and questions 14/12 | "bs 7671 amendment 4" (was 26.6) |
 | 29/12 | `/am2-practical/` (new 22/12) | indexed? presses on its box without fewer browser starts on the AM2 pages |
@@ -138,6 +137,8 @@ title only** (impressions or CTR fell at the same position).
 | early January | FareBack six company titles of 06/12, `/split-tickets/` title 17/12 (07/01) | CTR over 1% at the same position |
 | 08/01 | `/earthing-systems/` title 18/12 | it stood at 10 to 15 on 14 to 16/12, fell to 29 the day before the change and to 36 to 77 on 18 to 20/12: if it has not recovered, restore the old title |
 | 14/01 | `/ecs-electrical-safety-unit/` Mock 1, title and h1 (23/12) | "ecs electrical safety unit assessment mock test" (55), "esu test" (63), page 80 impressions at 33.8 with 2 clicks; Vantage: `mock_answer`, presses `after-mock` against `top` |
+| 16/01 | `/ecs-hse-mock-test/` Mock 1, title and h1 (26/12) | before, 13 to 24/12: page 1 / 65 / 51.2; "ecs mock test" 55.5, "ecs practice test" 72, "ecs test questions" 80 (1 to 3 impressions each); Vantage: `mock_answer`, presses `after-mock` against `top-mock` |
+| 14 days after its crawl | `/practice/ecs-hse/manual-handling/` title 12/12 | last crawl was 29/11; indexing requested 26/12; no impression since 12/12 |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
 ## Hard rules (owner conventions; breaking one is a failed run)
@@ -330,14 +331,14 @@ titles on the ECS, mock, solar and PAT pages. 20/12 evening (`0c121a8`): `/18th-
 pages and repeats no question of any other page; `/18th-edition-course-online/`, `/about/`; per-exam browser starts on
 `/exams/`; IndexNow on every deploy. **The app's free Mock 1 on the page** (`appmock=1`, the free tier guard: only questions of the
 app's own free numbered mock): `/18th-edition-mock-test/`, `/2391-52-mock-exam/` (20/12), `/am2-mock-exam/`,
-`/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (23/12; the last one whole, 30 of 30). It must match the app at every new content version (`docs/deployment.md`, "The
+`/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (23/12; the last one whole, 30 of 30), `/ecs-hse-mock-test/` (26/12). It must match the app at every new content version (`docs/deployment.md`, "The
 app's Mock 1 on a page"). Say on other pages "the app's full Mock 1", never a question count: counts typed there were wrong for two days.
 Pinned question ids must never be held back (`verify: true`) in the app repo's committed state: the build drops them
 silently, so check pins when the app's content changes.
 
-**Still to be crawled** (25/12/2026; request by value, 3 a run; requested 23/12: `/2391-52-mock-exam/`, `/ecs-electrical-safety-unit/`): `/pat-testing-course-2377/`
-(last crawled 06/12, requested 25/12), `/ev-charging-course-2921/` (last crawled 06/12; request it after Backlog 6), `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 25/12, nothing to do:
-`/for-training-centres/`, `/am2-knowledge-test/`, `/ecs-hse-mock-test/`, `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`,
+**Still to be crawled** (26/12/2026; request by value, 3 a run; requested 23/12: `/2391-52-mock-exam/`, `/ecs-electrical-safety-unit/`): `/pat-testing-course-2377/`
+(last crawled 06/12, requested 25/12), `/ecs-hse-mock-test/` and `/practice/ecs-hse/manual-handling/` (requested 26/12), `/ev-charging-course-2921/` (last crawled 06/12; request it after Backlog 6), `/safe-isolation-sheet/`, `/am2-preparation-checklist/`, `/ecs-test-day-checklist/` (new). Crawled 21 to 25/12, nothing to do:
+`/for-training-centres/`, `/am2-knowledge-test/`, `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`,
 `/18th-edition-exam-questions/`, `/18th-edition-course-online/`, `/about/`, `/18th-edition-mock-test/`, `/which-ecs-test/`,
 `/rcd-protection/`, `/amendment-4/`, `/pme-vs-pnb/`, `/exams/`.
 
