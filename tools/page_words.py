@@ -3,13 +3,17 @@
 in docs/seo-strategy.md, "Sparkwise page pattern"). No dependencies, reads the built pages.
 
     python3 tools/page_words.py [sparkwise]     # every page of the site, longest first, with the pages that already follow the pattern
+    python3 tools/page_words.py lost ewa-entry-test/ [commit]   # what the page said at that commit (default origin/main) and says no more:
+                                                # read every line before a release (26/12/2026: a correction of the same day was lost in the shortening)
 
 tools/build.py calls problems() for a page with meta `layout: tool` or `layout: info` and stops when it is over its limit.
 Counted: <main>. Not counted: what is inside a closed <details> (its summary is), the element after <details class="next">, which
 opens with it, what shows only after an answer (UNSEEN), and the tool itself (TOOL)."""
 import glob
+import html
 import os
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 
@@ -82,6 +86,38 @@ def problems(layout, doc):
     return out
 
 
+def text_of(doc):
+    """The sentences of <main>, the tool and what folds out included, in order."""
+    m = re.search(r"<main.*?</main>", doc, re.S)
+    t = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", m.group(0) if m else doc, flags=re.S)
+    t = re.sub(r"</?(?:p|li|h[1-6]|td|th|tr|dd|dt|div|section|summary|legend|label|ul|ol|table|details|figcaption|aside|span class=\"small\")\b[^>]*>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\u00a0", " ").replace("\u2019", "'")
+    return [re.sub(r"\s+", " ", x).strip() for line in t.split("\n") for x in re.split(r"(?<=[.!?:;]) (?=[A-Z£0-9\"])", line) if WORD.search(x)]
+
+
+def lost(page, commit="origin/main"):
+    """Sentences of the old page that the new one no longer has, those with a figure, a date or a name that is gone first."""
+    page = page.strip("/")
+    rel = "/".join(x for x in ("sparkwise", page, "index.html") if x)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    old = subprocess.run(["git", "-C", root, "show", f"{commit}:{rel}"], capture_output=True, text=True, check=True).stdout
+    new = text_of(open(os.path.join(root, rel), encoding="utf-8").read())
+    whole, have = " ".join(new).lower(), set(re.findall(r"[a-z0-9£%.,:/+-]*[a-z0-9%]", " ".join(new).lower()))
+    gone, other, done = [], [], set()
+    for s in text_of(old):
+        if s.lower() in whole or s in done:
+            continue
+        done.add(s)
+        miss = [w for w in re.findall(r"£?[A-Za-z0-9][A-Za-z0-9%.,:/+-]*[A-Za-z0-9%]|\d", s)
+                if (re.search(r"\d", w) or (re.search(r"[A-Z]", w[1:]) or (w[0].isupper() and not s.startswith(w)))) and w.lower() not in have]
+        (gone if miss else other).append((s, miss))
+    for s, miss in gone:
+        print(f"GONE {', '.join(miss)}: {s}")
+    for s, _ in other:
+        print(f"changed: {s}")
+    print(f"{len(gone)} sentences with a figure or a name that is gone, {len(other)} other sentences changed or cut")
+
+
 def main(site):
     root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), site)
     rows = []
@@ -99,4 +135,7 @@ def main(site):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "sparkwise")
+    if sys.argv[1:2] == ["lost"]:
+        lost(*sys.argv[2:4])
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else "sparkwise")
