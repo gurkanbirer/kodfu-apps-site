@@ -1,14 +1,15 @@
 <!--meta
 title: 30mA RCD Rules: Which Sockets, Type A or AC, Trip Times | Sparkwise
 description: When a 30mA RCD is required (sockets up to 32 A, outdoor equipment, home lighting, cables under 50 mm deep), Type A or AC, and the 300 ms trip time.
-updated: 2026-12-20
+updated: 2026-12-27
 nav: -
 pitch: Practise RCD and shock protection in Sparkwise: {{count:bs7671/shock-protection}} questions on protection against electric shock, with explanations.
-shots: 04-question,05-worked,03-mock
 app-exam: bs7671
+layout: info
+open: where,sample,types,testing
 -->
 <h1>RCD protection explained: where, which type and how to test</h1>
-<p class="lead">BS 7671 requires 30 mA RCD additional protection for socket-outlets rated up to 32 A, mobile equipment up to 32 A used outdoors, AC final circuits supplying luminaires in homes, and cables concealed less than 50 mm deep in walls that are not otherwise protected. Since A2:2022 Type AC is only for fixed equipment with no DC in the load current; most domestic circuits need at least Type A. A general RCD must trip within 300 ms at its rated residual current. Below: the detail, how Types AC, A, F and B differ, and what the test results should look like.</p>
+<p class="lead">You need a 30 mA RCD for sockets up to 32 A, lighting circuits in homes and unprotected cables under 50 mm deep; it must trip within 300 ms.</p>
 <p class="actions"><a class="btn play" href="~play:top-topic">Practise RCD questions: Sparkwise on Google Play</a> <a class="btn ghost" href="#where">Where 30 mA RCDs are required</a></p>
 <p class="facts">Free in the app: {{free:bs7671}} 18th Edition questions and one full 60-question mock. 18th Edition + ECS HS&amp;E unlock, {{price:pro}} for 1 year: all {{count:bs7671}} questions, including {{count:bs7671/shock-protection}} on protection against electric shock, every mock, plus the ECS health and safety test. It does not renew. <!--ios--></p>
 <p class="muted">This page is our own explanation, not the text of BS 7671. Check the exact wording, exceptions and notes in your own copy of BS 7671:2018+A4:2026.</p>
@@ -47,22 +48,29 @@ app-exam: bs7671
 <p>For the TT calculation, see the worked example in our <a href="~/earthing-systems/#example">earthing systems guide</a>.</p>
 
 <h2 id="where">Where 30 mA additional protection is required</h2>
-<p>The headline requirement is Regulation 411.3.3. In AC systems, additional protection by an RCD with a rated residual operating current not exceeding 30 mA is required for:</p>
-<ul>
-<li>socket-outlets rated up to 32 A used by ordinary persons or children (Part 2 explains the capability codes used in the regulation);</li>
-<li>socket-outlets rated up to 32 A in other locations;</li>
-<li>mobile equipment rated up to 32 A for use outdoors.</li>
-</ul>
-<p>Only the second item, socket-outlets in other locations, can be left without RCD protection, and only on the strength of a documented risk assessment made with a skilled person (electrically) and attached to the electrical installation certificate. A note to the regulation recommends RCD protection of all socket-outlets anyway. The requirement does not apply to FELV or reduced low voltage systems (411.7 and 411.8), and it applies to socket-outlets up to 32 A whether they are single-phase or three-phase, so a 32 A industrial socket-outlet is in scope.</p>
-<p>Several other regulations also call for 30 mA additional protection. In your copy, look up:</p>
-<ul>
-<li><strong>411.3.4</strong> for AC final circuits supplying luminaires in domestic (household) premises;</li>
-<li><strong>522.6.202 and 522.6.203</strong> for cables concealed in walls or partitions at a depth of less than 50 mm that are not otherwise mechanically protected or earthed;</li>
-<li><strong>Section 701</strong> (bathrooms: see <a href="~/bathroom-zones/">bathroom zones and Section 701</a>) and the other Part 7 special locations, many of which set their own RCD conditions.</li>
-</ul>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Where (AC systems)</th><th>Look up</th></tr></thead>
+<tbody>
+<tr><td>Socket-outlets up to 32 A used by ordinary persons or children</td><td>411.3.3</td></tr>
+<tr><td>Socket-outlets up to 32 A in other locations</td><td>411.3.3</td></tr>
+<tr><td>Mobile equipment up to 32 A for use outdoors</td><td>411.3.3</td></tr>
+<tr><td>Circuits supplying luminaires in homes</td><td>411.3.4</td></tr>
+<tr><td>Cables less than 50 mm deep in walls or partitions, if not otherwise mechanically protected or earthed</td><td>522.6.202, 522.6.203</td></tr>
+<tr><td>Bathrooms (<a href="~/bathroom-zones/">zones and Section 701</a>) and other special locations, many with their own RCD conditions</td><td>Part 7</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>One exception:</strong> sockets in "other locations" can go without, only on a documented risk assessment made with a skilled person (electrically) and attached to the electrical installation certificate. Never in a home.</p>
+
+<h2 id="sample">Try 6 RCD questions from the 18th Edition bank</h2>
+<!--sample:bs7671 n=6 ids=sw-bs7671-shk-0018,sw-bs7671-dev-0002,sw-bs7671-shk-0021,sw-bs7671-dev-0043,sw-bs7671-swh-0016,sw-bs7671-shk-0049 steps=1-->
+
+<h2 id="scope">What the socket rule covers and what it leaves out</h2>
+<p>The requirement does not apply to FELV or reduced low voltage systems (411.7 and 411.8). It applies to socket-outlets up to 32 A whether they are single-phase or three-phase, so a 32 A industrial socket-outlet is in scope. Part 2 of BS 7671 explains the capability codes used for ordinary persons and children. A note to the regulation recommends RCD protection of all socket-outlets, also where the exception would allow leaving it out.</p>
 
 <h2 id="types">RCD types: AC, A, F and B</h2>
-<p>Modern equipment rarely leaks a clean sine wave. Switch-mode power supplies, LED drivers, induction hobs, variable-speed drives, EV chargers and inverters can produce pulsating or smooth DC residual currents, and a basic RCD may not respond to them correctly. Regulation 531.3.3 therefore requires the RCD type to be chosen to suit the residual current the equipment can produce.</p>
+<p>The type has to suit the residual current the equipment can produce (Regulation 531.3.3). Most domestic circuits need at least Type A.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Type</th><th>Responds to</th><th>Typical use</th></tr></thead>
@@ -74,6 +82,8 @@ app-exam: bs7671
 </tbody>
 </table>
 </div>
+<h2 id="types-more">Why the type matters, and what A2 and A4 changed</h2>
+<p>Modern equipment rarely leaks a clean sine wave. Switch-mode power supplies, LED drivers, induction hobs, variable-speed drives, EV chargers and inverters can produce pulsating or smooth DC residual currents, and a basic RCD may not respond to them correctly. Regulation 531.3.3 therefore requires the RCD type to be chosen to suit the residual current the equipment can produce.</p>
 <p>The change at A2:2022 matters for both the exam and the job: the 2018 text allowed Type AC for general purposes, but now Type AC is limited to fixed equipment with no DC components in the load current. Amendment 4 adds a note about RCDs in series: each RCD in the chain must suit the residual current expected downstream, so a Type AC device upstream of a Type A, F or B device is a problem. More in our <a href="~/amendment-4/">Amendment 4 summary</a>.</p>
 
 <h2 id="bs-numbers">BS numbers for RCDs and other protective devices</h2>
@@ -99,7 +109,7 @@ app-exam: bs7671
 <p>Every piece of electronic equipment leaks a little protective conductor current in normal use. Put too many loads behind one 30 mA RCD and the total can approach the trip level, so the device trips with no fault present. BS 7671 deals with this in two places: Regulation 314.1(iv) asks you to divide an installation into circuits so as to reduce unwanted RCD tripping caused by excessive protective conductor currents, and Regulation 531.3.2 asks for RCDs to be selected and erected to limit that risk, for example by giving circuits their own RCDs or using RCBOs.</p>
 
 <h2 id="testing">Testing RCDs: currents and times</h2>
-<p>A2:2022 simplified RCD testing for initial verification, and the changes still apply under A4. The requirements sit in the notes to Regulation 643.7.1 (fault protection) and 643.8 (additional protection):</p>
+<p>For initial verification, since A2:2022 and still under A4: see the notes to Regulations 643.7.1 (fault protection) and 643.8 (additional protection).</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Item</th><th>Current position</th></tr></thead>
@@ -129,12 +139,6 @@ app-exam: bs7671
 </table>
 </div>
 <p>The last row is the trap: a fast trip time does not make the wrong RCD type compliant. Selection (531.3.3) and verification (643) are separate checks.</p>
-
-<!--appcta
-title: Practise RCD questions in Sparkwise
-text: {{count:bs7671/shock-protection}} questions on protection against electric shock, including RCDs, additional protection and disconnection times, and {{count:bs7671/inspection-testing}} on inspection and testing, a topic that is free in full in the app.
-pos: inline-rcd
--->
 
 <h2 id="exam">Exam tips for 2382-26</h2>
 <ul>

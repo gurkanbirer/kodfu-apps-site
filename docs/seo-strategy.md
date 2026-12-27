@@ -131,7 +131,6 @@ title only** (impressions or CTR fell at the same position).
 
 | Due | Page or pass | Read |
 | --- | --- | --- |
-| 27/12 | `/rcd-protection/` title 13/12 | clicks only (see the third fact above); no further title work |
 | 28/12 | `/amendment-4/` title and questions 14/12 | "bs 7671 amendment 4" (was 26.6) |
 | 29/12 | `/am2-practical/` (new 22/12) | indexed? presses on its box without fewer browser starts on the AM2 pages |
 | 30/12 | `/experienced-worker-assessment/` title 16/12 | "experienced worker route" (was 43). Read the title only: the part "Is there an experienced worker test?" was added on 26/12 by the owner's order; its own reading is 16/01 |
@@ -149,6 +148,7 @@ title only** (impressions or CTR fell at the same position).
 | 16/01 | `/am2-fault-finding/` (new, released 26/12, owner's order: tools people pass on) | indexed? "am2 fault finding", "am2 fault finding practice"; Vantage: visits with no search referrer, `click` to `#fault-N`, presses on "Name the fault", "Check my answer to fault N", "Copy result" and "Share" and to `wa.me`. Rebuilt short the same evening (one step at a time), so the long version has no reading of its own |
 | 16/01 | `/which-electrician-route/` (new, released 26/12, owner's order: tools from what people really ask) | indexed? "which electrician route", "how to become a qualified electrician", "electrician route"; Vantage: page views against "Show my route" (finished), "Copy this answer" and "Share", presses `answer` to the browser and to Play, visits with no search referrer |
 | 14 days after its crawl | `/practice/ecs-hse/manual-handling/` title 12/12 | last crawl was 29/11; indexing requested 26/12; no impression since 12/12 |
+| 17/01 | `/rcd-protection/` short, with six RCD questions one at a time (27/12; title, description and h1 as they were) | before, 14 to 25/12: 1 click / 477 impressions / 19.1; "rcd socket bs number" 21 (its table is a fold now: if it falls under 30 while others hold, open that fold first); Vantage: `click` to `#q2` and on, presses `after-questions` against the old `inline-rcd` and `inline-bs` |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
 ## Hard rules (owner conventions; breaking one is a failed run)
@@ -232,7 +232,7 @@ pages send visitors only to the Play listing. What it means on the site (built 1
 ## Sparkwise page pattern: short pages, the tool or the answer first (owner 26/12/2026)
 
 > **All Sparkwise pages are short since 26/12/2026, except the ones below; the daily run may edit them again, in this pattern.**
-> Still long, and waiting for a reading first: `/rcd-protection/` (27/12), `/amendment-4/` (28/12), `/electrician-exams-guide/` (04/01),
+> Still long, and waiting for a reading first: `/amendment-4/` (28/12), `/electrician-exams-guide/` (04/01),
 > `/am2-mock-exam/` (13/01). Take the reading and write it down, then shorten the page with the steps under **How** and compare it. `/am2-practical/` (29/12) belongs to the
 > separate app and is with another agent; `/privacy/` and `/terms/` stay as they are.
 
@@ -345,7 +345,9 @@ which was then the app repo's committed bundle. **Build from an export of that r
 session is editing content** (22/12/2026): `git -C ~/Code/sparkwise archive <commit> app/assets/content content config web/shop | tar -x -C <dir>`,
 then `SPARKWISE=<dir> python3 tools/build.py sparkwise`; first check that the export reproduces the committed site with no difference.
 The site has shown content v18 since 22/12/2026 (app commit `9c1d447`, the content of Sparkwise 1.5.0; built on the day 1.5.0 went out,
-so this once a little before Play production): build from an export of `9c1d447` or later, never again from `7f9dfb3` (v17). After every Sparkwise release reaches
+so this once a little before Play production). **Since the 2366 went live (26/12/2026) build from an export of `4204878`** (checked 27/12/2026: it gives
+the committed site with no difference); older exports, `9c1d447` too, have no 2366 price and the build stops. A stopped build also leaves `git status` clean, so check that the build
+ends with "90 pages" and exit code 0, not only the status. After every Sparkwise release reaches
 Play production, rebuild and deploy (counts change); while a newer bundle is committed but not yet on Play, build with
 `SPARKWISE=<export of the released commit>` (see the plan, section 1). Totals count `questions` plus `richQuestions` (order,
 type-the-number and picture items, as the app shows them); samples and mini mocks draw only from `questions`.
