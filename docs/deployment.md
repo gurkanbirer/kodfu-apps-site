@@ -164,13 +164,12 @@ script changes the page. `<!--ios[:<position>]-->` is a plain line under the but
 `PRO_PRICE`, `ALL_EXAMS_PRICE` or `PACKS` differ from `~/Code/sparkwise/config/sparkwise.json` (Play `1y`) or
 `~/Code/sparkwise/web/shop/shop.json` (the shop). 
 
-**App Store (Sparkwise since 26/12/2026; replaces "no App Store links while the iOS release is on hold").** Sparkwise 1.2.1 is public for
-iPhone: https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id6830720033. It is behind the browser and Google Play versions, so the
-site promises only what it has. **`SW_IOS` in `tools/build.py` is the one place for that:** version, exam ids, question count, date.
+**App Store (Sparkwise since 26/12/2026; replaces "no App Store links while the iOS release is on hold").** Sparkwise for
+iPhone: https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id6830720033 (1.6.0). The site promises only what the public version has.
+**`SW_IOS` in `tools/build.py` is the one place for that:** version, exam ids, date.
 
-- **After every iPhone release:** read the released commit (config `PRODUCTS`, `tool/sync_content.py` for the count), change `SW_IOS`, read
-  `/faq/#iphone`, `/terms/` ("Lifetime unlocks") and the short line on `/privacy/`, build, deploy. Until the iPhone app sells years, the FAQ
-  says that an unlock bought there has no end date: a fact in an answer, never a selling point.
+- **After every iPhone release:** change `SW_IOS`, read `/faq/#iphone`, build, deploy. New exams that come to the browser first: leave them out of
+  `SW_IOS["exams"]` until the public iPhone version has them. "No end date" (earlier unlocks) is a fact in an answer, never a selling point.
 - **Buttons:** `sw_app_store()` puts "App Store" beside every "Google Play" button on the finished page; fragments keep writing the Play
   button only (`~ios:<position>` is for a text link). No App Store button where the browser button names an exam (`exam=`) that `SW_IOS`
   does not have; `<!--ios-->` says so there. The build stops when a Play button has no browser button before it.
@@ -179,14 +178,9 @@ site promises only what it has. **`SW_IOS` in `tools/build.py` is the one place 
 - **Look:** our own text button like the Play one. Apple's logo and badge are not used (the logo is allowed only inside Apple's own badge).
 - **Smart App Banner** (`apple-itunes-app`): only on pages about the app or about no single exam, without questions, tool or sheet
   (`sw_app_banner()`); elsewhere it would push the first question and the browser button down.
-- **iPhone 1.6.0 sells one year like Android** (owner 26/12/2026). The wording is ready behind two switches in `tools/sw_live.py`:
-  1. `SW_IOS_LEGAL`, on since 26/12/2026, before Apple reads the pages: `/terms/` (one year from 1.6.0, unlocks with no end date before it) and
-     `/privacy/` (the date check asks www.apple.com on an iPhone). Written by version number, so it is also true for 1.2.1; `/support/#how-long` too. The released
-     code must ask that address (`app/lib/services/trusted_time.dart`).
-  2. `SW_IOS_1Y` to `"1"` and the day in `IOS_RELEASED` once Apple's lookup says 1.6.0: line under the buttons, `/faq/` (`#iphone`, `#app-renew`,
-     `#app-earlier-unlocks`, `#web-purchases`), home (terms line, `#pro-renew`, `#browser`, delete answer), `/about/`, `/exams/`, `/for-training-centres/`,
-     and the 2366 with an App Store button. Then this list and the old wording can go.
-  Test build: `SW_IOS_1Y=1 SW_IOS_RELEASED=01/01/2027 python3 tools/build.py sparkwise`.
+- **iPhone 1.6.0** (public since 27/12/2026, 01:48 UTC) has what the browser version has: 14 exams, all questions, short mocks, one year of access at
+  the same prices. Before a claim about it: Apple's lookup for GB (`https://itunes.apple.com/lookup?id=6830720033&country=gb`; add `&cb=<number>`, the
+  plain address answered the old version for hours) and the in-app list on the store page. `/terms/`, `/privacy/` and `/support/` name version numbers.
 - **Pages the iPhone app opens** (meta `chrome: plain`): `/privacy/`, `/terms/` and `/support/` have a short menu (Home, Support, Privacy, Terms)
   and no store or browser button, no price, no bottom bar, no Smart App Banner, for all visitors: Apple's review does not like an app that
   opens a page selling the same thing elsewhere. `lint_plain()` stops the build. The home page sells, so it is not a support page: the App
@@ -196,7 +190,7 @@ site promises only what it has. **`SW_IOS` in `tools/build.py` is the one place 
   1. **Browser:** when `https://app.sparkwiseapp.co.uk/api/shop` lists `cg2366` and `cg2366-350` and `~/Code/sparkwise` stands on that release:
      `SW_2366_WEB` to `"1"`. The page then has browser buttons only, and lists say "browser only for now".
   2. **Google Play:** when the public Android version has both exams: `SW_2366_PLAY` to `"1"`.
-  3. **iPhone:** comes with `SW_IOS_1Y` (below). The notes disappear by themselves.
+  3. **iPhone:** `SW_IOS["exams"]` in `tools/build.py`, on since 27/12/2026. The notes disappear by themselves once Google Play has the exams too.
   `lint_2366()` stops the build when the page names a platform that lacks the exams. Test build: `SW_2366_WEB=1 SPARKWISE=<app checkout> python3 tools/build.py sparkwise`,
   and `SW_2366_WEB=1 python3 tools/route_checker.py check`. Text in fragments: `<!--2366-->...<!--/2366-->`, `<!--no2366-->...`, `{{2366:where}}`, `{{2366:note}}`.
 - **Tags:** `ct=<page>--<position>` (at most 40 characters) and `mt=8`. Apple shows campaigns only with the provider token as well: App Store
@@ -292,7 +286,7 @@ keep their publisher facts: Sparkwise itself is Kodfu's app in the stores.
   |---|---|---|
   | `AM2_WEB_LIVE` | button "Start in your browser" to `https://am2.sparkwiseapp.co.uk/` | **on** |
   | `AM2_WEB_SALE` | the browser version sells: prices, "One payment ...", the link to the terms of sale (`AM2_TERMS_OF_SALE`) | **on** since 23/12/2026; back to `"0"` the same day if `/api/shop` there ever says `"sale_enabled": false` |
-  | `AM2_PLAY_LIVE` | button "Get it on Google Play" to `uk.co.sparkwiseapp.am2` (before: "Coming soon to Google Play") | off |
+  | `AM2_PLAY_LIVE` | button "Get it on Google Play" to `uk.co.sparkwiseapp.am2` (before: "Coming soon to Google Play") | **on** since 27/12/2026 |
 
   Turn a button on only when its target answers 200, and the sale only when `/api/shop` says `"sale_enabled": true`: change the
   default, then `python3 tools/build.py sparkwise`, commit, `deploy/deploy.sh sparkwise`, `deploy/deploy.sh check` (it asks every

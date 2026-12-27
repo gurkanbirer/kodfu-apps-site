@@ -132,7 +132,7 @@ title only** (impressions or CTR fell at the same position).
 | Due | Page or pass | Read |
 | --- | --- | --- |
 | 28/12 | `/amendment-4/` title and questions 14/12 | "bs 7671 amendment 4" (was 26.6) |
-| 29/12 | `/am2-practical/` (new 22/12) | indexed? presses on its box without fewer browser starts on the AM2 pages |
+| 29/12 | `/am2-practical/` (new 22/12) | indexed? presses on its box without fewer browser starts on the AM2 pages. Its Google Play button came on 27/12: count browser presses up to 26/12 apart |
 | 30/12 | `/experienced-worker-assessment/` title 16/12 | "experienced worker route" (was 43). Read the title only: the part "Is there an experienced worker test?" was added on 26/12 by the owner's order; its own reading is 16/01 |
 | 03/01 | both 20/12 passes | the 16 topic pages (5 to 9, no clicks), `/ecs-test-online-at-home/` "ecs exam" (7.0), `/which-ecs-test/` "ecs card" 55, "types of ecs cards" 80, "ecs managers card" 24, `/18th-edition-mock-test/` "18th edition mock exam" 68 and "practice exam" 76, "2391 52 mock exam" 66, "rcd socket bs number" 11, "difference between pme and pnb" 11, "am2s" 84, "am2e" 64, "2377" 39, "2377-22" 24, "max zs values" 75, "18th edition course online free" 79, brand: 3rd for "sparkwise", not in the top 8 for "sparkwise electrical"; Vantage `mock_answer` and presses on the mock pages |
 | 04/01 | `/electrician-exams-guide/` title 21/12 | "electrician tests" (was 64) |
@@ -159,7 +159,7 @@ title only** (impressions or CTR fell at the same position).
   sticky bar carry both. iPhone, iPad and computer visitors are never left with only a Play button. Copy never assumes "the
   app" means an Android download ("on Google Play or in your browser"); pages whose search intent is "online" or "at home"
   lead with the browser version. A purchase unlocks only the version it is made in (browser or Play) and progress does not
-  move between them; never say otherwise. The App Store button stands beside every Google Play button since 26/12/2026 (made by the build, `docs/deployment.md`, "App Store"): never write one, and never promise on an iPhone what `SW_IOS` does not have (fewer questions, no short mocks; an exam that is missing there gets no App Store button).
+  move between them; never say otherwise. The App Store button stands beside every Google Play button since 26/12/2026 (made by the build, `docs/deployment.md`, "App Store"): never write one, and never promise on an iPhone what `SW_IOS` does not have (an exam that is missing there gets no App Store button).
 
 - **`/am2-practical/` is another company's app** (Sparkwise AM2, Granta Intella Ltd, owner 22/12/2026): never put Kodfu's name on it, and
   switch its buttons only as `docs/deployment.md`, "Sparkwise AM2", says. It may be tuned like any other page; its price and numbers
@@ -225,7 +225,7 @@ pages send visitors only to the Play listing. What it means on the site (built 1
   shown after paying and on Stripe's receipt restores access in any browser or device ("Enter a licence code"); lost code:
   hello@grantaintella.com; web purchases unlock only the browser version and store purchases do not unlock it; progress is
   kept in that browser; "needs a recent web browser". Not stated anywhere, so never claim: which browsers are supported,
-  offline use of the browser version, or that the iPhone app equals the other two.
+  offline use of the browser version.
 - **Structured data:** home `SoftwareApplication` has `operatingSystem` "Android, iOS, Web browser" and both store addresses, plus a `WebApplication`
   node for the browser version (free offer, no ratings).
 
