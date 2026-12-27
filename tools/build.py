@@ -57,6 +57,8 @@ Fragment placeholders (all optional):
   <!--route:form-->, <!--route:tables-->, <!--route:cards-->, {{route:read}}, {{route:sources}}   Sparkwise /which-electrician-route/ (26/12/2026):
                              the route checker's questions, tables, answers and sources, all from tools/route_checker.py; the page alone
                              also loads assets/route-checker.css
+  <!--readiness-->           Sparkwise /18th-edition-readiness-test/ (27/12/2026): ten questions, then a score, the Parts to look at first and a revision
+                             route, all from tools/readiness.py, no script; the page alone also loads assets/readiness.css
   meta `quiet: yes`          no app buttons in the header and no sticky bar: the page offers the app further down, where it helps
   meta `chrome: plain`       Sparkwise pages the iPhone app opens (/privacy/, /terms/, /support/): a short menu, no store or browser button,
                              no price, no Smart App Banner; lint_plain() stops the build otherwise (26/12/2026)
@@ -105,6 +107,7 @@ from html.parser import HTMLParser
 import calculators   # tools/calculators.py, max Zs and voltage drop
 import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
 import route_checker   # tools/route_checker.py, the route checker
+import readiness   # tools/readiness.py, the 18th Edition readiness test
 import page_words   # tools/page_words.py, the limits of a short page (meta `layout:`)
 import sw_live   # tools/sw_live.py, which Sparkwise exams are public where (the 2366 switch)
 
@@ -1614,6 +1617,9 @@ def minimock(cfg, path, spec, args, used, seq):
             f'{-(-part_pass * part_n[0] // 100)} of {part_n[0]} and {-(-part_pass * part_n[1] // 100)} of {part_n[1]}.' if part_pass else
             f'<strong>All {n} answered: you got <span class="mm-okc"></span> right.</strong> Sparkwise marks its full {E(ex["short"])} mocks against {pm} of {qc}'
             + ("" if n == qc else f"; at that rate you would need {need} of these {n}") + ".")
+    if args.get("readiness"):   # /18th-edition-readiness-test/ (27/12/2026): the same questions one at a time, its own result
+        return readiness.render(dict(mid=mid, minutes=minutes, title=E(title), items=items, files=files, free=ex["free_set"],
+                                     play=PLAY_BTN.format(pos="after-result"), price=OPEN_PRICE_LINE))
     if steps:
         return minimock_steps(cfg, path, dict(mid=mid, minutes=minutes, title=title, n=n, items=items, done=done, part_pass=part_pass, part_n=part_n, args=args,
                                               left=count - n, label=sc["label"], k=k, qc=qc, mock=mock, play=PLAY_BTN.format(pos=pos + at), pos=pos))
@@ -2728,6 +2734,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
                      ("<!--route:cards-->", route_checker.render_cards()), ("{{route:sources}}", route_checker.sources_block()),
                      ("{{route:read}}", route_checker.READ)):
             body = body.replace(k, v)
+    if app == "sparkwise":
+        body = body.replace("<!--readiness-->", readiness.tag())
     if meta.get("layout") and "open" in meta:
         body = sw_short_src(body, meta, path)
     if meta.get("before"):   # what somebody must know before they book or pay never stands in a fold only (coordinator 26/12/2026)
@@ -2852,6 +2860,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         page_css = f'<link rel="stylesheet" href="{pre}assets/am2-fault.css?v={hashlib.sha1(am2_fault.css().encode()).hexdigest()[:8]}">\n'
     if app == "sparkwise" and path == route_checker.PATH:
         page_css = f'<link rel="stylesheet" href="{pre}assets/route-checker.css?v={hashlib.sha1(route_checker.css().encode()).hexdigest()[:8]}">\n'
+    if app == "sparkwise" and path == readiness.PATH:
+        page_css = f'<link rel="stylesheet" href="{pre}assets/readiness.css?v={hashlib.sha1(readiness.css(load_bundle("sparkwise")).encode()).hexdigest()[:8]}">\n'
     page_css += tool_js_tag(app, path, pre)
     sticky = ""
     if promote and live and cfg.get("promote") and meta.get("quiet") != "yes":   # (Sparkwise AM2's page has its own bar, am2_chrome)
@@ -4914,6 +4924,7 @@ def build(app):
         open(os.path.join(out, "assets", "calculators.css"), "w").write(calculators.css())
         open(os.path.join(out, "assets", "am2-fault.css"), "w").write(am2_fault.css())
         open(os.path.join(out, "assets", "route-checker.css"), "w").write(route_checker.css())
+        open(os.path.join(out, "assets", "readiness.css"), "w").write(readiness.css(load_bundle("sparkwise")))
         for js in TOOL_JS[app].values():
             shutil.copy(os.path.join(ROOT, "tools", js), os.path.join(out, "assets", js))
         shutil.copytree(os.path.join(src, "am2"), os.path.join(out, "assets", "am2"), dirs_exist_ok=True)   # /am2-practical/ pictures
