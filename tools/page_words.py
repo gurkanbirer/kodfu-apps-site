@@ -26,6 +26,7 @@ TOOL = {"mm-list", "mm-bar", "cases", "qs-one", "route"}   # the questions of a 
 UNSEEN = {"reveal", "mm-end", "print-only"}   # shown only after an answer or on paper
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 WORD = re.compile(r"[A-Za-z0-9£][^\s]*")
+TOOL.add("calc")   # the calculators on /max-zs/ and /cable-sizing-voltage-drop/ (27/12/2026)
 
 
 class Reader(HTMLParser):

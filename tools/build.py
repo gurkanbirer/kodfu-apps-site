@@ -102,6 +102,7 @@ import sys
 import urllib.parse
 from html.parser import HTMLParser
 
+import calculators   # tools/calculators.py, max Zs and voltage drop
 import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
 import route_checker   # tools/route_checker.py, the route checker
 import page_words   # tools/page_words.py, the limits of a short page (meta `layout:`)
@@ -213,6 +214,8 @@ SCRIPT_TAG = re.compile(r"<script\b[^>]*>", re.I)
 TOOL_JS = {"sparkwise": {am2_fault.PATH: "am2-fault.js", route_checker.PATH: "route-checker.js"}}
 TOOL_JS_BANNED = re.compile(r"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\b|eval|Function\(|innerHTML|insertAdjacentHTML|cookie\s*=|"
                             r"\.cookie|localStorage|sessionStorage|indexedDB|caches|serviceWorker|\.src\b|createElement\('(?:script|img|iframe|link)'")
+
+TOOL_JS["sparkwise"].update(calculators.JS)   # /max-zs/ and /cable-sizing-voltage-drop/ (27/12/2026)
 
 
 def tool_js_tag(app, path, pre):
@@ -2843,6 +2846,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
             top = (f'<div class="pitch"><p>{pitch} <strong>Android app coming soon to Google Play.</strong></p>'
                    f'<a class="btn play" href="{relink_href("practice/", path)}">Try free questions</a></div>')
     page_css = ""   # one page's own stylesheet, next to site.css (which stays as it is for all the others)
+    if app == "sparkwise" and path in calculators.JS:
+        page_css = f'<link rel="stylesheet" href="{pre}assets/calculators.css?v={hashlib.sha1(calculators.css().encode()).hexdigest()[:8]}">\n'
     if app == "sparkwise" and path == am2_fault.PATH:
         page_css = f'<link rel="stylesheet" href="{pre}assets/am2-fault.css?v={hashlib.sha1(am2_fault.css().encode()).hexdigest()[:8]}">\n'
     if app == "sparkwise" and path == route_checker.PATH:
@@ -4905,6 +4910,8 @@ def build(app):
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     if app == "sparkwise":
         sw_sheets(out)
+        calculators.check()   # stops the build if the table on /max-zs/ and the calculator disagree
+        open(os.path.join(out, "assets", "calculators.css"), "w").write(calculators.css())
         open(os.path.join(out, "assets", "am2-fault.css"), "w").write(am2_fault.css())
         open(os.path.join(out, "assets", "route-checker.css"), "w").write(route_checker.css())
         for js in TOOL_JS[app].values():

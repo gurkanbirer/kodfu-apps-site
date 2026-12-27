@@ -1,12 +1,12 @@
 <!--meta
 title: Cable Sizing and Voltage Drop Calculation, Worked | Sparkwise
 description: Cable sizing step by step: Ib ≤ In ≤ Iz, correction factors Ca, Cg and Ci, the mV/A/m voltage drop formula, the 3% and 5% limits and a worked 32 A example.
-updated: 2026-12-26
+updated: 2026-12-27
 nav: -
 pitch: {{count:bs7671/design-calcs}} cable and fault calculation questions in Sparkwise, each with a worked solution: formula, steps and the usual mistake.
 app-exam: bs7671
 layout: info
-open: steps,example
+open: calculator,steps,example
 -->
 <h1>Cable sizing and voltage drop calculations (18th Edition)</h1>
 <p class="lead">Sizing a cable to BS 7671 is one chain, I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>, and one sum: voltage drop = (mV/A/m × I<sub>b</sub> × L) ÷ 1000.</p>
@@ -19,6 +19,7 @@ open: steps,example
 <div class="toc">
 <p><strong>On this page</strong></p>
 <ul>
+<li><a href="#calculator">Voltage drop calculator</a></li>
 <li><a href="#chain">The design sequence: I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub></a></li>
 <li><a href="#factors">Correction factors C<sub>a</sub>, C<sub>g</sub>, C<sub>i</sub>, C<sub>c</sub></a></li>
 <li><a href="#vd">Voltage drop: formula and the 3% and 5% limits</a></li>
@@ -28,6 +29,28 @@ open: steps,example
 <li><a href="#try">6 free calculation questions</a></li>
 <li><a href="#faq">FAQ</a></li>
 </ul>
+</div>
+
+<h2 id="calculator">Voltage drop calculator</h2>
+<div class="calc">
+<p id="vd-off">The calculator needs a small script, and scripts are off in your browser. The <a href="#example">worked example</a> below shows every line of the sum.</p>
+<form id="vd-form" autocomplete="off" novalidate hidden>
+<div class="calc-2">
+<label>mV/A/m (your book) <input type="text" name="mv" inputmode="decimal" maxlength="12" aria-describedby="vd-msg"></label>
+<label><span>Design current I<sub>b</sub>, in A</span> <input type="text" name="ib" inputmode="decimal" maxlength="12" aria-describedby="vd-msg"></label>
+<label>Length L, in metres <input type="text" name="len" inputmode="decimal" maxlength="12" aria-describedby="vd-msg"></label>
+<label>Supply phase <select name="supply"><option value="230" selected>Single, 230 V</option><option value="400">Three, 400 V</option></select></label>
+</div>
+<fieldset><legend>What the circuit is for</legend>
+<div class="calc-2 pick">
+<label><input type="radio" name="use" value="3"> <span>Lighting, 3%</span></label>
+<label><input type="radio" name="use" value="5" checked> <span>Other uses, 5%</span></label>
+</div></fieldset>
+<p class="calc-msg" id="vd-msg" role="alert" hidden></p>
+<button class="btn" type="submit">Work it out</button>
+</form>
+<section class="calc-out" id="vd-result" aria-label="Your result" hidden></section>
+<p class="calc-note" hidden>The simple exam method, with no correction for conductor temperature or power factor. It checks your sums. It does not say that a circuit is safe.</p>
 </div>
 
 <h2 id="chain">The design sequence: I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub></h2>

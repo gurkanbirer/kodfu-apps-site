@@ -117,6 +117,13 @@ site**, as above. In Vantage: compare page views with `click` "Show my route" (f
 has `quiet: yes`: no app buttons in the header and no sticky bar, the app is offered once, under the answer (position `answer`, with the
 `exam=` of that answer), and not at all under an answer that says "do not pay yet" (`HOLD`).
 
+**The two calculators (27/12/2026).** `/max-zs/` (`tools/max-zs.js`) and `/cable-sizing-voltage-drop/` (`tools/voltage-drop.js`); the forms stand
+in the two fragments, the stylesheet `assets/calculators.css` and the list of files in `tools/calculators.py`. Maximum Zs rounds as the app does
+(`max_zs.dart`): two decimals, half up, and the 80% figure is 0.8 x that rounded maximum. `python3 tools/calculators.py check` (the build runs it too)
+stops when the table on `/max-zs/` says anything else. The 0.8 is the only temperature step: never add the 1.2 on the reading beside it. No table value of
+BS 7671 is in them: mV/A/m is typed by the visitor, fuses are left out. They send and store nothing. **The first release needs
+`deploy/deploy.sh nginx sparkwise` before the site**, as above. In Vantage: `click` on "Work it out" by page; the numbers typed are never sent.
+
 **The app's Mock 1 on a page (check at every new content version).** `/18th-edition-mock-test/`, `/2391-52-mock-exam/`,
 `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/`, `/ecs-electrical-safety-unit/` (these four since 23/12/2026),
 `/ecs-hse-mock-test/` and `/ewa-entry-test/` (since 26/12/2026) show the app's own free Mock 1 (`appmock=1`; the EWA page adds
@@ -255,7 +262,8 @@ Kodfu's own analytics (`~/Code/vantage`, app `sparkwise-site`, wire format `docs
   version's start page only (its legal pages are a `click`). Size of the shipped file: 5.7 KB (2.4 KB gzip) before,
   10.7 KB (4.3 KB gzip) after; it still loads with `defer`, after the page is drawn.
 - **The vhost** (`deploy/nginx/sparkwiseapp.co.uk.conf`): CSP `script-src https://sparkwiseapp.co.uk/assets/v.js
-  https://sparkwiseapp.co.uk/assets/am2-fault.js https://sparkwiseapp.co.uk/assets/route-checker.js; connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
+  https://sparkwiseapp.co.uk/assets/am2-fault.js https://sparkwiseapp.co.uk/assets/route-checker.js https://sparkwiseapp.co.uk/assets/max-zs.js
+  https://sparkwiseapp.co.uk/assets/voltage-drop.js; connect-src 'self'`; `location = /v/e` and `= /v/own` proxy to Vantage on the box (`127.0.0.1:8821/site/*`) with
   `X-Vantage-Site: sparkwise-site` and `X-Real-IP: $http_cf_connecting_ip` (only Cloudflare reaches the origin). Access
   logs stay off. Install with `deploy/deploy.sh nginx sparkwise`.
 - **Visitors, bots, our own visits:** Vantage counts a visitor per UTC day as a salted hash (salt in memory, never

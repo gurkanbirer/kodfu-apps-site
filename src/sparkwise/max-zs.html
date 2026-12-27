@@ -1,44 +1,71 @@
 <!--meta
 title: Max Zs Table (18th Edition A4): Type B and C, 80% Rule | Sparkwise
 description: Max Zs for Type B and C MCBs, 6 to 63 A, from Zs = U0 × Cmin ÷ Ia, with the 80% figures for measured readings, a worked example and what to do if Zs is high.
-updated: 2026-12-26
+updated: 2026-12-27
 nav: -
-pitch: Check any reading with the free maximum Z<sub>s</sub> calculator in Sparkwise, then practise {{count:bs7671/design-calcs}} cable and fault calculations with worked solutions.
+pitch: Practise {{count:bs7671/design-calcs}} cable and fault calculations in Sparkwise, each with a worked solution. The maximum Z<sub>s</sub> calculator is free there too.
 app-exam: bs7671
 layout: info
-open: table,rule
+open: calculator,table,rule
 -->
 <h1>Max Zs values: table, calculation and the 0.8 rule</h1>
-<p class="lead">Maximum Z<sub>s</sub> is the highest loop impedance that still trips the breaker instantly: 1.37&nbsp;&Omega; for a 32 A Type B, or about 1.09&nbsp;&Omega; measured on a cold circuit.</p>
+<p class="lead">Maximum Z<sub>s</sub> is the highest loop impedance that still trips the breaker instantly: 1.37&nbsp;&Omega; for a 32 A Type B, or about 1.10&nbsp;&Omega; measured on a cold circuit.</p>
 
-<p class="actions"><a class="btn play" href="~play:top-calc">Free max Z<sub>s</sub> calculator: Sparkwise on Google Play</a> <a class="btn ghost" href="#table">See the max Z<sub>s</sub> table</a></p>
+<p class="actions"><a class="btn play" href="~play:top-calc">Practise {{count:bs7671/design-calcs}} worked calculations: Sparkwise on Google Play</a> <a class="btn ghost" href="#table">See the max Z<sub>s</sub> table</a></p>
 <p class="facts">Free in the app: the maximum Z<sub>s</sub> calculator for Type B, C and D breakers, {{free:bs7671}} 18th Edition questions, one full mock and one short mock. 18th Edition + ECS HS&amp;E unlock, {{price:pro}} for 1 year: all {{count:bs7671}} 18th Edition questions, including {{count:bs7671/design-calcs}} calculations with worked solutions, every mock, plus the ECS health and safety test. It does not renew. <!--ios--></p>
-<p class="muted">This page is our own explanation, not the text of BS 7671. The values in the table are worked out from the published formula; check them against the tables in Chapter 41 of your own copy of BS 7671:2018+A4:2026 before relying on them.</p>
+<p class="muted">This page is our own explanation, not the text of BS 7671. The values in the calculator and the table are worked out from the published formula; check them against the tables in Chapter 41 of your own copy of BS 7671:2018+A4:2026 before relying on them.</p>
+
+<h2 id="calculator">Max Z<sub>s</sub> calculator</h2>
+<div class="calc">
+<p id="zs-off">The calculator needs a small script, and scripts are off in your browser. The table below has the limits for Type B and C, and the <a href="#example">worked example</a> shows every line of the sum.</p>
+<form id="zs-form" autocomplete="off" novalidate hidden>
+<div class="calc-2">
+<label>Breaker or RCBO <select name="type"><option value="B" selected>Type B</option><option value="C">Type C</option><option value="D">Type D</option></select></label>
+<label>Rating I<sub>n</sub> <select name="rating"><option value="6">6 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32" selected>32 A</option><option value="40">40 A</option><option value="50">50 A</option><option value="63">63 A</option><option value="80">80 A</option><option value="100">100 A</option><option value="125">125 A</option></select></label>
+</div>
+<fieldset><legend>Your reading, if you have one</legend>
+<div class="calc-2 pick">
+<label><input type="radio" name="mode" value="zs" checked> <span>Measured Z<sub>s</sub></span></label>
+<label><input type="radio" name="mode" value="parts"> <span>Z<sub>e</sub> and R<sub>1</sub>+R<sub>2</sub></span></label>
+</div></fieldset>
+<label data-mode="zs"><span>Z<sub>s</sub> in &Omega;</span> <input type="text" name="zs" inputmode="decimal" maxlength="12" aria-describedby="zs-msg"></label>
+<div class="calc-2" data-mode="parts" hidden>
+<label><span>Z<sub>e</sub> in &Omega;</span> <input type="text" name="ze" inputmode="decimal" maxlength="12" aria-describedby="zs-msg"></label>
+<label><span>R<sub>1</sub>+R<sub>2</sub> in &Omega;</span> <input type="text" name="r12" inputmode="decimal" maxlength="12" aria-describedby="zs-msg"></label>
+</div>
+<label class="tick"><input type="checkbox" name="cold" checked> <span>Reading taken cold, at room temperature</span></label>
+<p class="calc-msg" id="zs-msg" role="alert" hidden></p>
+<button class="btn" type="submit">Work it out</button>
+</form>
+<section class="calc-out" id="zs-result" aria-label="Your result" hidden></section>
+<p class="calc-note" hidden>It checks your sums. It does not say that a circuit is safe.</p>
+</div>
 
 <h2 id="table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</h2>
-<p>The table first, the working after it: <a href="#formula">how the maximum is worked out</a>. Our own figures, from U<sub>0</sub> 230 V and C<sub>min</sub> 0.95 (so the top line is always 218.5 V), rounded to two decimal places. The 80% column is worked from the unrounded maximum.</p>
+<p>Our own figures, <a href="#formula">worked out</a> from U<sub>0</sub> 230 V and C<sub>min</sub> 0.95 (so the top line is always 218.5 V), rounded to two decimal places. The 80% column is 0.8 × that rounded maximum, as in the calculator.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Rating I<sub>n</sub></th><th>Type B I<sub>a</sub> (5 × I<sub>n</sub>)</th><th>Type B max Z<sub>s</sub></th><th>Type B at 80%</th><th>Type C I<sub>a</sub> (10 × I<sub>n</sub>)</th><th>Type C max Z<sub>s</sub></th><th>Type C at 80%</th></tr></thead>
 <tbody>
-<tr><td>6 A</td><td>30 A</td><td>7.28&nbsp;&Omega;</td><td>5.83&nbsp;&Omega;</td><td>60 A</td><td>3.64&nbsp;&Omega;</td><td>2.91&nbsp;&Omega;</td></tr>
+<tr><td>6 A</td><td>30 A</td><td>7.28&nbsp;&Omega;</td><td>5.82&nbsp;&Omega;</td><td>60 A</td><td>3.64&nbsp;&Omega;</td><td>2.91&nbsp;&Omega;</td></tr>
 <tr><td>10 A</td><td>50 A</td><td>4.37&nbsp;&Omega;</td><td>3.50&nbsp;&Omega;</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td></tr>
-<tr><td>16 A</td><td>80 A</td><td>2.73&nbsp;&Omega;</td><td>2.19&nbsp;&Omega;</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td></tr>
+<tr><td>16 A</td><td>80 A</td><td>2.73&nbsp;&Omega;</td><td>2.18&nbsp;&Omega;</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.10&nbsp;&Omega;</td></tr>
 <tr><td>20 A</td><td>100 A</td><td>2.19&nbsp;&Omega;</td><td>1.75&nbsp;&Omega;</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td></tr>
-<tr><td>32 A</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.09&nbsp;&Omega;</td><td>320 A</td><td>0.68&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td></tr>
+<tr><td>32 A</td><td>160 A</td><td>1.37&nbsp;&Omega;</td><td>1.10&nbsp;&Omega;</td><td>320 A</td><td>0.68&nbsp;&Omega;</td><td>0.54&nbsp;&Omega;</td></tr>
 <tr><td>40 A</td><td>200 A</td><td>1.09&nbsp;&Omega;</td><td>0.87&nbsp;&Omega;</td><td>400 A</td><td>0.55&nbsp;&Omega;</td><td>0.44&nbsp;&Omega;</td></tr>
 <tr><td>50 A</td><td>250 A</td><td>0.87&nbsp;&Omega;</td><td>0.70&nbsp;&Omega;</td><td>500 A</td><td>0.44&nbsp;&Omega;</td><td>0.35&nbsp;&Omega;</td></tr>
 <tr><td>63 A</td><td>315 A</td><td>0.69&nbsp;&Omega;</td><td>0.55&nbsp;&Omega;</td><td>630 A</td><td>0.35&nbsp;&Omega;</td><td>0.28&nbsp;&Omega;</td></tr>
 </tbody>
 </table>
 </div>
-<p>Patterns worth knowing: a Type C has half the maximum of the same-rated Type B, and a Type D half again (32 A Type D: 0.34&nbsp;&Omega;); doubling the rating also halves it. The same figures apply to the overcurrent part of an RCBO of the same type and rating. Rounding first, 1.37 × 0.8 gives 1.10&nbsp;&Omega; instead of 1.09&nbsp;&Omega;; either works as a rule of thumb.</p>
+<p>Patterns worth knowing: a Type C has half the maximum of the same-rated Type B, and a Type D half again (32 A Type D: 0.34&nbsp;&Omega;); doubling the rating also halves it. The same figures apply to the overcurrent part of an RCBO of the same type and rating. Work from the unrounded maximum and a 32 A Type B comes to 1.09&nbsp;&Omega; at 80% instead of 1.10&nbsp;&Omega;; either works as a rule of thumb.</p>
 
-<p class="next"><strong>Other ratings or Type D?</strong> The maximum Z<sub>s</sub> calculator in Sparkwise is free: pick the type and rating and it shows the maximum and the 80% figure. <a href="~play:inline-table">Get it on Google Play</a></p>
+<p class="next"><strong>Other ratings or Type D?</strong> The <a href="#calculator">calculator above</a> has Type B, C and D from 6 to 125 A.</p>
 
 <div class="toc">
 <p><strong>On this page</strong></p>
 <ul>
+<li><a href="#calculator">Max Z<sub>s</sub> calculator</a></li>
 <li><a href="#table">Max Z<sub>s</sub> table: Type B and C, 6 to 63 A</a></li>
 <li><a href="#what">What Z<sub>s</sub> is</a></li>
 <li><a href="#formula">How the maximum is worked out</a></li>
@@ -63,7 +90,7 @@ open: table,rule
 <li><strong>C<sub>min</sub></strong> is the minimum voltage factor, 0.95 for supplies under the Electricity Safety, Quality and Continuity Regulations. It allows for the supply running below its declared voltage (the ESQCR permit up to 6% below). The IET explains it came in with Amendment 3 in 2015 and cut every tabulated maximum by 5%.</li>
 <li><strong>I<sub>a</sub></strong> is the current that makes the device operate within the required disconnection time. For a circuit-breaker it is the top of its instantaneous (magnetic) trip band: 5 × I<sub>n</sub> for Type B, 10 × I<sub>n</sub> for Type C and 20 × I<sub>n</sub> for Type D.</li>
 </ul>
-<p>Breakers to BS EN 60898 trip in under 0.1 s in that band, inside both the 0.4 s Table 41.1 sets for most TN final circuits at 230 V and the 5 s allowed for distribution circuits. So a circuit-breaker has one maximum for both times, while fuses have separate 0.4 s and 5 s values. Check which time applies to your circuit in Regulation 411.3.2 of your copy.</p>
+<p>Breakers to BS EN 60898 trip in under 0.1 s in that band, inside both the 0.4 s Table 41.1 sets for most TN final circuits at 230 V and the 5 s allowed for distribution circuits. So a Type B or C has one maximum for both times. A Type D has a second, higher one where 5 s is allowed (10 × I<sub>n</sub>), and fuses have separate 0.4 s and 5 s values. Check which time applies to your circuit in Regulation 411.3.2 of your copy.</p>
 
 <!--shot:06-max-zs-->
 
@@ -72,8 +99,8 @@ open: table,rule
 <p>The rule of thumb in informative Appendix 3 of BS 7671 allows for this: a measured Z<sub>s</sub> should not exceed 0.8 times the tabulated maximum. The IET describes the 0.8 as allowing for conductor resistance rising with temperature due to load current. It errs on the safe side, as it is applied to the whole reading, including Z<sub>e</sub>, which does not warm with your circuit.</p>
 
 <!--appcta
-title: Check any reading in seconds
-text: The free maximum Z<sub>s</sub> calculator in Sparkwise covers Type B, C and D breakers from 6 to 63 A and shows I<sub>a</sub>, the maximum and the 80% figure with the working. Then practise {{count:bs7671/design-calcs}} cable and fault calculations, each with a worked solution.
+title: Now do the sums without help
+text: Sparkwise has {{count:bs7671/design-calcs}} cable and fault calculation questions, each with a worked solution: the formula, every step and the usual mistake. A maximum Z<sub>s</sub> calculator is in it too, free.
 pos: inline-calc
 -->
 
@@ -86,13 +113,13 @@ pos: inline-calc
 <tr><td>1. Find Z<sub>s</sub></td><td>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>) = 0.35 + 0.52 = 0.87&nbsp;&Omega;</td></tr>
 <tr><td>2. Find I<sub>a</sub></td><td>Type B: 5 × 32 = 160 A</td></tr>
 <tr><td>3. Maximum Z<sub>s</sub></td><td>230 × 0.95 ÷ 160 = 1.37&nbsp;&Omega;</td></tr>
-<tr><td>4. Apply the 80% rule</td><td>0.8 × 1.366 = 1.09&nbsp;&Omega;</td></tr>
-<tr><td>5. Compare</td><td>0.87&nbsp;&Omega; ≤ 1.09&nbsp;&Omega;: complies, with room to spare</td></tr>
+<tr><td>4. Apply the 80% rule</td><td>0.8 × 1.37 = 1.10&nbsp;&Omega;</td></tr>
+<tr><td>5. Compare</td><td>0.87&nbsp;&Omega; ≤ 1.10&nbsp;&Omega;: complies, with room to spare</td></tr>
 <tr><td>6. Fault current (check)</td><td>230 ÷ 0.87 ≈ 264 A, above the 160 A instantaneous trip</td></tr>
 </tbody>
 </table>
 </div>
-<p>Swap in a 32 A Type C to stop nuisance tripping and the maximum halves to 0.68&nbsp;&Omega; (0.55&nbsp;&Omega; at 80%): the same 0.87&nbsp;&Omega; no longer complies. Changing a breaker's type means checking Z<sub>s</sub> again.</p>
+<p>Swap in a 32 A Type C to stop nuisance tripping and the maximum halves to 0.68&nbsp;&Omega; (0.54&nbsp;&Omega; at 80%): the same 0.87&nbsp;&Omega; no longer complies. Changing a breaker's type means checking Z<sub>s</sub> again.</p>
 
 <h2 id="high">What to do if Z<sub>s</sub> is too high</h2>
 <ol>
@@ -114,7 +141,7 @@ pos: inline-calc
 
 <h2 id="faq">FAQ</h2>
 <h3 class="faq-q" id="faq-b32">What is the max Zs for a B32?</h3>
-<div class="faq-a"><p>230 × 0.95 ÷ (5 × 32) = 1.37&nbsp;&Omega;. For a room-temperature reading the 80% rule gives about 1.09&nbsp;&Omega;. A 32 A Type C is half: 0.68&nbsp;&Omega;. Check against Table 41.3 in your own copy of BS 7671.</p></div>
+<div class="faq-a"><p>230 × 0.95 ÷ (5 × 32) = 1.37&nbsp;&Omega;. For a room-temperature reading the 80% rule gives about 1.10&nbsp;&Omega;. A 32 A Type C is half: 0.68&nbsp;&Omega;. Check against Table 41.3 in your own copy of BS 7671.</p></div>
 
 <h3 class="faq-q" id="faq-cmin">Why are 18th Edition max Zs values lower than older tables?</h3>
 <div class="faq-a"><p>Because of C<sub>min</sub>, the 0.95 voltage factor added by Amendment 3 in 2015 and kept in the 18th Edition: every maximum is 5% lower, so a 32 A Type B went from 1.44&nbsp;&Omega; to 1.37&nbsp;&Omega;. Do not use pre-2015 tables.</p></div>
