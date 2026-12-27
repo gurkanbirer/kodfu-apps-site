@@ -1,0 +1,32 @@
+/* /18th-edition-readiness-test/ only (tools/readiness.py): what the result shows for which answers */
+.rd{counter-reset:mmok mmdone rg1 rg2 rg3 rg4 rg5 rg6}
+.mq.g1 input.k:checked{counter-increment:mmdone mmok rg1}.rg1::after{content:counter(rg1)}
+.mq.g2 input.k:checked{counter-increment:mmdone mmok rg2}.rg2::after{content:counter(rg2)}
+.mq.g3 input.k:checked{counter-increment:mmdone mmok rg3}.rg3::after{content:counter(rg3)}
+.mq.g4 input.k:checked{counter-increment:mmdone mmok rg4}.rg4::after{content:counter(rg4)}
+.mq.g5 input.k:checked{counter-increment:mmdone mmok rg5}.rg5::after{content:counter(rg5)}
+.mq.g6 input.k:checked{counter-increment:mmdone mmok rg6}.rg6::after{content:counter(rg6)}
+.rd:has(#mm1-q1 .k:checked):has(#mm1-q2 .k:checked) :is(.look1,.step1){display:none}
+.rd:has(#mm1-q3 .k:checked):has(#mm1-q4 .k:checked):has(#mm1-q5 .k:checked) :is(.look2,.step2){display:none}
+.rd:has(#mm1-q6 .k:checked):has(#mm1-q7 .k:checked) :is(.look3,.step3){display:none}
+.rd:has(#mm1-q8 .k:checked) :is(.look4,.step4){display:none}
+.rd:has(#mm1-q9 .k:checked) :is(.look5,.step5){display:none}
+.rd:has(#mm1-q10 .k:checked) :is(.look6,.step6){display:none}
+.rd:has(#mm1-q1 .k:checked) .to1{display:none}
+.rd:has(#mm1-q2 .k:checked) .to2{display:none}
+.rd:has(#mm1-q3 .k:checked):has(#mm1-q4 .k:checked) .to3{display:none}
+.rd:has(#mm1-q3 .k:checked):has(#mm1-q4 .k:checked) .to4{display:none}
+.rd:has(#mm1-q5 .k:checked) .to5{display:none}
+.rd:has(#mm1-q6 .k:checked) .to6{display:none}
+.rd:has(#mm1-q7 .k:checked) .to7{display:none}
+.rd:has(#mm1-q8 .k:checked) .to8{display:none}
+.rd:has(#mm1-q9 .k:checked) .to9{display:none}
+.rd:has(#mm1-q10 .k:checked) .to10{display:none}
+.rd-all,.rd-none,.rd-skip{display:none}
+.rd:has(#mm1-q1 .k:checked):has(#mm1-q2 .k:checked):has(#mm1-q3 .k:checked):has(#mm1-q4 .k:checked):has(#mm1-q5 .k:checked):has(#mm1-q6 .k:checked):has(#mm1-q7 .k:checked):has(#mm1-q8 .k:checked):has(#mm1-q9 .k:checked):has(#mm1-q10 .k:checked) .rd-all{display:block}.rd:has(#mm1-q1 .k:checked):has(#mm1-q2 .k:checked):has(#mm1-q3 .k:checked):has(#mm1-q4 .k:checked):has(#mm1-q5 .k:checked):has(#mm1-q6 .k:checked):has(#mm1-q7 .k:checked):has(#mm1-q8 .k:checked):has(#mm1-q9 .k:checked):has(#mm1-q10 .k:checked) .rd-some{display:none}
+@supports selector(:has(*)){.rd:not(:valid) .rd-skip{display:block}.rd:not(:has(.mo input:checked)) .mm-end>:not(.rd-none){display:none}.rd:not(:has(.mo input:checked)) .rd-none{display:block}.rd:has(.mm-end:target) :is(.mm-bar,.mm-head){display:none}}
+.rd .rd-res{padding:16px 18px}.rd .rd-res h3{font-size:1.125rem;margin:20px 0 6px}.rd .rd-res .rd-score{font-size:1.625rem;margin:0 0 6px}
+.rd-res table{width:100%}.rd-res td:not(:first-child),.rd-res th:not(:first-child){white-space:nowrap}.rd-res td small{display:block;color:var(--muted);font-size:.875rem}
+.look{display:inline-block;white-space:nowrap;background:var(--badbg);color:var(--bad);font-weight:700;font-size:.75rem;line-height:1.5;border-radius:6px;padding:0 6px}
+.rd-route{margin:8px 0 0;padding-left:26px}.rd-route li{margin:0 0 10px}.rd-route a{display:block;width:fit-content;padding:5px 0}
+.rd-again{display:flex;flex-wrap:wrap;gap:2px 20px;margin:12px 0 0}.rd-again a{padding:8px 0}
