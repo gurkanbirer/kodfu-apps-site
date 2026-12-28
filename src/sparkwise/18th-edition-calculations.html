@@ -1,0 +1,78 @@
+<!--meta
+title: Electrical Calculation Practice: New Numbers Every Time
+description: Free practice for the sums in the 18th Edition exam: design current, voltage drop, Zs, maximum Zs, ring final and Ohm's law. Type your answer, see the full working.
+updated: 2026-12-28
+nav: -
+offer: open
+exam: bs7671
+quiet: yes
+layout: tool
+-->
+<h1>18th Edition calculations: practise with new numbers</h1>
+<p class="lead">A fresh sum each time: type your answer, then see if it is right and how it is worked out.</p>
+
+<div class="calc">
+<p id="cp-off">The practice needs a small script, and scripts are off in your browser. The <a href="#seven">seven worked examples</a> below show every kind of sum.</p>
+<form id="cp-form" autocomplete="off" novalidate hidden>
+<label>Kind of sum <select name="kind"><option value="all" selected>Mixed</option><option value="ohm">Ohm's law and power</option><option value="ib1">Design current, one phase</option><option value="ib3">Design current, three-phase</option><option value="vd">Voltage drop</option><option value="zs">Zs from Ze and R1+R2</option><option value="max">Maximum Zs</option><option value="ring">Ring final, a quarter of r1 + r2</option></select></label>
+<p class="calc-q" id="cp-q" tabindex="-1"></p>
+<label><span>Your answer, in <span id="cp-unit"></span></span> <input type="text" name="answer" inputmode="decimal" maxlength="14" aria-describedby="cp-msg cp-note"></label>
+<p class="calc-msg" id="cp-msg" role="alert" hidden></p>
+<div class="calc-btns" id="cp-do"><button class="btn" type="submit">Check my answer</button> <button class="btn ghost" type="button" id="cp-show">Show the working</button></div>
+</form>
+<section class="calc-out" id="cp-result" aria-label="Your result" hidden></section>
+<div class="calc-score" id="cp-score" hidden></div>
+<p class="calc-note" id="cp-note" hidden>Round to two decimal places. Your answer is right when it is less than 0.01 from the exact one, or within 0.5% of it. The numbers are made up. This checks sums, it does not say that a circuit is safe.</p>
+</div>
+
+<!--notice-->
+
+<h2 id="seven">The seven sums, one worked example each</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Sum</th><th>Formula</th><th>Example</th><th>More</th></tr></thead>
+<tbody>
+<tr data-kind="ohm"><td>Ohm's law and power</td><td>V = I × R<br>P = V × I</td><td>46&nbsp;&Omega; at 230 V: 230 ÷ 46 = 5.00 A</td><td><a href="~/ohms-law-calculator/">Ohm's law calculator</a></td></tr>
+<tr data-kind="ib1"><td>Design current, one phase</td><td>I<sub>b</sub> = P ÷ V</td><td>9.5 kW shower: 9500 ÷ 230 = 41.30 A</td><td><a href="~/ohms-law-calculator/#examples">Design current at 230 V</a></td></tr>
+<tr data-kind="ib3"><td>Design current, three-phase</td><td>I<sub>b</sub> = P ÷ (√3 × 400 × power factor)</td><td>20 kW, power factor 1: 20000 ÷ 692.8 = 28.87 A</td><td><a href="~/cable-sizing-voltage-drop/#steps">Cable sizing steps</a></td></tr>
+<tr data-kind="vd"><td>Voltage drop</td><td>mV/A/m × I<sub>b</sub> × L ÷ 1000</td><td>7.6 mV/A/m (made up), 30 A, 20 m: 7.6 × 30 × 20 ÷ 1000 = 4.56 V</td><td><a href="~/cable-sizing-voltage-drop/#calculator">Voltage drop calculator</a></td></tr>
+<tr data-kind="zs"><td>Z<sub>s</sub></td><td>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>)</td><td>0.25 + 0.48 = 0.73&nbsp;&Omega;</td><td><a href="~/max-zs/#what">What Z<sub>s</sub> is</a></td></tr>
+<tr data-kind="max"><td>Maximum Z<sub>s</sub></td><td>230 × 0.95 ÷ I<sub>a</sub></td><td>32 A Type B, I<sub>a</sub> = 5 × 32 = 160 A: 218.5 ÷ 160 = 1.37&nbsp;&Omega;</td><td><a href="~/max-zs/#calculator">Max Z<sub>s</sub> calculator</a></td></tr>
+<tr data-kind="ring"><td>Ring final</td><td>(r<sub>1</sub> + r<sub>2</sub>) ÷ 4</td><td>(0.42 + 0.70) ÷ 4 = 0.28&nbsp;&Omega;</td><td><a href="~/am2-fault-finding/">Fault finding practice, with ring circuits</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Want exam-style questions with four answers to choose from? Try the <a href="~/practice/18th-edition/design-calcs/">cable and fault calculation questions</a>.</p>
+
+<!--appcta
+title: Ready for the whole exam?
+text: Sparkwise has {{count:bs7671}} original 18th Edition questions, {{count:bs7671/design-calcs}} of them on calculations, each with an explanation. Free to try.
+pos: after-practice
+-->
+
+<div class="folds">
+<details class="fold" id="how"><summary><h2>How the practice works, and what it leaves out</h2></summary>
+<ul>
+<li>Every question is made on the spot from random numbers in a sensible range. The mV/A/m figure is made up as well, it is not a value from BS 7671. For a real cable, look it up in Appendix 4 of your own copy.</li>
+<li>Voltage drop is the simple method: no correction for temperature or power factor.</li>
+<li>Maximum Z<sub>s</sub> uses 5, 10 and 20 times the rating for Type B, C and D, for 0.4 s. It is the maximum, not the 80% figure for a cold reading.</li>
+<li>A quarter of r<sub>1</sub> + r<sub>2</sub> is a rule of thumb for a sound ring. With a much smaller cpc the readings change more from socket to socket.</li>
+<li>Not here: rating factors, the adiabatic equation and selectivity between devices.</li>
+</ul>
+</details>
+
+<details class="fold" id="faq"><summary><h2>Questions people ask</h2></summary>
+<h3 class="faq-q" id="faq-exam">Which calculations are in the 18th Edition exam?</h3>
+<div class="faq-a"><p>Expect a handful of short ones. The usual kinds are in the <a href="~/18th-edition-exam/#calculations">18th Edition exam guide</a>. Ohm's law and ring readings belong more to Level 2 and 3, inspection and testing, and the AM2.</p></div>
+<h3 class="faq-q" id="faq-round">How should I round?</h3>
+<div class="faq-a"><p>Keep every figure in your calculator and round once, at the end. Rounding halfway can move the last decimal.</p></div>
+<h3 class="faq-q" id="faq-saved">Is my score saved?</h3>
+<div class="faq-a"><p>No. It counts this visit only and is gone when you leave or reload the page. Your answers are not sent to us. "Show the working" does not count as an answer.</p></div>
+</details>
+
+<!--sources
+Determining the maximum earth fault loop impedance for protective devices (C<sub>min</sub> 0.95) | IET Wiring Matters | https://electrical.theiet.org/wiring-matters/years/2023/94-march-2023/determining-the-maximum-earth-fault-loop-impedance-for-protective-devices-to-bs-en-60898-bs-en-60947-2/ | 28/12/2026
+Resistance readings for Step 3 of the ring final circuit test | IET Wiring Matters | https://electrical.theiet.org/wiring-matters/years/2022/89-march-2022/resistance-readings-for-step-3-of-the-ring-final-circuit-test/ | 28/12/2026
+Requirements for Electrical Installations (2382) | City &amp; Guilds | https://www.cityandguilds.com/qualifications-and-apprenticeships/building-services-industry/electrical-installation/2382-requirements-for-electrical-installations | 05/12/2026
+-->
+</div>

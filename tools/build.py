@@ -104,7 +104,7 @@ import sys
 import urllib.parse
 from html.parser import HTMLParser
 
-import calculators   # tools/calculators.py, max Zs and voltage drop
+import calculators   # tools/calculators.py, max Zs, voltage drop, Ohm's law and calculation practice
 import am2_fault   # tools/am2_fault.py, the AM2 fault finding trainer
 import route_checker   # tools/route_checker.py, the route checker
 import readiness   # tools/readiness.py, the 18th Edition readiness test
@@ -218,7 +218,7 @@ TOOL_JS = {"sparkwise": {am2_fault.PATH: "am2-fault.js", route_checker.PATH: "ro
 TOOL_JS_BANNED = re.compile(r"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\b|eval|Function\(|innerHTML|insertAdjacentHTML|cookie\s*=|"
                             r"\.cookie|localStorage|sessionStorage|indexedDB|caches|serviceWorker|\.src\b|createElement\('(?:script|img|iframe|link)'")
 
-TOOL_JS["sparkwise"].update(calculators.JS)   # /max-zs/ and /cable-sizing-voltage-drop/ (27/12/2026)
+TOOL_JS["sparkwise"].update(calculators.JS)   # /max-zs/, /cable-sizing-voltage-drop/ (27/12/2026), /ohms-law-calculator/ and /18th-edition-calculations/ (28/12/2026)
 
 
 def tool_js_tag(app, path, pre):
@@ -3252,7 +3252,9 @@ SW_TOPIC_GUIDES = {
     "special-wet-heat": [("bathroom-zones", "Bathroom zones", "Zones 0, 1 and 2, sockets, IP ratings and RCDs")],
     "amendment-4": [("amendment-4", "BS 7671 Amendment 4 changes", "What A4:2026 changed, at a glance")],
     "design-calcs": [("cable-sizing-voltage-drop", "Cable sizing and voltage drop", "Worked cable sizing and volt drop sums"),
-                     ("max-zs", "Max Zs table", "Maximum Zs values and the 0.8 rule")],
+                     ("max-zs", "Max Zs table", "Maximum Zs values and the 0.8 rule"),
+                     ("18th-edition-calculations", "Calculation practice with new numbers", "Type the answer to a fresh sum, then see the working"),
+                     ("ohms-law-calculator", "Ohm's law calculator", "Volts, amps, ohms and watts, with the working")],
     "inspection-testing": [("eicr-codes", "EICR codes C1, C2, C3 and FI", "What each code means, with examples")],
     "disturbances-isolation": [("surge-protection-spd", "Surge protection (SPDs)", "When an SPD is needed and which type")],
 }
@@ -4920,7 +4922,7 @@ def build(app):
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     if app == "sparkwise":
         sw_sheets(out)
-        calculators.check()   # stops the build if the table on /max-zs/ and the calculator disagree
+        calculators.check()   # stops the build if a printed table and its formula disagree
         open(os.path.join(out, "assets", "calculators.css"), "w").write(calculators.css())
         open(os.path.join(out, "assets", "am2-fault.css"), "w").write(am2_fault.css())
         open(os.path.join(out, "assets", "route-checker.css"), "w").write(route_checker.css())

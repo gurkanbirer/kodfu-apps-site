@@ -1,4 +1,4 @@
-/* the calculators on /max-zs/ and /cable-sizing-voltage-drop/, from tools/calculators.py */
+/* the calculators on the pages in JS, from tools/calculators.py */
 .calc [hidden]{display:none}
 .calc form{display:grid;gap:12px;max-width:560px;margin:8px 0 12px}
 .calc-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
@@ -20,6 +20,10 @@
 .calc-big{margin:0 0 4px;line-height:1.2}.calc-big strong{font-size:2rem;font-variant-numeric:tabular-nums;margin-right:8px}
 .calc-out p{margin:0 0 10px}
 .calc-out ol{margin:0 0 10px;padding-left:22px;font-variant-numeric:tabular-nums}.calc-out li{margin:0 0 8px}.calc-out li b{display:block}
+.calc-out .btn{margin:2px 0 10px}
+.calc-q{margin:0;font-size:1.125rem;font-weight:600;line-height:1.45}.calc-q:focus{outline:none}
+.calc-btns{display:flex;flex-wrap:wrap;gap:10px}
+.calc-score{max-width:560px;margin:12px 0;font-variant-numeric:tabular-nums}.calc-score ul{margin:4px 0 0;padding-left:22px}
 .calc-note{max-width:560px;margin:8px 0 16px;color:var(--muted);font-size:.9375rem}
 body:has(.calc form :is(input,select):focus) .sticky{display:none}
 @media (forced-colors:active){.calc .pick label:has(input:checked){outline:2px solid Highlight}}

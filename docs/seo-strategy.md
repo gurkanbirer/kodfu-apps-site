@@ -181,7 +181,8 @@ title only** (impressions or CTR fell at the same position).
   owner's order for tools people share; the owner may overrule it). A tool script stores nothing and sends nothing, the page must
   work without it, and it is listed in `TOOL_JS` in `tools/build.py` and by its full address in the vhost CSP; today that is
   `tools/am2-fault.js` for `/am2-fault-finding/` and `tools/route-checker.js` for `/which-electrician-route/`, `tools/max-zs.js` for `/max-zs/` and
-  `tools/voltage-drop.js` for `/cable-sizing-voltage-drop/` (27/12/2026). Never add any other script, change what the counter sends, or put one on another
+  `tools/voltage-drop.js` for `/cable-sizing-voltage-drop/` (27/12/2026), `tools/ohms-law.js` for `/ohms-law-calculator/` and
+  `tools/calc-practice.js` for `/18th-edition-calculations/` (28/12/2026). Never add any other script, change what the counter sends, or put one on another
   brand without the owner. `script_guard()` and the CSP stop anything else. Copy never claims "no tracking" or "no analytics" on Sparkwise; its privacy page says what is counted.
   Since 20/12/2026 the counter also warms the browser version's files ("Instant start", owner: the browser version must
   come up at once): after interest it opens `https://app.sparkwiseapp.co.uk/warm.html` in a hidden frame, the one frame the
