@@ -132,10 +132,10 @@ title only** (impressions or CTR fell at the same position).
 
 | Due | Page or pass | Read |
 | --- | --- | --- |
-| 28/12 | `/amendment-4/` title and questions 14/12 | "bs 7671 amendment 4" (was 26.6) |
 | 29/12 | `/am2-practical/` (new 22/12) | indexed? presses on its box without fewer browser starts on the AM2 pages. Its Google Play button came on 27/12: count browser presses up to 26/12 apart |
 | 30/12 | `/experienced-worker-assessment/` title 16/12 | "experienced worker route" (was 43). Read the title only: the part "Is there an experienced worker test?" was added on 26/12 by the owner's order; its own reading is 16/01 |
 | 03/01 | both 20/12 passes | the 16 topic pages (5 to 9, no clicks), `/ecs-test-online-at-home/` "ecs exam" (7.0), `/which-ecs-test/` "ecs card" 55, "types of ecs cards" 80, "ecs managers card" 24, `/18th-edition-mock-test/` "18th edition mock exam" 68 and "practice exam" 76, "2391 52 mock exam" 66, "rcd socket bs number" 11, "difference between pme and pnb" 11, "am2s" 84, "am2e" 64, "2377" 39, "2377-22" 24, "max zs values" 75, "18th edition course online free" 79, brand: 3rd for "sparkwise", not in the top 8 for "sparkwise electrical"; Vantage `mock_answer` and presses on the mock pages |
+| 04/01 | whole site and `/ewa-entry-test/`: the fall that started about 20/12 | read 28/12, 7 days against the 7 before: site 13 clicks / 1.62k / 41.2 against 37 / 1.67k / 29.2; `/ewa-entry-test/` 6 / 50 / 19.3 against 11 / 56 / 6.4. It started before the short pages of 26/12, over Christmas, and other pages fell too (`/earthing-systems/`, `/pme-vs-pnb/`), so nothing was reverted. Back to about 30 and 6? If the site is back and this page is not, open its question folds first |
 | 04/01 | `/electrician-exams-guide/` title 21/12 | "electrician tests" (was 64) |
 | 05/01 | `/2346-04-experienced-worker-entrance-test/` (new 15/12), HiVis `/book-citb-hse-test/`, Bluebell `/book-life-in-the-uk-test/`, `/2391-52-assessment/` description 22/12, first links reading | under 10 for "2346-04"? first clicks? new linking sites? |
 | early January | FareBack six company titles of 06/12, `/split-tickets/` title 17/12 (07/01) | CTR over 1% at the same position |
@@ -149,6 +149,7 @@ title only** (impressions or CTR fell at the same position).
 | 16/01 | `/am2-fault-finding/` (new, released 26/12, owner's order: tools people pass on) | indexed? "am2 fault finding", "am2 fault finding practice"; Vantage: visits with no search referrer, `click` to `#fault-N`, presses on "Name the fault", "Check my answer to fault N", "Copy result" and "Share" and to `wa.me`. Rebuilt short the same evening (one step at a time), so the long version has no reading of its own |
 | 16/01 | `/which-electrician-route/` (new, released 26/12, owner's order: tools from what people really ask) | indexed? "which electrician route", "how to become a qualified electrician", "electrician route"; Vantage: page views against "Show my route" (finished), "Copy this answer" and "Share", presses `answer` to the browser and to Play, visits with no search referrer |
 | 14 days after its crawl | `/practice/ecs-hse/manual-handling/` title 12/12 | last crawl was 29/11; indexing requested 26/12; no impression since 12/12 |
+| 18/01 | `/amendment-4/` short, 8 A4 questions one at a time (28/12; title, description and h1 as they were) | before, 15 to 27/12: 1 click / 96 impressions / 15.9. "bs 7671 amendment 4" (135 impressions at 26.6 in all) has shown nothing since 16/12: back? "bs7671 amendment 4 pdf free download" 38 (its answer is in the FAQ fold: if it gets 10 impressions, open it). Vantage: `mock_answer`, `click` to `#mm1-qN`, presses `after-mock` against the old `top-a4`, `inline-glance`, `inline-a4` |
 | 17/01 | `/rcd-protection/` short, with six RCD questions one at a time (27/12; title, description and h1 as they were) | before, 14 to 25/12: 1 click / 477 impressions / 19.1; "rcd socket bs number" 21 (its table is a fold now: if it falls under 30 while others hold, open that fold first); Vantage: `click` to `#q2` and on, presses `after-questions` against the old `inline-rcd` and `inline-bs` |
 | 13/01 | Mock 1 on `/am2-mock-exam/`, `/ev-charging-exam-2921/`, `/2391-51-exam/` (23/12) | shown at all? "am2 mock exam" (56), "2921-34 ...", "2391-51" (56); Vantage: `mock_answer`, presses `after-mock` against `top` |
 
@@ -234,7 +235,7 @@ pages send visitors only to the Play listing. What it means on the site (built 1
 ## Sparkwise page pattern: short pages, the tool or the answer first (owner 26/12/2026)
 
 > **All Sparkwise pages are short since 26/12/2026, except the ones below; the daily run may edit them again, in this pattern.**
-> Still long, and waiting for a reading first: `/amendment-4/` (28/12), `/electrician-exams-guide/` (04/01),
+> Still long, and waiting for a reading first: `/electrician-exams-guide/` (04/01),
 > `/am2-mock-exam/` (13/01). Take the reading and write it down, then shorten the page with the steps under **How** and compare it. `/am2-practical/` (29/12) belongs to the
 > separate app and is with another agent; `/privacy/` and `/terms/` stay as they are.
 
