@@ -578,7 +578,7 @@ SITES = {
         ios_line=sw_ios_line,
         footer_legal='<a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · ',
         # "For training centres" (link earning, owner 22/12/2026): the page made for other sites to link to, quiet, on every page.
-        footer_links='<a href="~/about/">About Sparkwise</a> · <a href="~/for-training-centres/">For training centres</a> · <a href="~/am2-practical/">AM2 practical in 3D</a> · ',
+        footer_links='<a href="~/about/">About Sparkwise</a> · <a href="~/free-electrical-tools/">Free electrical tools</a> · <a href="~/for-training-centres/">For training centres</a> · <a href="~/am2-practical/">AM2 practical in 3D</a> · ',
         # IndexNow (SEO pass 2, 20/12/2026; docs/deployment.md "IndexNow"): a public key by design, served as /<key>.txt. Sparkwise only.
         indexnow_key="6f51ea3a4535434bbd82078c357b31bd",   # SEO pass 2 (20/12/2026): who makes it, on every page
         # Site tracking (owner decision 20/12/2026, ~/Code/sparkwise/AGENTS.md): the one switch. True puts the site's own
@@ -2651,7 +2651,7 @@ def expand(app, cfg, path, body, meta):
         if "<!--am2fault" in body:   # /am2-fault-finding/ (26/12/2026): cases, readings and cable table come from one circuit model
             am2_fault.check(say=lambda *a: None)   # stops the build if a case and its text disagree
             body = body.replace("<!--am2fault-->", am2_fault.render()).replace("<!--am2fault:cables-->", am2_fault.table())
-            body = body.replace("{{am2fault:cases}}", str(len(am2_fault.CASES)))
+        body = body.replace("{{am2fault:cases}}", str(len(am2_fault.CASES)))   # on any page: the tools page names the number too
     if app == "fareback":
         body = fb_version_gate(body)
         body = body.replace("<!--operator-list-->", fb_operator_links())
@@ -3036,8 +3036,14 @@ def pick_end(cfg, shown, key, sub=None):
     ex = F["exams"][key.split("|")[0]]
     worked_txt = f", {worked} with a worked solution" if worked else ""
     price = (f"All {whole:,} questions for the {E(p['label'])}: {p['price']}" if p else f"18th Edition + ECS HS&amp;E, all {fact(cfg['bundle'], 'count', 'bs7671+ecs-hse'):,} questions: {PRO_PRICE}")
+    label = E((p or {}).get("label") or ex["short"])
+    if not p and set(key.split("|")) == {"bs7671", "cg2391"}:  # questions of two exams: both are named, and so are both unlocks
+        label = "18th Edition and the 2391-52"
+        price = f"18th Edition + ECS HS&amp;E: {PRO_PRICE}, 2391: {E(PACKS['cg2391']['price'])}, each"
+    elif not p and "|" in key:
+        raise SystemExit(f"pick_end: {key} mixes exams, name them and their prices")
     return f"""<section class="card aq" aria-labelledby="aq-h">
-<h2 id="aq-h">You&#8217;ve seen {shown} of {n:,} questions {'in this topic' if sub else 'for the ' + E((p or {}).get('label') or ex['short'])}</h2>
+<h2 id="aq-h">You&#8217;ve seen {shown} of {n:,} questions {'in this topic' if sub else 'for the ' + label}</h2>
 <p>The app has all {n:,}, each explained{worked_txt}, and timed mocks of {ex['mock']['questionCount']} questions in {duration(ex['mock']['minutes'])}.</p>
 <p><strong>Free: {free:,} of them.</strong> {price} for 1 year. One payment, it does not renew.</p>
 <p>{PLAY_BTN.format(pos='after-questions')}</p>
@@ -3251,11 +3257,13 @@ SW_TOPIC_GUIDES = {
     "general-characteristics": [("earthing-systems", "TN-S, TN-C-S and TT earthing systems", "How to tell which earthing system you have")],
     "special-wet-heat": [("bathroom-zones", "Bathroom zones", "Zones 0, 1 and 2, sockets, IP ratings and RCDs")],
     "amendment-4": [("amendment-4", "BS 7671 Amendment 4 changes", "What A4:2026 changed, at a glance")],
-    "design-calcs": [("cable-sizing-voltage-drop", "Cable sizing and voltage drop", "Worked cable sizing and volt drop sums"),
-                     ("max-zs", "Max Zs table", "Maximum Zs values and the 0.8 rule"),
+    "design-calcs": [("cable-sizing-voltage-drop", "Voltage drop calculator and cable sizing", "Worked cable sizing and volt drop sums"),
+                     ("max-zs", "Max Zs calculator", "Maximum Zs values and the 0.8 rule"),
+                     ("r1-r2-zs-calculation", "How to calculate Zs and R1+R2", "Radial, ring or from the cable length, step by step"),
                      ("18th-edition-calculations", "Calculation practice with new numbers", "Type the answer to a fresh sum, then see the working"),
                      ("ohms-law-calculator", "Ohm's law calculator", "Volts, amps, ohms and watts, with the working")],
-    "inspection-testing": [("eicr-codes", "EICR codes C1, C2, C3 and FI", "What each code means, with examples")],
+    "inspection-testing": [("r1-r2-zs-calculation", "How to calculate Zs and R1+R2", "Radial, ring or from the cable length, step by step"),
+                           ("eicr-codes", "EICR codes C1, C2, C3 and FI", "What each code means, with examples")],
     "disturbances-isolation": [("surge-protection-spd", "Surge protection (SPDs)", "When an SPD is needed and which type")],
 }
 

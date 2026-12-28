@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>How to Calculate Zs and R1+R2, Step by Step | Sparkwise</title>
+<meta name="description" content="Zs = Ze + (R1+R2), worked step by step: R1+R2 from a radial test, a ring or the cable length, then whether your Zs is low enough. With 5 free questions.">
+<link rel="canonical" href="https://sparkwiseapp.co.uk/r1-r2-zs-calculation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sparkwise">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://sparkwiseapp.co.uk/r1-r2-zs-calculation/">
+<meta property="og:title" content="How to Calculate Zs and R1+R2, Step by Step | Sparkwise">
+<meta property="og:description" content="Zs = Ze + (R1+R2), worked step by step: R1+R2 from a radial test, a ring or the cable length, then whether your Zs is low enough. With 5 free questions.">
+<meta property="og:image" content="https://sparkwiseapp.co.uk/assets/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Sparkwise: UK electrician exam practice">
+<meta name="twitter:image" content="https://sparkwiseapp.co.uk/assets/og.png">
+<meta name="twitter:image:alt" content="Sparkwise: UK electrician exam practice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Zs and R1+R2, Step by Step | Sparkwise">
+<meta name="twitter:description" content="Zs = Ze + (R1+R2), worked step by step: R1+R2 from a radial test, a ring or the cable length, then whether your Zs is low enough. With 5 free questions.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=85d1d039">
+<script defer src="../assets/v.js?v=a3d3a03c" data-host="sparkwiseapp.co.uk" data-web="app.sparkwiseapp.co.uk"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between r1 and R1?", "acceptedAnswer": {"@type": "Answer", "text": "Small r 1 is the line conductor of a ring measured end to end. Capital R 1 is the line conductor from the origin to one point of the circuit. r 2 and R 2 are the same for the cpc."}}, {"@type": "Question", "name": "Can I calculate Zs instead of measuring it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. BS 7671 lets you find it by other means than a loop test (Regulation 643.7.3), if you have reliable measured values of Z e and R 1 +R 2 . It also avoids tripping an RCD. You still have to measure Z e : a typical figure, or one the distributor gives you, does not prove that the earth is there."}}, {"@type": "Question", "name": "What if the circuit is fed from a sub-board?", "acceptedAnswer": {"@type": "Answer", "text": "Use the loop impedance measured at that board, often written Z db , in place of Z e ."}}, {"@type": "Question", "name": "Does this come up in the exams?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The 18th Edition exam has a few sums, and the 2391 asks for whole chains like this one. More to try: cable and fault calculation questions ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sparkwise", "item": "https://sparkwiseapp.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://sparkwiseapp.co.uk/free-electrical-tools/"}, {"@type": "ListItem", "position": 3, "name": "How to calculate Z s and R 1 +R 2 , step by step", "item": "https://sparkwiseapp.co.uk/r1-r2-zs-calculation/"}]}</script>
+</head>
+<body class="short info">
+<!--email_off-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site band"><div class="wrap">
+<a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><defs><linearGradient id="swbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2233"/><stop offset="1" stop-color="#0F1522"/></linearGradient><radialGradient id="swglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#1D4ED8" stop-opacity="0.55"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#swbg)"/><circle cx="512" cy="512" r="430" fill="url(#swglow)"/><g transform="translate(512 512) scale(34) translate(-13 -12)"><path d="M13 2.2 L5 13 h6 l-1 8.8 7 -10.8 h-6 z" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.4 18.2 l2 2 4 -5" fill="none" stroke="#FFC21A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span><strong>Sparkwise</strong><small>UK electrician exam practice</small></span></a>
+<nav class="main" aria-label="Sparkwise pages"><ul><li><a href="../">Home</a></li><li><a href="../18th-edition-exam/">18th Edition</a></li><li><a href="../ecs-hse-assessment/">ECS HS&amp;E</a></li><li><a href="../exams/">All 14 exams</a></li><li><a href="../practice/">Practice</a></li><li><a href="../electrician-exams-guide/">Free guide</a></li><li><a href="../amendment-4/">Amendment 4</a></li><li><a href="../faq/">FAQ</a></li></ul></nav>
+
+</div></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../free-electrical-tools/">Free tools</a> › Z<sub>s</sub> and R<sub>1</sub>+R<sub>2</sub></p>
+<h1>How to calculate Z<sub>s</sub> and R<sub>1</sub>+R<sub>2</sub>, step by step</h1>
+<p class="lead"><strong>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>)</strong>: the earth fault loop outside the building, plus the circuit's own line conductor and cpc.</p>
+
+<h2 id="steps">Z<sub>s</sub> in three steps</h2>
+<p>A 20 m radial in 4.0/1.5&nbsp;mm&sup2; cable, on a 32 A Type B breaker:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>1. Measure Z<sub>e</sub> at the origin</td><td>0.35&nbsp;&Omega;</td></tr>
+<tr><td>2. Measure R<sub>1</sub>+R<sub>2</sub> at the far end</td><td>0.33&nbsp;&Omega;, taken cold</td></tr>
+<tr><td>3. Add them</td><td>0.35 + 0.33 = <strong>0.68&nbsp;&Omega;</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>For a cold reading, compare it with 80% of the maximum. That is 1.10&nbsp;&Omega; for a 32 A Type B, so 0.68&nbsp;&Omega; is low enough. The <a href="../max-zs/#calculator">max Z<sub>s</sub> calculator</a> does this step for any Type B, C or D breaker.</p>
+<p class="before"><strong>Before you test:</strong> R<sub>1</sub>+R<sub>2</sub> is a dead test. <a href="../safe-isolation-procedure/">Isolate and prove dead</a> first. This page is about the sums, not a test procedure.</p>
+<p class="notice"><strong>Not a government app.</strong> Sparkwise is an independent study app by Kodfu Bilisim, <a href="#independent">not linked to any exam body</a>. Our own questions, not the real ones, and no BS 7671 text. Check limits and cable values in your own books.</p>
+
+<h2 id="r1-r2">Three ways to get R<sub>1</sub>+R<sub>2</sub></h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>You have</th><th>What to do</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>A radial circuit</td><td>Link line to cpc at the board, then measure line to cpc at each point. The reading at the far end is R<sub>1</sub>+R<sub>2</sub>.</td><td>0.33&nbsp;&Omega; at the last point</td></tr>
+<tr><td>A ring final circuit</td><td>(r<sub>1</sub> + r<sub>2</sub>) ÷ 4, from the two end-to-end readings. Then check it at the sockets with line and cpc cross-connected.</td><td>(0.46 + 0.74) ÷ 4 = 0.30&nbsp;&Omega;</td></tr>
+<tr><td>Only the cable and its length</td><td>(line + cpc in m&Omega;/m) × length ÷ 1000. This gives the cold value, at 20&nbsp;&deg;C.</td><td>(4.61 + 12.1) × 20 ÷ 1000 = 0.33&nbsp;&Omega;</td></tr>
+</tbody>
+</table>
+</div>
+<p>The m&Omega;/m figures are for 4.0 and 1.5&nbsp;mm&sup2; copper at 20&nbsp;&deg;C, as the IET prints them in its worked example. For other sizes, use Guidance Note 3 or the maker's data.</p>
+
+<h2 id="hot-cold">Cold reading or hot design value?</h2>
+<p>Copper gains about 0.4% resistance per degree. From 20 to 70&nbsp;&deg;C that adds about 20%. Allow for it once, not twice:</p>
+<ul class="plain">
+<li><strong>You measured it cold:</strong> leave the reading alone and compare it with <strong>80%</strong> of the maximum: 0.68 against 1.10&nbsp;&Omega;.</li>
+<li><strong>You are designing:</strong> multiply R<sub>1</sub>+R<sub>2</sub> by <strong>1.2</strong> and compare with the <strong>full</strong> maximum: 0.35 + (0.33 × 1.2) = 0.75 against 1.37&nbsp;&Omega;.</li>
+</ul>
+
+<h2 id="try">Try five yourself</h2>
+<div class="qs-one">
+<p class="q-line">5 questions, one at a time, no sign-up. Open book, as in the real exam.</p>
+<ol class="qs">
+<li class="q pick n1" id="q1"><fieldset><legend class="hint">Question 1 · Choose one answer</legend><h3>Ring end-to-end readings are r1 = 0.50 Ω and r2 = 0.83 Ω. What reading is expected at each socket with line and cpc cross-connected?</h3><div class="mo"><input type="radio" name="q1-sw-bs7671-calc-0023" id="q1-sw-bs7671-calc-0023-0"><label for="q1-sw-bs7671-calc-0023-0"><b>A</b><span>0.17 Ω</span></label><input type="radio" name="q1-sw-bs7671-calc-0023" id="q1-sw-bs7671-calc-0023-1" class="k"><label for="q1-sw-bs7671-calc-0023-1"><b>B</b><span>0.33 Ω</span></label><input type="radio" name="q1-sw-bs7671-calc-0023" id="q1-sw-bs7671-calc-0023-2"><label for="q1-sw-bs7671-calc-0023-2"><b>C</b><span>0.67 Ω</span></label><input type="radio" name="q1-sw-bs7671-calc-0023" id="q1-sw-bs7671-calc-0023-3"><label for="q1-sw-bs7671-calc-0023-3"><b>D</b><span>1.33 Ω</span></label></div><p class="show"><input type="checkbox" id="q1-sw-bs7671-calc-0023-show"><label for="q1-sw-bs7671-calc-0023-show"><span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p><div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p><p class="ans"><strong>Answer</strong> B: 0.33 Ω</p><p>(r1 + r2) ÷ 4 = (0.50 + 0.83) ÷ 4 = 0.33 Ω, which is also R1 + R2 for the ring.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Reading = (r1 + r2) ÷ 4</p><ol><li><strong>Add the end-to-end values:</strong> 0.50 + 0.83 = 1.33 Ω</li><li><strong>Divide by 4:</strong> 1.33 ÷ 4 = 0.33 Ω</li></ol><p>Common mistake: Dividing by 2 gives 0.67 Ω; a ring cross-connected gives two parallel paths, hence ÷ 4.</p></div><p class="src">Where to look: Reg 643.2.1 · ring final circuit test</p></div></fieldset><p class="q-nx"><a class="btn" href="#q2"><span class="a">Skip</span><span class="b">Next question</span></a></p></li>
+<li class="q pick n1" id="q2"><fieldset><legend class="hint">Question 2 · Choose one answer</legend><h3>A ring has end-to-end readings r1 = 0.60 Ω and r2 = 1.00 Ω, and Ze is 0.25 Ω. What is the expected Zs at the sockets?</h3><div class="mo"><input type="radio" name="q2-sw-bs7671-calc-0032" id="q2-sw-bs7671-calc-0032-0"><label for="q2-sw-bs7671-calc-0032-0"><b>A</b><span>0.40 Ω</span></label><input type="radio" name="q2-sw-bs7671-calc-0032" id="q2-sw-bs7671-calc-0032-1" class="k"><label for="q2-sw-bs7671-calc-0032-1"><b>B</b><span>0.65 Ω</span></label><input type="radio" name="q2-sw-bs7671-calc-0032" id="q2-sw-bs7671-calc-0032-2"><label for="q2-sw-bs7671-calc-0032-2"><b>C</b><span>0.85 Ω</span></label><input type="radio" name="q2-sw-bs7671-calc-0032" id="q2-sw-bs7671-calc-0032-3"><label for="q2-sw-bs7671-calc-0032-3"><b>D</b><span>1.85 Ω</span></label></div><p class="show"><input type="checkbox" id="q2-sw-bs7671-calc-0032-show"><label for="q2-sw-bs7671-calc-0032-show"><span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p><div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p><p class="ans"><strong>Answer</strong> B: 0.65 Ω</p><p>R1 + R2 = (0.60 + 1.00) ÷ 4 = 0.40 Ω, so Zs = 0.25 + 0.40 = 0.65 Ω.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Zs = Ze + (r1 + r2) ÷ 4</p><ol><li><strong>Find R1 + R2 for the ring:</strong> (0.60 + 1.00) ÷ 4 = 0.40 Ω</li><li><strong>Add Ze:</strong> 0.25 + 0.40 = 0.65 Ω</li></ol><p>Common mistake: Adding the end-to-end values without dividing by 4 gives 1.85 Ω.</p></div><p class="src">Where to look: Reg 643.2.1 · Reg 411.4.4</p></div></fieldset><p class="q-nx"><a class="btn" href="#q3"><span class="a">Skip</span><span class="b">Next question</span></a></p></li>
+<li class="q pick n1" id="q3"><fieldset><legend class="hint">Question 3 · Choose one answer</legend><h3>A 25 m lighting circuit is wired in 1.5/1.0 mm² cable (30.20 mΩ/m at 20 °C). Using the 1.2 multiplier for operating temperature, what is R1 + R2?</h3><div class="mo"><input type="radio" name="q3-sw-cg2391-cont-0020" id="q3-sw-cg2391-cont-0020-0" class="k"><label for="q3-sw-cg2391-cont-0020-0"><b>A</b><span>0.91 Ω</span></label><input type="radio" name="q3-sw-cg2391-cont-0020" id="q3-sw-cg2391-cont-0020-1"><label for="q3-sw-cg2391-cont-0020-1"><b>B</b><span>0.76 Ω</span></label><input type="radio" name="q3-sw-cg2391-cont-0020" id="q3-sw-cg2391-cont-0020-2"><label for="q3-sw-cg2391-cont-0020-2"><b>C</b><span>0.36 Ω</span></label><input type="radio" name="q3-sw-cg2391-cont-0020" id="q3-sw-cg2391-cont-0020-3"><label for="q3-sw-cg2391-cont-0020-3"><b>D</b><span>1.09 Ω</span></label></div><p class="show"><input type="checkbox" id="q3-sw-cg2391-cont-0020-show"><label for="q3-sw-cg2391-cont-0020-show"><span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p><div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p><p class="ans"><strong>Answer</strong> A: 0.91 Ω</p><p>25 × 30.20 = 755 mΩ = 0.755 Ω at 20 °C; × 1.2 = 0.91 Ω. 0.76 Ω leaves out the multiplier.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: R1 + R2 = L × r × 1.2 ÷ 1000</p><ol><li><strong>Resistance per metre:</strong> 1.5/1.0 mm² = 12.10 + 18.10 = 30.20 mΩ/m</li><li><strong>At 20 °C:</strong> 25 × 30.20 = 755 mΩ = 0.755 Ω</li><li><strong>Correct to 70 °C:</strong> 0.755 × 1.2 = 0.906 Ω ≈ 0.91 Ω</li></ol><p>Common mistake: Using only the 1.5 mm² line conductor gives 0.36 Ω.</p></div><p class="src">Where to look: IET GN3 · OSG App I · 1.2 multiplier</p></div></fieldset><p class="q-nx"><a class="btn" href="#q4"><span class="a">Skip</span><span class="b">Next question</span></a></p></li>
+<li class="q pick n1" id="q4"><fieldset><legend class="hint">Question 4 · Choose one answer</legend><h3>A ring has R1 + R2 of 0.30 Ω. A 4 m spur of 2.5/1.5 mm² cable (19.51 mΩ/m) is added. What is R1 + R2 at the spur socket?</h3><div class="mo"><input type="radio" name="q4-sw-cg2391-cont-0028" id="q4-sw-cg2391-cont-0028-0" class="k"><label for="q4-sw-cg2391-cont-0028-0"><b>A</b><span>0.38 Ω</span></label><input type="radio" name="q4-sw-cg2391-cont-0028" id="q4-sw-cg2391-cont-0028-1"><label for="q4-sw-cg2391-cont-0028-1"><b>B</b><span>0.30 Ω</span></label><input type="radio" name="q4-sw-cg2391-cont-0028" id="q4-sw-cg2391-cont-0028-2"><label for="q4-sw-cg2391-cont-0028-2"><b>C</b><span>0.34 Ω</span></label><input type="radio" name="q4-sw-cg2391-cont-0028" id="q4-sw-cg2391-cont-0028-3"><label for="q4-sw-cg2391-cont-0028-3"><b>D</b><span>0.08 Ω</span></label></div><p class="show"><input type="checkbox" id="q4-sw-cg2391-cont-0028-show"><label for="q4-sw-cg2391-cont-0028-show"><span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p><div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p><p class="ans"><strong>Answer</strong> A: 0.38 Ω</p><p>The spur adds 4 × 19.51 = 78 mΩ to the reading where it joins the ring: 0.30 + 0.08 = 0.38 Ω.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: R1 + R2 (spur end) = ring value + spur L × r</p><ol><li><strong>Spur resistance:</strong> 4 × 19.51 = 78 mΩ = 0.08 Ω</li><li><strong>Add to ring value:</strong> 0.30 + 0.08 = 0.38 Ω</li></ol><p>Common mistake: Halving the spur resistance as if it were part of the ring gives 0.34 Ω.</p></div><p class="src">Where to look: IET GN3 Ch 2 · ring final circuit test</p></div></fieldset><p class="q-nx"><a class="btn" href="#q5"><span class="a">Skip</span><span class="b">Next question</span></a></p></li>
+<li class="q pick n1" id="q5"><fieldset><legend class="hint">Question 5 · Choose one answer</legend><h3>Ze is 0.35 Ω. A 40 m radial in 2.5/1.5 mm² (19.51 mΩ/m at 20 °C) is corrected by 1.2 for operating temperature. What is Zs?</h3><div class="mo"><input type="radio" name="q5-sw-cg2391-efl-0015" id="q5-sw-cg2391-efl-0015-0" class="k"><label for="q5-sw-cg2391-efl-0015-0"><b>A</b><span>1.29 Ω</span></label><input type="radio" name="q5-sw-cg2391-efl-0015" id="q5-sw-cg2391-efl-0015-1"><label for="q5-sw-cg2391-efl-0015-1"><b>B</b><span>1.13 Ω</span></label><input type="radio" name="q5-sw-cg2391-efl-0015" id="q5-sw-cg2391-efl-0015-2"><label for="q5-sw-cg2391-efl-0015-2"><b>C</b><span>0.94 Ω</span></label><input type="radio" name="q5-sw-cg2391-efl-0015" id="q5-sw-cg2391-efl-0015-3"><label for="q5-sw-cg2391-efl-0015-3"><b>D</b><span>1.64 Ω</span></label></div><p class="show"><input type="checkbox" id="q5-sw-cg2391-efl-0015-show"><label for="q5-sw-cg2391-efl-0015-show"><span class="s-on">Show the answer</span><span class="s-off">Hide the answer</span></label></p><div class="reveal" aria-live="polite"><p class="m-ok">Correct.</p><p class="m-no">Not this one.</p><p class="ans"><strong>Answer</strong> A: 1.29 Ω</p><p>R1 + R2 = 40 × 19.51 × 1.2 = 0.94 Ω; Zs = 0.35 + 0.94 = 1.29 Ω, under the 2.19 Ω limit for a B20 device.</p><div class="worked"><p><strong>Worked solution.</strong> Formula: Zs = Ze + (R1 + R2) × 1.2</p><ol><li><strong>R1 + R2 at 20 °C:</strong> 40 × 19.51 = 780 mΩ = 0.78 Ω</li><li><strong>Correct:</strong> 0.78 × 1.2 = 0.94 Ω</li><li><strong>Add Ze:</strong> 0.35 + 0.94 = 1.29 Ω</li></ol><p>Common mistake: Leaving out the 1.2 factor gives 1.13 Ω; leaving out Ze gives 0.94 Ω.</p></div><p class="src">Where to look: BS 7671 Reg 411.4.4 · IET GN3</p></div></fieldset><p class="q-nx"><a class="btn" href="#q-end">Finish</a></p></li>
+</ol>
+<section class="card aq qs-end" id="q-end" aria-labelledby="aq-h">
+<h2 id="aq-h">You&#8217;ve seen 5 of 1,086 questions for the 18th Edition and the 2391-52</h2>
+<p>The app has all 1,086, each explained, 152 with a worked solution, and timed mocks of 60 questions in 2 hours.</p>
+<p><strong>Free: 237 of them.</strong> 18th Edition + ECS HS&amp;E: £12.99, 2391: £9.99, each for 1 year. One payment, it does not renew.</p>
+<p><span class="get"><a class="btn web" href="https://app.sparkwiseapp.co.uk/?utm_source=sparkwiseapp.co.uk&amp;utm_medium=site&amp;utm_campaign=r1-r2-zs-calculation--after-questions&amp;utm_content=after-questions&amp;exam=bs7671" rel="nofollow noopener">Start in your browser</a> <a class="btn play" href="https://play.google.com/store/apps/details?id=com.kodfu.sparkwise&amp;referrer=utm_source%3Dsparkwiseapp.co.uk%26utm_medium%3Dsite%26utm_campaign%3Dr1-r2-zs-calculation--after-questions%26utm_content%3Dafter-questions" rel="nofollow noopener">Google Play</a> <a class="btn apple" href="https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id6830720033?ct=r1-r2-zs-calculation--after-questions&amp;mt=8" rel="nofollow noopener">App Store</a></span></p>
+<p><a href="#q1">Back to question 1</a></p>
+</section>
+</div>
+
+<div class="folds">
+<details class="fold"><summary><h2>The numbers do not add up: what to check</h2></summary><div class="at" id="odd"></div>
+<ul class="plain">
+<li><strong>Measured Z<sub>s</sub> is a little lower than your sum.</strong> Often normal: bonded pipes and metalwork give the test current a second way back.</li>
+<li><strong>Measured Z<sub>s</sub> is higher.</strong> Look for a loose terminal or a poor joint, and check that you nulled your leads.</li>
+<li><strong>A ring in 4.0/1.5&nbsp;mm&sup2; reads lower near the board.</strong> The IET shows why: in a 60 m ring the readings go from 0.20&nbsp;&Omega; at the origin to 0.25&nbsp;&Omega; half way round, and nothing is wrong. In 2.5/1.5&nbsp;mm&sup2; they stay almost the same.</li>
+<li><strong>A socket on a ring reads higher than the rest.</strong> It may be on a spur. Add the spur's own R<sub>1</sub>+R<sub>2</sub> to the ring's.</li>
+</ul>
+</details>
+
+<details class="fold"><summary><h2>Questions people ask</h2></summary><div class="at" id="faq"></div>
+<h3 class="faq-q" id="faq-small-r">What is the difference between r1 and R1?</h3>
+<div class="faq-a"><p>Small r<sub>1</sub> is the line conductor of a ring measured end to end. Capital R<sub>1</sub> is the line conductor from the origin to one point of the circuit. r<sub>2</sub> and R<sub>2</sub> are the same for the cpc.</p></div>
+<h3 class="faq-q" id="faq-calculate">Can I calculate Zs instead of measuring it?</h3>
+<div class="faq-a"><p>Yes. BS 7671 lets you find it by other means than a loop test (Regulation 643.7.3), if you have reliable measured values of Z<sub>e</sub> and R<sub>1</sub>+R<sub>2</sub>. It also avoids tripping an RCD. You still have to measure Z<sub>e</sub>: a typical figure, or one the distributor gives you, does not prove that the earth is there.</p></div>
+<h3 class="faq-q" id="faq-zdb">What if the circuit is fed from a sub-board?</h3>
+<div class="faq-a"><p>Use the loop impedance measured at that board, often written Z<sub>db</sub>, in place of Z<sub>e</sub>.</p></div>
+<h3 class="faq-q" id="faq-exam">Does this come up in the exams?</h3>
+<div class="faq-a"><p>Yes. The 18th Edition exam has a few sums, and the <a href="../inspection-testing-exam-2391/#worked">2391</a> asks for whole chains like this one. More to try: <a href="../practice/18th-edition/design-calcs/">cable and fault calculation questions</a>.</p></div>
+</details>
+
+<details class="fold"><summary><h2>Where these facts come from</h2></summary><div class="at" id="sources"></div>
+<ul class="plain">
+<li><a href="https://electrical.theiet.org/wiring-matters/years/2022/89-march-2022/resistance-readings-for-step-3-of-the-ring-final-circuit-test/" rel="noopener">Resistance readings for Step 3 of the ring final circuit test (Wiring Matters, March 2022)</a> <span class="muted">(IET, read 28/12/2026)</span></li>
+<li><a href="https://www.voltimum.co.uk/news/elecsa/determining-earth-fault-loop-impedance" rel="noopener">Determining earth fault loop impedance (ELECSA article)</a> <span class="muted">(Voltimum, read 28/12/2026)</span></li>
+<li><a href="https://www.seaward.com/gb/downloads/17th%20Edition%20Testing%20Guide.pdf" rel="noopener">Testing guide: the R1+R2 test and Zs = Ze + (R1+R2). Written for the 17th Edition, used here for the method only</a> <span class="muted">(Seaward, read 28/12/2026)</span></li>
+</ul>
+<p class="muted small">Rules, fees and centre arrangements change: ask your centre before you book.</p>
+</details>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p id="independent">Sparkwise is an independent study app made by Kodfu Bilisim. Not affiliated with or endorsed by the IET, BSI, City &amp; Guilds, EAL, NET, the ECS, the JIB, NICEIC, NAPIT, MCS, HSE or OZEV. Practice questions are original; always check real installations against your own copy of BS 7671.</p>
+<p><a href="../">Home</a> · <a href="../about/">About Sparkwise</a> · <a href="../free-electrical-tools/">Free electrical tools</a> · <a href="../for-training-centres/">For training centres</a> · <a href="../am2-practical/">AM2 practical in 3D</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms of use</a> · <a href="https://app.sparkwiseapp.co.uk/legal/terms-of-sale/" rel="noopener">Browser terms of sale</a> · <a href="mailto:gurkancaner@kodfu.com">gurkancaner@kodfu.com</a></p>
+<p>This site sets no cookies. It counts visits, clicks and scrolling with Kodfu's own analytics and keeps no IP address (<a href="../privacy/#website">how</a>). © 2026 Kodfu Bilisim · Last updated 28/12/2026</p>
+</div></footer>
+<!--/email_off-->
+</body>
+</html>
