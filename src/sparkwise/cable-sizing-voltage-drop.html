@@ -1,14 +1,14 @@
 <!--meta
-title: Cable Sizing and Voltage Drop Calculation, Worked | Sparkwise
-description: Cable sizing step by step: Ib ≤ In ≤ Iz, correction factors Ca, Cg and Ci, the mV/A/m voltage drop formula, the 3% and 5% limits and a worked 32 A example.
-updated: 2026-12-27
+title: Voltage Drop Calculator UK and Cable Sizing Calculations
+description: Free voltage drop calculator for BS 7671: volts, percent and the 3% or 5% limit, with the working. Plus the cable sizing formula, with a worked example.
+updated: 2026-12-28
 nav: -
 pitch: {{count:bs7671/design-calcs}} cable and fault calculation questions in Sparkwise, each with a worked solution: formula, steps and the usual mistake.
 app-exam: bs7671
 layout: info
 open: calculator,steps,example
 -->
-<h1>Cable sizing and voltage drop calculations (18th Edition)</h1>
+<h1>Voltage drop calculator and cable sizing (BS 7671)</h1>
 <p class="lead">Sizing a cable to BS 7671 is one chain, I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>, and one sum: voltage drop = (mV/A/m × I<sub>b</sub> × L) ÷ 1000.</p>
 
 <p class="actions"><a class="btn play" href="~play:top-calc">Practise {{count:bs7671/design-calcs}} worked calculations: Sparkwise on Google Play</a> <a class="btn ghost" href="#try">Try 6 free calculation questions</a></p>
@@ -105,7 +105,7 @@ open: calculator,steps,example
 </tbody>
 </table>
 </div>
-<p>Two checks remain before the design is complete. Fault protection: the earth fault loop impedance must let the device disconnect in time, so compare the expected Z<sub>s</sub> with the limit for a 32 A device in our <a href="~/max-zs/">maximum Z<sub>s</sub> guide</a>. And the protective conductor must survive the fault (the adiabatic check). An EV circuit also has its own Section 722 requirements on RCDs and the use of a PME earth, which our <a href="~/ev-charging-exam-2921/">EV charging exam page</a> touches on.</p>
+<p>Two checks remain before the design is complete. Fault protection: the earth fault loop impedance must let the device disconnect in time, so compare the expected Z<sub>s</sub> with the limit for a 32 A device in our <a href="~/max-zs/">max Z<sub>s</sub> calculator</a> (<a href="~/r1-r2-zs-calculation/">how to work out Z<sub>s</sub></a>). And the protective conductor must survive the fault (the adiabatic check). An EV circuit also has its own Section 722 requirements on RCDs and the use of a PME earth, which our <a href="~/ev-charging-exam-2921/">EV charging exam page</a> touches on.</p>
 
 <!--appcta
 title: Every cable calculation, worked step by step

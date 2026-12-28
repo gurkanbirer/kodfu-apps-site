@@ -1,0 +1,81 @@
+<!--meta
+title: How to Calculate Zs and R1+R2, Step by Step | Sparkwise
+description: Zs = Ze + (R1+R2), worked step by step: R1+R2 from a radial test, a ring or the cable length, then whether your Zs is low enough. With 5 free questions.
+updated: 2026-12-28
+nav: -
+offer: open
+app-exam: bs7671
+quiet: yes
+layout: info
+parent: Free tools|free-electrical-tools/
+before: <strong>Before you test:</strong> R<sub>1</sub>+R<sub>2</sub> is a dead test. <a href="~/safe-isolation-procedure/">Isolate and prove dead</a> first. This page is about the sums, not a test procedure.
+-->
+<p class="crumb"><a href="~/free-electrical-tools/">Free tools</a> › Z<sub>s</sub> and R<sub>1</sub>+R<sub>2</sub></p>
+<h1>How to calculate Z<sub>s</sub> and R<sub>1</sub>+R<sub>2</sub>, step by step</h1>
+<p class="lead"><strong>Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub>+R<sub>2</sub>)</strong>: the earth fault loop outside the building, plus the circuit's own line conductor and cpc.</p>
+
+<h2 id="steps">Z<sub>s</sub> in three steps</h2>
+<p>A 20 m radial in 4.0/1.5&nbsp;mm&sup2; cable, on a 32 A Type B breaker:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>1. Measure Z<sub>e</sub> at the origin</td><td>0.35&nbsp;&Omega;</td></tr>
+<tr><td>2. Measure R<sub>1</sub>+R<sub>2</sub> at the far end</td><td>0.33&nbsp;&Omega;, taken cold</td></tr>
+<tr><td>3. Add them</td><td>0.35 + 0.33 = <strong>0.68&nbsp;&Omega;</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>For a cold reading, compare it with 80% of the maximum. That is 1.10&nbsp;&Omega; for a 32 A Type B, so 0.68&nbsp;&Omega; is low enough. The <a href="~/max-zs/#calculator">max Z<sub>s</sub> calculator</a> does this step for any Type B, C or D breaker.</p>
+<!--notice:Check limits and cable values in your own books.-->
+
+<h2 id="r1-r2">Three ways to get R<sub>1</sub>+R<sub>2</sub></h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>You have</th><th>What to do</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>A radial circuit</td><td>Link line to cpc at the board, then measure line to cpc at each point. The reading at the far end is R<sub>1</sub>+R<sub>2</sub>.</td><td>0.33&nbsp;&Omega; at the last point</td></tr>
+<tr><td>A ring final circuit</td><td>(r<sub>1</sub> + r<sub>2</sub>) ÷ 4, from the two end-to-end readings. Then check it at the sockets with line and cpc cross-connected.</td><td>(0.46 + 0.74) ÷ 4 = 0.30&nbsp;&Omega;</td></tr>
+<tr><td>Only the cable and its length</td><td>(line + cpc in m&Omega;/m) × length ÷ 1000. This gives the cold value, at 20&nbsp;&deg;C.</td><td>(4.61 + 12.1) × 20 ÷ 1000 = 0.33&nbsp;&Omega;</td></tr>
+</tbody>
+</table>
+</div>
+<p>The m&Omega;/m figures are for 4.0 and 1.5&nbsp;mm&sup2; copper at 20&nbsp;&deg;C, as the IET prints them in its worked example. For other sizes, use Guidance Note 3 or the maker's data.</p>
+
+<h2 id="hot-cold">Cold reading or hot design value?</h2>
+<p>Copper gains about 0.4% resistance per degree. From 20 to 70&nbsp;&deg;C that adds about 20%. Allow for it once, not twice:</p>
+<ul class="plain">
+<li><strong>You measured it cold:</strong> leave the reading alone and compare it with <strong>80%</strong> of the maximum: 0.68 against 1.10&nbsp;&Omega;.</li>
+<li><strong>You are designing:</strong> multiply R<sub>1</sub>+R<sub>2</sub> by <strong>1.2</strong> and compare with the <strong>full</strong> maximum: 0.35 + (0.33 × 1.2) = 0.75 against 1.37&nbsp;&Omega;.</li>
+</ul>
+
+<h2 id="try">Try five yourself</h2>
+<!--sample:bs7671|cg2391 n=5 ids=sw-bs7671-calc-0023,sw-bs7671-calc-0032,sw-cg2391-cont-0020,sw-cg2391-cont-0028,sw-cg2391-efl-0015 steps=1-->
+
+<div class="folds">
+<details class="fold" id="odd"><summary><h2>The numbers do not add up: what to check</h2></summary>
+<ul class="plain">
+<li><strong>Measured Z<sub>s</sub> is a little lower than your sum.</strong> Often normal: bonded pipes and metalwork give the test current a second way back.</li>
+<li><strong>Measured Z<sub>s</sub> is higher.</strong> Look for a loose terminal or a poor joint, and check that you nulled your leads.</li>
+<li><strong>A ring in 4.0/1.5&nbsp;mm&sup2; reads lower near the board.</strong> The IET shows why: in a 60 m ring the readings go from 0.20&nbsp;&Omega; at the origin to 0.25&nbsp;&Omega; half way round, and nothing is wrong. In 2.5/1.5&nbsp;mm&sup2; they stay almost the same.</li>
+<li><strong>A socket on a ring reads higher than the rest.</strong> It may be on a spur. Add the spur's own R<sub>1</sub>+R<sub>2</sub> to the ring's.</li>
+</ul>
+</details>
+
+<details class="fold" id="faq"><summary><h2>Questions people ask</h2></summary>
+<h3 class="faq-q" id="faq-small-r">What is the difference between r1 and R1?</h3>
+<div class="faq-a"><p>Small r<sub>1</sub> is the line conductor of a ring measured end to end. Capital R<sub>1</sub> is the line conductor from the origin to one point of the circuit. r<sub>2</sub> and R<sub>2</sub> are the same for the cpc.</p></div>
+<h3 class="faq-q" id="faq-calculate">Can I calculate Zs instead of measuring it?</h3>
+<div class="faq-a"><p>Yes. BS 7671 lets you find it by other means than a loop test (Regulation 643.7.3), if you have reliable measured values of Z<sub>e</sub> and R<sub>1</sub>+R<sub>2</sub>. It also avoids tripping an RCD. You still have to measure Z<sub>e</sub>: a typical figure, or one the distributor gives you, does not prove that the earth is there.</p></div>
+<h3 class="faq-q" id="faq-zdb">What if the circuit is fed from a sub-board?</h3>
+<div class="faq-a"><p>Use the loop impedance measured at that board, often written Z<sub>db</sub>, in place of Z<sub>e</sub>.</p></div>
+<h3 class="faq-q" id="faq-exam">Does this come up in the exams?</h3>
+<div class="faq-a"><p>Yes. The 18th Edition exam has a few sums, and the <a href="~/inspection-testing-exam-2391/#worked">2391</a> asks for whole chains like this one. More to try: <a href="~/practice/18th-edition/design-calcs/">cable and fault calculation questions</a>.</p></div>
+</details>
+
+<!--sources
+Resistance readings for Step 3 of the ring final circuit test (Wiring Matters, March 2022) | IET | https://electrical.theiet.org/wiring-matters/years/2022/89-march-2022/resistance-readings-for-step-3-of-the-ring-final-circuit-test/ | 28/12/2026
+Determining earth fault loop impedance (ELECSA article) | Voltimum | https://www.voltimum.co.uk/news/elecsa/determining-earth-fault-loop-impedance | 28/12/2026
+Testing guide: the R1+R2 test and Zs = Ze + (R1+R2). Written for the 17th Edition, used here for the method only | Seaward | https://www.seaward.com/gb/downloads/17th%20Edition%20Testing%20Guide.pdf | 28/12/2026
+-->
+</div>
