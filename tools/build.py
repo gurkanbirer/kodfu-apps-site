@@ -115,11 +115,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAM_APPS = os.environ.get("EXAM_APPS", os.path.expanduser("~/Code/exam-apps"))
 # Sparkwise has its own repo since 03/12/2026 (owner decision, ~/Code/sparkwise/AGENTS.md).
 SPARKWISE = os.environ.get("SPARKWISE", os.path.expanduser("~/Code/sparkwise"))
+# Burnerwise has its own repo since 29/12/2026 (owner decision, ~/Code/burnerwise/AGENTS.md).
+BURNERWISE = os.environ.get("BURNERWISE", os.path.expanduser("~/Code/burnerwise"))
 
 
 def app_repo(brand):
     """The repo that holds a brand's bundle, content and store screenshots."""
-    return SPARKWISE if brand == "sparkwise" else EXAM_APPS
+    return {"sparkwise": SPARKWISE, "burnerwise": BURNERWISE}.get(brand, EXAM_APPS)
 
 
 EMAIL = "gurkancaner@kodfu.com"

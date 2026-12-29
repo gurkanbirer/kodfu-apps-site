@@ -26,7 +26,7 @@ that routine reads first on every run. The order of work is "What to work on" an
 
 Search Console (account `info.kodfu@gmail.com`): `sc-domain:sparkwiseapp.co.uk` and URL-prefix
 properties for the `*.kodfu.com` hosts (`https://burnerwise.kodfu.com/` added 03/12/2026, verified by the HTML file, sitemap submitted). Keyword research and competitor notes from the store
-side: `~/Code/sparkwise/store/sparkwise/aso.md` (Sparkwise, own repo since 03/12/2026; its prices and decisions are in `~/Code/sparkwise/AGENTS.md`), `~/Code/exam-apps/store/<brand>/aso.md` (Bluebell, HiVis), `~/Code/fareback/store/aso.md`.
+side: `~/Code/sparkwise/store/sparkwise/aso.md` (Sparkwise, own repo since 03/12/2026; its prices and decisions are in `~/Code/sparkwise/AGENTS.md`), `~/Code/exam-apps/store/<brand>/aso.md` (Bluebell, HiVis), `~/Code/burnerwise/store/burnerwise/aso.md` (Burnerwise, own repo since 29/12/2026), `~/Code/fareback/store/aso.md`.
 
 ## Measuring conversion
 
@@ -169,7 +169,7 @@ title only** (impressions or CTR fell at the same position).
   come from `AM2_FACTS`.
 - Never imply official status; no logos; never copy BS 7671, the Life in the UK handbook, CITB/ECS/City &
   Guilds question banks or official text. Questions shown on the sites come only from the apps' shipped
-  bundles (`~/Code/sparkwise/app/assets/content/sparkwise.json`, `~/Code/exam-apps/app/assets/content/<brand>.json`); ids marked `verify: true` in
+  bundles (`~/Code/sparkwise/app/assets/content/sparkwise.json`, `~/Code/burnerwise/app/assets/content/burnerwise.json`, `~/Code/exam-apps/app/assets/content/<brand>.json`); ids marked `verify: true` in
   those repos' `content/` are never published (the build drops them). Write any new questions in
   the app repo's content workflow, not on the site.
 - Every factual claim (regulation numbers, exam format, fees, pass marks, Delay Repay rules) must come
@@ -449,7 +449,7 @@ release" for links only). On 20/12/2026 two sites linked to us; the pages are go
 
 ## Burnerwise (owner request 03/12/2026: "siteyi seo ve convertiona dönük yap")
 
-Site of the ACS gas app (CCN1 theory, Android only; `~/Code/exam-apps/docs/spec/07-gas-acs.md`). Built like
+Site of the ACS gas app (CCN1 theory, Android only; `~/Code/burnerwise/docs/spec/07-gas-acs.md`). Built like
 sparkwiseapp.co.uk: a home page with the offer and plans, `/ccn1-exam/` (guide), `/acs-reassessment/`, the two
 high-intent pages `/ccn1-mock-exam/` and `/ccn1-questions-and-answers/`, `/gas-safety-regulations-1998/` (a GSIUR
 regulation finder), `/faq/`, and `/practice/` with one page per topic generated from the shipped pack
@@ -476,7 +476,7 @@ Rules on top of the hard rules below:
 
 Keyword targets (web searches 03/12/2026, no volumes; recheck on UK Google when GSC has data). SERP picture: templated quiz
 sites with invented formats ("45 questions, 90 minutes, 80%"), iOS apps and spam PDFs; no page says where an answer comes
-from or that the format is not published. Play-side research: `~/Code/exam-apps/store/burnerwise/aso.md`.
+from or that the format is not published. Play-side research: `~/Code/burnerwise/store/burnerwise/aso.md`.
 
 | Page | Primary target | Secondary |
 | --- | --- | --- |
