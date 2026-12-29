@@ -588,6 +588,7 @@ SITES = {
         screens={
             "01-home": ("Prepare for the 18th Edition", "Sparkwise home screen with a readiness score, the days left to the exam and today's practice"),
             "02-exams": ("ECS test and 18th Edition", "Choosing the ECS HS&E assessment, the 18th Edition exam or both in Sparkwise"),
+            "03-exams": ("Your exams in one app", "The Sparkwise exam switcher: ECS HS&E, 18th Edition, PAT 2377, EV 2921-34, 2391-52, 2391-50, 2391-51, ECS ESU, AM2 knowledge, EWA entry test, Solar PV 2922, Battery 2923, 2366-350 and 2366-351"),
             "03-mock": ("Mock exams, real length", "An 18th Edition mock exam in Sparkwise: question 23 of 60 with the timer and an open-book reminder"),
             "04-question": ("Know where to look", "An answered question in Sparkwise with the explanation and the regulation and table to look up"),
             "05-worked": ("Every calculation, worked", "A Sparkwise worked solution: the maximum Zs for a 20 A Type B circuit-breaker, step by step, with the common mistake"),
@@ -854,7 +855,7 @@ PACKS = {
         short="EV 2921", exams=["cg2921"], unlock="EV 2921-34", price="£7.99", page="ev-charging-exam-2921/",
         label="EV charging (2921-34)", what="the C&amp;G 2921-34 EV charging exam",
         mocks="timed 30-question mocks of 1 hour",
-        shots=["11-exam-switch", "32-am2-explain", "24-pat-paywall"],
+        shots=["03-exams", "32-am2-explain", "24-pat-paywall"],
         sources=[("2921 Electric Vehicle Charging", "City & Guilds", C_G + "2921-electric-vehicle-charging"),
                  ("Regulations: electric vehicle smart charge points", "GOV.UK", "https://www.gov.uk/guidance/regulations-electric-vehicle-smart-charge-points"),
                  ("Infrastructure for charging electric vehicles: Approved Document S", "GOV.UK", "https://www.gov.uk/government/publications/infrastructure-for-charging-electric-vehicles-approved-document-s"),
@@ -863,7 +864,7 @@ PACKS = {
         short="2391", exams=["cg2391", "cg2391-50", "cg2391-51"], unlock="2391-52 + 2391-50 + 2391-51", price="£9.99",
         page="inspection-testing-exam-2391/", label="2391 inspection and testing", what="the C&amp;G 2391-52, 2391-50 and 2391-51 exams",
         mocks="timed mocks in each format: 60 questions in 2 hours for 2391-52, 40 questions in 90 minutes for 2391-50 and 2391-51",
-        shots=["11-exam-switch", "22-pat-explain", "50-2391-paywall"],
+        shots=["03-exams", "22-pat-explain", "50-2391-paywall"],
         sources=[("2391 Initial and Periodic Electrical Inspection and Testing", "City & Guilds", C_G + "2391-initial-and-periodic-electrical-inspection-and-testing"),
                  ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/"),
                  ("Electrical safety standards in the private and social rented sectors", "GOV.UK", "https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance")]),
@@ -871,7 +872,7 @@ PACKS = {
         short="ECS ESU", exams=["ecs-esu"], unlock="ECS ESU", price="£7.99", page="ecs-electrical-safety-unit/",
         label="ECS Electrical Safety Unit", what="the ECS Electrical Safety Unit assessment",
         mocks="timed 30-question mocks of 30 minutes with the 21-of-30 pass mark",
-        shots=["11-exam-switch", "32-am2-explain", "24-pat-paywall"],
+        shots=["03-exams", "32-am2-explain", "24-pat-paywall"],
         sources=[("Electrical Safety Unit assessment", "ECS, run by the JIB", "https://www.ecscard.org.uk/content/Electrical-Safety-Unit-Assessment"),
                  ("ECS Related Discipline card", "ECS, run by the JIB", "https://www.ecscard.org.uk/card-types/Related-Disciplines/ECS-Related-Discipline"),
                  ("Electricity at work: safe working practices (HSG85)", "Health and Safety Executive (HSE)", "https://www.hse.gov.uk/pubns/books/hsg85.htm")]),
@@ -897,7 +898,7 @@ PACKS = {
         short="Solar + battery", exams=["cg2922", "cg2923"], unlock="Solar PV 2922 + Battery 2923", price="£7.99",
         page="solar-pv-battery-exam-2922-2923/", label="solar PV and battery storage", what="the C&amp;G 2922-34 solar PV and 2923-34 battery storage exams",
         mocks="timed 30-question mocks of 1 hour for each exam",
-        shots=["11-exam-switch", "22-pat-explain", "24-pat-paywall"],
+        shots=["03-exams", "22-pat-explain", "24-pat-paywall"],
         sources=[("2922 Small Solar Photovoltaic Systems", "City & Guilds", C_G + "2922-small-solar-photovoltaic-systems"),
                  ("2923 Small Electrical Energy Storage Systems", "City & Guilds", C_G + "2923-small-electrical-energy-storage-systems"),
                  ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/")]),
@@ -907,7 +908,7 @@ PACKS = {
         short="2366", exams=["cg2366", "cg2366-350"], unlock="2366 exams 350 and 351", price="£7.99", page="2366-exam-350-351/",
         label="2366 exam", what="the C&amp;G 2366 exams 350 and 351",
         mocks="timed mocks in each format: 60 questions in 2 hours for exam 350, 50 questions in 90 minutes for exam 351",
-        shots=["11-exam-switch", "22-pat-explain", "24-pat-paywall"],
+        shots=["03-exams", "22-pat-explain", "24-pat-paywall"],
         sources=[("2366 Level 3 Technical Occupational Entry in Electrical Installation (Diploma)", "City & Guilds",
                   C_G + "2366-level-3-technical-occupational-entry-in-electrical-installation-diploma"),
                  ("BS 7671 18th Edition wiring regulations", "IET", "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/")]),
@@ -1150,8 +1151,9 @@ OPEN_SCOPES = {
 }
 OPEN_SCOPES["cg2391-50"] = OPEN_SCOPES["cg2391-51"] = OPEN_SCOPES["cg2391"]
 OPEN_SCOPES["cg2923"] = OPEN_SCOPES["cg2922"]
-# Screens whose caption or alt text names a price or "pay once": never on an open page.
-PRICE_SHOTS = {"08-results", "24-pat-paywall", "33-am2-paywall", "43-ewa-paywall", "50-2391-paywall"}
+# Screens whose caption, alt text or picture names a price or "pay once": never on an open page. The two home screens
+# (11, 20; retired 29/12/2026) carry a card "Pay once, keep it" that no caption tells.
+PRICE_SHOTS = {"08-results", "11-exam-switch", "20-pat-home", "24-pat-paywall", "33-am2-paywall", "43-ewa-paywall", "50-2391-paywall"}
 # Since 1.3.0 (05/12/2026) these images show wording the app no longer uses ("Pay once", "Lifetime", "One-off"): no Sparkwise
 # page shows them (shots_strip and shot_img skip them). Replace with 1.3.0 paywall screens if wanted later.
 SITES["sparkwise"]["retired_shots"] = PRICE_SHOTS
@@ -1179,7 +1181,7 @@ def open_cfg(cfg, meta):
         lead = ("{{count:all}} original questions for {{count:exams}} UK electrician exams, from the 18th Edition and the ECS HS&amp;E "
                 "to 2391, AM2, EWA, PAT, EV charging and solar PV, each with an explanation and where to look it up, and timed mock exams in the real format.")
         free = "every exam has free questions, one full mock and one short mock"
-        shots = ["03-mock", "04-question", "11-exam-switch"]
+        shots = ["03-mock", "04-question", "03-exams"]
     cta = f'''<section class="card cta" aria-labelledby="cta-h">
 <div class="cta-head"><img src="~/favicon.svg" width="48" height="48" alt=""><h2 id="cta-h">{head}</h2></div>
 <p>{lead}</p>
@@ -1227,6 +1229,18 @@ def lint_sw_price(path, doc):
     m = SW_OLD_PRICE.search(text) or (path not in SW_LIFETIME_OK and re.search(r"lifetime|for life(?![\w-])", text, re.I))
     if m:
         raise SystemExit(f"sparkwise/{path}: old price wording: {text[max(0, m.start() - 60):m.end() + 60]!r}")
+
+
+def lint_sw_shots(files):
+    """The same rule for the words inside the app pictures (29/12/2026: one showed "Pay once, keep it" on three pages)."""
+    if not shutil.which("tesseract"):
+        print("sparkwise: tesseract is not installed, so the words inside the app pictures were NOT checked for old price wording")
+        return
+    for f in files:
+        text = subprocess.run(["tesseract", f, "-", "--psm", "11"], capture_output=True, text=True, check=True).stdout
+        m = SW_OLD_PRICE.search(text) or re.search(r"lifetime|for life(?![\w-])", text, re.I)
+        if m:
+            raise SystemExit(f"{f}: old price wording inside the picture: {m.group(0)!r}; take it again or add it to PRICE_SHOTS")
 
 
 def sw_gate(body):
@@ -2526,6 +2540,8 @@ def ensure_screens(app, cfg, out):
             os.makedirs(src, exist_ok=True)
             Image.open(png).convert("RGB").resize((SHOT_W, SHOT_H), Image.LANCZOS).save(f, "WEBP", quality=78, method=6)
         shutil.copy(f, os.path.join(dst, f"{n}.webp"))
+    if app == "sparkwise":
+        lint_sw_shots([os.path.join(src, f"{n}.webp") for n in names])
 
 
 def shot_img(cfg, name, eager=False):

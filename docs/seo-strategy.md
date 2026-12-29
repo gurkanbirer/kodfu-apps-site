@@ -343,7 +343,9 @@ same day, so the earlier "no app price, details open" rule is replaced:
   Do not call the £12.99 unlock "Pro" in new copy (the app names it "ECS HS&E + 18th Edition").
 - **Free pages (`offer: open`)** stay price-free ("free to try", "see Google Play or the browser version for the current price"; `lint_open()`), as
   before; they may name the terms where a visitor would ask, but do not need to.
-- Paywall screenshots (`PRICE_SHOTS`) show the old lifetime paywall and are retired from every Sparkwise page.
+- Paywall screenshots (`PRICE_SHOTS`) show the old lifetime paywall and are retired from every Sparkwise page; since 29/12/2026 also the
+  two 1.2.0 home screens whose card said "Pay once, keep it". The build reads the words inside every Sparkwise app picture
+  (`lint_sw_shots()`, needs `tesseract`; without it the build only prints a warning).
 
 **Build Sparkwise against the bundle of the version on Google Play production.** Since 05/12/2026 that is 1.3.0 = content v16,
 which was then the app repo's committed bundle. **Build from an export of that repo's committed state, never from its working tree while a
