@@ -34,7 +34,7 @@ Every Play link on the sites carries an install referrer
 `&referrer=utm_source=<site>&utm_medium=site&utm_campaign=<page-slug>&utm_content=<position>`
 (built by one helper in `tools/build.py`; scheme in `docs/deployment.md`). **What Play really shows** (read 14/12 to
 22/12/2026): Statistics has a UTM view, but it puts all our campaigns together as "Other", so no page or button can be read
-there; it gives a site total only (listing visitors, installers). Orders and financial reports show purchases. Search
+there; it gives a site total only. **Listing visitors and the listing rate** are on the app's "Store listings" page (`.../app/<id>/store-listings`, last 28 days; found 29/12/2026). Orders and financial reports show purchases. Search
 Console shows how many people reach each page. The weakest step is where the work goes.
 
 **Sparkwise is measured on the site itself (owner decisions 20/12 and 22/12/2026: anonymous, but "nerelere tıklıyor ne
