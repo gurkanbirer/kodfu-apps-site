@@ -4,7 +4,7 @@ The C&G 2366 (exams 350 and 351) comes to the browser version first and to the a
 bought, so each platform has its own switch. Set a default to "1" when the platform really has the exams, build, commit, deploy:
 
     SW_2366_WEB    https://app.sparkwiseapp.co.uk/api/shop lists cg2366 and cg2366-350. "0" = no page, no row, no count, no route line
-    SW_2366_PLAY   the public Google Play version has both exams (counts only while the browser version has them)
+    SW_2366_PLAY   the public Google Play version has both exams (on since 29/12/2026, Android 1.6.0; counts only while the browser version has them)
     iPhone         no switch: SW_IOS["exams"] in tools/build.py (1.6.0 has both exams, public since 27/12/2026)
 
 The environment overrides them for a test build: SW_2366_WEB=1 SPARKWISE=<app checkout with the exams> python3 tools/build.py sparkwise
@@ -15,7 +15,7 @@ import re
 
 EXAMS = {"cg2366", "cg2366-350"}
 WEB = os.environ.get("SW_2366_WEB", "1") == "1"
-PLAY = WEB and os.environ.get("SW_2366_PLAY", "0") == "1"
+PLAY = WEB and os.environ.get("SW_2366_PLAY", "1") == "1"
 
 
 def tags(text):

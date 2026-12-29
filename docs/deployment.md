@@ -203,7 +203,7 @@ iPhone: https://apps.apple.com/gb/app/18th-edition-exam-sparkwise/id6830720033 (
   platform. All off: no page, no rows, no count, no line in the route checker, even when the app repo already has the exams.
   1. **Browser:** when `https://app.sparkwiseapp.co.uk/api/shop` lists `cg2366` and `cg2366-350` and `~/Code/sparkwise` stands on that release:
      `SW_2366_WEB` to `"1"`. The page then has browser buttons only, and lists say "browser only for now".
-  2. **Google Play:** when the public Android version has both exams: `SW_2366_PLAY` to `"1"`.
+  2. **Google Play:** when the public Android version has both exams: `SW_2366_PLAY` to `"1"`. On since 29/12/2026 (1.6.0 in production at 100%, the GB listing names both exams).
   3. **iPhone:** `SW_IOS["exams"]` in `tools/build.py`, on since 27/12/2026. The notes disappear by themselves once Google Play has the exams too.
   `lint_2366()` stops the build when the page names a platform that lacks the exams. Test build: `SW_2366_WEB=1 SPARKWISE=<app checkout> python3 tools/build.py sparkwise`,
   and `SW_2366_WEB=1 python3 tools/route_checker.py check`. Text in fragments: `<!--2366-->...<!--/2366-->`, `<!--no2366-->...`, `{{2366:where}}`, `{{2366:note}}`.
