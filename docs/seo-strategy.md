@@ -130,7 +130,7 @@ title only** (impressions or CTR fell at the same position).
 
 | Due | Page or pass | Read |
 | --- | --- | --- |
-| 30/12 | `/experienced-worker-assessment/` title 16/12 | "experienced worker route" (was 43). Read the title only: the part "Is there an experienced worker test?" was added on 26/12 by the owner's order; its own reading is 16/01 |
+| 16/01 | `/experienced-worker-assessment/` title 16/12, second and last time | read 30/12: too little data. 17 to 29/12: 2 clicks / 46 impressions / 18.8, against 3 / 75 / 22.2 on 01 to 15/12; "experienced worker route" 62 on one impression (was 42.8 on 14), so its named searches have nearly stopped. Last crawl 29/12. The part "Is there an experienced worker test?" (26/12) is read the same day, below |
 | 03/01 | both 20/12 passes, without `/max-zs/` and `/cable-sizing-voltage-drop/` (read on 28/12, new titles, see 18/01) | the 16 topic pages (5 to 9, no clicks), `/ecs-test-online-at-home/` "ecs exam" (7.0), `/which-ecs-test/` "ecs card" 55, "types of ecs cards" 80, "ecs managers card" 24, `/18th-edition-mock-test/` "18th edition mock exam" 68 and "practice exam" 76, "2391 52 mock exam" 66, "rcd socket bs number" 11, "difference between pme and pnb" 11, "am2s" 84, "am2e" 64, "2377" 39, "2377-22" 24, "18th edition course online free" 79, brand: 3rd for "sparkwise", not in the top 8 for "sparkwise electrical"; Vantage `mock_answer` and presses on the mock pages |
 | 04/01 | whole site and `/ewa-entry-test/`: the fall that started about 20/12 | read 28/12, 7 days against the 7 before: site 13 clicks / 1.62k / 41.2 against 37 / 1.67k / 29.2; `/ewa-entry-test/` 6 / 50 / 19.3 against 11 / 56 / 6.4. It started before the short pages of 26/12, over Christmas, and other pages fell too (`/earthing-systems/`, `/pme-vs-pnb/`), so nothing was reverted. Back to about 30 and 6? If the site is back and this page is not, open its question folds first |
 | 04/01 | `/electrician-exams-guide/` title 21/12 | "electrician tests" (was 64) |
@@ -354,7 +354,7 @@ then `SPARKWISE=<dir> python3 tools/build.py sparkwise`; first check that the ex
 The site has shown content v18 since 22/12/2026 (app commit `9c1d447`, the content of Sparkwise 1.5.0; built on the day 1.5.0 went out,
 so this once a little before Play production). **Since the 2366 went live (26/12/2026) build from an export of `4204878`** (checked 27/12/2026: it gives
 the committed site with no difference); older exports, `9c1d447` too, have no 2366 price and the build stops. A stopped build also leaves `git status` clean, so check that the build
-ends with "90 pages" and exit code 0, not only the status. After every Sparkwise release reaches
+ends with "96 pages" (30/12/2026) and exit code 0, not only the status. After every Sparkwise release reaches
 Play production, rebuild and deploy (counts change); while a newer bundle is committed but not yet on Play, build with
 `SPARKWISE=<export of the released commit>` (see the plan, section 1). Totals count `questions` plus `richQuestions` (order,
 type-the-number and picture items, as the app shows them); samples and mini mocks draw only from `questions`.
