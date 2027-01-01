@@ -1,0 +1,33 @@
+.pick fieldset{border:0;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick legend,.pk-fare label{font-weight:700;padding:0;margin:0 0 6px}
+.pick fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9375rem;line-height:1.2;font-weight:600;cursor:pointer}
+.pick fieldset label:has(:checked){border-color:var(--accent);background:var(--chip)}
+.pick input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.pick label:focus-within,.pick select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pk-fare{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pk-fare label{margin:0}
+.pick select{font:inherit;font-weight:600;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.pick caption{text-align:left;font-weight:700;padding:0 0 4px}.pick td:not(:first-child){font-weight:700}
+.pick:has(.pk-s:checked) .pk-tab-r,.pick:has(.pk-r:checked) .pk-tab-s{display:none}
+.pick:has(.pk-d1:checked) .pk-tab :is(th,td):not(:first-child):not(:nth-child(2)){display:none}
+.pick:has(.pk-d2:checked) .pk-tab :is(th,td):not(:first-child):not(:nth-child(3)){display:none}
+.pick:has(.pk-d3:checked) .pk-tab :is(th,td):not(:first-child):not(:nth-child(4)){display:none}
+.pick:has(.pk-d4:checked) .pk-tab :is(th,td):not(:first-child):not(:nth-child(5)){display:none}
+.pick:has(.pk-f1:checked) tbody tr:not(.pk-r1){display:none}
+.pick:has(.pk-f2:checked) tbody tr:not(.pk-r2){display:none}
+.pick:has(.pk-f3:checked) tbody tr:not(.pk-r3){display:none}
+.pick:has(.pk-f4:checked) tbody tr:not(.pk-r4){display:none}
+.pick:has(.pk-f5:checked) tbody tr:not(.pk-r5){display:none}
+.pick:has(.pk-f6:checked) tbody tr:not(.pk-r6){display:none}
+.pick:has(.pk-f7:checked) tbody tr:not(.pk-r7){display:none}
+.pick:has(.pk-f8:checked) tbody tr:not(.pk-r8){display:none}
+.pick:has(.pk-f9:checked) tbody tr:not(.pk-r9){display:none}
+.pick:has(.pk-f10:checked) tbody tr:not(.pk-r10){display:none}
+.pick:has(.pk-f11:checked) tbody tr:not(.pk-r11){display:none}
+.pick:has(.pk-f12:checked) tbody tr:not(.pk-r12){display:none}
+.pick:has(.pk-f13:checked) tbody tr:not(.pk-r13){display:none}
+.pick:has(.pk-f14:checked) tbody tr:not(.pk-r14){display:none}
+.pick:has(.pk-f15:checked) tbody tr:not(.pk-r15){display:none}
+.pick:has(.pk-f16:checked) tbody tr:not(.pk-r16){display:none}
+.pick:has(.pk-f17:checked) tbody tr:not(.pk-r17){display:none}
+.pick:has(.pk-f18:checked) tbody tr:not(.pk-r18){display:none}
+.pick:not(:has(.pk-all:checked)) td:not(:first-child){font-size:1.75rem;line-height:1.2;color:var(--accent)}

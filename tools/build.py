@@ -2694,7 +2694,7 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("{{orr:gb-approved}}", str(fb_orr_gb()[1]))
         body = body.replace("{{orr:gb-closed}}", fb_num(fb_orr_gb()[0]["closed"]))
         # a Play button right under the lead on every content page that has none of its own near the top
-        if path and "inline-top" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and (not fb_wider(path) or meta.get("chrome") == "train"):
+        if path and "inline-top" not in body and "after-calc" not in body and "<!--hero-->" not in body and path not in ("privacy/", "terms/", "404.html", "support/") and (not fb_wider(path) or meta.get("chrome") == "train"):
             body = re.sub(r'(<p class="lead">.*?</p>)', r'\1\n<p><a class="btn" href="~play:inline-top">Check my train in FareBack</a></p>', body, count=1, flags=re.S)
         body = body.replace("{{operators}}", str(len(fb_ops()["operators"])))
     if cfg.get("web_url"):   # Sparkwise: the browser route beside every Play route (owner decision 14/12/2026)
@@ -2849,6 +2849,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         f'<li><a href="{relink_href(href, path)}"{cur if key == nav_key else ""}>{E(fill_counts(label, cfg.get("bundle")))}</a></li>'
         for key, label, href in cfg["nav"])
     notice = f'<p class="notice">{cfg["notice"]}</p>\n'
+    if app == "fareback" and "<!--notice-->" in body:   # company pages with the fare picker: the tool first, then the notice
+        body, notice = body.replace("<!--notice-->", notice, 1), ""
     if app == "sparkwise":   # conversion design (owner 14/12/2026): see sw_layout()
         if meta.get("layout"):   # short pages (owner 26/12/2026)
             body, notice = sw_short(body, cfg), ""
@@ -2880,6 +2882,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         page_css = f'<link rel="stylesheet" href="{pre}assets/route-checker.css?v={hashlib.sha1(route_checker.css().encode()).hexdigest()[:8]}">\n'
     if app == "sparkwise" and path == readiness.PATH:
         page_css = f'<link rel="stylesheet" href="{pre}assets/readiness.css?v={hashlib.sha1(readiness.css(load_bundle("sparkwise")).encode()).hexdigest()[:8]}">\n'
+    if app == "fareback" and 'class="card pick"' in body:
+        page_css = f'<link rel="stylesheet" href="{pre}assets/pick.css?v={hashlib.sha1(fb_pick_css().encode()).hexdigest()[:8]}">\n'
     page_css += tool_js_tag(app, path, pre)
     sticky = ""
     if promote and live and cfg.get("promote") and meta.get("quiet") != "yes":   # (Sparkwise AM2's page has its own bar, am2_chrome)
@@ -3623,13 +3627,13 @@ def fb_operator_page(cfg, o, prev, nxt):
     lead_form = f'<a href="{E(o["claim_url"])}" rel="noopener">{short}&#8217;s online claim form</a>'
     if o.get("claim_url2"):
         lead_form += f' (London Northwestern Railway has <a href="{E(o["claim_url2"][1])}" rel="noopener">its own form</a>)'
-    lead_end = f"Below: how much you get, each step and what to do if {short} {'say' if ' and ' in o['short'] else 'says'} no."
+    lead_end = "" if fb_pick_bands(o) else f"Below: how much you get, each step and what to do if {short} {'say' if ' and ' in o['short'] else 'says'} no."
     if o["scheme"] == "own":
         lead = (f"{lead_name} runs its own compensation scheme ({E(o['scheme_name'])}) instead of the standard Delay Repay bands: "
-                f"{E(fb_pay_range(o))}, for delays of {E(o['start'])}. Claim on {lead_form} {E(o['window'])}. {lead_end}")
+                f"{E(fb_pay_range(o))}, for delays of {E(o['start'])}. Claim on {lead_form} {E(o['window'])}. {lead_end}".rstrip())
     else:
         lead = (f"{lead_name} {'pay' if ' and ' in o['name'] else 'pays'} Delay Repay when your train arrives at least {o['scheme'][2:]} minutes late ({scheme}): "
-                f"{E(fb_pay_range(o))}, depending on the delay. Claim on {lead_form} {E(o['window'])}. {lead_end}")
+                f"{E(fb_pay_range(o))}, depending on the delay. Claim on {lead_form} {E(o['window'])}. {lead_end}".rstrip())
     auto = o.get("auto")
     auto_html = (f"<h2 id=\"automatic\">Does {short} pay automatically?</h2>\n<p><strong>{E(auto[0])}.</strong> {E(auto[1])}</p>\n"
                  f"<p>Anything it does not cover, you claim yourself. <a href=\"~/automatic-delay-repay/\">How every train company&#8217;s automatic scheme compares</a>.</p>") if auto else (
@@ -3689,8 +3693,10 @@ pos: inline-operator
     body = f"""<p class="crumb"><a href="~/train-companies/">Train companies</a> › {name}</p>
 <h1>{name} Delay Repay: how to claim for a late train</h1>
 <p class="lead">{lead}</p>
-<p><a class="btn" href="~play:inline-top">Check my {short} train in FareBack</a></p>
+{fb_pick(o)}
+<p><a class="btn" href="~play:{'after-calc' if fb_pick_bands(o) else 'inline-top'}">Check my {short} train in FareBack</a></p>
 <p class="muted small">Free on Google Play. FareBack checks your train against National Rail data and gets the claim ready; you send it to {short} yourself.</p>
+{'<!--notice-->' if fb_pick_bands(o) else ''}
 <div class="card" aria-labelledby="glance-h">
 <h2 id="glance-h">{short} at a glance</h2>
 <dl>
@@ -3713,7 +3719,6 @@ pos: inline-operator
 <tbody>{rows}</tbody></table></div>
 {bands_note}
 {fb_example(o)}
-{fb_calc_table(o)}
 <p class="muted small">More on the bands and how they compare: <a href="~/delay-repay/">Delay Repay explained</a>.</p>
 
 {auto_html}
@@ -3772,7 +3777,7 @@ pos: inline-operator
 
 {fb_route_links_for(o)}
 <h2 id="related">Other delays and tickets on {short}</h2>
-<ul class="links"><li><a href="~/delay-repay/">Delay Repay calculator<span>What any delay is worth, singles, returns and seasons</span></a></li>
+<ul class="links"><li><a href="~/delay-repay-calculator/">Delay Repay calculator<span>What any delay is worth, season tickets too</span></a></li>
 <li><a href="~/cancelled-trains/">Train cancelled<span>Refund or Delay Repay, and which to ask for</span></a></li>
 <li><a href="~/split-tickets/">Split tickets<span>Yes, you can claim: the delay counts at your destination</span></a></li>
 <li><a href="~/missed-connections/">Missed connection<span>The delay counts at your final destination</span></a></li>
@@ -3808,12 +3813,11 @@ FB_TITLES = {   # CTR fix 04/12/2026 (GSC: 100 to 240 impressions per company pa
     "SN": "Southern Rail Delay Repay: How to Claim From 15 Minutes Late",
 }
 
-FB_OP_PAGE_UPDATED = "2026-12-06"   # last change to the company page template (sitemap lastmod); facts keep their own checked date
+FB_OP_PAGE_UPDATED = "2027-01-01"   # last change to the company page template (sitemap lastmod); facts keep their own checked date
 
 FB_DESC_HOOK = {   # one query-led sentence per company where GSC shows a specific search (04/12/2026)
     "TP": "TransPennine complaints and appeals covered.",
     "LM": "LNR has its own claim form.",
-    "GW": "Calculator table for any fare.",   # 06/12: "gwr delay repay calculator"
     "VT": "Claim form link and appeals.",   # 06/12: "avanti claim form", "avanti claims portal"
 }
 FB_DESC_NAME = {"LM": "LNR & WMR", "NT": "Northern Rail", "AW": "TfW (Transport for Wales)", "LE": "Greater Anglia (GA)",
@@ -3876,6 +3880,8 @@ def fb_operator_desc(o):
     when = f"for delays of {o['start']}" if o["scheme"] == "own" else f"from {o['scheme'][2:]} minutes late"
     claim = "Claim online within 28 days." if o["window"].startswith(("within 28 days", "up to 28 days")) else "Claim online as soon as you can."
     auto = [f"{o['auto'][0]} covers some tickets. "] if o.get("auto") else []
+    if fb_pick_bands(o):   # 01/01/2027: Google's AI summary already gives the percentages; the picker is what only the page has
+        claim = "Pick your fare and delay, see the amount."
     tails = ["How to claim, amounts and a free FareBack check.", "Steps and a free FareBack check.", "Free FareBack check."]
     names = list(dict.fromkeys(([FB_DESC_NAME[o["code"]]] if o["code"] in FB_DESC_NAME else []) + [fb_lead_name(o), o["name"], o["short"]]))
     # a searched-for hook (FB_DESC_HOOK) beats the full name; the full name beats the automatic-scheme line
@@ -3892,31 +3898,68 @@ def fb_pct(p):
     return float(p.rstrip("%").split("%")[0]) / 100 if p[0].isdigit() else None
 
 
-def fb_calc_table(o):
-    """'What a delay is worth' lookup table from the company's own bands (static: the CSP forbids scripts)."""
+FB_PICK_FARES = [5, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80, 100, 120, 150, 200]
+
+
+def fb_pick_bands(o):
+    """(short label, single share, return share or None) per band of the company, or [] when its scheme is not a share of the fare."""
     if o["scheme"] == "own" and o["code"] != "GC":
-        return ""
-    single = 25.00
-    d = o.get("season_divisor")
-    rows = []
+        return []   # Heathrow Express and Merseyrail: part-fare rules, their own table says it
+    out = []
     for band, s_pct, r_pct in o["bands"]:
-        sp = fb_pct(s_pct)
-        if sp is None:
-            return ""
-        season = ""
-        if d and o["scheme"] != "own":
-            per = 4640 / d
-            mult = sp
-            season = f"<td>{fb_money(per * mult)}</td>"
-        rows.append(f"<tr><td>{E(band)}</td><td>{fb_money(single * sp)}</td>{season}</tr>")
-    head_season = "<th>Annual season £4,640, per journey</th>" if d and o["scheme"] != "own" else ""
-    note = (" The season column uses one journey&#8217;s value (£4,640 ÷ " + str(d) + f" = {fb_money(4640 / d)}); for 120 minutes or more "
-            f"some companies pay two journeys, see season tickets below.") if head_season else ""
-    return (f'<h3 id="calculator">{E(o["short"])} Delay Repay calculator table</h3>\n'
-            f'<p>What a delay is worth on a £25.00 single{" and an annual season" if head_season else ""}. Scale it to your fare: '
-            f'a £50 single pays twice these amounts.{note}</p>\n'
-            f'<div class="table-wrap"><table><thead><tr><th>Arrival delay</th><th>£25.00 single</th>{head_season}</tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div>')
+        label = re.sub(r"(\d+) to (\d+) minutes", r"\1 to \2 min", band).replace(" minutes or more", "+ min")
+        # Grand Central pays a share of the delayed part of a return, which the fare alone does not give: singles only
+        out.append((label, fb_pct(s_pct), None if o["code"] == "GC" else fb_pct(r_pct)))
+    return out
+
+
+def fb_pick(o):
+    """The fare picker at the top of a company page (01/01/2027): ticket, delay and fare in, the amount out. No script (the CSP
+    forbids them): radio buttons and a list, CSS :has() hides what was not chosen. Without :has() the whole tables show."""
+    bands = fb_pick_bands(o)
+    if not bands:
+        return ""
+    short = E(o["short"])
+    kinds = [("s", "Single", 1)] + ([("r", "Return, one way late", 2)] if bands[0][2] is not None else [])
+    tickets = "".join(f'<label><input type="radio" name="pk-t" class="pk-{k}"{" checked" if k == "s" else ""}> {t}</label>' for k, t, _ in kinds)
+    first = next((n for n, b in enumerate(bands) if b[0].startswith("30")), 0)
+    delays = "".join(f'<label><input type="radio" name="pk-d" class="pk-d{n + 1}"{" checked" if n == first else ""}> {b[0]}</label>'
+                     for n, b in enumerate(bands))
+    fares = '<option class="pk-all">All fares</option>' + "".join(
+        f'<option class="pk-f{n + 1}"{" selected" if f == 20 else ""}>{fb_money(float(f))}</option>' for n, f in enumerate(FB_PICK_FARES))
+    tables = ""
+    for k, t, col in kinds:
+        head = "".join(f"<th>{b[0]}</th>" for b in bands)
+        rows = "".join(f'<tr class="pk-r{n + 1}"><td>{fb_money(float(f))}</td>' + "".join(f"<td>{fb_pence(f * b[col])}</td>" for b in bands) + "</tr>"
+                       for n, f in enumerate(FB_PICK_FARES))
+        tables += (f'<table class="pk-tab pk-tab-{k}"><caption>{t}: what {short} pays back</caption>'
+                   f"<thead><tr><th>You paid</th>{head}</tr></thead><tbody>{rows}</tbody></table>")
+    kind_set = f'<fieldset><legend>Ticket</legend>{tickets}</fieldset>' if len(kinds) > 1 else ""
+    return (f'<section class="card pick" aria-labelledby="calculator"><h2 id="calculator">{short} {"compensation" if o["scheme"] == "own" else "Delay Repay"} calculator</h2>\n'
+            f'{kind_set}<fieldset><legend>How late you arrived</legend>{delays}</fieldset>'
+            f'<p class="pk-fare"><label for="pk-fare">What you paid</label> <select id="pk-fare">{fares}</select></p>\n'
+            f'<div class="table-wrap">{tables}</div>\n'
+            f'<p class="muted small">Fare not in the list? Twice the fare pays twice the amount. {short} makes the final decision.</p></section>')
+
+
+def fb_pick_css():
+    """Rules of fb_pick(): only what was chosen stays. One file for all companies (assets/pick.css)."""
+    css = [".pick fieldset{border:0;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}",
+           ".pick legend,.pk-fare label{font-weight:700;padding:0;margin:0 0 6px}",
+           ".pick fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9375rem;line-height:1.2;font-weight:600;cursor:pointer}",
+           ".pick fieldset label:has(:checked){border-color:var(--accent);background:var(--chip)}",
+           ".pick input{accent-color:var(--accent);width:18px;height:18px;margin:0}",
+           ".pick label:focus-within,.pick select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}",
+           ".pk-fare{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pk-fare label{margin:0}",
+           ".pick select{font:inherit;font-weight:600;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}",
+           ".pick caption{text-align:left;font-weight:700;padding:0 0 4px}.pick td:not(:first-child){font-weight:700}",
+           ".pick:has(.pk-s:checked) .pk-tab-r,.pick:has(.pk-r:checked) .pk-tab-s{display:none}"]
+    for n in range(1, 5):
+        css.append(f".pick:has(.pk-d{n}:checked) .pk-tab :is(th,td):not(:first-child):not(:nth-child({n + 1})){{display:none}}")
+    for n in range(1, len(FB_PICK_FARES) + 1):
+        css.append(f".pick:has(.pk-f{n}:checked) tbody tr:not(.pk-r{n}){{display:none}}")
+    css.append(".pick:not(:has(.pk-all:checked)) td:not(:first-child){font-size:1.75rem;line-height:1.2;color:var(--accent)}")
+    return "\n".join(css) + "\n"
 
 
 _FB_ROUTES = None
@@ -4946,6 +4989,8 @@ def build(app):
         write_redirect(out, cfg, rel + "/", (up + "/") if up else "")
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
+    if app == "fareback":
+        open(os.path.join(out, "assets", "pick.css"), "w").write(fb_pick_css())
     if app == "sparkwise":
         sw_sheets(out)
         calculators.check()   # stops the build if a printed table and its formula disagree
