@@ -1,0 +1,7 @@
+.pick{padding-top:12px;margin-top:12px}.pick .small{font-size:.8125rem;line-height:1.4}
+#pk-who{margin:-6px 0 8px;max-width:none}#pk-who a{white-space:nowrap}.pick fieldset{margin-bottom:8px}.pick legend{margin-bottom:4px}
+.pk-none{margin:0 0 12px}
+@supports selector(:has(*)){.pk-none{display:none}}
+.pick:has(.pk-30:checked):has(.pk-d1:checked) .pk-tab{display:none}
+.pick:has(.pk-30:checked):has(.pk-d1:checked) .pk-none{display:block}
+.pk-none strong{display:block;font-size:1.75rem;line-height:1.2;color:var(--accent)}

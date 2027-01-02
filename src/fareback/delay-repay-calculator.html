@@ -1,35 +1,22 @@
 <!--meta
 title: Delay Repay Calculator: Your Fare, Your Delay, Your Money Back
-description: Delay Repay calculator tables: find your single, return or season ticket price and read off what a 15, 30, 60 or 120 minute delay pays. Every train company.
-updated: 2026-12-08
+description: Delay Repay calculator: pick your ticket, fare and delay and see the amount at once. Covers 15 and 30 minute train companies, plus season ticket tables.
+updated: 2027-01-02
 nav: delay-repay
+pitch: FareBack checks your exact train with National Rail data and gets the claim ready. Free to use.
 parent: Delay Repay|delay-repay/
 -->
 <p class="crumb"><a href="~/delay-repay/">Delay Repay</a> › Calculator</p>
 <h1>Delay Repay calculator: what your late train is worth</h1>
-<p class="lead">Find what you paid in the tables below and read across to the delay at your destination. On most train companies a single pays <strong>25% from 15 minutes late, 50% from 30 minutes and 100% from 60 minutes</strong>; a return pays half those shares of the return fare when one way is late, and the whole return from 2 hours. Season tickets are worked out per journey.</p>
-<div class="card">
-<p><strong>Quick answer.</strong> £20.00 single, 34 minutes late: 50%, so <strong>£10.00</strong>. £40.00 return with the way home 20 minutes late: 12.5% of the return, <strong>£5.00</strong>. £4,640 annual season, 20 minutes late: £4,640 ÷ 464 = £10.00 a journey, 25% of it, <strong>£2.50</strong>.</p>
-</div>
-<p class="muted">The bands are the ones the train companies publish (checked on each company&#8217;s own pages on 28/11/2026). {{count:DR15}} companies pay from 15 minutes (DR15), {{count:DR30}} from 30 minutes (DR30), and three run their own schemes. Each company makes the final decision and may round to the penny differently.</p>
+<p class="lead">See the amount for your ticket and delay.</p>
+<!--pick-->
+<p><a class="btn" href="~play:after-calc">Check my train in FareBack</a></p>
+<p class="muted small">Free on Google Play. FareBack checks your train against National Rail data and gets the claim ready; you send it to the train company yourself.</p>
+<!--notice-->
 
-<div class="toc">
-<p><strong>On this page</strong></p>
-<ul>
-<li><a href="#which">Step 1: does your company pay from 15 or 30 minutes?</a></li>
-<li><a href="#single">Single tickets</a></li>
-<li><a href="#return">Return tickets</a></li>
-<li><a href="#season">Season tickets: annual, monthly, weekly, Flexi</a></li>
-<li><a href="#own">Grand Central, Heathrow Express and Merseyrail</a></li>
-<li><a href="#rules">Rules that change the answer</a></li>
-<li><a href="#checker">Checking whether your train was late enough</a></li>
-<li><a href="#faq">Questions</a></li>
-</ul>
-</div>
-
-<h2 id="which">Step 1: does your company pay from 15 or 30 minutes?</h2>
-<p><strong>From 15 minutes (DR15):</strong> {{names:DR15}}.</p>
-<p><strong>From 30 minutes (DR30):</strong> {{names:DR30}}. On these, ignore the 15 to 29 minute column: a delay under 30 minutes pays nothing. Hull Trains and Lumo also have no 120-minute band, so from 60 minutes they pay the full single or half the return.</p>
+<h2 id="which">Does your company pay from 15 or 30 minutes?</h2>
+<p><strong>{{count:DR15}} from 15 minutes (DR15):</strong> {{names:DR15}}.</p>
+<p><strong>{{count:DR30}} from 30 minutes (DR30):</strong> {{names:DR30}}. On these, ignore the tables&#8217; 15 to 29 minute column: a delay under 30 minutes pays nothing. Hull Trains and Lumo also have no 120-minute band, so from 60 minutes they pay the full single or half the return.</p>
 <p>Every company&#8217;s bands side by side: <a href="~/delay-repay-15-minutes/">which train companies pay from 15 minutes</a>.</p>
 
 <h2 id="single">Single tickets</h2>
@@ -104,7 +91,7 @@ pos: inline-calculator
 <li><a href="https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/" rel="noopener">Compensation and refunds</a> <span class="muted">(National Rail)</span></li>
 <li>Bands and season divisors: each train company&#8217;s Delay Repay page, linked from our <a href="~/train-companies/">train company guides</a></li>
 </ul>
-<p class="muted small">The tables are arithmetic on the published bands. Each train company sets its own rules and makes the final decision. General information, not legal advice.</p>
+<p class="muted small">The tables are arithmetic on the published bands. Each train company sets its own rules, may round to the penny differently and makes the final decision. General information, not legal advice.</p>
 </section>
 
 <h2 id="more">More on Delay Repay</h2>

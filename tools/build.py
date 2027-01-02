@@ -2683,6 +2683,7 @@ def expand(app, cfg, path, body, meta):
         body = body.replace("<!--london-operators-->", fb_london_ops())
         body = body.replace("{{airlines}}", str(len(fb_airlines()["airlines"])))
         # 08/12/2026 guides: lookup tables and per-company tables from operators.json
+        body = body.replace("<!--pick-->", fb_pick_any())
         body = re.sub(r"<!--calc:(\w+)-->", lambda m: FB_CALC[m.group(1)](), body)
         body = body.replace("<!--threshold-table-->", fb_threshold_table())
         body = body.replace("<!--reply-table-->", fb_reply_table())
@@ -2884,6 +2885,8 @@ def page(app, cfg, path, meta, body, crumbs=None):
         page_css = f'<link rel="stylesheet" href="{pre}assets/readiness.css?v={hashlib.sha1(readiness.css(load_bundle("sparkwise")).encode()).hexdigest()[:8]}">\n'
     if app == "fareback" and 'class="card pick"' in body:
         page_css = f'<link rel="stylesheet" href="{pre}assets/pick.css?v={hashlib.sha1(fb_pick_css().encode()).hexdigest()[:8]}">\n'
+        if "pk-none" in body:   # /delay-repay-calculator/: its extra rules stand in their own file, so the company pages stay as they are
+            page_css += f'<link rel="stylesheet" href="{pre}assets/pick-any.css?v={hashlib.sha1(fb_pick_any_css().encode()).hexdigest()[:8]}">\n'
     page_css += tool_js_tag(app, path, pre)
     sticky = ""
     if promote and live and cfg.get("promote") and meta.get("quiet") != "yes":   # (Sparkwise AM2's page has its own bar, am2_chrome)
@@ -3920,6 +3923,15 @@ def fb_pick(o):
     if not bands:
         return ""
     short = E(o["short"])
+    fields, tables = fb_pick_parts(o, bands, f"what {short} pays back")
+    return (f'<section class="card pick" aria-labelledby="calculator"><h2 id="calculator">{short} {"compensation" if o["scheme"] == "own" else "Delay Repay"} calculator</h2>\n'
+            f'{fields}\n'
+            f'<div class="table-wrap">{tables}</div>\n'
+            f'<p class="muted small">Fare not in the list? Twice the fare pays twice the amount. {short} makes the final decision.</p></section>')
+
+
+def fb_pick_parts(o, bands, caption):
+    """The choices (ticket, delay, fare) and the tables of a picker."""
     kinds = [("s", "Single", 1)] + ([("r", "Return, one way late", 2)] if bands[0][2] is not None else [])
     tickets = "".join(f'<label><input type="radio" name="pk-t" class="pk-{k}"{" checked" if k == "s" else ""}> {t}</label>' for k, t, _ in kinds)
     first = next((n for n, b in enumerate(bands) if b[0].startswith("30")), 0)
@@ -3932,14 +3944,50 @@ def fb_pick(o):
         head = "".join(f"<th>{b[0]}</th>" for b in bands)
         rows = "".join(f'<tr class="pk-r{n + 1}"><td>{fb_money(float(f))}</td>' + "".join(f"<td>{fb_pence(f * b[col])}</td>" for b in bands) + "</tr>"
                        for n, f in enumerate(FB_PICK_FARES))
-        tables += (f'<table class="pk-tab pk-tab-{k}"><caption>{t}: what {short} pays back</caption>'
+        tables += (f'<table class="pk-tab pk-tab-{k}"><caption>{t}: {caption}</caption>'
                    f"<thead><tr><th>You paid</th>{head}</tr></thead><tbody>{rows}</tbody></table>")
     kind_set = f'<fieldset><legend>Ticket</legend>{tickets}</fieldset>' if len(kinds) > 1 else ""
-    return (f'<section class="card pick" aria-labelledby="calculator"><h2 id="calculator">{short} {"compensation" if o["scheme"] == "own" else "Delay Repay"} calculator</h2>\n'
-            f'{kind_set}<fieldset><legend>How late you arrived</legend>{delays}</fieldset>'
-            f'<p class="pk-fare"><label for="pk-fare">What you paid</label> <select id="pk-fare">{fares}</select></p>\n'
+    return (f'{kind_set}<fieldset><legend>How late you arrived</legend>{delays}</fieldset>'
+            f'<p class="pk-fare"><label for="pk-fare">What you paid</label> <select id="pk-fare">{fares}</select></p>'), tables
+
+
+def fb_pick_any():
+    """The picker of /delay-repay-calculator/ (02/01/2027), for any company: one more choice, paid from 15 or from 30 minutes.
+    The two groups share their bands, so the choice only decides whether 15 to 29 minutes pays."""
+    by = {sch: [o for o in fb_ops()["operators"] if o["scheme"] == sch] for sch in ("DR15", "DR30", "own")}
+    first = by["DR15"][0]
+    bands = first["bands"]
+    short_bands = [["30 to 59 minutes", "50%", "25%"], ["60 minutes or more", "100%", "50%"]]
+    no120 = [o for o in by["DR30"] if o["bands"] == short_bands]
+    if any(o["bands"] != bands for o in by["DR15"]) or any(o["bands"] != bands[1:] for o in by["DR30"] if o not in no120):
+        raise SystemExit("fareback: a company's bands differ from its group, so the picker of /delay-repay-calculator/ would be wrong for it")
+
+    def links(ops):
+        return fb_join([f'<a href="~/train-companies/{o["slug"]}/">{E(o["short"])}</a>' for o in ops])
+    fields, tables = fb_pick_parts(first, fb_pick_bands(first), "estimate of what you get back")
+    return (f'<section class="card pick" id="calculator" aria-label="Delay Repay calculator">\n'
+            f'<fieldset aria-describedby="pk-who"><legend>Your train company pays</legend>'
+            f'<label><input type="radio" name="pk-c" class="pk-15" checked> From 15 min</label>'
+            f'<label><input type="radio" name="pk-c" class="pk-30"> From 30 min</label></fieldset>\n'
+            f'<p class="muted small" id="pk-who">From 30: {", ".join(E(o["short"]) for o in by["DR30"])}. <a href="#which">Most others: 15</a>.</p>\n'
+            f'{fields}\n'
             f'<div class="table-wrap">{tables}</div>\n'
-            f'<p class="muted small">Fare not in the list? Twice the fare pays twice the amount. {short} makes the final decision.</p></section>')
+            f'<p class="pk-none"><strong>Nothing due.</strong> Companies that pay from 30 minutes (DR30) pay nothing for a delay of 15 to 29 minutes.</p>\n'
+            f'<p class="muted small">An estimate: your train company decides. Other fare? Twice the fare pays twice the amount. '
+            f'<a href="#season">Season ticket? See the season tables</a>.</p>\n'
+            f'<p class="muted small">{links(no120)} have no 120-minute band: a return stops at 50%. {links(by["own"])} have their own schemes.</p></section>')
+
+
+def fb_pick_any_css():
+    """What fb_pick_any() needs on top of pick.css (assets/pick-any.css, that page only)."""
+    return "\n".join([
+        ".pick{padding-top:12px;margin-top:12px}.pick .small{font-size:.8125rem;line-height:1.4}",
+        "#pk-who{margin:-6px 0 8px;max-width:none}#pk-who a{white-space:nowrap}.pick fieldset{margin-bottom:8px}.pick legend{margin-bottom:4px}",
+        ".pk-none{margin:0 0 12px}",
+        "@supports selector(:has(*)){.pk-none{display:none}}",
+        ".pick:has(.pk-30:checked):has(.pk-d1:checked) .pk-tab{display:none}",
+        ".pick:has(.pk-30:checked):has(.pk-d1:checked) .pk-none{display:block}",
+        ".pk-none strong{display:block;font-size:1.75rem;line-height:1.2;color:var(--accent)}"]) + "\n"
 
 
 def fb_pick_css():
@@ -4991,6 +5039,7 @@ def build(app):
     open(os.path.join(out, "assets", "site.css"), "w").write(css)
     if app == "fareback":
         open(os.path.join(out, "assets", "pick.css"), "w").write(fb_pick_css())
+        open(os.path.join(out, "assets", "pick-any.css"), "w").write(fb_pick_any_css())
     if app == "sparkwise":
         sw_sheets(out)
         calculators.check()   # stops the build if a printed table and its formula disagree
